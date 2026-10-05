@@ -1095,6 +1095,31 @@
         "recentKind": "PYTHON",
         "recentBlurb": "DirectX cubemaps · DDS & PNG export"
       }
+    },
+    {
+      "id": "NOTE-020",
+      "title": "Procedural Address Resolution — From Placement Identity to World Coordinates",
+      "kind": "article",
+      "group": "procedural",
+      "summary": "Deterministic building, entrance and apartment addresses from procedural placement identity, ordered relationships and preset JSON summaries in Houdini and Unreal Engine.",
+      "tags": [
+        "procedural",
+        "procedural-environments",
+        "unreal",
+        "houdini",
+        "shaders",
+        "technical-art"
+      ],
+      "image": "/public/media/posts/addresses-on-generated-buildings/hero-addressed-generated-street.jpg",
+      "imageAlt": "Generated residential buildings displaying resolved facade numbers 032 and 039",
+      "localPath": "/content/posts/atlas-html/addresses-on-generated-buildings.html",
+      "sourceUrl": "https://www.pavelzosim.com/post/addresses-on-generated-buildings/",
+      "publicUrl": "https://www.pavelzosim.com/post/addresses-on-generated-buildings/",
+      "slug": "addresses-on-generated-buildings",
+      "datePublished": "2026-10-05",
+      "dateModified": "2026-10-05",
+      "state": "published",
+      "indexable": true
     }
   ]
 }
