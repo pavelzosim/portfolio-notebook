@@ -91,6 +91,34 @@
       ]
     },
     {
+      "id": "TOOL-005",
+      "title": "Flow Map Generator",
+      "slug": "flow-map-generator",
+      "kind": "tool",
+      "summary": "Generate, layer and paint VFX vector fields locally. Directional, radial, vortex, turbulence and curl noise, particles, UV preview and PNG export up to 4K.",
+      "localPath": "/online-tools/flow-map-generator/index.html",
+      "publicUrl": "https://www.pavelzosim.com/online-tools/flow-map-generator/",
+      "image": "/public/media/online-tools/flow-map-generator-mark.svg",
+      "imageAlt": "Vector arrows forming a vortex and a packed flow texture",
+      "tags": [
+        "flow-maps",
+        "vector-fields",
+        "vfx",
+        "shaders"
+      ],
+      "datePublished": "2026-10-29",
+      "dateModified": "2026-10-29",
+      "state": "published",
+      "indexable": true,
+      "priority": "preferred",
+      "version": "1.0",
+      "steps": [
+        "Generate and combine vector fields",
+        "Paint corrections on a separate layer",
+        "Inspect motion and export linear PNG"
+      ]
+    },
+    {
       "id": "TOOL-008",
       "title": "SDF Texture Generator",
       "slug": "sdf-texture-generator",
