@@ -119,7 +119,7 @@
       ]
     },
     {
-      "id": "TOOL-008",
+      "id": "TOOL-006",
       "title": "SDF Texture Generator",
       "slug": "sdf-texture-generator",
       "kind": "tool",
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "id": "TOOL-012",
+      "id": "TOOL-007",
       "title": "Normal Map Generator",
       "slug": "normal-map-generator",
       "kind": "tool",
