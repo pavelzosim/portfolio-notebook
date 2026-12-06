@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sin, Cos and Tan in Technical Art / Pavel Zosim</title>
+  <meta name="description" content="Learn sine, cosine and tangent through 10 interactive examples, from the unit circle to Houdini geometry, VFX, UV distortion and camera field of view.">
+  <link rel="canonical" href="https://www.pavelzosim.com/post/sin-cos-tan/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sin, Cos and Tan in Technical Art">
+  <meta property="og:description" content="Learn sine, cosine and tangent through 10 interactive examples, from the unit circle to Houdini geometry, VFX, UV distortion and camera field of view.">
+  <meta property="og:url" content="https://www.pavelzosim.com/post/sin-cos-tan/">
+  <meta property="og:image" content="https://www.pavelzosim.com/public/media/posts/technical-art-math-lab/sin-cos-tan.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Right triangle with a solid blue horizontal leg, dashed blue vertical leg, and black hypotenuse">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sin, Cos and Tan in Technical Art">
+  <meta name="twitter:description" content="Learn sine, cosine and tangent through 10 interactive examples, from the unit circle to Houdini geometry, VFX, UV distortion and camera field of view.">
+  <meta name="twitter:image" content="https://www.pavelzosim.com/public/media/posts/technical-art-math-lab/sin-cos-tan.png">
+  <meta name="twitter:image:alt" content="Right triangle with a solid blue horizontal leg, dashed blue vertical leg, and black hypotenuse">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Sin, Cos and Tan in Technical Art","description":"Learn sine, cosine and tangent through 10 interactive examples, from the unit circle to Houdini geometry, VFX, UV distortion and camera field of view.","url":"https://www.pavelzosim.com/post/sin-cos-tan/","mainEntityOfPage":"https://www.pavelzosim.com/post/sin-cos-tan/","image":"https://www.pavelzosim.com/public/media/posts/technical-art-math-lab/sin-cos-tan.png","dateModified":"2026-12-06","author":{"@type":"Person","name":"Pavel Zosim","url":"https://www.pavelzosim.com/"},"datePublished":"2026-12-06"}</script>
+  <link rel="stylesheet" href="/lab/atlas-ui/tokens.css?v=review-294">
+  <link rel="stylesheet" href="/lab/atlas-ui/shell.css?v=review-279">
+  <link rel="stylesheet" href="/lab/atlas-ui/components.css?v=review-298">
+  <link rel="stylesheet" href="/lab/atlas-ui/fixtures.css?v=review-289">
+</head>
+<body data-detail>
+<div class="workspace workspace--single">
+<main class="atlas-container article-body" id="content">
+<header id="site-passport"><h1>Sin, Cos and Tan in Technical Art</h1><p>Learn sine, cosine and tangent through 10 interactive examples, from the unit circle to Houdini geometry, VFX, UV distortion and camera field of view.</p></header>
+<h2 id="history">Origins and Purpose</h2>
+<p>For thousands of years, people watched the night sky. They noticed that the Moon changed its position from night to night. Sometimes it appeared near the horizon, sometimes high above, and its shape changed throughout the month. Yet these changes were not random. The Moon followed patterns that repeated over time.</p>
+<p>This raised a question. If its movement follows a pattern, could we predict where the Moon will appear tomorrow, next month, or even years from now?</p>
+<figure class="atlas-schematic" id="lunar-motion">
+  <figcaption class="atlas-schematic__header">FIGURE 01 · LUNAR MOTION</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg id="lunar-diagram" viewBox="0 0 440 258" width="100%" role="img" aria-labelledby="lunar-title lunar-description">
+      <title id="lunar-title">The Moon at successive points in its orbit</title>
+      <desc id="lunar-description">Four dated points mark the Moon's orbit. The blue line follows the Moon from the centre of Earth.</desc>
+      <circle cx="205" cy="122" r="88" fill="none" stroke="var(--muted)" stroke-width=".75" stroke-dasharray="3 4"/>
+
+      <g fill="var(--surface)" stroke="var(--ink)">
+        <circle cx="293" cy="122" r="4"/>
+        <circle cx="201.46" cy="34.07" r="4"/>
+        <circle cx="117.29" cy="129.08" r="4"/>
+        <circle cx="195.40" cy="209.47" r="4"/>
+      </g>
+      <g fill="var(--ink)" font-size="12">
+        <path d="M205 142v7" fill="none" stroke="var(--muted)" stroke-width=".75"/>
+        <text x="205" y="158" font-size="8.1" text-anchor="middle" fill="var(--muted)">Observer</text>
+        <text x="305" y="122" dominant-baseline="central">Day 0</text>
+        <text x="201.46" y="21" text-anchor="middle">Day 7</text>
+        <text x="105" y="129.08" text-anchor="end" dominant-baseline="central">Day 14</text>
+        <text x="195.40" y="234" text-anchor="middle">Day 20</text>
+      </g>
+      <path id="lunar-current-ray" d="M205 122H293" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+      <circle cx="205" cy="122" r="20" fill="var(--ink)"/>
+      <text x="205" y="122" text-anchor="middle" dominant-baseline="central" font-size="9" fill="var(--surface)">Earth</text>
+      <circle id="lunar-halo" cx="293" cy="122" r="10" fill="var(--blue)" opacity=".16"/>
+      <circle id="lunar-current" cx="293" cy="122" r="6" fill="var(--blue)"/>
+      <text id="lunar-moon-label" x="293" y="106" text-anchor="middle" font-size="12" fill="var(--blue)">Moon</text>
+    </svg>
+  </div>
+  <div class="atlas-schematic__note">The orbit sketch illustrates a repeating cycle. The dates do not predict the Moon’s position in the sky.</div>
+</figure>
+<p>Ancient astronomers began recording these movements and looking for mathematical relationships. In the 2nd century CE, the Greek astronomer Ptolemy developed a geometric model to calculate the positions of the Moon and other celestial bodies.</p>
+<p>In his <cite>Almagest</cite>, an influential astronomical treatise, Ptolemy presented a table linking angles to <strong>chords</strong>, straight segments joining two points on a circle. Given an angle and a circle of known radius, the table gives the chord length.</p>
+<p>Over the following centuries, astronomers and mathematicians developed simpler ways to work with angles and distances. These ideas eventually led to the trigonometric functions we know today, <strong>sine, cosine and tangent</strong>.</p>
+<p>What began as a way to understand the movement of celestial bodies became a mathematical tool used in engineering, physics and real-time graphics.</p>
+<p>But what exactly do these three functions measure, and why are they so useful?</p>
+
+<h2 id="what-they-are">Definitions and Relationships</h2>
+<p>Imagine walking one metre up a hill inclined at 30°. The path itself is one metre long, but your vertical rise and horizontal travel are two different distances.</p>
+<p>A right triangle connects the path length <var>L</var> to its vertical part <var>Y</var> and horizontal part <var>X</var>. Relative to the angle at the foot of the slope, <var>X</var> is adjacent, <var>Y</var> is opposite and <var>L</var> is the hypotenuse. SIN, COS and TAN compare different pairs of these lengths.</p>
+<div class="atlas-table-frame" tabindex="0" role="region" aria-labelledby="trig-ratios-caption">
+  <table>
+    <caption class="atlas-schematic__header" id="trig-ratios-caption">THE THREE TRIGONOMETRIC RATIOS</caption>
+    <thead><tr><th scope="col">Function</th><th scope="col">Relationship</th><th scope="col">What it measures</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">SIN</th><td><code>sin(θ) = Y / L</code></td><td>Height relative to the slope length</td></tr>
+      <tr><th scope="row">COS</th><td><code>cos(θ) = X / L</code></td><td>Horizontal distance relative to the slope length</td></tr>
+      <tr><th scope="row">TAN</th><td><code>tan(θ) = Y / X</code></td><td>Steepness: height relative to horizontal distance</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Change the angle in Figure 02 to see how those two distances change. All three triangles describe the same slope, but each highlights a different pair of lengths.</p>
+<figure class="atlas-schematic" id="triangle-ratios">
+  <figcaption class="atlas-schematic__header">FIGURE 02 · THREE FUNCTIONS, ONE TRIANGLE</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg id="comparison-diagram" viewBox="0 0 480 172" width="100%" role="img" aria-label="Three identical right triangles comparing sine, cosine and tangent">
+      <text x="240" y="85" text-anchor="middle" fill="var(--ink)" font-size="16">At 30°, sin = 0.500, cos ≈ 0.866, tan ≈ 0.577</text>
+    </svg>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" data-math-controls="comparison-diagram" disabled>
+    <legend>Compare the ratios</legend>
+    <label for="comparison-angle"><span><strong>Angle</strong> <span aria-hidden="true">·</span> <span aria-hidden="true" data-value-for="comparison-angle">30°</span></span>
+      <span class="range-scale"><input id="comparison-angle" aria-label="Angle" type="range" min="5" max="80" value="30"></span>
+    </label>
+    <div class="control-readout" id="comparison-result" aria-live="polite" aria-atomic="true"><strong>sin</strong> ≈ 0.500 · <strong>cos</strong> ≈ 0.866 · <strong>tan</strong> ≈ 0.577</div>
+  </fieldset>
+  <div class="atlas-schematic__note atlas-schematic__note--inset"><span><strong>X</strong> · horizontal (adjacent) &nbsp; <strong>Y</strong> · vertical (opposite) &nbsp; <strong>L</strong> · slope length (hypotenuse)<br><strong>Solid blue</strong> ÷ <strong>dashed</strong> gives the ratio. Thin gray lines complete the triangle.</span></div>
+</figure>
+<p class="atlas-example-result">At 30°, a one-metre path gains <strong>0.5 m</strong> in height and covers about <strong>0.866 m</strong> horizontally. A longer path increases both distances without changing their ratios. At 90°, the horizontal distance is zero, so tangent is undefined.</p>
+
+<h2 id="explore">Space, Rotation and Repetition</h2>
+<h3 id="circle-to-wave">From Circle to Wave</h3>
+<p>Now let the sloping side of that triangle rotate around one fixed endpoint. Its length stays constant, even as its angle moves through a full 360°.</p>
+<p>The moving endpoint traces a circle. Its horizontal and vertical positions still come from COS and SIN, but now they can be negative when the point passes to the left or below the centre.</p>
+<figure class="atlas-schematic" id="hypotenuse-to-radius">
+  <figcaption class="atlas-schematic__header">FIGURE 03 · FROM HYPOTENUSE TO RADIUS</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg id="radius-transition-diagram" viewBox="0 0 300 180" width="100%" role="img" aria-label="A fixed-length radius draws a circle while its horizontal and vertical projections form a changing triangle.">
+      <path d="M69 90H231 M150 9V171" fill="none" stroke="var(--line)"/>
+      <path id="radius-transition-trace" fill="none" stroke="var(--blue)" stroke-width="1.4"/>
+      <path id="radius-transition-projections" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 2"/>
+      <line id="radius-transition-arm" x1="150" y1="90" x2="220" y2="90" stroke="var(--blue)" stroke-width="2"/>
+      <circle cx="150" cy="90" r="3" fill="var(--ink)"/>
+      <circle id="radius-transition-point" cx="220" cy="90" r="4" fill="var(--blue)"/>
+      <g fill="var(--muted)" font-size="11">
+        <text x="238" y="94">X</text><text x="155" y="14">Y</text>
+        <text id="radius-transition-length" x="185" y="104" text-anchor="middle" fill="var(--blue)">L</text>
+      </g>
+    </svg>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" data-math-controls="radius-transition-diagram" disabled>
+    <legend>Rotate the radius</legend>
+    <label for="radius-transition-angle"><span><strong>Angle</strong> · <span data-value-for="radius-transition-angle">0°</span></span>
+      <span class="range-scale"><input id="radius-transition-angle" aria-label="Angle of the radius" type="range" min="0" max="360" step="1" value="0"></span>
+    </label>
+    <div class="control-readout" id="radius-transition-result"><strong>L</strong> = 1 · <strong>X</strong> = L × cos θ ≈ 1 · <strong>Y</strong> = L × sin θ ≈ 0</div>
+  </fieldset>
+  <div class="atlas-schematic__note atlas-schematic__note--inset">The radius stays the same length. The dashed legs follow its endpoint as it draws the circle.</div>
+</figure>
+<p>Follow the radius around the diagram. At 0° its endpoint lies to the right of the centre, and at 90° it reaches the top. The radius never changes length; only its horizontal and vertical projections change.</p>
+<p>Set the radius to 1 to get a <strong>unit circle</strong>. Plot its X and Y coordinates against the angle of rotation. The horizontal axis of this graph measures angle in degrees. The two smooth traces are <strong>cosine and sine waves</strong>: repeating patterns generated by one rotating point.</p>
+<figure class="atlas-schematic" id="rotation-to-wave">
+  <figcaption class="atlas-schematic__header">FIGURE 04 · CIRCLE AND WAVES</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg id="wave-diagram" viewBox="0 0 440 170" width="100%" role="img" aria-label="A triangle inside a unit circle and a graph of sine and cosine at the selected angle."></svg>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" data-math-controls="wave-diagram" disabled>
+    <legend>Explore one rotation</legend>
+    <label for="wave-angle"><span><strong>Angle</strong> · <span data-value-for="wave-angle">45°</span></span>
+      <span class="range-scale"><input id="wave-angle" aria-label="Angle" type="range" min="0" max="360" step="1" value="45"></span>
+    </label>
+    <div class="control-readout" id="wave-result" aria-live="polite" aria-atomic="true"><strong>X</strong> = cos θ ≈ 0.707 · <strong>Y</strong> = sin θ ≈ 0.707</div>
+  </fieldset>
+  <div class="atlas-schematic__note atlas-schematic__note--inset">Blue shows the vertical Y projection (sine); green shows the horizontal X projection (cosine). The two graph markers use the same angle θ.</div>
+</figure>
+<figure class="atlas-code-frame" aria-label="Find a point on a circle">
+  <figcaption class="atlas-code-caption">JavaScript · Find a point on a circle</figcaption>
+  <pre class="atlas-code-block trig-code" data-code-language="JavaScript"><code class="language-c"><span class="token comment">// Convert degrees because JavaScript trig functions use radians.</span>
+<span class="token keyword">const</span> angle = degrees * Math.PI / <span class="token number">180</span>;
+<span class="token keyword">const</span> x = radius * Math.<span class="token function">cos</span>(angle);	<span class="token comment">// Horizontal position.</span>
+<span class="token keyword">const</span> y = radius * Math.<span class="token function">sin</span>(angle);	<span class="token comment">// Vertical position.</span></code></pre>
+</figure>
+<p class="atlas-example-result">SIN tracks the vertical position, while COS tracks the horizontal position. Both return to their starting values after one full turn, with their peaks a quarter turn apart. The <a href="#math-reference">coordinate relationships</a> are included in the mathematical reference.</p>
+
+<h2 id="shader">Production Applications in Technical Art</h2>
+<p>Each angle on the circle picks out one point. In a mesh, equal angular steps give us a ring of points connected by straight edges. The six cases below build from that geometry. The snippets illustrate the calculations in the browser lesson. They have not been run in Houdini or Unreal Engine.</p>
+<h3 id="tire-geometry">Procedural Tire Generator</h3>
+<p>Suppose a Houdini tire needs another row of points before you extrude its tread. Split a straight edge between two points on the same circular ring and the new midpoint lies on the <strong>chord</strong>, inside the intended profile. To keep the tire round, recover that point’s angle around the ring and place it at the local radius. Keeping the angle preserves its position around the tread, while restoring the radius puts it back on the circular profile.</p>
+<p>Increase <em>Segments</em> to bring the chord closer to the circle. <em>Ring radius</em> changes the size of the ring and the distance the point must move. The correction follows a line from the centre through the midpoint.</p>
+<figure class="atlas-schematic" id="procedural-wheel">
+  <figcaption class="atlas-schematic__header">FIGURE 05 · RESTORE A POINT TO THE TIRE PROFILE</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg id="ratio-diagram" viewBox="0 0 360 188" width="100%" role="img" aria-label="A point inserted at the midpoint of a polygon edge moves radially outward from the chord to the target circle."></svg>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" data-math-controls="ratio-diagram" disabled>
+    <legend>Compare the chord and target profile</legend>
+    <div class="control-toolbar">
+      <label for="wheel-radius"><span><strong>Radius</strong> · <span data-value-for="wheel-radius">1</span></span>
+        <span class="range-scale"><input id="wheel-radius" aria-label="Target ring radius" type="range" min="0.9" max="1.2" step="0.05" value="1"></span>
+      </label>
+      <label for="wheel-segments"><span><strong>Segments</strong> · <span data-value-for="wheel-segments">6</span></span>
+        <span class="range-scale"><input id="wheel-segments" aria-label="Segments" type="range" min="6" max="12" step="1" value="6"></span>
+      </label>
+    </div>
+    <div class="control-readout" aria-live="polite" aria-atomic="true">
+      <div id="ratio-result"><strong>Before</strong> · radius 0.866 · <strong>After</strong> · radius 1</div>
+      <div id="wheel-chords"><strong>Angular step</strong> · 60° · <strong>Radial correction</strong> · 0.134</div>
+    </div>
+  </fieldset>
+  <div class="atlas-schematic__note atlas-schematic__note--inset">The correction changes the radius while keeping the angle about the centre.</div>
+</figure>
+<figure class="atlas-code-frame" aria-label="Project inserted points onto a circular ring in Houdini">
+  <figcaption class="atlas-code-caption">VEX · Correct inserted points on one ring</figcaption>
+  <pre class="atlas-code-block trig-code" data-code-language="VEX"><code class="language-c"><span class="token comment">// Point Wrangle on the inserted points of a single ring.</span>
+<span class="token comment">// Work in local coordinates with the ring centred at the XY origin.</span>
+<span class="token keyword">float</span> r = <span class="token function">chf</span>(<span class="token string">"ring_radius"</span>);	<span class="token comment">// Target radius of this ring.</span>
+<span class="token keyword">float</span> a = <span class="token function">atan2</span>(@P.y, @P.x);	<span class="token comment">// Angle of the inserted point in radians.</span>
+@P.x = r * <span class="token function">cos</span>(a);
+@P.y = r * <span class="token function">sin</span>(a);				<span class="token comment">// Preserve the axial coordinate @P.z.</span></code></pre>
+</figure>
+<p class="atlas-example-result">At radius 1 with six segments, the midpoint is about 0.866 units from the centre. The correction moves it outward by about 0.134 units. With twelve segments, the correction drops to about 0.034 units. The <a href="#math-reference">reference</a> relates this offset to the angle between neighbouring vertices.</p>
+<p id="tire-subdivision-note">The <a href="/post/procedural-modeling-tire-generator/#s04">Procedural Tire Generator breakdown</a> covers the original tool for dividing tread geometry before extrusion.</p>
+<!-- Production evidence: insert an actual before/after capture of the VEX correction here once it has been run on inserted tread points in Houdini. -->
+
+<h3 id="vfx-emitter-direction">Projectile Impact and Fragment Direction</h3>
+<p>When a projectile hits a flat floor in a game, a Niagara impact effect can spawn visual fragments at the contact point. Figure 06 follows one selected fragment. To give it an initial direction, set <strong>yaw</strong> around world Z and <strong>pitch</strong> above the horizontal plane. Zero yaw points along +X and positive yaw turns toward +Y. Where the tire used angle and radius to place a point, this example uses two angles to build a direction of length 1.</p>
+<p>Move <em>Yaw</em> to sweep the horizontal direction and <em>Pitch</em> to tilt it. Change <em>Particle speed</em> and compare the velocity readout with the direction readout. The velocity is the initial condition at spawn. Gravity and collisions determine the path during later simulation updates.</p>
+<figure class="atlas-schematic" id="vfx-emitter-figure">
+  <figcaption class="atlas-schematic__header">FIGURE 06 · INITIAL FRAGMENT DIRECTION</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg id="vfx-emitter-diagram" viewBox="0 0 560 304" width="100%" role="img" aria-label="An initial fragment direction from a marked impact point on a flat floor in Z-up coordinates.">
+      <defs>
+        <marker id="vfx-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--blue)"/></marker>
+      </defs>
+      <text x="14" y="20" font-size="11" fill="var(--muted)">UNREAL ENGINE · Z UP · YAW AROUND Z</text>
+      <path d="M147 104L294 150L185 228L38 182Z" fill="var(--paper)" stroke="var(--line)"/>
+      <text x="43" y="211" fill="var(--muted)" font-size="11">FLOOR</text>
+      <g stroke="var(--muted)" stroke-width="1.2" fill="none">
+        <path d="M168 166L286 202"/><path d="M168 166L94 217"/><path d="M168 166L168 36"/>
+      </g>
+      <g fill="var(--muted)" font-size="12" font-family="monospace">
+        <text x="291" y="210">+X</text><text x="73" y="224">+Y</text><text x="174" y="35">+Z</text>
+      </g>
+      <circle cx="168" cy="166" r="4" fill="var(--ink)"/>
+      <path d="M164 164L125 138H53" fill="none" stroke="var(--muted)"/>
+      <text x="51" y="132" fill="var(--ink)" font-size="11">IMPACT POINT</text>
+      <line id="vfx-emitter-ground" x1="168" y1="166" x2="168" y2="166" stroke="var(--green)" stroke-width="1.7" stroke-dasharray="4 4"/>
+      <line id="vfx-emitter-vertical" x1="168" y1="166" x2="168" y2="166" stroke="var(--green)" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line id="vfx-emitter-arrow" x1="168" y1="166" x2="234" y2="142" stroke="var(--blue)" stroke-width="3" marker-end="url(#vfx-arrowhead)"/>
+      <g id="vfx-emitter-particles" aria-hidden="true" pointer-events="none"></g>
+      <path d="M327 31V220" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="344" y="50" font-size="11" fill="var(--muted)" font-weight="600">NORMALIZED DIRECTION</text>
+      <text id="vfx-emitter-dir" x="344" y="78" font-size="16" font-family="monospace" fill="var(--ink)">(0.785, 0.453, 0.423)</text>
+      <text x="344" y="112" font-size="11" fill="var(--muted)" font-weight="600">VELOCITY · UNITS/S</text>
+      <text id="vfx-emitter-velocity" x="344" y="140" font-size="16" font-family="monospace" fill="var(--ink)">(7.85, 4.53, 4.23)</text>
+      <text x="344" y="187" font-size="10" fill="var(--muted)" font-weight="600">DIRECTION LENGTH</text>
+      <text id="vfx-emitter-length" x="344" y="206" font-size="14" font-family="monospace" fill="var(--green)">1.000</text>
+    </svg>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" id="vfx-emitter-controls" data-math-controls="vfx-emitter-figure" disabled>
+    <legend>Aim the emitter</legend>
+    <div class="control-toolbar control-toolbar--three">
+      <label for="vfx-yaw"><span><strong>Yaw</strong> · <span data-value-for="vfx-yaw">30°</span></span><span class="range-scale"><input id="vfx-yaw" type="range" min="-180" max="180" step="1" value="30"/></span></label>
+      <label for="vfx-pitch"><span><strong>Pitch</strong> · <span data-value-for="vfx-pitch">25°</span></span><span class="range-scale"><input id="vfx-pitch" type="range" min="-80" max="80" step="1" value="25"/></span></label>
+      <label for="vfx-speed"><span><strong>Particle speed</strong> · <span data-value-for="vfx-speed">10</span></span><span class="range-scale"><input id="vfx-speed" type="range" min="1" max="25" step="1" value="10"/></span></label>
+    </div>
+    <div class="control-action"><button id="vfx-emitter-play" class="atlas-btn atlas-btn--quiet" type="button">Play</button></div>
+  </fieldset>
+  <div class="atlas-schematic__note atlas-schematic__note--inset">Blue arrow · initial direction of the selected fragment. Green dashes · horizontal projection and vertical component. Press Play for a stylised burst around that direction.</div>
+</figure>
+<figure class="atlas-code-frame" aria-label="Calculate a three-dimensional emitter direction from yaw and pitch">
+  <figcaption class="atlas-code-caption">HLSL · Direction from yaw and pitch (Unreal Engine, Z-up)</figcaption>
+  <pre class="atlas-code-block trig-code" data-code-language="HLSL"><code class="language-c"><span class="token comment">// Angles are supplied in degrees; HLSL trig functions use radians.</span>
+<span class="token keyword">float</span> yaw   = <span class="token function">radians</span>(yawDegrees);
+<span class="token keyword">float</span> pitch = <span class="token function">radians</span>(pitchDegrees);
+
+<span class="token comment">// Z is up. Yaw = 0 points along +X; positive yaw turns toward +Y.</span>
+<span class="token keyword">float</span> horizontal = <span class="token function">cos</span>(pitch);
+<span class="token keyword">float3</span> direction = <span class="token keyword">float3</span>(
+	horizontal * <span class="token function">cos</span>(yaw),	<span class="token comment">// X component</span>
+	horizontal * <span class="token function">sin</span>(yaw),	<span class="token comment">// Y component</span>
+	<span class="token function">sin</span>(pitch)				<span class="token comment">// Z (vertical) component</span>
+);
+<span class="token keyword">float3</span> velocity = direction * particleSpeed;</code></pre>
+</figure>
+<p class="atlas-example-result">At <strong>yaw 0°, pitch 30°</strong>, the direction is about <code>(0.866, 0, 0.5)</code>. With speed 10 units/s, the initial velocity is about <code>(8.66, 0, 5)</code> units/s. Raising the speed changes all velocity components by the same factor. A Y-up scene needs a corresponding change of basis.</p>
+
+<!-- Production evidence: insert a verified Niagara capture here when the selected fragment uses the yaw, pitch and initial speed shown above. -->
+
+<h3 id="procedural-motion">Boat on Water</h3>
+<p>The fragment needed one direction at spawn. A stylised boat bobbing in place needs a new height and pitch every frame. Sample one travelling wave at the boat’s fixed horizontal position to drive both.</p>
+<p><strong>Amplitude</strong> is the maximum height above the resting level. <strong>Wavelength</strong> is the distance between peaks and stays fixed here. <strong>Frequency</strong>, measured in hertz, counts the peaks passing the boat each second. Phase identifies where you are within the cycle. In the example, both horizontal position and elapsed time contribute to it.</p>
+<p>Adjust <em>Amplitude</em> to change the wave height, or <em>Frequency</em> to change how quickly it passes the stationary boat. Press Play to see the blue height guide and the green slope line move together.</p>
+<figure class="atlas-schematic" id="boat-on-sine-wave">
+  <figcaption class="atlas-schematic__header">FIGURE 07 · BOAT ON A SINE WAVE</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg id="boat-wave-diagram" viewBox="0 0 440 205" width="100%" role="img" aria-label="A sailboat stays at a fixed horizontal position and follows the height and slope of a travelling sine wave.">
+      <path d="M20 125H420" fill="none" stroke="var(--muted)" stroke-width=".75" stroke-dasharray="3 4"/>
+      <path id="boat-water" fill="none" stroke="var(--blue)" stroke-width="1.8"/>
+      <line id="boat-wave-height" x1="150" y1="125" x2="150" stroke="var(--blue)" stroke-width="2.8"/>
+      <line id="boat-height-guide" x1="150" x2="220" stroke="var(--blue)" stroke-opacity=".5" stroke-dasharray="2 3"/>
+      <line id="boat-pitch-reference" stroke="var(--muted)" stroke-width=".8"/>
+      <path id="boat-pitch-arc" fill="none" stroke="var(--ink)" stroke-width="1"/>
+      <line id="boat-wave-tangent" stroke="var(--green)" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <g font-size="10">
+        <line x1="20" x2="38" y1="15" y2="15" stroke="var(--blue)" stroke-width="2"/>
+        <text x="44" y="18" fill="var(--blue)">SIN · HEIGHT</text>
+        <line x1="153" x2="171" y1="15" y2="15" stroke="var(--green)" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <text x="177" y="18" fill="var(--green)">COS · SLOPE</text>
+      </g>
+      <g id="boat-hull">
+        <path d="M0 -9V-42 M2 -40L23 -12H2Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+        <path d="M-20 -8H24L14 0H-12Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+      </g>
+      <text x="20" y="119" fill="var(--muted)" font-size="10">REFERENCE LEVEL</text>
+    </svg>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" data-math-controls="boat-wave-diagram" disabled>
+    <legend>Wave controls</legend>
+    <div class="control-toolbar">
+      <label for="boat-amplitude"><span><strong>Amplitude</strong> · <span data-value-for="boat-amplitude">25</span></span>
+        <span class="range-scale"><input id="boat-amplitude" aria-label="Amplitude" type="range" min="0" max="50" step="1" value="25"></span>
+      </label>
+      <label for="boat-frequency"><span><strong>Frequency</strong> · <span data-value-for="boat-frequency">0.5 Hz</span></span>
+        <span class="range-scale"><input id="boat-frequency" aria-label="Frequency" type="range" min="0" max="2" step="0.05" value="0.5"></span>
+      </label>
+    </div>
+    <div class="control-action"><button id="boat-play" type="button" class="atlas-btn atlas-btn--quiet">Play</button></div>
+  </fieldset>
+  <div class="atlas-schematic__note atlas-schematic__note--inset">Blue · vertical height relative to the reference level. Green dashes · tangent at the boat. The arc · pitch angle β.</div>
+</figure>
+<figure class="atlas-code-frame" aria-label="Height and tilt of a travelling wave">
+  <figcaption class="atlas-code-caption">HLSL · Height and tilt of a travelling wave</figcaption>
+  <pre class="atlas-code-block trig-code" data-code-language="HLSL"><code class="language-c"><span class="token comment">// x: position along the wave; time: seconds.</span>
+<span class="token keyword">float</span> phase = <span class="token number">6.2831853</span> * (x / wavelength - frequency * time);
+<span class="token keyword">float</span> height = amplitude * <span class="token function">sin</span>(phase);								<span class="token comment">// Move the boat up or down.</span>
+<span class="token keyword">float</span> slope = (<span class="token number">6.2831853</span> * amplitude / wavelength) * <span class="token function">cos</span>(phase);	<span class="token comment">// Wave steepness.</span>
+<span class="token keyword">float</span> pitch = <span class="token function">atan</span>(slope);											<span class="token comment">// Rotate the boat to match the wave.</span></code></pre>
+</figure>
+<p class="atlas-example-result">SIN gives the boat its vertical position. COS describes how steep the wave is at that position, and <code>atan()</code> converts the slope into a tilt angle. With zero amplitude, the boat stays level. Increasing frequency makes the cycle faster, but does not make the wave taller. A <a href="#math-reference">short explanation of the slope calculation</a> is available separately.</p>
+
+<h3 id="uv-distortion">Smoke UV Distortion</h3>
+<p>A stylised smoke card can look static when every pixel keeps reading the same spot in the source texture. Give the smoke a regular, flowing bend by using SIN and COS to offset the <strong>UV coordinates used for each texture lookup</strong>. The mesh stays still. Noise or flow fields can add irregular deformation when the effect needs turbulence.</p>
+<p>Both Canvas previews read from the <strong>same procedural, tileable smoke texture</strong>. The original samples it at each pixel’s UV. The distorted view reads from a nearby pair of coordinates: U shifts according to V, and V shifts according to U. <em>Amplitude</em> sets the size of the offset in UV units. <em>Frequency</em> sets how fast phase changes across the texture in rad/UV. <em>Speed</em> advances phase over time in rad/s. Enable the UV grid to see how the sampling coordinates bend.</p>
+<figure class="atlas-schematic" id="uv-distortion-figure">
+  <figcaption class="atlas-schematic__header">FIGURE 08 · UV TEXTURE DISTORTION</figcaption>
+  <div class="atlas-schematic__canvas">
+    <div class="trig-uv-compare" aria-label="Side-by-side comparison of original UV sampling and sinusoidally distorted UV sampling">
+      <div class="trig-uv-panel">
+        <p class="trig-uv-panel__caption">ORIGINAL UV · SOURCE TEXTURE</p>
+        <canvas id="trig-uv-original" width="256" height="192" role="img" aria-label="Unmodified procedural grayscale smoke pattern with optional UV grid">Canvas preview needs JavaScript.</canvas>
+      </div>
+      <div class="trig-uv-panel">
+        <p class="trig-uv-panel__caption">DISTORTED UV · PIXEL SHADER SAMPLE</p>
+        <canvas id="trig-uv-warped" width="256" height="192" role="img" aria-label="Same procedural smoke texture, resampled using sine and cosine UV offsets">Canvas preview needs JavaScript.</canvas>
+      </div>
+    </div>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" id="trig-uv-controls" disabled>
+    <legend>Change UV sampling</legend>
+    <div class="control-toolbar control-toolbar--three">
+      <label for="trig-uv-amplitude"><span><strong>Amplitude</strong> · <span id="trig-uv-amplitude-value">0.040 UV</span></span><span class="range-scale"><input id="trig-uv-amplitude" type="range" min="0" max="0.10" step="0.005" value="0.04"/></span></label>
+      <label for="trig-uv-frequency"><span><strong>Frequency</strong> · <span id="trig-uv-frequency-value">10 rad/UV</span></span><span class="range-scale"><input id="trig-uv-frequency" type="range" min="1" max="24" step="1" value="10"/></span></label>
+      <label for="trig-uv-speed"><span><strong>Speed</strong> · <span id="trig-uv-speed-value">1.0 rad/s</span></span><span class="range-scale"><input id="trig-uv-speed" type="range" min="0" max="4" step="0.1" value="1"/></span></label>
+    </div>
+    <div class="control-action">
+      <button type="button" class="atlas-btn atlas-btn--quiet" id="trig-uv-play">Play</button>
+      <label class="control-check" for="trig-uv-grid"><input type="checkbox" id="trig-uv-grid" checked/> Show UV grid</label>
+    </div>
+      <output class="control-readout" id="trig-uv-offset" aria-live="off"><strong>Offset at centre</strong> · (−0.038, +0.011) UV</output>
+  </fieldset>
+  <div class="atlas-schematic__note atlas-schematic__note--inset">At <strong>Amplitude = 0</strong>, both previews are identical. With non-zero amplitude, SIN shifts U according to V; COS shifts V according to U. Toggle the grid to compare the bent sampling pattern with the original one.</div>
+</figure>
+<figure class="atlas-code-frame" aria-label="HLSL sine and cosine UV distortion">
+  <figcaption class="atlas-code-caption">HLSL · Change the texture lookup coordinates, not the mesh</figcaption>
+  <pre class="atlas-code-block trig-code" data-code-language="HLSL"><code class="language-c"><span class="token comment">// UV and amplitude are in normalized texture-coordinate units.</span>
+<span class="token comment">// Frequency is radians per UV unit. This snippet assumes constant speed (rad/s).</span>
+<span class="token keyword">float2</span> offset = <span class="token keyword">float2</span>(
+	<span class="token function">sin</span>(UV.y * frequency + timeSeconds * speed),
+	<span class="token function">cos</span>(UV.x * frequency + timeSeconds * speed)
+) * amplitude;
+
+<span class="token keyword">float2</span> distortedUV = UV + offset;
+<span class="token keyword">float4</span> smoke = SmokeTexture.<span class="token function">Sample</span>(SmokeSampler, distortedUV);</code></pre>
+</figure>
+<p class="atlas-example-result">The canvas generates a smoke-like texture to make the warp visible. When you change speed during playback, it advances from the current phase so the pattern moves continuously. A production shader could replace that source with an authored flipbook or noise map; seamless tiling requires both the texture and the warp to be designed accordingly. See the <a href="#math-reference">mathematical reference</a> for the UV offset equation.</p>
+
+<h3 id="radial-waves">Radial Waves and Attenuation</h3>
+<p>A raindrop decal needs rings that spread out from the point of impact. The boat’s wave used position along one axis to choose its phase. Use distance from the centre here, so every point at the same radius has the same phase.</p>
+<p>The shader evaluates a height at each UV from its <strong>distance to the impact point</strong>. As the front advances by speed × time, the same phase travels to larger radii, forming expanding rings.</p>
+<p>A single drop should create a short pulse, not endless waves across the surface. The code uses two separate effects: <strong>Pulse</strong> keeps the rings near their moving front, while <strong>Attenuation</strong> gradually weakens them with distance.</p>
+<p>Play the drop in Figure 09. <em>Wavelength</em> changes the spacing between rings. <em>Wave speed</em> controls how quickly they travel outward. Increasing <em>Attenuation</em> makes the ring heights decay more quickly with distance. The graph on the right shows the wave height along one radius.</p>
+<figure class="atlas-schematic" id="radial-ripples-figure">
+  <figcaption class="atlas-schematic__header">FIGURE 09 · RADIAL RIPPLES AND ATTENUATION</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg id="radial-ripples-diagram" viewBox="0 0 440 226" width="100%" role="img" aria-label="A top-down view of circular ripples spreading from a drop, compared with their attenuating wave height along the radius.">
+      <g fill="var(--muted)" font-size="11" text-anchor="middle"><text x="119" y="17">TOP VIEW · IMPACT</text><text x="333" y="17">RADIAL HEIGHT PROFILE</text></g>
+      <circle cx="119" cy="117" r="78" fill="var(--surface)" stroke="var(--muted)" stroke-width=".75"/>
+      <g id="radial-ripples-rings" aria-hidden="true"></g>
+      <circle cx="119" cy="117" r="2.5" fill="var(--ink)"/>
+      <path d="M249 43V191H421 M249 117H421" fill="none" stroke="var(--muted)" stroke-width=".7"/>
+      <path id="radial-ripples-envelope" d="" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1"/>
+      <path id="radial-ripples-envelope-negative" d="" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1"/>
+      <path id="radial-ripples-profile" d="" fill="none" stroke="var(--blue)" stroke-width="2"/>
+      <text x="252" y="207" fill="var(--muted)" font-size="10">r = 0</text><text x="419" y="207" fill="var(--muted)" text-anchor="end" font-size="10">Distance r →</text>
+      <text x="119" y="211" fill="var(--muted)" text-anchor="middle" font-size="10">Crests · blue / Troughs · gray</text>
+    </svg>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" disabled>
+    <legend>Explore radial propagation</legend>
+    <div class="control-toolbar control-toolbar--three">
+      <label for="radial-decay"><span><strong>Attenuation α</strong> · <span id="radial-decay-value">1.5</span></span><span class="range-scale"><input id="radial-decay" type="range" min="0" max="5" step="0.1" value="1.5"></span></label>
+      <label for="radial-wavelength"><span><strong>Wavelength λ</strong> · <span id="radial-wavelength-value">0.18 UV</span></span><span class="range-scale"><input id="radial-wavelength" type="range" min="0.08" max="0.24" step="0.01" value="0.18"></span></label>
+      <label for="radial-speed"><span><strong>Wave speed</strong> · <span id="radial-speed-value">0.15 UV/s</span></span><span class="range-scale"><input id="radial-speed" type="range" min="0.08" max="0.40" step="0.01" value="0.15"></span></label>
+    </div>
+    <div class="control-action"><button id="radial-play" type="button" class="atlas-btn atlas-btn--quiet">Play</button></div>
+    <div class="control-readout" id="radial-front-value"><strong>Wavefront</strong> · 0.00 UV</div>
+  </fieldset>
+  <div class="atlas-schematic__note atlas-schematic__note--inset">Blue rings · positive crests; gray rings · negative troughs. The dashed curves show the wave-packet envelope. Play/Pause controls the same drop; Replay starts a new one.</div>
+</figure>
+<figure class="atlas-code-frame" aria-label="A single expanding ripple">
+  <figcaption class="atlas-code-caption">HLSL · A single expanding ripple</figcaption>
+  <pre class="atlas-code-block trig-code" data-code-language="HLSL"><code class="language-c"><span class="token keyword">float</span> r = <span class="token function">length</span>(uv - impactUV);			<span class="token comment">// Distance from the raindrop.</span>
+<span class="token keyword">float</span> front = speed * time;					<span class="token comment">// How far the rings have travelled.</span>
+<span class="token keyword">float</span> width = <span class="token number">1.45</span> * wavelength;			<span class="token comment">// Width of the short pulse.</span>
+<span class="token keyword">float</span> d = (r - front) / width;
+<span class="token keyword">float</span> pulse = <span class="token function">exp</span>(-d * d);					<span class="token comment">// Keep waves near the moving front.</span>
+<span class="token keyword">float</span> fade = <span class="token function">exp</span>(-attenuation * r);			<span class="token comment">// Reduce height farther away.</span>
+<span class="token keyword">float</span> phase = <span class="token number">6.2831853</span> * (r - front) / wavelength;
+<span class="token keyword">float</span> height = fade * pulse * <span class="token function">sin</span>(phase);	<span class="token comment">// Final ripple height.</span></code></pre>
+</figure>
+<p class="atlas-example-result">The two effects remain separate: the moving pulse keeps the disturbance close to the advancing wavefront, while attenuation gradually reduces its height farther from the impact. Even when attenuation is zero, the pulse is still local. This is a stylised VFX model rather than a complete water simulation; the <a href="#math-reference">distance, decay and pulse calculations</a> are available in the mathematical reference.</p>
+
+
+<!-- Production evidence: insert a verified Unreal material capture here when it uses the smoke UV warp or the radial height formula shown above. -->
+
+<h4 id="performance">A note on shader cost</h4>
+<p>For the UV warp and ripple, check how often the calculation runs before optimising. Per-pixel work scales with screen coverage and overdraw. Use Unreal’s <a href="https://dev.epicgames.com/documentation/unreal-engine/viewport-modes-in-unreal-engine">Shader Complexity</a> view to find areas worth investigating, then compare GPU pass times on the target hardware.</p>
+
+<h3 id="tan-triangle">Camera Field of View</h3>
+<p>A camera needs to frame a set on a flat wall five metres away. With a horizontal field of view of 60°, how much wall fits in the shot? As with the slope triangle, TAN relates the width across the wall to the distance along the centre ray.</p>
+<p>The diagram assumes a centred perspective view and a wall perpendicular to the centre ray. The distance <var>d</var> is measured along that ray in metres. Each half makes a right triangle, so the visible width is <code>2d × tan(horizontal FOV / 2)</code>. The slider uses degrees and the JavaScript converts them to radians.</p>
+<p>Change <em>Horizontal FOV</em> to spread the viewing rays or <em>Distance</em> to move the wall farther away. The result is measured in metres. The drawing is schematic: at large values the visible span may extend beyond its edges.</p>
+<figure class="atlas-schematic" id="camera-fov">
+  <figcaption class="atlas-schematic__header">FIGURE 10 · CAMERA FIELD OF VIEW</figcaption>
+  <div class="atlas-schematic__canvas atlas-schematic__canvas--pair">
+    <svg id="fov-diagram" viewBox="0 0 440 220" width="100%" role="img" aria-label="Top view of a camera and two rays marking the visible width on a perpendicular wall."></svg>
+    <svg viewBox="0 0 400 154" role="img" aria-label="Camera view of three objects against the wall. A wider field of view shows more of the scene and makes each object smaller in the frame.">
+      <text x="40" y="15" fill="var(--muted)" font-family="monospace" font-size="12">CAMERA VIEW</text>
+      <svg id="fov-view-frame" x="40" y="25" width="320" height="120" viewBox="-2.89 -1.08 5.78 2.17" overflow="hidden">
+        <path d="M -100 .7 H 100" fill="none" stroke="var(--muted)" stroke-width=".035"/>
+        <rect x="-2.4" y="-.4" width=".8" height="1.1" fill="var(--green)" opacity=".75"/>
+        <rect x="-.48" y="-.65" width=".96" height="1.35" fill="var(--blue)"/>
+        <rect x="1.6" y="-.15" width=".8" height=".85" fill="var(--green)" opacity=".75"/>
+      </svg>
+      <rect x="40" y="25" width="320" height="120" fill="none" stroke="var(--muted)"/>
+    </svg>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" data-math-controls="fov-diagram" disabled>
+    <legend>Frame the wall</legend>
+    <div class="control-toolbar">
+      <label for="fov-angle"><span><strong>Horizontal FOV</strong> · <span data-value-for="fov-angle">60°</span></span>
+        <span class="range-scale"><input id="fov-angle" aria-label="Horizontal FOV" type="range" min="20" max="120" step="1" value="60"></span>
+      </label>
+      <label for="fov-distance"><span><strong>Distance</strong> · <span data-value-for="fov-distance">5m</span></span>
+        <span class="range-scale"><input id="fov-distance" aria-label="Distance to wall" type="range" min="1" max="15" step="0.1" value="5"></span>
+      </label>
+    </div>
+    <div class="control-readout" id="fov-result" aria-live="polite" aria-atomic="true"><span><strong>Half-width</strong> ≈ 2.89m</span> · <span><strong>Visible width</strong> ≈ 5.77m</span></div>
+  </fieldset>
+  <div class="atlas-schematic__note atlas-schematic__note--inset">In the top view, Distance moves the wall and FOV spreads the rays. In the camera view, a wider FOV fits more of the wall into the frame, so the same objects appear smaller. Arrows indicate when the visible span exceeds the top view.</div>
+</figure>
+<figure class="atlas-code-frame" aria-label="Find the visible width of a wall">
+  <figcaption class="atlas-code-caption">JavaScript · Find the visible width of a wall</figcaption>
+  <pre class="atlas-code-block trig-code" data-code-language="JavaScript"><code class="language-c"><span class="token comment">// Camera FOV is in degrees; JavaScript tan() expects radians.</span>
+<span class="token keyword">const</span> halfAngle = fovDegrees * Math.PI / <span class="token number">180</span> / <span class="token number">2</span>;
+<span class="token keyword">const</span> halfWidth = distanceMeters * Math.<span class="token function">tan</span>(halfAngle);	<span class="token comment">// One side.</span>
+<span class="token keyword">const</span> visibleWidth = <span class="token number">2</span> * halfWidth;						<span class="token comment">// Both sides.</span></code></pre>
+</figure>
+<p class="atlas-example-result">At 60° and 5 m, the camera sees about <strong>5.77 m</strong> of the wall. Doubling the distance doubles that width. Use this relationship to check whether a set piece fits the shot, or to estimate the visible patch of wall when you know the frame’s aspect ratio. Unreal’s <code>UCameraComponent::FieldOfView</code> is horizontal for a perspective camera, with aspect-ratio constraints affecting the effective angle. Unity’s <code>Camera.fieldOfView</code> is vertical. Convert it to a horizontal angle for the camera’s aspect ratio before using this width formula. The <a href="#math-reference">half-angle calculation</a> is included in the mathematical reference.</p>
+
+<h3 id="cosine-easing">Supplementary · Animation Easing</h3>
+<p>A sliding door can travel the same distance in the same time with a slow start or finish. Compare the tracks at the same instant. A quarter-cycle of COS or SIN shapes progress, and the dotted lines show how its rate changes.</p>
+<figure class="atlas-schematic">
+  <figcaption class="atlas-schematic__header">FIGURE 11 · LINEAR, EASE IN AND EASE OUT</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg id="easing-diagram" viewBox="0 0 440 185" width="100%" role="img" aria-label="Three balls move along stacked tracks beside their progress curves. Tangent lines show their rates of change at the same time."></svg>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" data-math-controls="easing-diagram" disabled>
+    <legend>Compare motion curves</legend>
+    <div class="control-toolbar control-toolbar--three">
+      <label for="easing-strength"><span><strong>Easing strength</strong> · <span data-value-for="easing-strength">100%</span></span>
+        <span class="range-scale"><input id="easing-strength" aria-label="Easing strength" type="range" min="0" max="100" step="1" value="100"></span>
+      </label>
+      <label for="easing-time"><span><strong>Time</strong> · <span data-value-for="easing-time">0</span></span>
+        <span class="range-scale"><input id="easing-time" aria-label="Normalized time" type="range" min="0" max="1" step="0.01" value="0"></span>
+      </label>
+      <label for="easing-speed"><span><strong>Playback speed</strong> · <span data-value-for="easing-speed">1×</span></span>
+        <span class="range-scale"><input id="easing-speed" aria-label="Playback speed" type="range" min="0.25" max="2" step="0.25" value="1"></span>
+      </label>
+    </div>
+    <div class="control-action"><button id="easing-play" class="atlas-btn atlas-btn--quiet" type="button">Play</button></div>
+    <div class="control-readout" id="easing-result"><strong>Linear</strong> · <strong>Position</strong> 0.000 · <strong>Slope</strong> 1.000<br><strong>Ease In</strong> · <strong>Position</strong> 0.000 · <strong>Slope</strong> 0.000<br><strong>Ease Out</strong> · <strong>Position</strong> 0.000 · <strong>Slope</strong> 1.571</div>
+  </fieldset>
+  <div class="atlas-schematic__note atlas-schematic__note--inset">Each track has the same start, end and duration. The graph at right displays progress from 0 to 1 over normalized time.</div>
+</figure>
+<figure class="atlas-code-frame" aria-label="Turn an easing curve into position">
+  <figcaption class="atlas-code-caption">JavaScript · Turn an easing curve into position</figcaption>
+  <pre class="atlas-code-block trig-code" data-code-language="JavaScript"><code class="language-c"><span class="token comment">// t is normalized time (0 to 1); strength is also 0 to 1.</span>
+<span class="token keyword">const</span> linear = t;										<span class="token comment">// Constant speed.</span>
+<span class="token keyword">const</span> easeIn = <span class="token number">1</span> - Math.<span class="token function">cos</span>(Math.PI * t / <span class="token number">2</span>);			<span class="token comment">// Slow start.</span>
+<span class="token keyword">const</span> easeOut = Math.<span class="token function">sin</span>(Math.PI * t / <span class="token number">2</span>);				<span class="token comment">// Slow finish.</span>
+<span class="token keyword">const</span> mix = eased =&gt; linear + (eased - linear) * strength;
+<span class="token keyword">const</span> progress = [linear, <span class="token function">mix</span>(easeIn), <span class="token function">mix</span>(easeOut)];	<span class="token comment">// Three balls.</span>
+<span class="token keyword">const</span> x = progress.<span class="token function">map</span>(p =&gt; start + (end - start) * p);	<span class="token comment">// Positions.</span></code></pre>
+</figure>
+<h2 id="common-production-mistakes">Common Production Mistakes</h2>
+<ul>
+  <li><strong>Degrees passed to a radian function</strong> → a 90° turn lands at an unexpected angle → convert slider or engine values to radians before calling SIN, COS or TAN when the API expects radians.</li>
+  <li><strong><code>atan(y / x)</code> used to recover a direction</strong> → points in opposite quadrants can give the same angle, and <code>x = 0</code> makes the division undefined → use <code>atan2(y, x)</code> for a nonzero vector in the coordinate order your API expects. The boat still uses <code>atan(slope)</code> because it starts with a slope.</li>
+  <li><strong>TAN evaluated near 90°</strong> → a small angle change produces a large width change → keep the input away from the asymptote. For perspective FOV, the input is the half-angle, so this limit is approached as the full FOV approaches 180°.</li>
+  <li><strong>Very large elapsed time fed directly into phase</strong> → a long-running GPU animation can advance in steps as a low-precision time or phase loses small increments → accumulate and wrap phase in sufficiently precise arithmetic before sending a small phase value to the shader.</li>
+  <li><strong>A Z-up formula copied into a Y-up scene</strong> → an intended upward fragment travels sideways → express the same direction in the target basis and check which axis is up and where positive yaw turns.</li>
+  <li><strong><code>acos()</code> used for an angle threshold</strong> → an unnecessary inverse trig evaluation can add cost when the test runs per pixel or particle → compare the dot product of unit vectors to the cosine of the threshold. Use <code>acos()</code> when the angle itself is needed, with its input clamped to [−1, 1] to handle rounding.</li>
+</ul>
+
+<h2 id="function-selection">Function Selection</h2>
+<div class="atlas-table-frame">
+  <table class="atlas-table">
+    <caption>Choose a function by what you want to calculate</caption>
+    <thead><tr><th scope="col">Production problem</th><th scope="col">Function</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Restore a point to a circular profile</th><td>SIN + COS</td><td>XY coordinates from local angle and radius</td></tr>
+      <tr><th scope="row">Aim a fragment at spawn</th><td>SIN + COS</td><td>Unit direction from yaw and pitch</td></tr>
+      <tr><th scope="row">Move a boat with a wave</th><td>SIN + COS</td><td>Height and slope at the boat; <code>atan</code> turns slope into pitch</td></tr>
+      <tr><th scope="row">Animate a smoke texture</th><td>SIN + COS</td><td>Sampling offsets in U and V</td></tr>
+      <tr><th scope="row">Spread a ripple from an impact</th><td>SIN</td><td>Signed wave height, weighted by pulse and falloff</td></tr>
+      <tr><th scope="row">Frame a wall at a known distance</th><td>TAN</td><td>Visible width from distance and half the horizontal FOV</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="math-reference">Mathematical Reference</h2>
+<p>Use radians for angles passed to the trig functions.</p>
+<div class="atlas-table-frame">
+  <table class="atlas-table" aria-labelledby="math-reference">
+    <thead><tr><th scope="col">Task</th><th scope="col">Equations</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Triangle and circle</th><td><code>sin θ = Y/L</code> · <code>cos θ = X/L</code> · <code>tan θ = Y/X</code><br><code>(X, Y) = (r cos θ, r sin θ)</code></td></tr>
+      <tr><th scope="row">Tire correction</th><td><code>Δθ = 2π/N</code> · <code>radial gap = r(1 − cos(Δθ/2))</code><br><code>a = atan2(y, x)</code> · <code>(X, Y) = (r cos a, r sin a)</code></td></tr>
+      <tr><th scope="row">Fragment direction</th><td><code>(cos φ cos ψ, cos φ sin ψ, sin φ)</code><br>Yaw <var>ψ</var>, pitch <var>φ</var>, Z up.</td></tr>
+      <tr><th scope="row">Boat motion</th><td><code>q = 2π(x/λ − ft)</code> · <code>height = A sin q</code><br><code>slope = (2πA/λ) cos q</code> · <code>pitch = atan(slope)</code></td></tr>
+      <tr><th scope="row">Smoke warp</th><td><code>ΔU = A sin(VF + q)</code> · <code>ΔV = A cos(UF + q)</code><br><code>UVsample = UV + (ΔU, ΔV)</code> · <code>q = tS</code> at constant speed, or advance <var>q</var> by <code>S × Δt</code> each step.</td></tr>
+      <tr><th scope="row">Radial ripple</th><td><code>r = length(uv − impactUV)</code> · <code>s = r − ct</code><br><code>fade = exp(−αr)</code> · <code>pulse = exp(−(s/w)²)</code><br><code>height = fade × pulse × sin(2πs/λ)</code> · <code>w = 1.45λ</code></td></tr>
+      <tr><th scope="row">Camera width</th><td><code>W = 2d tan(horizontal FOV / 2)</code><br><var>d</var> is the distance along the centre ray to the perpendicular wall.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="atlas-refs" id="references" role="region" aria-label="References and further reading">
+  <ul class="atlas-ref-list">
+    <li class="atlas-ref-item">
+      <a class="atlas-ref-link atlas-ref-row-link" href="https://eclipse.gsfc.nasa.gov/help/moonorbit.html">
+        <span class="atlas-ref-num">[01]</span>
+        <span class="atlas-ref-body">NASA, Eclipses and the Moon’s Orbit</span>
+      </a>
+    </li>
+    <li class="atlas-ref-item">
+      <a class="atlas-ref-link atlas-ref-row-link" href="https://press.princeton.edu/books/paperback/9780691002606/ptolemys-almagest">
+        <span class="atlas-ref-num">[02]</span>
+        <span class="atlas-ref-body">Ptolemy, <cite>Almagest</cite>, translated by G. J. Toomer. Book I, Chapter 11 covers the chord table. Book V covers lunar parallax.</span>
+      </a>
+    </li>
+    <li class="atlas-ref-item">
+      <a class="atlas-ref-link atlas-ref-row-link" href="https://en.wikisource.org/wiki/The_Aryabhatiya_of_Aryabhata">
+        <span class="atlas-ref-num">[03]</span>
+        <span class="atlas-ref-body"><cite>The Aryabhatiya of Aryabhata</cite></span>
+      </a>
+    </li>
+    <li class="atlas-ref-item">
+      <a class="atlas-ref-link atlas-ref-row-link" href="https://mathshistory.st-andrews.ac.uk/HistTopics/Trigonometric_functions/">
+        <span class="atlas-ref-num">[04]</span>
+        <span class="atlas-ref-body">MacTutor history of trigonometric functions</span>
+      </a>
+    </li>
+    <li class="atlas-ref-item">
+      <a class="atlas-ref-link atlas-ref-row-link" href="https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-intrinsic-functions">
+        <span class="atlas-ref-num">[05]</span>
+        <span class="atlas-ref-body">Microsoft HLSL intrinsic reference</span>
+      </a>
+    </li>
+    <li class="atlas-ref-item">
+      <a class="atlas-ref-link atlas-ref-row-link" href="https://learnopengl.com/Lighting/Basic-Lighting">
+        <span class="atlas-ref-num">[06]</span>
+        <span class="atlas-ref-body">LearnOpenGL, Basic Lighting · Diffuse lighting and cosine angle</span>
+      </a>
+    </li>
+  </ul>
+</div>
+
+<nav class="atlas-series-nav" aria-label="Technical Art Math Lab reading order">
+  <p class="eyebrow">TECHNICAL ART MATH LAB · READING ORDER</p>
+  <ol class="atlas-series-nav__parts">
+    <li class="atlas-series-nav__part atlas-series-nav__part--current"><span class="atlas-series-nav__num">01</span><span class="atlas-series-nav__title">Sin, Cos and Tan</span><span class="atlas-series-nav__status">CURRENT</span></li>
+    <li class="atlas-series-nav__part atlas-series-nav__part--soon"><span class="atlas-series-nav__num">02</span><span class="atlas-series-nav__title">Dot and Cross Products</span><span class="atlas-series-nav__status">DRAFT</span></li>
+    <li class="atlas-series-nav__part atlas-series-nav__part--soon"><span class="atlas-series-nav__num">03</span><span class="atlas-series-nav__title">Definite Integral</span><span class="atlas-series-nav__status">DRAFT</span></li>
+  </ol>
+</nav>
+<div class="atlas-eof-divider"><span class="atlas-eof-divider__line"></span><span class="atlas-eof-divider__meta">// END OF ARTICLE // EOF</span><span class="atlas-eof-divider__line"></span></div>
+</main>
+</div>
+<script type="module">
+  import { setupMathLab } from "/lab/atlas-ui/math-lab.js?v=review-295";
+  import { setupArticleNavigation } from "/lab/atlas-ui/article-navigation.js?v=review-294";
+  const article = document.querySelector("main");
+  setupArticleNavigation(article);
+  setupMathLab(article);
+</script>
+</body>
+</html>

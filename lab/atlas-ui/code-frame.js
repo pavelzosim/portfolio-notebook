@@ -8,7 +8,7 @@ export function setupCodeFrames(root){
   let heading=pre.previousElementSibling;while(heading&&!/^H[2-4]$/.test(heading.tagName))heading=heading.previousElementSibling;
   const purpose=pre.dataset.codeTitle||(first?first.replace(/^\s*(\/\/|#|\/\*)\s*/,'').replace(/\*\/$/,'').trim():heading?.textContent.replace(/^[§>\s\d.-]+/,'').trim())||'Implementation example';
   const frame=document.createElement('figure');frame.className='atlas-code-frame';
-  const caption=document.createElement('figcaption');caption.className='atlas-code-caption';caption.textContent=`${names[language]||language.toUpperCase()} · ${purpose.length>140?purpose.slice(0,137)+'…':purpose}`;
+  const caption=document.createElement('figcaption');caption.className='atlas-code-caption';caption.textContent=`${pre.dataset.codeLanguage||names[language]||language.toUpperCase()} · ${purpose.length>140?purpose.slice(0,137)+'…':purpose}`;
   pre.before(frame);frame.append(caption,pre);
  }
 }
