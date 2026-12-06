@@ -3,6 +3,16 @@
 :root{--paper:#e6dcd2;--surface:#eee7df;--ink:#0a0a0a;--muted:#706b66;--line:#c5bdb4;--strong:#aaa39b;--blue:#0000aa;--hover:rgba(0,0,170,.06);--selected:rgba(0,0,170,.08);--green:#24552b;--yellow:#ffdd00;--achievement-ink:#7d7d7d;--achievement-surface:#e1dcd6;--command-rest:#008181;--command-hover:#0000aa;--font:'JetBrains Mono','Courier New',monospace;--body:14px;--ui:12px;--label:11px;--meta:10px;--shell-width:1440px;--left:220px;--right:200px;--gutter:28px;--inset:32px;--bar-height:48px;--space-xs:4px;--space-sm:8px;--space-md:12px;--space-flow:16px;--space-group:22px;--space-section:32px;--space-major:56px;--reading-measure:72ch}
 :root{--border-width:1px;--border-color:var(--line);--quiet-hover:#e0d9e1;--note-important:#e6d4d1;--note-warning:#e5ddc7;--note-success:#d7dfd2;--body-tint:color-mix(in srgb,var(--paper) 50%,var(--surface))}
 :root{--space-section-break:66px}
+:root{
+ --article-body-size:.875rem;--article-body-leading:1.55;
+ --article-h1-size:clamp(1.5rem,2vw,1.75rem);--article-h2-size:1rem;--article-h3-size:.9375rem;
+ --article-caption-size:.6875rem;--article-code-size:.78125rem;--article-code-leading:1.55;
+ --article-block-gap:20px;--article-paragraph-gap:20px;--article-subsection-gap:28px;--article-section-pause:40px;--article-section-rule:1.5px;
+ --article-muted:#5c5752;--article-blue:#162d78;
+ --schematic-width:640px;--schematic-label-size:12px;--schematic-detail-size:10px;
+ --schematic-guide-stroke:.75px;--schematic-stroke:1px;--schematic-primary-stroke:1.75px;
+ --schematic-point-radius:3px;--schematic-sample-radius:1.5px;
+}
 :root{--micro:10px;--reference-label:9px}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:var(--anchor-offset,112px)}

@@ -122,7 +122,7 @@ def canonical_revision() -> str:
     return hashlib.sha256(b"".join(p.read_bytes() for p in sorted(owners + processing))).hexdigest()[:12]
 
 
-def copy_site() -> None:
+def copy_site(revision: str) -> None:
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     OUTPUT.mkdir(parents=True)
@@ -151,14 +151,13 @@ def copy_site() -> None:
     tool_registry_path.write_text(json.dumps(tool_registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     scripts_output = OUTPUT / "scripts"
     scripts_output.mkdir()
-    revision = canonical_revision()
     for source in (ROOT / "scripts").glob("*.js"):
         text = source.read_text(encoding="utf-8")
         text = re.sub(r"((?:from|import) ['\"]\./[^'\"?]+\.js)(['\"])", rf'\1?v=release-{revision}\2', text)
         (scripts_output / source.name).write_text(text, encoding="utf-8")
 
 
-def materialize_post_routes() -> list[dict]:
+def materialize_post_routes(revision: str) -> list[dict]:
     registry_path = OUTPUT / "content" / "posts" / "index.json"
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     records = [record for record in registry["records"] if record.get("state") == "published" and record.get("indexable", True)]
@@ -176,7 +175,13 @@ def materialize_post_routes() -> list[dict]:
             raise RuntimeError(f"Missing post source: {record['localPath']}")
         destination = OUTPUT / "post" / slug / "index.html"
         destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, destination)
+        document = source.read_text(encoding="utf-8")
+        document = re.sub(
+            r'''(["'])/lab/atlas-ui/([^"'?]+\.(?:css|js))(?:\?v=review-\d+)?\1''',
+            lambda match: f'{match[1]}/ui/atlas/{match[2]}?v=release-{revision}{match[1]}',
+            document,
+        )
+        destination.write_text(document, encoding="utf-8", newline="\n")
         record["sourcePath"] = record["localPath"]
         record["localPath"] = f"/post/{slug}/"
     # Article chrome must not wait for a second request on a cold cache.
@@ -459,12 +464,10 @@ def validate_site(base_path: str, noindex: bool) -> None:
     print(f"Validated {html_documents} HTML documents, {len(expected_posts)} canonical post routes, and discovery files")
 
 
-def materialize_canonical_design() -> None:
-    """Share the approved renderer; ship static HTML plus independent content inputs."""
+def copy_canonical_assets(revision: str) -> None:
     owner = ROOT / "lab" / "atlas-ui"
     assets = OUTPUT / "ui" / "atlas"
     assets.mkdir(parents=True, exist_ok=True)
-    revision = canonical_revision()
     for source in owner.iterdir():
         if source.suffix in {".js", ".css", ".json", ".jpg", ".png", ".svg"}:
             shutil.copy2(source, assets / source.name)
@@ -475,6 +478,12 @@ def materialize_canonical_design() -> None:
                 text = re.sub(r"(from ['\"]/scripts/[^'\"?]+\.js)(['\"])", rf'\1?v=release-{revision}\2', text)
                 (assets / source.name).write_text(text, encoding="utf-8")
     (assets / "release.json").write_text(json.dumps({"version": revision}), encoding="utf-8")
+
+
+def materialize_canonical_design() -> None:
+    """Share the approved renderer; ship static HTML plus independent content inputs."""
+    owner = ROOT / "lab" / "atlas-ui"
+    assets = OUTPUT / "ui" / "atlas"
     registry = json.loads((ROOT / "content/posts/index.json").read_text(encoding="utf-8"))
     records = [r for r in registry["records"] if r.get("state") == "published" and r.get("indexable", True)]
     projects = json.loads((ROOT / "content/projects/index.json").read_text(encoding="utf-8"))["projects"]
@@ -532,8 +541,10 @@ def main() -> None:
     parser.add_argument("--legacy", action="store_true", help="Build the previous design for comparison/rollback verification")
     args = parser.parse_args()
     base_path = normalized_base_path(args.base_path)
-    copy_site()
-    records = materialize_post_routes()
+    revision = canonical_revision()
+    copy_site(revision)
+    copy_canonical_assets(revision)
+    records = materialize_post_routes(revision)
     prepare_static_loading(records)
     if not args.legacy:
         materialize_canonical_design()

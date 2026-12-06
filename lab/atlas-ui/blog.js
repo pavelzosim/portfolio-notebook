@@ -2,6 +2,7 @@
 export function blogChapterHeading(name,count,escape){return `<header class="blog-chapter-heading"><h3>${escape(name)}</h3><span>${count} ${count===1?'record':'records'}</span></header>`;}
 export function blogSubcategory(record){
  const tags=(record.tags||[]).map(t=>t.toLowerCase());
+ if(record.series?.slug==='technical-art-math-lab')return record.series.title;
  if(record.title.startsWith('From File to Pixel'))return 'From File to Pixel';
  if(record.title.startsWith('Unity ShaderLab Cheatsheet'))return 'Unity ShaderLab Cheatsheet';
  if(record.title.startsWith('C# Variables'))return 'C# Variables — Lesson 1';

@@ -1174,6 +1174,34 @@
       "dateModified": "2026-10-10",
       "state": "published",
       "indexable": true
+    },
+    {
+      "id": "MATH-001",
+      "title": "Sin, Cos and Tan in Technical Art",
+      "kind": "article",
+      "group": "technical-art",
+      "series": {
+        "slug": "technical-art-math-lab",
+        "title": "Technical Art Math Lab",
+        "order": 1
+      },
+      "summary": "Learn sine, cosine and tangent through 10 interactive examples, from the unit circle to Houdini geometry, VFX, UV distortion and camera field of view.",
+      "tags": [
+        "technical-art",
+        "trigonometry",
+        "shader-math",
+        "hlsl"
+      ],
+      "image": "/public/media/posts/technical-art-math-lab/sin-cos-tan.png",
+      "imageAlt": "Right triangle with a solid blue horizontal leg, dashed blue vertical leg, and black hypotenuse",
+      "localPath": "/content/posts/atlas-html/sin-cos-tan.html",
+      "publicUrl": "https://www.pavelzosim.com/post/sin-cos-tan/",
+      "slug": "sin-cos-tan",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "siteDate": "2026-12-06",
+      "state": "published",
+      "indexable": true
     }
   ]
 }

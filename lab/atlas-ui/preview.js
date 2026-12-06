@@ -8,6 +8,12 @@ import {setupToolSidebar} from './tool-sidebar.js?v=review-191';
 import {readSourceDocument} from './source-document.js';
 const publicPage=document.body.dataset.publicPage;
 const routeParams=new URLSearchParams(location.search);
+if(!publicPage&&routeParams.get('page')==='mathLab'){
+ const slugs={'#dot-product':'dot-product-for-lighting','#definite-integral':'definite-integral-with-riemann-sums'};
+ routeParams.set('page','article');
+ routeParams.set('slug',slugs[location.hash]||'sin-cos-tan');
+ history.replaceState(null,'','?'+routeParams);
+}
 const routeSlug=document.body.dataset.slug||routeParams.get('slug');
 import {setupNavigation} from './navigation.js?v=review-22';
 import {setupHomeInteractions} from './home.js?v=review-193';
@@ -25,12 +31,12 @@ import {setupToolCatalog,toolRoutes} from './tool-catalog.js?v=review-195';
 import {renderProjectCards} from './project-card.js?v=review-114';
 import {createShareSection} from './share-controls.js?v=review-119';
 import {createToolFeedback} from './tool-feedback.js?v=review-128';
-import {setupArticleNavigation} from './article-navigation.js?v=review-177';
+import {setupArticleNavigation,createDraftSeriesNavigation} from './article-navigation.js?v=review-294';
 import {setupSpritePanel} from './sprite-panel.js?v=review-122';
 import {renderArticlePassport} from './article-passport.js?v=review-166';
-import {completeStyleGuide} from './style-guide.js?v=review-198';
-import {createSiteRoutes} from './site-routes.js?v=review-195';
-import {adaptArticle,extractArticleBody,enhanceArticle} from './article-adapter.js?v=review-174';
+import {completeStyleGuide} from './style-guide.js?v=review-294';
+import {createSiteRoutes} from './site-routes.js?v=review-196';
+import {adaptArticle,extractArticleBody,enhanceArticle} from './article-adapter.js?v=review-272';
 import {renderSiteReview} from './site-review.js?v=review-145';
 let site;
 async function review(){renderSiteReview({main,left,right,site,heading,section,escape});}
@@ -95,7 +101,12 @@ async function index(){
  main.querySelector('.section-label h2').textContent='Browser tools';
 }
 async function articleRecord(){const original=site.records.find(r=>r.localPath===pages.article);const revision=(await json('./article-revisions.json'))[original.slug];return {record:{...original,...(revision?{summary:revision.summary,outlineStart:1}: {})},path:revision?.path||pages.article};}
-async function article(){const {record,path}=await articleRecord(),source=await doc(path);main.innerHTML=heading(record.title,'blog / '+record.group,record.summary);const body=extractArticleBody(source);adaptArticle(body,escape,{record,groupAdjacentImages:record.slug==='technical-art-compute-shaders-in-unity-introduction'});main.append(body);const used=new Set();body.querySelectorAll('h2,h3,h4').forEach((h,i)=>{let id=h.id||'section-'+(i+1);while(used.has(id))id+='-'+(i+1);h.id=id;used.add(id);});const entries=[...body.querySelectorAll('h2[id]')].map(h=>['#'+h.id,h.textContent]);outline('ARTICLE.md',entries,record.outlineStart??(entries[0]?.[1].toLowerCase().includes('overview')?0:1));if(!routeParams.has('static'))void enhanceArticle(source,body);}
+async function article(){const {record,path}=await articleRecord(),source=await doc(path);main.innerHTML=heading(record.title,'blog / '+record.group,record.summary);const body=extractArticleBody(source);adaptArticle(body,escape,{record,groupAdjacentImages:record.slug==='technical-art-compute-shaders-in-unity-introduction'});main.append(body);
+ if(body.querySelector('[data-math-controls]')){
+  const {setupMathLab}=await import('./math-lab.js?v=review-295');
+  setupMathLab(body,{interactive:!routeParams.has('static')});
+ }
+ const used=new Set();body.querySelectorAll('h2,h3,h4').forEach((h,i)=>{let id=h.id||'section-'+(i+1);while(used.has(id))id+='-'+(i+1);h.id=id;used.add(id);});const entries=[...body.querySelectorAll('h2[id]')].map(h=>['#'+h.id,h.textContent]);outline('ARTICLE.md',entries,1);if(!routeParams.has('static'))void enhanceArticle(source,body);}
 async function project(){} // The shared registry renderer below owns all project pages.
 async function restoreArticleElements(){
  const registry=await json('/content/posts/index.json');
@@ -104,6 +115,8 @@ async function restoreArticleElements(){
 right.innerHTML=`<div class="meta-block article-related"><p>[RELATED / ${escape(record.group.toUpperCase())}]</p><ul>${related.map(r=>`<li><a href="${escape(r.localPath||r.publicUrl||r.sourceUrl)}">${escape(r.title)}</a></li>`).join('')}</ul></div>`;
  const homeSource=await doc('/'),store=homeSource.querySelector('[data-gumroad-shelf]'),online=homeSource.querySelector('[data-online-tools-shelf]');if(store){right.append(clean(store));right.querySelectorAll('.gumroad-shelf__action').forEach(a=>{a.classList.remove('atlas-btn--quiet');a.classList.add('button--outline');a.textContent='Buy →';});}if(online)right.append(clean(online));localToolLinks(right);shelves();
  const head=main.querySelector('.document-head');renderArticlePassport(head,record);
+ const draftSeries=createDraftSeriesNavigation(record,site.records);
+ if(draftSeries){const body=main.querySelector('.article-body'),eof=body.querySelector('.atlas-eof-divider');if(eof)eof.before(draftSeries);else body.append(draftSeries);}
  if(record.series)main.querySelectorAll('.atlas-series-nav__part').forEach(part=>{
   const order=Number(part.querySelector('.atlas-series-nav__num')?.textContent),entry=registry.records.find(candidate=>candidate.series?.slug===record.series.slug&&candidate.series.order===order&&candidate.state==='published'&&candidate.indexable!==false);
   if(!entry)return;
@@ -120,15 +133,14 @@ right.innerHTML=`<div class="meta-block article-related"><p>[RELATED / ${escape(
  main.querySelectorAll('.article-body>h2').forEach((h,index)=>{
   if(index){
    const previous=h.previousElementSibling;if(previous?.classList.contains('atlas-section-break'))previous.remove();
-   const divider=document.createElement('div');divider.className='article-section-divider';divider.setAttribute('aria-hidden','true');divider.innerHTML=`<span>// § ${String(index).padStart(2,'0')}</span>`;h.before(divider);
+   const divider=document.createElement('div');divider.className='article-section-divider';divider.setAttribute('aria-hidden','true');divider.innerHTML=`<span>// ${String(index).padStart(2,'0')}</span>`;h.before(divider);
   }
-  const mark=document.createElement('span');mark.className='article-section-mark';mark.setAttribute('aria-hidden','true');mark.textContent='§ ';h.prepend(mark);
  });
- const lastDivider=document.createElement('div');lastDivider.className='article-section-divider';lastDivider.setAttribute('aria-hidden','true');lastDivider.innerHTML=`<span>// § ${String(main.querySelectorAll('.article-body>h2').length).padStart(2,'0')}</span>`;
+ const lastDivider=document.createElement('div');lastDivider.className='article-section-divider';lastDivider.setAttribute('aria-hidden','true');lastDivider.innerHTML=`<span>// ${String(main.querySelectorAll('.article-body>h2').length).padStart(2,'0')}</span>`;
  const endOfText=main.querySelector('.article-body>.atlas-table-frame:has(.atlas-ref-list)')||main.querySelector('.article-body>.atlas-eof-divider');
  if(endOfText)endOfText.before(lastDivider);
- main.querySelectorAll('.article-body>h3,.article-body>h4').forEach(h=>{
-  const mark=document.createElement('span');mark.className='article-subheading-mark';mark.setAttribute('aria-hidden','true');mark.textContent=h.tagName==='H4'?'+ ':'> ';h.prepend(mark);
+ main.querySelectorAll('.article-body>h4').forEach(h=>{
+  const mark=document.createElement('span');mark.className='article-subheading-mark';mark.setAttribute('aria-hidden','true');mark.textContent='+ ';h.prepend(mark);
  });
  setupArticleNavigation(main);
 }

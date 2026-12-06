@@ -66,12 +66,12 @@ Use this optional registry shape for ordered lessons, chapters, or connected R&D
 - JetBrains Mono is the article font.
 - One `h1` identifies the document.
 - `h2` defines major article sections and populates the left navigation.
-- `h3` defines subsections.
+- `h3` defines subsections and inherits its section number (01.01, 01.02).
 - `h4` is a small local label; do not use it to skip hierarchy.
-- Keep short progress notes compact: do not create a numbered section for each paragraph. Use a titled data table for repeated field/value facts and keep explanations of media inside that media's caption. After a section's closing rule, leave three inherited text line-heights before the next section; keep 22 px before the rule.
+- Keep short progress notes compact: do not create a numbered section for each paragraph. Use a titled data table for repeated field/value facts and keep explanations of media inside that media's caption. Keep 20 px before a section’s closing rule and 40 px after it. Set regular article prose to 14 px / 1.55 at full inner width with 20 px between paragraphs.
 - Keep paragraphs focused. Prefer concrete implementation language over promotional claims.
 - Visible article passport metadata is log ID, project/topic and one current date: use dateModified when present, otherwise datePublished. Do not repeat visible author and creation-date fields; retain authorship and dates in the registry and structured metadata.
-- Use `.atlas-code-inline` for identifiers, file names, API calls, and short expressions.
+- Use `.atlas-code-inline` for identifiers, file names, API calls, and short expressions. Align trailing comments at the same four-column tab stop within a snippet.
 
 ## Components
 
