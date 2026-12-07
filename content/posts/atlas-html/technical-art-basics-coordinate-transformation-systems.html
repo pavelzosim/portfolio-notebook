@@ -15,212 +15,540 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Technical Art Coordinate Transformation Systems">
   <meta name="twitter:description" content="A practical technical-art guide to coordinate spaces, transformation order, vector operations, and stable 3D rotations.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Technical Art Coordinate Transformation Systems","description":"A practical technical-art guide to coordinate spaces, transformation order, vector operations, and stable 3D rotations.","url":"https://www.pavelzosim.com/post/technical-art-basics-coordinate-transformation-systems/","mainEntityOfPage":"https://www.pavelzosim.com/post/technical-art-basics-coordinate-transformation-systems/","image":"https://www.pavelzosim.com/public/media/posts/index/asset-9ca24a98c2ba2a35.png","datePublished":"2025-02-17","dateModified":"2026-08-24","author":{"@type":"Person","name":"Pavel Zosim","url":"https://www.pavelzosim.com/"}}</script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
-  <link rel="stylesheet" href="/styles/atlas.css?v=20261020-ux1">
-  <link rel="stylesheet" href="/styles/posts.css?v=20261020-ux1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Technical Art Coordinate Transformation Systems","description":"A practical technical-art guide to coordinate spaces, transformation order, vector operations, and stable 3D rotations.","url":"https://www.pavelzosim.com/post/technical-art-basics-coordinate-transformation-systems/","mainEntityOfPage":"https://www.pavelzosim.com/post/technical-art-basics-coordinate-transformation-systems/","image":"https://www.pavelzosim.com/public/media/posts/index/asset-9ca24a98c2ba2a35.png","datePublished":"2025-02-17","dateModified":"2026-12-07","author":{"@type":"Person","name":"Pavel Zosim","url":"https://www.pavelzosim.com/"}}</script>
+  <link rel="stylesheet" href="/lab/atlas-ui/tokens.css?v=review-294">
+  <link rel="stylesheet" href="/lab/atlas-ui/shell.css?v=review-279">
+  <link rel="stylesheet" href="/lab/atlas-ui/components.css?v=review-305">
+  <link rel="stylesheet" href="/lab/atlas-ui/fixtures.css?v=review-289">
 </head>
-<body id="top">
-  <h1 class="seo-heading">Technical Art Coordinate Transformation Systems</h1>
-  <header class="article-shellbar"><a class="article-shellbar__id article-shell-slogan" href="/" aria-label="pavel-zosim: code × art → automate — Home"><span class="slogan-word" style="font-weight:400">pavel-zosim:</span> <span class="slogan-word" style="font-weight:400">code</span> <span class="slogan-symbol" aria-hidden="true"><span>×</span><span>+</span></span> <span class="slogan-word" style="font-weight:400">art</span> <span class="slogan-symbol" aria-hidden="true"><span>→</span><span>⇒</span></span> <span class="slogan-word" style="font-weight:400">automate</span></a><nav aria-label="Primary"><a href="/projects/">Projects</a><span class="article-shellbar__divider">/</span><a href="/#notes">Notes</a><span class="article-shellbar__divider">/</span><a href="/tools/">Tools</a><span class="article-shellbar__divider">/</span><a href="/online-tools/">Online Tools</a><span class="article-shellbar__divider" aria-hidden="true">/</span><a href="/blog/" aria-current="page">Blog</a><span class="article-shellbar__divider">/</span><a href="/#about">About</a><span class="article-shellbar__divider">/</span><a href="/#contacts">Contacts</a></nav><a class="article-shellbar__status" href="/#contacts"><span>●</span>SYS.ONLINE / UTC+3</a></header>
+<body data-detail>
+<div class="workspace workspace--single">
+<main class="atlas-container article-body" id="content">
+<header id="site-passport"><h1>Technical Art Coordinate Transformation Systems</h1><p>A practical technical-art guide to coordinate spaces, transformation order, vector operations, and stable 3D rotations.</p></header>
+<h2 id="pipeline">Coordinate-space pipeline</h2>
+<p>A 3D point has meaning only inside a coordinate space. During rendering, a vertex moves through a sequence of spaces: from the model's local frame to the world, then to the camera, clip space, and finally the image.</p>
 
-  <div class="atlas-container">
-    <div id="site-passport"></div>
-    <div class="content-block">
-      <nav class="atlas-toc" aria-label="Article table of contents">
-        <ul class="atlas-toc__list">
-          <li class="atlas-toc__item atlas-toc__item--h2"><a href="#pipeline"><span class="atlas-toc__num">01</span><span class="atlas-toc__row"><span class="atlas-toc__title">Coordinate-space pipeline</span><span class="atlas-toc__dots"></span></span></a></li>
-          <li class="atlas-toc__item atlas-toc__item--h2"><a href="#handedness"><span class="atlas-toc__num">02</span><span class="atlas-toc__row"><span class="atlas-toc__title">Handedness and interchange</span><span class="atlas-toc__dots"></span></span></a></li>
-          <li class="atlas-toc__item atlas-toc__item--h2"><a href="#hierarchy"><span class="atlas-toc__num">03</span><span class="atlas-toc__row"><span class="atlas-toc__title">Local, world, and hierarchy</span><span class="atlas-toc__dots"></span></span></a></li>
-          <li class="atlas-toc__item atlas-toc__item--h2"><a href="#order"><span class="atlas-toc__num">04</span><span class="atlas-toc__row"><span class="atlas-toc__title">Transformation order</span><span class="atlas-toc__dots"></span></span></a></li>
-          <li class="atlas-toc__item atlas-toc__item--h2"><a href="#vectors"><span class="atlas-toc__num">05</span><span class="atlas-toc__row"><span class="atlas-toc__title">Dot and cross products</span><span class="atlas-toc__dots"></span></span></a></li>
-          <li class="atlas-toc__item atlas-toc__item--h2"><a href="#rotations"><span class="atlas-toc__num">06</span><span class="atlas-toc__row"><span class="atlas-toc__title">Euler angles and quaternions</span><span class="atlas-toc__dots"></span></span></a></li>
-          <li class="atlas-toc__item atlas-toc__item--h2"><a href="#debugging"><span class="atlas-toc__num">07</span><span class="atlas-toc__row"><span class="atlas-toc__title">Debugging checklist</span><span class="atlas-toc__dots"></span></span></a></li>
-          <li class="atlas-toc__item atlas-toc__item--h2"><a href="#references"><span class="atlas-toc__num">08</span><span class="atlas-toc__row"><span class="atlas-toc__title">References</span><span class="atlas-toc__dots"></span></span></a></li>
-        </ul>
-      </nav>
+<figure class="atlas-schematic" id="coordinate-pipeline" data-coordinate-demo="pipeline">
+  <figcaption class="atlas-schematic__header">FIGURE 01 · PROJECT A CUBE VERTEX</figcaption>
+  <div class="atlas-schematic__canvas atlas-schematic__canvas--pair atlas-schematic__canvas--readout">
+    <svg viewBox="0 30 460 240" role="img" aria-label="World grid with a camera, a cube and a ray passing through the projection plane to the selected vertex P.">
+      <g data-coordinate-drawing>
+        <line x1="34" y1="176" x2="268" y2="98" stroke="var(--line)" stroke-width="1"/>
+        <line x1="34" y1="176" x2="214" y2="230" stroke="var(--line)" stroke-width="1"/>
+        <line x1="64" y1="185" x2="298" y2="107" stroke="var(--line)" stroke-width="1"/>
+        <line x1="73" y1="163" x2="253" y2="217" stroke="var(--line)" stroke-width="1"/>
+        <line x1="94" y1="194" x2="328" y2="116" stroke="var(--line)" stroke-width="1"/>
+        <line x1="112" y1="150" x2="292" y2="204" stroke="var(--line)" stroke-width="1"/>
+        <line x1="124" y1="203" x2="358" y2="125" stroke="var(--line)" stroke-width="1"/>
+        <line x1="151" y1="137" x2="331" y2="191" stroke="var(--line)" stroke-width="1"/>
+        <line x1="154" y1="212" x2="388" y2="134" stroke="var(--line)" stroke-width="1"/>
+        <line x1="190" y1="124" x2="370" y2="178" stroke="var(--line)" stroke-width="1"/>
+        <line x1="184" y1="221" x2="418" y2="143" stroke="var(--line)" stroke-width="1"/>
+        <line x1="229" y1="111" x2="409" y2="165" stroke="var(--line)" stroke-width="1"/>
+        <line x1="214" y1="230" x2="448" y2="152" stroke="var(--line)" stroke-width="1"/>
+        <line x1="268" y1="98" x2="448" y2="152" stroke="var(--line)" stroke-width="1"/>
+        <line x1="139" y1="179.5" x2="137" y2="185.5" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="139" y1="179.5" x2="297" y2="233.5" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="139" y1="179.5" x2="297" y2="121.5" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="139" y1="179.5" x2="137" y2="73.5" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+        <polygon points="137,185.5 297,233.5 297,121.5 137,73.5" stroke="var(--muted)" stroke-width="2" fill="none"/>
+        <line x1="139" y1="179.5" x2="325" y2="122.5" stroke="var(--blue)" stroke-width="1" stroke-dasharray="5 3"/>
+        <rect x="114" y="171.5" width="16" height="16" fill="none" stroke="var(--ink)"/>
+        <polygon points="130,175.5 139,179.5 130,183.5" stroke="var(--ink)" stroke-width="2" fill="none"/>
+        <circle cx="139" cy="179.5" r="4" fill="var(--ink)"/>
+        <text x="112" y="164.5" fill="var(--ink)" text-anchor="middle">Camera</text>
+        <polygon points="383.5,103 338.5,89.5 338.5,131.5 383.5,145" stroke="var(--muted)" stroke-width="2" fill="none"/>
+        <line x1="325" y1="122.5" x2="383.5" y2="103" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="280" y1="109" x2="338.5" y2="89.5" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="280" y1="151" x2="338.5" y2="131.5" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="325" y1="164.5" x2="383.5" y2="145" stroke="var(--muted)" stroke-width="1"/>
+        <polygon points="325,122.5 280,109 280,151 325,164.5" stroke="var(--ink)" stroke-width="2" fill="var(--hover)"/>
+        <circle cx="325" cy="122.5" r="4" fill="var(--blue)"/>
+        <text x="302.5" y="103.15" fill="var(--ink)" text-anchor="middle">Cube</text>
+        <circle cx="232" cy="151" r="4" stroke="var(--blue)" stroke-width="2" fill="var(--surface)"/>
+        <text x="206" y="65" fill="var(--muted)" text-anchor="middle">Projection plane</text>
+        <line x1="204" y1="71" x2="217" y2="97.5" stroke="var(--muted)" stroke-width="0.75"/>
+        <line x1="47" y1="243" x2="72" y2="250" stroke="var(--muted)" stroke-width="1"/>
+        <text x="81" y="254" fill="var(--muted)" text-anchor="middle">X</text>
+        <line x1="47" y1="243" x2="47" y2="217" stroke="var(--muted)" stroke-width="1"/>
+        <text x="47" y="211" fill="var(--muted)" text-anchor="middle">Y</text>
+        <line x1="47" y1="243" x2="24" y2="251" stroke="var(--muted)" stroke-width="1"/>
+        <text x="16" y="257" fill="var(--muted)" text-anchor="middle">Z</text>
+        <line x1="325" y1="122.5" x2="337" y2="114.5" stroke="var(--blue)" stroke-width="0.75"/>
+        <text x="343" y="113.5" fill="var(--blue)" text-anchor="middle">P</text>
+      </g>
+    </svg>
+    <div class="atlas-table-frame">
+      <table class="atlas-table atlas-schematic__readout">
+        <thead><tr><th scope="col">Space</th><th scope="col">Vertex P</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Local</th><td data-coordinate-result="local">(0.5, 0, 0, 1)</td></tr>
+          <tr><th scope="row">World</th><td data-coordinate-result="world">(1.5, 0.5, -4, 1)</td></tr>
+          <tr><th scope="row">View</th><td data-coordinate-result="view">(1, 0.5, -4, 1)</td></tr>
+          <tr><th scope="row">Clip</th><td data-coordinate-result="clip">(0.75, 0.5, 2.67, 4)</td></tr>
+          <tr><th scope="row">NDC</th><td data-coordinate-result="ndc">(0.19, 0.13, 0.67)</td></tr>
+          <tr><th scope="row">Screen</th><td data-coordinate-result="screen">(475, 262.5) px</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" disabled>
+    <legend>Move the model</legend>
+    <label for="coord-modelX"><span><strong>Model translation X</strong> · <span data-coordinate-label="modelX">1</span></span><span class="range-scale"><input id="coord-modelX" name="modelX" type="range" min="-2" max="2" step="0.1" value="1"></span></label>
+  </fieldset>
+  <div class="atlas-schematic__note"><span>The filled blue point marks vertex P. The open marker shows where the camera ray crosses the projection plane. The table tracks the same vertex through the six coordinate spaces. Values are in x, y, z, w order where present. The camera looks down −Z. This example uses OpenGL-style NDC and an 800 × 600 viewport with Y increasing downwards.</span></div>
+</figure>
 
-      <h2 id="pipeline">01 Coordinate-space pipeline</h2>
-      <p>A 3D point has meaning only inside a coordinate space. During rendering, a vertex moves through a sequence of spaces: from the model's local frame to the world, then to the camera, clip space, and finally the image.</p>
+<div class="atlas-table-frame atlas-table-frame--solid">
+  <div class="atlas-table-header-solid">[ SPACE_PIPELINE // REFERENCE ]</div>
+  <table class="atlas-table">
+    <thead><tr><th>Space</th><th>Relative to</th><th>Typical use</th></tr></thead>
+    <tbody>
+      <tr><td>Local / object</td><td>The object's pivot and axes</td><td>Modeling, rigging, procedural deformation</td></tr>
+      <tr><td>World</td><td>The scene origin</td><td>Placement, physics, object-to-object queries</td></tr>
+      <tr><td>View / camera</td><td>The active camera</td><td>Lighting and view-dependent effects</td></tr>
+      <tr><td>Clip</td><td>Homogeneous coordinates after projection</td><td>Clipping against bounds defined by <var>w</var></td></tr>
+      <tr><td>NDC</td><td>Normalised coordinates after division by <var>w</var></td><td>Mapping to a viewport</td></tr>
+      <tr><td>Screen</td><td>The viewport or image</td><td>Pixels, UI, post-processing</td></tr>
+    </tbody>
+  </table>
+</div>
 
-      <figure class="media-frame">
-        <img src="/public/media/posts/technical-art-basics-coordinate-transformation-systems/asset-9ca24a98c2ba2a35.png" alt="Vertex transformation pipeline from model coordinates through world, view, clip, and image coordinates" loading="eager">
-        <figcaption class="media-caption">The same vertex expressed in successive coordinate spaces.</figcaption>
-      </figure>
-
-      <div class="atlas-table-frame atlas-table-frame--solid">
-        <div class="atlas-table-header-solid">[ SPACE_PIPELINE // REFERENCE ]</div>
-        <table class="atlas-table">
-          <thead><tr><th>Space</th><th>Relative to</th><th>Typical use</th></tr></thead>
-          <tbody>
-            <tr><td>Local / object</td><td>The object's pivot and axes</td><td>Modeling, rigging, procedural deformation</td></tr>
-            <tr><td>World</td><td>The scene origin</td><td>Placement, physics, object-to-object queries</td></tr>
-            <tr><td>View / camera</td><td>The active camera</td><td>Lighting and view-dependent effects</td></tr>
-            <tr><td>Clip / NDC</td><td>The camera frustum</td><td>Clipping and projection</td></tr>
-            <tr><td>Screen</td><td>The viewport or image</td><td>Pixels, UI, post-processing</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <pre class="atlas-code-block" data-language="TRANSFORM PIPELINE / PSEUDOCODE"><code class="language-c">world = modelMatrix * localPosition
+<pre class="atlas-code-block" data-code-language="Pseudocode" data-code-title="Transform a vertex from local space to NDC"><code class="language-c">world = modelMatrix * localPosition
 view  = viewMatrix  * world
 clip  = projectionMatrix * view
-ndc   = clip.xyz / clip.w</code></pre>
+ndc   = clip.xyz / clip.w
+screen = viewport(ndc)</code></pre>
 
-      <div class="atlas-callout atlas-callout--note">
-        <p><strong>Debugging rule:</strong> label the space of every position, vector, normal, and matrix. Most transformation bugs begin when two values from different spaces are combined as if they shared one basis.</p>
-      </div>
+<div class="atlas-callout atlas-callout--note">
+  <p><strong>Debugging rule:</strong> label the space of every position, vector, normal, and matrix. Most transformation bugs begin when two values from different spaces are combined as if they shared one basis.</p>
+</div>
 
-      <div class="atlas-section-break" data-index="// § 01"></div>
+<div class="atlas-section-break article-section-divider" aria-hidden="true"><span>// 01</span></div>
 
-      <h2 id="handedness">02 Handedness and interchange</h2>
-      <p>A coordinate system is right-handed or left-handed according to the orientation of its basis vectors. Handedness changes how positive directions, rotations, triangle winding, and cross products are interpreted. The mathematics remains valid in either convention; the danger is an incomplete conversion between them.</p>
+<h2 id="handedness">Handedness and interchange</h2>
+<p>A coordinate system is right-handed or left-handed according to the orientation of its basis vectors. Handedness changes how positive directions, rotations, triangle winding, and cross products are interpreted. The mathematics remains valid in either convention; the danger is an incomplete conversion between them.</p>
 
-      <figure class="media-frame">
-        <img src="/public/media/posts/technical-art-basics-coordinate-transformation-systems/asset-6d18130d2e508b2a.png" alt="Comparison of left-handed and right-handed 3D coordinate systems" loading="lazy">
-        <figcaption class="media-caption">Left- and right-handed bases. Axis labels alone are insufficient; their orientation as a set defines the convention.</figcaption>
-      </figure>
+<figure class="atlas-schematic" id="coordinate-basis">
+  <figcaption class="atlas-schematic__header">FIGURE 02 · LEFT- AND RIGHT-HANDED BASES</figcaption>
+  <div class="atlas-schematic__canvas atlas-schematic__canvas--pair">
+    <svg viewBox="0 0 360 184" role="img" aria-label="Left-handed basis beside a left-hand gesture. X points right, Y points up and Z points diagonally up-right.">
+      <defs>
+        <marker id="basis-axis-tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+          <path d="M0 0L7 3.5L0 7Z" fill="var(--ink)"/>
+        </marker>
+        <marker id="basis-depth-tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+          <path d="M0 0L7 3.5L0 7Z" fill="var(--blue)"/>
+        </marker>
+      </defs>
+      <svg x="54" y="36" width="106" height="136" viewBox="155 144 572 734" aria-hidden="true">
+        <image href="/public/media/posts/technical-art-basics-coordinate-transformation-systems/left-and-right-hand-gestures.png" width="1536" height="1024"/>
+      </svg>
+      <text x="180" y="23" text-anchor="middle" fill="var(--ink)" font-weight="600">LEFT-HANDED</text>
+      <g stroke="var(--ink)" fill="none" marker-end="url(#basis-axis-tip)">
+        <line x1="200" y1="109" x2="294" y2="109" stroke-width="1"/>
+        <line x1="200" y1="109" x2="200" y2="49" stroke-width="1"/>
+      </g>
+      <line x1="200" y1="109" x2="256" y2="68" stroke="var(--blue)" stroke-width="1.75" marker-end="url(#basis-depth-tip)"/>
+      <text x="302" y="113" fill="var(--ink)">X</text>
+      <text x="184" y="53" fill="var(--ink)">Y</text>
+      <text x="264" y="68" fill="var(--blue)">Z</text>
+    </svg>
+    <svg viewBox="0 0 360 184" role="img" aria-label="Right-handed basis beside a right-hand gesture. X points right, Y points up and Z points diagonally down-left.">
+      <svg x="54" y="36" width="106" height="136" viewBox="827 144 584 734" aria-hidden="true">
+        <image href="/public/media/posts/technical-art-basics-coordinate-transformation-systems/left-and-right-hand-gestures.png" width="1536" height="1024"/>
+      </svg>
+      <text x="180" y="23" text-anchor="middle" fill="var(--ink)" font-weight="600">RIGHT-HANDED</text>
+      <g stroke="var(--ink)" fill="none" marker-end="url(#basis-axis-tip)">
+        <line x1="200" y1="109" x2="294" y2="109" stroke-width="1"/>
+        <line x1="200" y1="109" x2="200" y2="49" stroke-width="1"/>
+      </g>
+      <line x1="200" y1="109" x2="144" y2="150" stroke="var(--blue)" stroke-width="1.75" marker-end="url(#basis-depth-tip)"/>
+      <text x="302" y="113" fill="var(--ink)">X</text>
+      <text x="184" y="53" fill="var(--ink)">Y</text>
+      <text x="149" y="167" fill="var(--blue)">Z</text>
+    </svg>
+  </div>
+  <div class="atlas-schematic__note">With X and Y held fixed, reversing Z switches the handedness of the basis.</div>
+</figure>
 
-      <p>When moving an asset between a DCC, an engine, and a graphics API, verify the complete exchange contract:</p>
-      <ul>
-        <li>up and forward axes;</li>
-        <li>handedness and rotation convention;</li>
-        <li>matrix layout and vector multiplication order;</li>
-        <li>triangle winding, normals, and tangent-space sign;</li>
-        <li>UV origin and texture orientation;</li>
-        <li>distance and angle units.</li>
-      </ul>
+<p>When moving an asset between a DCC, an engine, and a graphics API, verify the complete exchange contract:</p>
+<ul>
+  <li>up and forward axes;</li>
+  <li>handedness and rotation convention;</li>
+  <li>matrix layout and vector multiplication order;</li>
+  <li>triangle winding, normals, and tangent-space sign;</li>
+  <li>UV origin and texture orientation;</li>
+  <li>distance and angle units.</li>
+</ul>
 
-      <div class="atlas-section-break" data-index="// § 02"></div>
+<div class="atlas-section-break article-section-divider" aria-hidden="true"><span>// 02</span></div>
 
-      <h2 id="hierarchy">03 Local, world, and hierarchy</h2>
-      <p>Local space makes an object's data independent of scene placement. A child transform is evaluated through its parent hierarchy, so moving a character also moves the prop attached to the character's hand.</p>
+<h2 id="hierarchy">Local, world, and hierarchy</h2>
+<p>Local space makes an object's data independent of scene placement. A child transform is evaluated through its parent hierarchy, so moving a character also moves the prop attached to the character's hand.</p>
 
-      <div class="atlas-math-block">\[
-        M_{child}^{world} = M_{parent}^{world} M_{child}^{local}
-      \]</div>
+<div class="atlas-math-block">
+  <math display="block" aria-label="Child world transform equals parent world transform times child local transform">
+    <mrow>
+      <msubsup><mi>M</mi><mtext>child</mtext><mtext>world</mtext></msubsup><mo>=</mo>
+      <msubsup><mi>M</mi><mtext>parent</mtext><mtext>world</mtext></msubsup><mo>×</mo>
+      <msubsup><mi>M</mi><mtext>child</mtext><mtext>local</mtext></msubsup>
+    </mrow>
+  </math>
+</div>
 
-      <figure class="media-frame">
-        <img src="/public/media/posts/technical-art-basics-coordinate-transformation-systems/asset-7f5e532b5910a0c3.png" alt="Several model spaces placed inside a shared world coordinate system" loading="lazy">
-        <figcaption class="media-caption">Each object keeps its own model space while the scene supplies a shared world space.</figcaption>
-      </figure>
+<figure class="atlas-schematic" id="coordinate-hierarchy" data-coordinate-demo="hierarchy">
+  <figcaption class="atlas-schematic__header">FIGURE 03 · THREE LOCAL SPACES IN ONE WORLD</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg viewBox="0 0 420 270" role="img" aria-label="Isometric view of world axes at O and three objects with local origins A, C and D. Dashed lines connect O to each local origin. The child point B lies on the blue X prime axis of A.">
+      <g data-coordinate-drawing>
+        <line x1="70" y1="225" x2="208.56" y2="137" stroke="var(--muted)" stroke-width="0.75" stroke-dasharray="5 4"/>
+        <line x1="70" y1="225" x2="263.99" y2="49" stroke="var(--muted)" stroke-width="0.75" stroke-dasharray="5 4"/>
+        <line x1="70" y1="225" x2="347.13" y2="193" stroke="var(--muted)" stroke-width="0.75" stroke-dasharray="5 4"/>
+        <line x1="70" y1="225" x2="112.95" y2="249.8" stroke="var(--ink)" stroke-width="2"/>
+        <polygon points="112.95,249.8 107.77,242.77 104.27,248.83" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+        <line x1="70" y1="225" x2="31.2" y2="247.4" stroke="var(--ink)" stroke-width="2"/>
+        <polygon points="31.2,247.4 39.88,246.43 36.38,240.37" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+        <line x1="70" y1="225" x2="70" y2="178.6" stroke="var(--ink)" stroke-width="2"/>
+        <polygon points="70,178.6 66.5,186.6 73.5,186.6" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+        <text x="121" y="253" fill="var(--ink)" text-anchor="middle">X</text>
+        <text x="24" y="252" fill="var(--ink)" text-anchor="middle">Y</text>
+        <text x="70" y="171" fill="var(--ink)" text-anchor="middle">Z</text>
+        <circle cx="70" cy="225" r="4" fill="var(--ink)"/>
+        <text x="68" y="246" fill="var(--ink)" text-anchor="middle">O</text>
+        <polygon points="219.69,145.43 224.45,161.02 197.44,163.77 192.67,148.18" stroke="var(--muted)" stroke-width="2" fill="none"/>
+        <line x1="219.69" y1="127.83" x2="219.69" y2="145.43" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="224.45" y1="143.42" x2="224.45" y2="161.02" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="197.44" y1="146.17" x2="197.44" y2="163.77" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="192.67" y1="130.58" x2="192.67" y2="148.18" stroke="var(--muted)" stroke-width="1"/>
+        <polygon points="219.69,127.83 224.45,143.42 197.44,146.17 192.67,130.58" stroke="var(--ink)" stroke-width="2" fill="var(--hover)"/>
+        <line x1="208.56" y1="137" x2="218.43" y2="169.31" stroke="var(--blue)" stroke-width="2"/>
+        <polygon points="218.43,169.31 219.44,160.64 212.75,162.68" stroke="var(--blue)" stroke-width="2" fill="var(--blue)"/>
+        <line x1="208.56" y1="137" x2="160.32" y2="141.91" stroke="var(--blue)" stroke-width="2"/>
+        <polygon points="160.32,141.91 168.63,144.58 167.92,137.62" stroke="var(--blue)" stroke-width="2" fill="var(--blue)"/>
+        <line x1="208.56" y1="137" x2="208.56" y2="103.4" stroke="var(--blue)" stroke-width="2"/>
+        <polygon points="208.56,103.4 205.06,111.4 212.06,111.4" stroke="var(--blue)" stroke-width="2" fill="var(--blue)"/>
+        <text x="228.43" y="162.31" fill="var(--blue)" text-anchor="middle">X′</text>
+        <text x="150.32" y="134.91" fill="var(--blue)" text-anchor="middle">Y′</text>
+        <text x="209.56" y="96.4" fill="var(--blue)" text-anchor="middle">Z′</text>
+        <circle cx="208.56" cy="137" r="4" fill="var(--blue)"/>
+        <text x="194.56" y="163" fill="var(--blue)" text-anchor="middle">A</text>
+        <polygon points="250.27,58.68 277.71,58.68 277.71,74.52 250.27,74.52" stroke="var(--muted)" stroke-width="2" fill="none"/>
+        <line x1="250.27" y1="41.08" x2="250.27" y2="58.68" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="277.71" y1="41.08" x2="277.71" y2="58.68" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="277.71" y1="56.92" x2="277.71" y2="74.52" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="250.27" y1="56.92" x2="250.27" y2="74.52" stroke="var(--muted)" stroke-width="1"/>
+        <polygon points="250.27,41.08 277.71,41.08 277.71,56.92 250.27,56.92" stroke="var(--ink)" stroke-width="2" fill="var(--hover)"/>
+        <line x1="263.99" y1="49" x2="320.82" y2="49" stroke="var(--muted)" stroke-width="2"/>
+        <polygon points="320.82,49 312.82,45.5 312.82,52.5" stroke="var(--muted)" stroke-width="2" fill="var(--muted)"/>
+        <line x1="263.99" y1="49" x2="263.99" y2="77.28" stroke="var(--muted)" stroke-width="2"/>
+        <polygon points="263.99,77.28 267.49,69.28 260.49,69.28" stroke="var(--muted)" stroke-width="2" fill="var(--muted)"/>
+        <line x1="263.99" y1="49" x2="263.99" y2="15.4" stroke="var(--muted)" stroke-width="2"/>
+        <polygon points="263.99,15.4 260.49,23.4 267.49,23.4" stroke="var(--muted)" stroke-width="2" fill="var(--muted)"/>
+        <circle cx="263.99" cy="49" r="4" fill="var(--muted)"/>
+        <text x="249.99" y="75" fill="var(--muted)" text-anchor="middle">C</text>
+        <polygon points="366.53,210.6 347.13,221.8 327.73,210.6 347.13,199.4" stroke="var(--muted)" stroke-width="2" fill="none"/>
+        <line x1="366.53" y1="193" x2="366.53" y2="210.6" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="347.13" y1="204.2" x2="347.13" y2="221.8" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="327.73" y1="193" x2="327.73" y2="210.6" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="347.13" y1="181.8" x2="347.13" y2="199.4" stroke="var(--muted)" stroke-width="1"/>
+        <polygon points="366.53,193 347.13,204.2 327.73,193 347.13,181.8" stroke="var(--ink)" stroke-width="2" fill="var(--hover)"/>
+        <line x1="347.13" y1="193" x2="306.94" y2="216.2" stroke="var(--muted)" stroke-width="2"/>
+        <polygon points="306.94,216.2 315.62,215.23 312.12,209.17" stroke="var(--muted)" stroke-width="2" fill="var(--muted)"/>
+        <line x1="347.13" y1="193" x2="312.49" y2="173" stroke="var(--muted)" stroke-width="2"/>
+        <polygon points="312.49,173 317.67,180.03 321.17,173.97" stroke="var(--muted)" stroke-width="2" fill="var(--muted)"/>
+        <line x1="347.13" y1="193" x2="347.13" y2="159.4" stroke="var(--muted)" stroke-width="2"/>
+        <polygon points="347.13,159.4 343.63,167.4 350.63,167.4" stroke="var(--muted)" stroke-width="2" fill="var(--muted)"/>
+        <circle cx="347.13" cy="193" r="4" fill="var(--muted)"/>
+        <text x="333.13" y="219" fill="var(--muted)" text-anchor="middle">D</text>
+        <circle cx="215.37" cy="159.28" r="4" fill="var(--blue)"/>
+        <text x="223.37" y="173.28" fill="var(--blue)" text-anchor="middle">B</text>
+      </g>
+    </svg>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" disabled>
+    <legend>Move or rotate the parent</legend>
+    <div class="control-toolbar">
+      <label for="coord-parentX"><span><strong>Parent X in world</strong> · <span data-coordinate-label="parentX">1</span></span><span class="range-scale"><input id="coord-parentX" name="parentX" type="range" min="-2" max="2" step="0.1" value="1"></span></label>
+      <label for="coord-parentAngle"><span><strong>Parent angle</strong> · <span data-coordinate-label="parentAngle">35°</span></span><span class="range-scale"><input id="coord-parentAngle" name="parentAngle" type="range" min="-180" max="180" step="1" value="35"></span></label>
+    </div>
+    <div class="control-readout" aria-live="polite" aria-atomic="true">
+      <div><strong>Parent origin A in world space</strong> · <span data-coordinate-result="parent">(1, -4, 1.25)</span></div>
+      <div><strong>Child B in parent space</strong> · <span data-coordinate-result="local">(1, 0, 0)</span></div>
+      <div><strong>Child B in world space</strong> · <span data-coordinate-result="world">(1.82, -3.43, 1.25)</span></div>
+    </div>
+  </fieldset>
+  <div class="atlas-schematic__note">O is the world origin. The dashed lines show where A, C and D are placed relative to O. Each object has its own (0, 0, 0). B is one unit along A’s local X′ axis. Move A or rotate it about Z to see how B’s world coordinates change.</div>
+</figure>
 
-      <p>A point uses homogeneous coordinate <span class="atlas-code-inline">w = 1</span>, so translation affects it. A direction uses <span class="atlas-code-inline">w = 0</span>, so translation is ignored. Normals need special treatment under non-uniform scale: transform them with the inverse-transpose of the relevant linear transform, then normalize.</p>
+<p>A point uses homogeneous coordinate <span class="atlas-code-inline">w = 1</span>, so translation affects it. A direction uses <span class="atlas-code-inline">w = 0</span>, so translation is ignored. Normals need special treatment under non-uniform scale: transform them with the inverse-transpose of the relevant linear transform, then normalize.</p>
 
-      <div class="atlas-section-break" data-index="// § 03"></div>
+<div class="atlas-section-break article-section-divider" aria-hidden="true"><span>// 03</span></div>
 
-      <h2 id="order">04 Transformation order</h2>
-      <p>Matrix multiplication is not commutative. Applying scale, rotation, and translation in a different order changes the result—especially when scale is non-uniform or the pivot is away from the origin.</p>
+<h2 id="order">Transformation order</h2>
+<p>Matrix multiplication is not commutative. Applying scale, rotation, and translation in a different order changes the result—especially when scale is non-uniform or the pivot is away from the origin.</p>
 
-      <div class="media-frame">
-        <div class="gallery-grid">
-          <img src="/public/media/posts/technical-art-basics-coordinate-transformation-systems/asset-eea0e54e1a6ba50f.png" alt="Object shown near its local origin before a change in transformation order" loading="lazy">
-          <img src="/public/media/posts/technical-art-basics-coordinate-transformation-systems/asset-0a551c2bc6eec595.png" alt="Object displaced after applying transformations in a different order" loading="lazy">
-        </div>
-        <p class="media-caption">The same transforms composed in different orders produce different positions and orientations.</p>
-      </div>
+<figure class="atlas-schematic" id="coordinate-order">
+  <figcaption class="atlas-schematic__header">FIGURE 04 · TRANSFORMATION ORDER IN UNITY</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg viewBox="0 0 616 300" role="img" aria-label="Two Unity viewport captures with the same world-axis marker. The blue object is near the marker on the left and farther to the right in the second capture.">
+      <image href="/public/media/posts/technical-art-basics-coordinate-transformation-systems/asset-eea0e54e1a6ba50f.png" width="300" height="300"/>
+      <image href="/public/media/posts/technical-art-basics-coordinate-transformation-systems/asset-0a551c2bc6eec595.png" x="316" width="300" height="300"/>
+    </svg>
+  </div>
+  <div class="atlas-schematic__note">Use the coloured world axes as a fixed reference. The same blue object appears in two different positions in the Unity viewport.</div>
+</figure>
 
-      <pre class="atlas-code-block" data-language="COLUMN VECTORS / C GRAMMAR"><code class="language-c">// Column-vector convention: the rightmost operation runs first.
+<pre class="atlas-code-block" data-code-language="Pseudocode" data-code-title="Compose transforms for column vectors"><code class="language-c"><span class="token comment">// The rightmost operation runs first.</span>
 modelMatrix = translationMatrix * rotationMatrix * scaleMatrix;
 worldPosition = modelMatrix * localPosition;</code></pre>
 
-      <div class="atlas-callout atlas-callout--warning">
-        <p><strong>Convention matters:</strong> the expression above assumes column vectors. Row-vector systems write the composition in the opposite order. Confirm the convention before copying matrix code between tools or APIs.</p>
-      </div>
+<div class="atlas-callout atlas-callout--warning">
+  <p><strong>Convention matters:</strong> the expression above assumes column vectors. Row-vector systems write the composition in the opposite order. Confirm the convention before copying matrix code between tools or APIs.</p>
+</div>
 
-      <div class="atlas-section-break" data-index="// § 04"></div>
+<div class="atlas-section-break article-section-divider" aria-hidden="true"><span>// 04</span></div>
 
-      <h2 id="vectors">05 Dot and cross products</h2>
-      <p>Dot and cross products answer different spatial questions. Both assume that the input vectors are expressed in the same coordinate space.</p>
+<h2 id="vectors">Dot and cross products</h2>
+<p>Dot and cross products answer different spatial questions. Both assume that the input vectors are expressed in the same coordinate space.</p>
 
-      <div class="atlas-table-frame atlas-table-frame--solid">
-        <div class="atlas-table-header-solid">[ VECTOR_OPERATIONS // QUICK_REFERENCE ]</div>
-        <table class="atlas-table">
-          <thead><tr><th>Operation</th><th>Returns</th><th>Technical-art use</th></tr></thead>
-          <tbody>
-            <tr><td><span class="atlas-code-inline">dot(a, b)</span></td><td>A scalar</td><td>Angles, facing tests, projection, diffuse lighting</td></tr>
-            <tr><td><span class="atlas-code-inline">cross(a, b)</span></td><td>A perpendicular vector</td><td>Normals, tangent frames, side tests, orientation</td></tr>
-          </tbody>
-        </table>
-      </div>
+<div class="atlas-table-frame atlas-table-frame--solid">
+  <div class="atlas-table-header-solid">[ VECTOR_OPERATIONS // QUICK_REFERENCE ]</div>
+  <table class="atlas-table">
+    <thead><tr><th>Operation</th><th>Returns</th><th>Technical-art use</th></tr></thead>
+    <tbody>
+      <tr><td><span class="atlas-code-inline">dot(a, b)</span></td><td>A scalar</td><td>Angles, facing tests, projection, diffuse lighting</td></tr>
+      <tr><td><span class="atlas-code-inline">cross(a, b)</span></td><td>A perpendicular vector</td><td>Normals, tangent frames, side tests, orientation</td></tr>
+    </tbody>
+  </table>
+</div>
 
-      <div class="atlas-math-block">\[
-        a \cdot b = \lVert a \rVert \lVert b \rVert \cos\theta
-        \qquad
-        \lVert a \times b \rVert = \lVert a \rVert \lVert b \rVert \sin\theta
-      \]</div>
+<div class="atlas-math-block">
+  <math display="block" aria-label="a dot b equals the product of their lengths times cosine theta">
+    <mrow>
+      <mi>a</mi><mo>·</mo><mi>b</mi><mo>=</mo>
+      <mrow><mo form="prefix">‖</mo><mi>a</mi><mo form="postfix">‖</mo></mrow><mspace width="0.25em"/>
+      <mrow><mo form="prefix">‖</mo><mi>b</mi><mo form="postfix">‖</mo></mrow><mspace width="0.25em"/>
+      <mi>cos</mi><mo>&#x2061;</mo><mrow><mo>(</mo><mi>θ</mi><mo>)</mo></mrow>
+    </mrow>
+  </math>
+  <math display="block" aria-label="The length of a cross b equals the product of their lengths times sine theta">
+    <mrow>
+      <mrow><mo form="prefix">‖</mo><mi>a</mi><mo>×</mo><mi>b</mi><mo form="postfix">‖</mo></mrow><mo>=</mo>
+      <mrow><mo form="prefix">‖</mo><mi>a</mi><mo form="postfix">‖</mo></mrow><mspace width="0.25em"/>
+      <mrow><mo form="prefix">‖</mo><mi>b</mi><mo form="postfix">‖</mo></mrow><mspace width="0.25em"/>
+      <mi>sin</mi><mo>&#x2061;</mo><mrow><mo>(</mo><mi>θ</mi><mo>)</mo></mrow>
+    </mrow>
+  </math>
+</div>
 
-      <figure class="media-frame">
-        <img src="/public/media/posts/technical-art-basics-coordinate-transformation-systems/asset-91da9cbcd200515a.png" alt="Two input vectors and the perpendicular vector produced by their cross product" loading="lazy">
-        <figcaption class="media-caption">The cross product produces a vector perpendicular to the plane of the two inputs; its sign follows the coordinate convention and input order.</figcaption>
-      </figure>
-
-      <div class="atlas-section-break" data-index="// § 05"></div>
-
-      <h2 id="rotations">06 Euler angles and quaternions</h2>
-      <p>Euler angles are readable and useful for authoring, but they represent a sequence of axis rotations. Their order matters, and certain orientations align two axes, causing gimbal lock and the loss of one effective degree of freedom.</p>
-
-      <div class="media-frame">
-        <div class="gallery-grid">
-          <img src="/public/media/posts/technical-art-basics-coordinate-transformation-systems/asset-1998d1b06fd40ddd.gif" alt="Three-axis gimbals demonstrating yaw, pitch, and roll" loading="lazy">
-          <img src="/public/media/posts/technical-art-basics-coordinate-transformation-systems/asset-8b3eee1a063414bb.gif" alt="Gimbals with two axes aligned in a gimbal-lock configuration" loading="lazy">
-        </div>
-        <p class="media-caption">Independent gimbal axes at left; two aligned axes and one lost degree of freedom at right. Animation credit: Mark Hughes.</p>
-      </div>
-
-      <p>A unit quaternion stores an orientation as four components. For a normalized axis <span class="atlas-code-inline">u = (u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub>)</span> and rotation angle <span class="atlas-code-inline">θ</span>:</p>
-
-      <div class="atlas-math-block">\[
-        q = \left(\cos\frac{\theta}{2},\; u_x\sin\frac{\theta}{2},\; u_y\sin\frac{\theta}{2},\; u_z\sin\frac{\theta}{2}\right),
-        \qquad \lVert q \rVert = 1
-      \]</div>
-
-      <figure class="media-frame">
-        <img src="/public/media/posts/technical-art-basics-coordinate-transformation-systems/asset-40e352b2f6ba6cf8.png" alt="Axis-angle rotation represented by a vector and angle theta" loading="lazy">
-        <figcaption class="media-caption">Axis-angle is the bridge between an intuitive rotation description and quaternion components.</figcaption>
-      </figure>
-
-      <p>Quaternions avoid the singularity of Euler-angle parameterization and support smooth spherical interpolation. They do not make rotation order commutative: quaternion multiplication still depends on order. Normalize accumulated rotations when numerical drift is possible.</p>
-
-      <div class="atlas-section-break" data-index="// § 06"></div>
-
-      <h2 id="debugging">07 Debugging checklist</h2>
-      <ol>
-        <li>Write the source and destination space beside every transformation.</li>
-        <li>Test with a point on each positive axis, not only at the origin.</li>
-        <li>Visualize basis vectors and normals in the viewport.</li>
-        <li>Inspect every parent matrix when a child appears offset.</li>
-        <li>Use a non-uniformly scaled test object to expose order and normal errors.</li>
-        <li>Verify handedness, units, winding, UV origin, and rotation order at import boundaries.</li>
-        <li>Compare intermediate values before debugging the final image.</li>
-      </ol>
-
-      <div class="atlas-callout atlas-callout--note">
-        <p><strong>Practical takeaway:</strong> transformations become easier to reason about when space, convention, and multiplication order are treated as part of each value's type—not as undocumented context.</p>
-      </div>
-
-      <div class="atlas-section-break" data-index="// § 07"></div>
-
-      <h2 id="references">08 References</h2>
-      <div class="atlas-refs">
-        <ul class="atlas-ref-list">
-          <li class="atlas-ref-item"><span class="atlas-ref-num">[01]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">COURSE</span><span class="atlas-ref-author">Khan Academy</span> — Dot products.<br><a class="atlas-ref-link" href="https://www.khanacademy.org/math/multivariable-calculus/thinking-about-multivariable-function/x786f2022:vectors-and-matrices/a/dot-products-mvc" target="_blank" rel="noopener noreferrer">khanacademy.org/math/multivariable-calculus/dot-products</a></span></li>
-          <li class="atlas-ref-item"><span class="atlas-ref-num">[02]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">ARTICLE</span><span class="atlas-ref-author">BetterExplained</span> — Understanding the dot product.<br><a class="atlas-ref-link" href="https://betterexplained.com/articles/vector-calculus-understanding-the-dot-product/" target="_blank" rel="noopener noreferrer">betterexplained.com/articles/vector-calculus-understanding-the-dot-product</a></span></li>
-          <li class="atlas-ref-item"><span class="atlas-ref-num">[03]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">ARTICLE</span><span class="atlas-ref-author">Pixel Engineer</span> — Matrix decomposition in Unity.<br><a class="atlas-ref-link" href="https://pixel.engineer/posts/matrix-decomposition-unity/" target="_blank" rel="noopener noreferrer">pixel.engineer/posts/matrix-decomposition-unity</a></span></li>
-          <li class="atlas-ref-item"><span class="atlas-ref-num">[04]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">ARTICLE</span><span class="atlas-ref-author">Andy Green</span> — The cross product for 3D artists.<br><a class="atlas-ref-link" href="https://andytech.art/the-cross-product-for-3d-artists" target="_blank" rel="noopener noreferrer">andytech.art/the-cross-product-for-3d-artists</a></span></li>
-          <li class="atlas-ref-item"><span class="atlas-ref-num">[05]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">ARTICLE</span><span class="atlas-ref-author">JoshCG</span> — Coding with cross products.<br><a class="atlas-ref-link" href="https://joshcgblog.wordpress.com/2016/02/23/coding-with-cross-products/" target="_blank" rel="noopener noreferrer">joshcgblog.wordpress.com/coding-with-cross-products</a></span></li>
-          <li class="atlas-ref-item"><span class="atlas-ref-num">[06]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">ARTICLE</span><span class="atlas-ref-author">All About Circuits</span> — Understanding quaternions.<br><a class="atlas-ref-link" href="https://www.allaboutcircuits.com/technical-articles/dont-get-lost-in-deep-space-understanding-quaternions/" target="_blank" rel="noopener noreferrer">allaboutcircuits.com/technical-articles/understanding-quaternions</a></span></li>
-          <li class="atlas-ref-item"><span class="atlas-ref-num">[07]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">ARTICLE</span><span class="atlas-ref-author">Lucky's Notes</span> — Visualizing quaternions with Unity.<br><a class="atlas-ref-link" href="https://luckytoilet.wordpress.com/2014/11/24/visualizing-quaternions-with-unity/" target="_blank" rel="noopener noreferrer">luckytoilet.wordpress.com/visualizing-quaternions-with-unity</a></span></li>
-        </ul>
-      </div>
-
-      <div class="atlas-eof-divider"><span class="atlas-eof-divider__line"></span><span class="atlas-eof-divider__meta">// END OF ARTICLE // COORDINATE_TRANSFORMS // EOF</span><span class="atlas-eof-divider__line"></span></div>
-    </div>
+<figure class="atlas-schematic" id="coordinate-products" data-coordinate-demo="products">
+  <figcaption class="atlas-schematic__header">FIGURE 05 · COMPARE DOT AND CROSS PRODUCTS</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg viewBox="0 0 420 240" role="img" aria-label="Input vectors a and b lie in the XY plane. Two right-angle markers show that a non-zero cross product is perpendicular to both. Swapping the operands reverses the normal.">
+      <g data-coordinate-drawing>
+        <polygon points="247.66,38.86 350.53,141.74 172.34,201.14 69.47,98.26" fill="none" stroke="var(--line)" stroke-width=".75"/>
+        <line x1="210" y1="120" x2="261.44" y2="171.44" stroke="var(--ink)" stroke-width="2"/>
+        <polygon points="261.44,171.44 258.26,163.31 253.31,168.26" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"/>
+        <line x1="210" y1="120" x2="158.56" y2="171.44" stroke="var(--blue)" stroke-width="2"/>
+        <polygon points="158.56,171.44 166.69,168.26 161.74,163.31" stroke="var(--blue)" stroke-width="2" fill="var(--blue)"/>
+        <text x="274.44" y="176.44" fill="var(--ink)" text-anchor="middle">a</text>
+        <text x="145.56" y="176.44" fill="var(--blue)" text-anchor="middle">b</text>
+        <polyline data-cross-right-angle points="222.86,132.86 222.86,111.86 210,99" fill="none" stroke="var(--muted)" stroke-width="1"/>
+        <polyline data-cross-right-angle points="197.14,132.86 197.14,111.86 210,99" fill="none" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="210" y1="120" x2="210" y2="47.25" stroke="var(--green)" stroke-width="2"/>
+        <polygon points="210,47.25 206.5,55.25 213.5,55.25" stroke="var(--green)" stroke-width="2" fill="var(--green)"/>
+        <text x="210" y="35.25" fill="var(--green)" text-anchor="middle">a × b · 90° to both</text>
+        <circle cx="210" cy="120" r="4" fill="var(--ink)"/>
+      </g>
+    </svg>
   </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
-  <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  <script src="/scripts/article-page.js?v=17"></script>
+  <fieldset class="control-group control-group--inset control-group--stack" disabled>
+    <legend>Change the angle or swap operands</legend>
+    <div class="control-toolbar">
+<label for="coord-angle"><span><strong>Angle between a and b</strong> · <span data-coordinate-label="angle">60°</span></span><span class="range-scale"><input id="coord-angle" name="angle" type="range" min="0" max="180" step="1" value="60"></span></label>
+<label for="coord-productOrder"><strong>Operand order</strong><select id="coord-productOrder" name="productOrder"><option value="ab" selected>a, b</option><option value="ba">b, a</option></select></label>
+    </div>
+    <div class="control-readout" aria-live="polite" aria-atomic="true">
+      <div><strong>Dot product</strong> · <span data-coordinate-result="dot">0.5</span></div>
+      <div><strong>Cross product</strong> · <span data-coordinate-result="cross">(0, 0, 0.87)</span></div>
+    </div>
+  </fieldset>
+  <div class="atlas-schematic__note">a and b lie in the XY plane. The green cross product is perpendicular to both. Swapping the operands reverses its direction and leaves the dot product unchanged. At 0° and 180° the cross product is zero and has no direction.</div>
+</figure>
+
+<div class="atlas-section-break article-section-divider" aria-hidden="true"><span>// 05</span></div>
+
+<h2 id="rotations">Euler angles and quaternions</h2>
+<p>Euler angles are readable and useful for authoring, but they represent a sequence of axis rotations. Their order matters, and certain orientations align two axes, causing gimbal lock and the loss of one effective degree of freedom.</p>
+
+<figure class="atlas-schematic" id="coordinate-gimbal" data-coordinate-demo="gimbal">
+  <figcaption class="atlas-schematic__header">FIGURE 06 · THREE GIMBAL RINGS</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg viewBox="0 0 420 244" role="img" aria-label="Three nested gimbal rings, from outer yaw to middle pitch and inner roll. Dashed lines mark the axles and the rear of each ring. The arrow shows the carried orientation.">
+    <g data-coordinate-drawing>
+      <polyline points="289.88,57.75 291.75,61.4 292.84,65.52 293.13,70.08 292.62,75.04 291.31,80.34 289.23,85.94 286.37,91.78 282.79,97.8 278.5,103.95 273.55,110.17 267.99,116.4 261.87,122.58 255.25,128.64 248.2,134.53 240.78,140.2 233.06,145.59 225.12,150.64 217.03,155.31 208.88,159.56 200.74,163.33 192.68,166.61 184.8,169.34 177.15,171.52 169.82,173.11 162.88,174.11 156.4,174.49 150.42,174.27 145.03,173.43 140.26,172 136.16,169.98 132.77,167.38 130.12,164.25" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 2" opacity=".65"/>
+      <polyline points="139.92,127.5 139.18,122.85 139.12,118.08 139.75,113.25 141.05,108.39 143.01,103.56 145.62,98.8 148.86,94.16 152.68,89.68 157.05,85.4 161.93,81.37 167.28,77.63 173.03,74.21 179.14,71.14 185.55,68.46 192.2,66.19 199.02,64.35 205.94,62.95 212.9,62.02 219.83,61.56 226.67,61.58 233.35,62.08 239.8,63.04 245.97,64.47 251.79,66.34 257.21,68.65 262.17,71.36 266.63,74.46 270.55,77.9 273.88,81.67 276.59,85.72 278.67,90.01 280.08,94.5" fill="none" stroke="var(--green)" stroke-width="1" stroke-dasharray="3 2" opacity=".65"/>
+      <polyline points="218.27,63.72 215.36,63.44 212.39,63.63 209.41,64.27 206.43,65.36 203.48,66.89 200.6,68.84 197.81,71.2 195.14,73.95 192.6,77.05 190.24,80.47 188.07,84.2 186.1,88.18 184.37,92.38 182.89,96.75 181.66,101.27 180.71,105.88 180.04,110.54 179.66,115.2 179.57,119.83 179.78,124.36 180.27,128.77 181.06,133.01 182.12,137.04 183.45,140.81 185.03,144.3 186.86,147.47 188.9,150.29 191.16,152.72 193.59,154.76 196.18,156.38 198.9,157.55 201.73,158.28" fill="none" stroke="var(--blue)" stroke-width="1" stroke-dasharray="3 2" opacity=".65"/>
+      <line x1="210" y1="163.5" x2="210" y2="58.5" stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 3"/>
+      <circle cx="210" cy="159" r="4" fill="var(--ink)"/>
+      <circle cx="210" cy="63" r="4" fill="var(--ink)"/>
+      <line x1="293.14" y1="69.43" x2="126.86" y2="152.57" stroke="var(--green)" stroke-width="1" stroke-dasharray="4 3"/>
+      <circle cx="272.35" cy="79.82" r="4" fill="var(--green)"/>
+      <circle cx="147.65" cy="142.18" r="4" fill="var(--green)"/>
+      <line x1="176.17" y1="72.57" x2="243.83" y2="149.43" stroke="var(--blue)" stroke-width="1" stroke-dasharray="4 3"/>
+      <circle cx="187.45" cy="85.38" r="4" fill="var(--blue)"/>
+      <circle cx="232.55" cy="136.62" r="4" fill="var(--blue)"/>
+      <line x1="210" y1="111" x2="225.75" y2="80.11" stroke="var(--muted)" stroke-width="2"/>
+      <polygon points="225.75,80.11 219,85.65 225.23,88.83" stroke="var(--muted)" stroke-width="2" fill="var(--muted)"/>
+      <circle cx="210" cy="111" r="4" fill="var(--ink)"/>
+      <polyline points="130.12,164.25 128.25,160.6 127.16,156.48 126.87,151.92 127.38,146.96 128.69,141.66 130.77,136.06 133.63,130.22 137.21,124.2 141.5,118.05 146.45,111.83 152.01,105.6 158.13,99.42 164.75,93.36 171.8,87.47 179.22,81.8 186.94,76.41 194.88,71.36 202.97,66.69 211.12,62.44 219.26,58.67 227.32,55.39 235.2,52.66 242.85,50.48 250.18,48.89 257.12,47.89 263.6,47.51 269.58,47.73 274.97,48.57 279.74,50 283.84,52.02 287.23,54.62 289.88,57.75" fill="none" stroke="var(--ink)" stroke-width="1.75"/>
+      <polyline points="280.08,94.5 280.82,99.15 280.88,103.92 280.25,108.75 278.95,113.61 276.99,118.44 274.38,123.2 271.14,127.84 267.32,132.32 262.95,136.6 258.07,140.63 252.72,144.37 246.97,147.79 240.86,150.86 234.45,153.54 227.8,155.81 220.98,157.65 214.06,159.05 207.1,159.98 200.17,160.44 193.33,160.42 186.65,159.92 180.2,158.96 174.03,157.53 168.21,155.66 162.79,153.35 157.83,150.64 153.37,147.54 149.45,144.1 146.12,140.33 143.41,136.28 141.33,131.99 139.92,127.5" fill="none" stroke="var(--green)" stroke-width="1.75"/>
+      <polyline points="201.73,158.28 204.64,158.56 207.61,158.37 210.59,157.73 213.57,156.64 216.52,155.11 219.4,153.16 222.19,150.8 224.86,148.05 227.4,144.95 229.76,141.53 231.93,137.8 233.9,133.82 235.63,129.62 237.11,125.25 238.34,120.73 239.29,116.12 239.96,111.46 240.34,106.8 240.43,102.17 240.22,97.64 239.73,93.23 238.94,88.99 237.88,84.96 236.55,81.19 234.97,77.7 233.14,74.53 231.1,71.71 228.84,69.28 226.41,67.24 223.82,65.62 221.1,64.45 218.27,63.72" fill="none" stroke="var(--blue)" stroke-width="1.75"/>
+      <line x1="87" y1="224" x2="101" y2="224" stroke="var(--ink)" stroke-width="1.75"/>
+      <text x="139" y="228" fill="var(--ink)" text-anchor="middle">Yaw · Z</text>
+      <line x1="179" y1="224" x2="193" y2="224" stroke="var(--green)" stroke-width="1.75"/>
+      <text x="231" y="228" fill="var(--green)" text-anchor="middle">Pitch · Y′</text>
+      <line x1="271" y1="224" x2="285" y2="224" stroke="var(--blue)" stroke-width="1.75"/>
+      <text x="323" y="228" fill="var(--blue)" text-anchor="middle">Roll · X″</text>
+    </g>
+    </svg>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" disabled>
+    <legend>Rotate the nested rings in Z–Y–X order</legend>
+    <div class="control-toolbar control-toolbar--three">
+      <label for="coord-yaw"><span><strong>Yaw</strong> · <span data-coordinate-label="yaw">15° · π/12 rad</span></span><span class="range-scale"><input id="coord-yaw" name="yaw" type="range" min="-180" max="180" step="1" value="15"></span></label>
+      <label for="coord-pitch"><span><strong>Pitch</strong> · <span data-coordinate-label="pitch">-20° · −π/9 rad</span></span><span class="range-scale"><input id="coord-pitch" name="pitch" type="range" min="-90" max="90" step="1" value="-20"></span></label>
+      <label for="coord-roll"><span><strong>Roll</strong> · <span data-coordinate-label="roll">40° · 2π/9 rad</span></span><span class="range-scale"><input id="coord-roll" name="roll" type="range" min="-180" max="180" step="1" value="40"></span></label>
+    </div>
+    <div class="control-readout" aria-live="polite" aria-atomic="true">
+      <div><strong>Yaw–roll axis separation</strong> · <span data-coordinate-result="separation">70°</span></div>
+      <div><strong>Rotation</strong> · <span data-coordinate-result="state">3 independent axes</span></div>
+    </div>
+  </fieldset>
+  <div class="atlas-schematic__note">Yaw carries both inner rings. Pitch carries the roll ring. Set Pitch to ±90° and compare Yaw and Roll: they turn the centre arrow around the same axis, leaving only two independent rotation axes.</div>
+</figure>
+
+<p>Original animations by Mark Hughes: <a href="/public/media/posts/technical-art-basics-coordinate-transformation-systems/asset-1998d1b06fd40ddd.gif">independent gimbals</a> and <a href="/public/media/posts/technical-art-basics-coordinate-transformation-systems/asset-8b3eee1a063414bb.gif">aligned gimbals</a>.</p>
+
+<p>A unit quaternion stores an orientation as four components. For a normalized axis <span class="atlas-code-inline">u = (u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub>)</span> and rotation angle <span class="atlas-code-inline">θ</span>:</p>
+
+<div class="atlas-math-block" role="region" aria-label="Quaternion formula" tabindex="0">
+  <math display="block" aria-label="q equals cosine of theta over two, u x times sine of theta over two, u y times sine of theta over two, and u z times sine of theta over two">
+    <mrow>
+      <mi>q</mi><mo>=</mo>
+      <mrow>
+        <mo>(</mo>
+        <mi>cos</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mfrac><mi>θ</mi><mn>2</mn></mfrac><mo>,</mo>
+        <msub><mi>u</mi><mi>x</mi></msub><mspace width="0.15em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mfrac><mi>θ</mi><mn>2</mn></mfrac><mo>,</mo>
+        <msub><mi>u</mi><mi>y</mi></msub><mspace width="0.15em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mfrac><mi>θ</mi><mn>2</mn></mfrac><mo>,</mo>
+        <msub><mi>u</mi><mi>z</mi></msub><mspace width="0.15em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mfrac><mi>θ</mi><mn>2</mn></mfrac>
+        <mo>)</mo>
+      </mrow>
+    </mrow>
+  </math>
+  <math display="block" aria-label="The norm of q is one">
+    <mrow><mrow><mo form="prefix">‖</mo><mi>q</mi><mo form="postfix">‖</mo></mrow><mo>=</mo><mn>1</mn></mrow>
+  </math>
+</div>
+
+<figure class="atlas-schematic" id="coordinate-quaternion" data-coordinate-demo="quaternion">
+  <figcaption class="atlas-schematic__header">FIGURE 07 · ROTATE A VECTOR WITH A UNIT QUATERNION</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg viewBox="0 0 420 220" role="img" aria-label="An orbit around the green rotation axis, with the starting vector dashed and the rotated vector blue">
+    <g data-coordinate-drawing>
+      <polygon points="277,129.75 270.74,133.54 263.45,136.98 255.23,140.01 246.25,142.58 236.64,144.64 226.58,146.16 216.24,147.12 205.78,147.49 195.4,147.26 185.27,146.46 175.57,145.08 166.45,143.15 158.08,140.71 150.59,137.79 144.13,134.45 138.78,130.74 134.66,126.72 131.83,122.48 130.33,118.07 130.2,113.57 131.43,109.06 134.01,104.62 137.89,100.33 143,96.25 149.26,92.46 156.55,89.02 164.77,85.99 173.75,83.42 183.36,81.36 193.42,79.84 203.76,78.88 214.22,78.51 224.6,78.74 234.73,79.54 244.43,80.92 253.55,82.85 261.92,85.29 269.41,88.21 275.87,91.55 281.22,95.26 285.34,99.28 288.17,103.52 289.67,107.93 289.8,112.43 288.57,116.94 285.99,121.38 282.11,125.67" stroke="var(--line)" stroke-width="2" fill="none"/>
+      <line x1="210" y1="113" x2="210" y2="46" stroke="var(--green)" stroke-width="2"/>
+      <polygon points="210,46 206.5,54 213.5,54" stroke="var(--green)" stroke-width="2" fill="var(--green)"/>
+      <line x1="210" y1="113" x2="277" y2="129.75" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 3"/>
+      <line x1="210" y1="113" x2="226.58" y2="146.16" stroke="var(--blue)" stroke-width="2"/>
+      <polygon points="226.58,146.16 226.13,137.44 219.87,140.57" stroke="var(--blue)" stroke-width="2" fill="var(--blue)"/>
+      <circle cx="210" cy="113" r="4" fill="var(--ink)"/>
+      <text x="210" y="211" fill="var(--green)" text-anchor="middle">Rotation axis +Z</text>
+    </g>
+    </svg>
+  </div>
+  <fieldset class="control-group control-group--inset control-group--stack" disabled>
+    <legend>Choose a unit axis and rotation angle</legend>
+    <div class="control-toolbar">
+      <div class="control-radio-group" role="radiogroup" aria-labelledby="coord-axis-label">
+        <strong id="coord-axis-label">Unit axis</strong>
+        <div class="control-radio-group__options">
+          <label><input type="radio" name="axis" value="0"> +X</label>
+          <label><input type="radio" name="axis" value="1"> +Y</label>
+          <label><input type="radio" name="axis" value="2" checked> +Z</label>
+        </div>
+      </div>
+      <label for="coord-degrees"><span><strong>Angle</strong> · <span data-coordinate-label="degrees">45° · π/4 rad</span></span><span class="range-scale"><input id="coord-degrees" name="degrees" type="range" min="-180" max="180" step="1" value="45"></span></label>
+    </div>
+    <div class="control-readout" aria-live="polite" aria-atomic="true">
+      <div><strong>Half-angle θ/2</strong> · <span data-coordinate-result="halfAngle">22.5° · π/8 rad</span></div>
+      <div><strong>Quaternion</strong> · <span data-coordinate-result="q">(0.92, 0, 0, 0.38)</span></div>
+      <div><strong>Rotated vector</strong> · <span data-coordinate-result="vector">(0.71, 0.71, 0)</span></div>
+    </div>
+  </fieldset>
+  <div class="atlas-schematic__note">The dashed vector starts perpendicular to the selected axis. Quaternion components are shown in (w, x, y, z) order. The vector keeps its length as it rotates.</div>
+</figure>
+
+<p>The cosine of the half-angle gives the scalar component <span class="atlas-code-inline">w</span>. Multiplying each axis component by the sine of that same half-angle gives <span class="atlas-code-inline">x</span>, <span class="atlas-code-inline">y</span> and <span class="atlas-code-inline">z</span>.</p>
+
+<p>For the default setting in Figure 07, the axis is <strong>+Z</strong> and the rotation is <strong>45°</strong>. The half-angle is 22.5°, or π/8 radians. Its cosine gives <span class="atlas-code-inline">w ≈ 0.92</span>, and its sine goes into <span class="atlas-code-inline">z ≈ 0.38</span> because the axis is <span class="atlas-code-inline">(0, 0, 1)</span>. That gives the displayed quaternion <span class="atlas-code-inline">(0.92, 0, 0, 0.38)</span>.</p>
+
+<p>“Unit” refers to the length of the quaternion itself. With a unit axis, the squared components sum to the cosine squared plus the sine squared of the half-angle, which equals one. The readout rounds the components for display.</p>
+
+<p>Quaternions avoid the singularity of Euler-angle parameterization and support smooth spherical interpolation. They do not make rotation order commutative: quaternion multiplication still depends on order. Normalize accumulated rotations when numerical drift is possible.</p>
+
+<div class="atlas-section-break article-section-divider" aria-hidden="true"><span>// 06</span></div>
+
+<h2 id="debugging">Debugging checklist</h2>
+<div class="atlas-table-frame atlas-table-frame--solid">
+  <table class="atlas-table" aria-labelledby="debugging">
+    <thead>
+      <tr><th scope="col">Check</th><th scope="col">What to do</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Spaces</th><td>Write the source and destination space beside every transformation.</td></tr>
+      <tr><th scope="row">Axis points</th><td>Test with a point on each positive axis, not only at the origin.</td></tr>
+      <tr><th scope="row">Viewport</th><td>Visualize basis vectors and normals in the viewport.</td></tr>
+      <tr><th scope="row">Hierarchy</th><td>Inspect every parent matrix when a child appears offset.</td></tr>
+      <tr><th scope="row">Scale</th><td>Use a non-uniformly scaled test object to expose order and normal errors.</td></tr>
+      <tr><th scope="row">Import</th><td>Verify handedness, units, winding, UV origin, and rotation order at import boundaries.</td></tr>
+      <tr><th scope="row">Intermediate values</th><td>Compare intermediate values before debugging the final image.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="atlas-callout atlas-callout--note">
+  <p><strong>Practical takeaway:</strong> transformations become easier to reason about when space, convention, and multiplication order are treated as part of each value's type—not as undocumented context.</p>
+</div>
+
+<div class="atlas-section-break article-section-divider" aria-hidden="true"><span>// 07</span></div>
+
+<h2 id="references">References</h2>
+<div class="atlas-refs">
+  <ul class="atlas-ref-list">
+    <li class="atlas-ref-item"><span class="atlas-ref-num">[01]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">COURSE</span><span class="atlas-ref-author">Khan Academy</span> — Dot products.<br><a class="atlas-ref-link" href="https://www.khanacademy.org/math/multivariable-calculus/thinking-about-multivariable-function/x786f2022:vectors-and-matrices/a/dot-products-mvc" target="_blank" rel="noopener noreferrer">khanacademy.org/math/multivariable-calculus/dot-products</a></span></li>
+    <li class="atlas-ref-item"><span class="atlas-ref-num">[02]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">ARTICLE</span><span class="atlas-ref-author">BetterExplained</span> — Understanding the dot product.<br><a class="atlas-ref-link" href="https://betterexplained.com/articles/vector-calculus-understanding-the-dot-product/" target="_blank" rel="noopener noreferrer">betterexplained.com/articles/vector-calculus-understanding-the-dot-product</a></span></li>
+    <li class="atlas-ref-item"><span class="atlas-ref-num">[03]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">ARTICLE</span><span class="atlas-ref-author">Pixel Engineer</span> — Matrix decomposition in Unity.<br><a class="atlas-ref-link" href="https://pixel.engineer/posts/matrix-decomposition-unity/" target="_blank" rel="noopener noreferrer">pixel.engineer/posts/matrix-decomposition-unity</a></span></li>
+    <li class="atlas-ref-item"><span class="atlas-ref-num">[04]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">ARTICLE</span><span class="atlas-ref-author">Andy Green</span> — The cross product for 3D artists.<br><a class="atlas-ref-link" href="https://andytech.art/the-cross-product-for-3d-artists" target="_blank" rel="noopener noreferrer">andytech.art/the-cross-product-for-3d-artists</a></span></li>
+    <li class="atlas-ref-item"><span class="atlas-ref-num">[05]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">ARTICLE</span><span class="atlas-ref-author">JoshCG</span> — Coding with cross products.<br><a class="atlas-ref-link" href="https://joshcgblog.wordpress.com/2016/02/23/coding-with-cross-products/" target="_blank" rel="noopener noreferrer">joshcgblog.wordpress.com/coding-with-cross-products</a></span></li>
+    <li class="atlas-ref-item"><span class="atlas-ref-num">[06]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">ARTICLE</span><span class="atlas-ref-author">All About Circuits</span> — Understanding quaternions.<br><a class="atlas-ref-link" href="https://www.allaboutcircuits.com/technical-articles/dont-get-lost-in-deep-space-understanding-quaternions/" target="_blank" rel="noopener noreferrer">allaboutcircuits.com/technical-articles/understanding-quaternions</a></span></li>
+    <li class="atlas-ref-item"><span class="atlas-ref-num">[07]</span><span class="atlas-ref-body"><span class="atlas-ref-tag">ARTICLE</span><span class="atlas-ref-author">Lucky's Notes</span> — Visualizing quaternions with Unity.<br><a class="atlas-ref-link" href="https://luckytoilet.wordpress.com/2014/11/24/visualizing-quaternions-with-unity/" target="_blank" rel="noopener noreferrer">luckytoilet.wordpress.com/visualizing-quaternions-with-unity</a></span></li>
+  </ul>
+</div>
+
+<div class="atlas-eof-divider"><span class="atlas-eof-divider__line"></span><span class="atlas-eof-divider__meta">// END OF ARTICLE // COORDINATE_TRANSFORMS // EOF</span><span class="atlas-eof-divider__line"></span></div>
+    </div>
+</main>
+</div>
+<script type="module">
+  import { setupArticleNavigation } from "/lab/atlas-ui/article-navigation.js?v=review-294";
+  import { setupCodeFrames } from "/lab/atlas-ui/code-frame.js?v=review-272";
+  import { setupCoordinateDiagrams } from "/lab/atlas-ui/coordinate-diagrams.js?v=review-14";
+  const article = document.querySelector("main");
+  setupArticleNavigation(article);
+  setupCodeFrames(article);
+  setupCoordinateDiagrams(article);
+</script>
 </body>
 </html>

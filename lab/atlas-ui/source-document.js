@@ -10,6 +10,6 @@ export async function readSourceDocument(path){
   const response=await fetch(new URL(file,import.meta.url));if(!response.ok)throw Error('Content input unavailable');
   return new DOMParser().parseFromString(await response.json(),'text/html');
  }
- const response=await fetch(url);if(!response.ok)throw Error('Content unavailable: '+path);
+ const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('Content unavailable: '+path);
  return new DOMParser().parseFromString(await response.text(),'text/html');
 }
