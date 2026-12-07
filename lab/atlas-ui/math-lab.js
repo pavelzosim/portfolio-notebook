@@ -391,38 +391,40 @@ function setupEmitterBurst(layer, play, controls, settings) {
   });
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const duration = 850;
-  let frame;
+  let frame, directions, distance;
 
-  function stop(label = 'Play') {
+  function draw(progress) {
+    directions.forEach(({ x, y, z, spread }, index) => {
+      const travel = distance * spread * progress;
+      const screen = projectEmitter(x * travel, y * travel, z * travel);
+      const dot = particles[index];
+      dot.setAttribute('cx', coord(screen.x));
+      dot.setAttribute('cy', coord(screen.y));
+      dot.setAttribute('opacity', coord((index === 0 ? 1 : 0.75) * (1 - progress ** 2)));
+    });
+  }
+
+  function showPreview(label = 'Play') {
     cancelAnimationFrame(frame);
     frame = undefined;
-    layer.replaceChildren();
+    const { yaw, pitch, speed } = settings();
+    directions = spray.map(([azimuth, elevation, spread]) => ({
+      ...emitterDirection(yaw + azimuth, pitch + elevation), spread
+    }));
+    distance = 0.22 + 0.76 * speed / 25;
+    draw(0.65);
     play.textContent = label;
   }
 
+  showPreview();
+  layer.replaceChildren(...particles);
   play.addEventListener('click', () => {
     if (frame !== undefined) {
-      stop();
+      showPreview();
       return;
     }
-    const { yaw, pitch, speed } = settings();
-    const directions = spray.map(([azimuth, elevation, spread]) => ({
-      ...emitterDirection(yaw + azimuth, pitch + elevation), spread
-    }));
-    const distance = 0.22 + 0.76 * speed / 25;
-    function draw(progress) {
-      directions.forEach(({ x, y, z, spread }, index) => {
-        const travel = distance * spread * progress;
-        const screen = projectEmitter(x * travel, y * travel, z * travel);
-        const dot = particles[index];
-        dot.setAttribute('cx', coord(screen.x));
-        dot.setAttribute('cy', coord(screen.y));
-        dot.setAttribute('opacity', coord((index === 0 ? 1 : 0.75) * (1 - progress ** 2)));
-      });
-    }
-    layer.replaceChildren(...particles);
     if (motion.matches) {
-      draw(0.65);
+      draw(0.8);
       play.textContent = 'Replay';
       return;
     }
@@ -431,13 +433,13 @@ function setupEmitterBurst(layer, play, controls, settings) {
     let start;
     function tick(now) {
       if (!layer.isConnected || layer.ownerDocument.hidden) {
-        stop();
+        showPreview();
         return;
       }
       start ??= now;
       const progress = (now - start) / duration;
       if (progress >= 1) {
-        stop('Replay');
+        showPreview('Replay');
         return;
       }
       draw(progress);
@@ -445,7 +447,7 @@ function setupEmitterBurst(layer, play, controls, settings) {
     }
     frame = requestAnimationFrame(tick);
   });
-  controls.addEventListener('input', () => stop());
+  controls.addEventListener('input', () => showPreview());
 }
 
 function setupWavePlayback(figure, play, frequency, advance) {

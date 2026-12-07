@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Learn sine, cosine and tangent through 10 interactive examples, from the unit circle to Houdini geometry, VFX, UV distortion and camera field of view.">
   <meta name="twitter:image" content="https://www.pavelzosim.com/public/media/posts/technical-art-math-lab/sin-cos-tan.png">
   <meta name="twitter:image:alt" content="Right triangle with a solid blue horizontal leg, dashed blue vertical leg, and black hypotenuse">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Sin, Cos and Tan in Technical Art","description":"Learn sine, cosine and tangent through 10 interactive examples, from the unit circle to Houdini geometry, VFX, UV distortion and camera field of view.","url":"https://www.pavelzosim.com/post/sin-cos-tan/","mainEntityOfPage":"https://www.pavelzosim.com/post/sin-cos-tan/","image":"https://www.pavelzosim.com/public/media/posts/technical-art-math-lab/sin-cos-tan.png","dateModified":"2026-12-06","author":{"@type":"Person","name":"Pavel Zosim","url":"https://www.pavelzosim.com/"},"datePublished":"2026-12-06"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Sin, Cos and Tan in Technical Art","description":"Learn sine, cosine and tangent through 10 interactive examples, from the unit circle to Houdini geometry, VFX, UV distortion and camera field of view.","url":"https://www.pavelzosim.com/post/sin-cos-tan/","mainEntityOfPage":"https://www.pavelzosim.com/post/sin-cos-tan/","image":"https://www.pavelzosim.com/public/media/posts/technical-art-math-lab/sin-cos-tan.png","dateModified":"2026-12-07","author":{"@type":"Person","name":"Pavel Zosim","url":"https://www.pavelzosim.com/"},"datePublished":"2026-12-06"}</script>
   <link rel="stylesheet" href="/lab/atlas-ui/tokens.css?v=review-294">
   <link rel="stylesheet" href="/lab/atlas-ui/shell.css?v=review-279">
   <link rel="stylesheet" href="/lab/atlas-ui/components.css?v=review-298">
@@ -195,15 +195,13 @@
 </figure>
 <p class="atlas-example-result">At radius 1 with six segments, the midpoint is about 0.866 units from the centre. The correction moves it outward by about 0.134 units. With twelve segments, the correction drops to about 0.034 units. The <a href="#math-reference">reference</a> relates this offset to the angle between neighbouring vertices.</p>
 <p id="tire-subdivision-note">The <a href="/post/procedural-modeling-tire-generator/#s04">Procedural Tire Generator breakdown</a> covers the original tool for dividing tread geometry before extrusion.</p>
-<!-- Production evidence: insert an actual before/after capture of the VEX correction here once it has been run on inserted tread points in Houdini. -->
-
 <h3 id="vfx-emitter-direction">Projectile Impact and Fragment Direction</h3>
 <p>When a projectile hits a flat floor in a game, a Niagara impact effect can spawn visual fragments at the contact point. Figure 06 follows one selected fragment. To give it an initial direction, set <strong>yaw</strong> around world Z and <strong>pitch</strong> above the horizontal plane. Zero yaw points along +X and positive yaw turns toward +Y. Where the tire used angle and radius to place a point, this example uses two angles to build a direction of length 1.</p>
 <p>Move <em>Yaw</em> to sweep the horizontal direction and <em>Pitch</em> to tilt it. Change <em>Particle speed</em> and compare the velocity readout with the direction readout. The velocity is the initial condition at spawn. Gravity and collisions determine the path during later simulation updates.</p>
 <figure class="atlas-schematic" id="vfx-emitter-figure">
   <figcaption class="atlas-schematic__header">FIGURE 06 · INITIAL FRAGMENT DIRECTION</figcaption>
   <div class="atlas-schematic__canvas">
-    <svg id="vfx-emitter-diagram" viewBox="0 0 560 304" width="100%" role="img" aria-label="An initial fragment direction from a marked impact point on a flat floor in Z-up coordinates.">
+    <svg id="vfx-emitter-diagram" viewBox="0 0 560 304" width="100%" role="img" aria-label="A projectile approaches a flat floor. A spray of fragments leaves the marked impact point around the selected direction in Z-up coordinates.">
       <defs>
         <marker id="vfx-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--blue)"/></marker>
       </defs>
@@ -216,13 +214,27 @@
       <g fill="var(--muted)" font-size="12" font-family="monospace">
         <text x="291" y="210">+X</text><text x="73" y="224">+Y</text><text x="174" y="35">+Z</text>
       </g>
+      <path d="M119 42L168 166" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="5 3"/>
+      <circle cx="119" cy="42" r="4" fill="var(--ink)"/>
       <circle cx="168" cy="166" r="4" fill="var(--ink)"/>
       <path d="M164 164L125 138H53" fill="none" stroke="var(--muted)"/>
       <text x="51" y="132" fill="var(--ink)" font-size="11">IMPACT POINT</text>
-      <line id="vfx-emitter-ground" x1="168" y1="166" x2="168" y2="166" stroke="var(--green)" stroke-width="1.7" stroke-dasharray="4 4"/>
-      <line id="vfx-emitter-vertical" x1="168" y1="166" x2="168" y2="166" stroke="var(--green)" stroke-width="1.2" stroke-dasharray="4 4"/>
-      <line id="vfx-emitter-arrow" x1="168" y1="166" x2="234" y2="142" stroke="var(--blue)" stroke-width="3" marker-end="url(#vfx-arrowhead)"/>
-      <g id="vfx-emitter-particles" aria-hidden="true" pointer-events="none"></g>
+      <line id="vfx-emitter-ground" x1="168" y1="166" x2="222.79" y2="216.13" stroke="var(--green)" stroke-width="1.7" stroke-dasharray="4 4"/>
+      <line id="vfx-emitter-vertical" x1="222.79" y1="216.13" x2="222.79" y2="168.37" stroke="var(--green)" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line id="vfx-emitter-arrow" x1="168" y1="166" x2="222.79" y2="168.37" stroke="var(--blue)" stroke-width="3" marker-end="url(#vfx-arrowhead)"/>
+      <g id="vfx-emitter-particles" aria-hidden="true" pointer-events="none">
+        <circle cx="186.66" cy="166.81" r="3.5" fill="var(--blue)" opacity="0.58"/>
+        <circle cx="187.6" cy="163.75" r="2" fill="var(--muted)" opacity="0.43"/>
+        <circle cx="179.05" cy="169.33" r="2" fill="var(--muted)" opacity="0.43"/>
+        <circle cx="189.91" cy="167.68" r="2" fill="var(--muted)" opacity="0.43"/>
+        <circle cx="173.18" cy="164.29" r="2" fill="var(--muted)" opacity="0.43"/>
+        <circle cx="185.64" cy="159.68" r="2" fill="var(--muted)" opacity="0.43"/>
+        <circle cx="170.71" cy="172.23" r="2" fill="var(--muted)" opacity="0.43"/>
+        <circle cx="187.06" cy="166" r="2" fill="var(--muted)" opacity="0.43"/>
+        <circle cx="166.93" cy="164.38" r="2" fill="var(--muted)" opacity="0.43"/>
+        <circle cx="181.18" cy="158.91" r="2" fill="var(--muted)" opacity="0.43"/>
+        <circle cx="174.14" cy="173.43" r="2" fill="var(--muted)" opacity="0.43"/>
+      </g>
       <path d="M327 31V220" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
       <text x="344" y="50" font-size="11" fill="var(--muted)" font-weight="600">NORMALIZED DIRECTION</text>
       <text id="vfx-emitter-dir" x="344" y="78" font-size="16" font-family="monospace" fill="var(--ink)">(0.785, 0.453, 0.423)</text>
@@ -241,7 +253,7 @@
     </div>
     <div class="control-action"><button id="vfx-emitter-play" class="atlas-btn atlas-btn--quiet" type="button">Play</button></div>
   </fieldset>
-  <div class="atlas-schematic__note atlas-schematic__note--inset">Blue arrow · initial direction of the selected fragment. Green dashes · horizontal projection and vertical component. Press Play for a stylised burst around that direction.</div>
+  <div class="atlas-schematic__note atlas-schematic__note--inset">Dot on gray dashes · incoming projectile. Blue arrow · initial direction of the selected fragment. Green dashes · horizontal projection and vertical component. Press Play to see the fragments spread from the impact point.</div>
 </figure>
 <figure class="atlas-code-frame" aria-label="Calculate a three-dimensional emitter direction from yaw and pitch">
   <figcaption class="atlas-code-caption">HLSL · Direction from yaw and pitch (Unreal Engine, Z-up)</figcaption>
@@ -259,8 +271,6 @@
 <span class="token keyword">float3</span> velocity = direction * particleSpeed;</code></pre>
 </figure>
 <p class="atlas-example-result">At <strong>yaw 0°, pitch 30°</strong>, the direction is about <code>(0.866, 0, 0.5)</code>. With speed 10 units/s, the initial velocity is about <code>(8.66, 0, 5)</code> units/s. Raising the speed changes all velocity components by the same factor. A Y-up scene needs a corresponding change of basis.</p>
-
-<!-- Production evidence: insert a verified Niagara capture here when the selected fragment uses the yaw, pitch and initial speed shown above. -->
 
 <h3 id="procedural-motion">Boat on Water</h3>
 <p>The fragment needed one direction at spawn. A stylised boat bobbing in place needs a new height and pitch every frame. Sample one travelling wave at the boat’s fixed horizontal position to drive both.</p>
@@ -306,8 +316,10 @@
 </figure>
 <figure class="atlas-code-frame" aria-label="Height and tilt of a travelling wave">
   <figcaption class="atlas-code-caption">HLSL · Height and tilt of a travelling wave</figcaption>
-  <pre class="atlas-code-block trig-code" data-code-language="HLSL"><code class="language-c"><span class="token comment">// x: position along the wave; time: seconds.</span>
-<span class="token keyword">float</span> phase = <span class="token number">6.2831853</span> * (x / wavelength - frequency * time);
+  <pre class="atlas-code-block trig-code" data-code-language="HLSL"><code class="language-c"><span class="token comment">// Pass travelCycles from the host, wrapped to [0, 1).</span>
+<span class="token comment">// Each update adds frequencyHz * deltaSeconds before wrapping.</span>
+<span class="token comment">// x: position along the wave, in the same units as wavelength.</span>
+<span class="token keyword">float</span> phase = <span class="token number">6.2831853</span> * <span class="token function">frac</span>(x / wavelength - travelCycles);
 <span class="token keyword">float</span> height = amplitude * <span class="token function">sin</span>(phase);								<span class="token comment">// Move the boat up or down.</span>
 <span class="token keyword">float</span> slope = (<span class="token number">6.2831853</span> * amplitude / wavelength) * <span class="token function">cos</span>(phase);	<span class="token comment">// Wave steepness.</span>
 <span class="token keyword">float</span> pitch = <span class="token function">atan</span>(slope);											<span class="token comment">// Rotate the boat to match the wave.</span></code></pre>
@@ -316,7 +328,7 @@
 
 <h3 id="uv-distortion">Smoke UV Distortion</h3>
 <p>A stylised smoke card can look static when every pixel keeps reading the same spot in the source texture. Give the smoke a regular, flowing bend by using SIN and COS to offset the <strong>UV coordinates used for each texture lookup</strong>. The mesh stays still. Noise or flow fields can add irregular deformation when the effect needs turbulence.</p>
-<p>Both Canvas previews read from the <strong>same procedural, tileable smoke texture</strong>. The original samples it at each pixel’s UV. The distorted view reads from a nearby pair of coordinates: U shifts according to V, and V shifts according to U. <em>Amplitude</em> sets the size of the offset in UV units. <em>Frequency</em> sets how fast phase changes across the texture in rad/UV. <em>Speed</em> advances phase over time in rad/s. Enable the UV grid to see how the sampling coordinates bend.</p>
+<p>Both Canvas previews read from the <strong>same procedural, tileable smoke texture</strong>. The original samples it at each pixel’s UV. The distorted view reads from a nearby pair of coordinates: U shifts according to V, and V shifts according to U. <em>Amplitude</em> sets the size of the offset in UV units. <em>Spatial frequency</em> sets how quickly phase changes with UV position, in radians per UV unit. <em>Phase speed</em> sets how quickly it changes over time, in radians per second. Enable the UV grid to see how the sampling coordinates bend.</p>
 <figure class="atlas-schematic" id="uv-distortion-figure">
   <figcaption class="atlas-schematic__header">FIGURE 08 · UV TEXTURE DISTORTION</figcaption>
   <div class="atlas-schematic__canvas">
@@ -335,8 +347,8 @@
     <legend>Change UV sampling</legend>
     <div class="control-toolbar control-toolbar--three">
       <label for="trig-uv-amplitude"><span><strong>Amplitude</strong> · <span id="trig-uv-amplitude-value">0.040 UV</span></span><span class="range-scale"><input id="trig-uv-amplitude" type="range" min="0" max="0.10" step="0.005" value="0.04"/></span></label>
-      <label for="trig-uv-frequency"><span><strong>Frequency</strong> · <span id="trig-uv-frequency-value">10 rad/UV</span></span><span class="range-scale"><input id="trig-uv-frequency" type="range" min="1" max="24" step="1" value="10"/></span></label>
-      <label for="trig-uv-speed"><span><strong>Speed</strong> · <span id="trig-uv-speed-value">1.0 rad/s</span></span><span class="range-scale"><input id="trig-uv-speed" type="range" min="0" max="4" step="0.1" value="1"/></span></label>
+      <label for="trig-uv-frequency"><span><strong>Spatial frequency</strong> · <span id="trig-uv-frequency-value">10 rad/UV</span></span><span class="range-scale"><input id="trig-uv-frequency" type="range" min="1" max="24" step="1" value="10"/></span></label>
+      <label for="trig-uv-speed"><span><strong>Phase speed</strong> · <span id="trig-uv-speed-value">1.0 rad/s</span></span><span class="range-scale"><input id="trig-uv-speed" type="range" min="0" max="4" step="0.1" value="1"/></span></label>
     </div>
     <div class="control-action">
       <button type="button" class="atlas-btn atlas-btn--quiet" id="trig-uv-play">Play</button>
@@ -348,11 +360,12 @@
 </figure>
 <figure class="atlas-code-frame" aria-label="HLSL sine and cosine UV distortion">
   <figcaption class="atlas-code-caption">HLSL · Change the texture lookup coordinates, not the mesh</figcaption>
-  <pre class="atlas-code-block trig-code" data-code-language="HLSL"><code class="language-c"><span class="token comment">// UV and amplitude are in normalized texture-coordinate units.</span>
-<span class="token comment">// Frequency is radians per UV unit. This snippet assumes constant speed (rad/s).</span>
+  <pre class="atlas-code-block trig-code" data-code-language="HLSL"><code class="language-c"><span class="token comment">// UV and amplitude are in normalised texture-coordinate units.</span>
+<span class="token comment">// spatialFrequency: rad/UV. phaseRadians: wrapped to [0, 2π) on the host.</span>
+<span class="token comment">// Each update adds phaseSpeed * deltaSeconds before wrapping.</span>
 <span class="token keyword">float2</span> offset = <span class="token keyword">float2</span>(
-	<span class="token function">sin</span>(UV.y * frequency + timeSeconds * speed),
-	<span class="token function">cos</span>(UV.x * frequency + timeSeconds * speed)
+	<span class="token function">sin</span>(UV.y * spatialFrequency + phaseRadians),
+	<span class="token function">cos</span>(UV.x * spatialFrequency + phaseRadians)
 ) * amplitude;
 
 <span class="token keyword">float2</span> distortedUV = UV + offset;
@@ -361,8 +374,7 @@
 <p class="atlas-example-result">The canvas generates a smoke-like texture to make the warp visible. When you change speed during playback, it advances from the current phase so the pattern moves continuously. A production shader could replace that source with an authored flipbook or noise map; seamless tiling requires both the texture and the warp to be designed accordingly. See the <a href="#math-reference">mathematical reference</a> for the UV offset equation.</p>
 
 <h3 id="radial-waves">Radial Waves and Attenuation</h3>
-<p>A raindrop decal needs rings that spread out from the point of impact. The boat’s wave used position along one axis to choose its phase. Use distance from the centre here, so every point at the same radius has the same phase.</p>
-<p>The shader evaluates a height at each UV from its <strong>distance to the impact point</strong>. As the front advances by speed × time, the same phase travels to larger radii, forming expanding rings.</p>
+<p>The smoke warp moves the texture lookup in U and V. A raindrop decal computes a signed height at each UV from its distance to the impact point, so every point at the same radius has the same phase. The front advances by speed × age, where age is the time since impact. As the front moves outward, that phase reaches larger radii and forms expanding rings.</p>
 <p>A single drop should create a short pulse, not endless waves across the surface. The code uses two separate effects: <strong>Pulse</strong> keeps the rings near their moving front, while <strong>Attenuation</strong> gradually weakens them with distance.</p>
 <p>Play the drop in Figure 09. <em>Wavelength</em> changes the spacing between rings. <em>Wave speed</em> controls how quickly they travel outward. Increasing <em>Attenuation</em> makes the ring heights decay more quickly with distance. The graph on the right shows the wave height along one radius.</p>
 <figure class="atlas-schematic" id="radial-ripples-figure">
@@ -395,8 +407,9 @@
 </figure>
 <figure class="atlas-code-frame" aria-label="A single expanding ripple">
   <figcaption class="atlas-code-caption">HLSL · A single expanding ripple</figcaption>
-  <pre class="atlas-code-block trig-code" data-code-language="HLSL"><code class="language-c"><span class="token keyword">float</span> r = <span class="token function">length</span>(uv - impactUV);			<span class="token comment">// Distance from the raindrop.</span>
-<span class="token keyword">float</span> front = speed * time;					<span class="token comment">// How far the rings have travelled.</span>
+  <pre class="atlas-code-block trig-code" data-code-language="HLSL"><code class="language-c"><span class="token comment">// Pass front in UV units: speed * ageSeconds for a single drop at constant speed.</span>
+<span class="token comment">// ageSeconds starts at impact. Keep front unwrapped so the pulse keeps moving out.</span>
+<span class="token keyword">float</span> r = <span class="token function">length</span>(uv - impactUV);			<span class="token comment">// Distance from the raindrop.</span>
 <span class="token keyword">float</span> width = <span class="token number">1.45</span> * wavelength;			<span class="token comment">// Width of the short pulse.</span>
 <span class="token keyword">float</span> d = (r - front) / width;
 <span class="token keyword">float</span> pulse = <span class="token function">exp</span>(-d * d);					<span class="token comment">// Keep waves near the moving front.</span>
@@ -407,10 +420,7 @@
 <p class="atlas-example-result">The two effects remain separate: the moving pulse keeps the disturbance close to the advancing wavefront, while attenuation gradually reduces its height farther from the impact. Even when attenuation is zero, the pulse is still local. This is a stylised VFX model rather than a complete water simulation; the <a href="#math-reference">distance, decay and pulse calculations</a> are available in the mathematical reference.</p>
 
 
-<!-- Production evidence: insert a verified Unreal material capture here when it uses the smoke UV warp or the radial height formula shown above. -->
-
-<h4 id="performance">A note on shader cost</h4>
-<p>For the UV warp and ripple, check how often the calculation runs before optimising. Per-pixel work scales with screen coverage and overdraw. Use Unreal’s <a href="https://dev.epicgames.com/documentation/unreal-engine/viewport-modes-in-unreal-engine">Shader Complexity</a> view to find areas worth investigating, then compare GPU pass times on the target hardware.</p>
+<p id="performance">See <a href="#cost-and-optimisation">Cost and Optimisation</a> for ways to reduce repeated per-pixel work.</p>
 
 <h3 id="tan-triangle">Camera Field of View</h3>
 <p>A camera needs to frame a set on a flat wall five metres away. With a horizontal field of view of 60°, how much wall fits in the shot? As with the slope triangle, TAN relates the width across the wall to the distance along the centre ray.</p>
@@ -515,6 +525,82 @@
   </table>
 </div>
 
+<h2 id="cost-and-optimisation">Cost and Optimisation</h2>
+<p>Check how often the calculation runs before optimising it. A Houdini operation might run once per point in a cook, a VFX calculation once per particle at spawn, and a shader calculation once per fragment on every frame. Profile the original on the target device and check that any change preserves the result you need.</p>
+
+<h3 id="bake-one-period">Bake One Period</h3>
+<p>Store one period of a unit-amplitude wave. Sample it at the current phase and multiply by the current amplitude so both remain adjustable. A lookup trades arithmetic for a memory read. Use it if profiling shows a benefit, and check the sampled result for banding and loss of detail.</p>
+<p>The height in <a href="#boat-on-sine-wave">Figure 07</a> or the U offset in <a href="#uv-distortion-figure">Figure 08</a> could read this table in place of a <code>sin()</code> call. If the effect’s parameters are fixed, a flow map can store UV offsets or a vertex animation texture can store a sequence of vertex positions.</p>
+
+<figure class="atlas-schematic" id="wave-lookup-storage">
+  <figcaption class="atlas-schematic__header">FIGURE 12 · WAVE SAMPLES AND BYTE STORAGE</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg viewBox="0 0 420 204" role="img" aria-labelledby="wave-storage-title wave-storage-description">
+      <title id="wave-storage-title">Eight samples of a repeating wave in two texture formats</title>
+      <desc id="wave-storage-description">Eight regularly spaced points sample one sine period. The endpoint wraps to the first sample. An R8 UNORM row occupies eight bytes, one per sample. An R16 UNORM row occupies sixteen bytes, two per sample.</desc>
+      <path d="M60 15V103 M60 59H380" fill="none" stroke="var(--line)" stroke-width=".75"/>
+      <path d="M380 15V103" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M60 59 C86.7 40.15 113.3 23 140 23 S193.3 40.15 220 59 S273.3 95 300 95 S353.3 77.85 380 59"
+        fill="none" stroke="var(--blue)" stroke-width="1.75"/>
+      <g fill="var(--blue)">
+        <circle cx="60" cy="59" r="3"/><circle cx="100" cy="33.54" r="3"/>
+        <circle cx="140" cy="23" r="3"/><circle cx="180" cy="33.54" r="3"/>
+        <circle cx="220" cy="59" r="3"/><circle cx="260" cy="84.46" r="3"/>
+        <circle cx="300" cy="95" r="3"/><circle cx="340" cy="84.46" r="3"/>
+      </g>
+      <circle cx="380" cy="59" r="3" fill="var(--surface)" stroke="var(--blue)" stroke-width="1"/>
+      <g fill="var(--muted)">
+        <text x="48" y="27" text-anchor="end">+1</text>
+        <text x="48" y="63" text-anchor="end">0</text>
+        <text x="48" y="99" text-anchor="end">−1</text>
+        <text x="60" y="122" text-anchor="middle">0°</text>
+        <text x="380" y="122" text-anchor="end">360° → sample 0</text>
+      </g>
+      <text x="122" y="145" fill="var(--muted)">Packed row · 1 cell = 1 byte</text>
+      <g fill="var(--ink)">
+        <text x="112" y="169" text-anchor="end">R8 · 8 B</text>
+        <text x="112" y="193" text-anchor="end">R16 · 16 B</text>
+      </g>
+      <g fill="none" stroke="var(--ink)" stroke-width="1">
+        <rect x="122" y="157" width="128" height="16"/>
+        <path d="M138 157v16 m16-16v16 m16-16v16 m16-16v16 m16-16v16 m16-16v16 m16-16v16"/>
+        <rect x="122" y="181" width="256" height="16"/>
+        <path d="M154 181v16 m32-16v16 m32-16v16 m32-16v16 m32-16v16 m32-16v16 m32-16v16"/>
+      </g>
+      <path d="M138 181v16 m32-16v16 m32-16v16 m32-16v16 m32-16v16 m32-16v16 m32-16v16 m32-16v16"
+        fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 2"/>
+    </svg>
+  </div>
+  <div class="atlas-schematic__note atlas-schematic__note--inset">Each sample uses one texel. R8 UNORM stores 1 byte per sample and R16 UNORM stores 2 bytes. Both encode values in [0, 1], so map the wave to that range for storage and decode a sampled value <var>s</var> as 2 × <var>s</var> − 1 before applying amplitude. The diagram counts packed sample data for one row. Texture allocation can also include alignment and mip levels.</div>
+</figure>
+<p>Store the table as linear data with sRGB disabled. For <var>N</var> evenly spaced samples starting at 0°, use repeat addressing and sample at <code>u = phaseTurns + 0.5 / N</code>, where one turn is 360°. The half-texel offset puts both ends of the period at the centre of sample 0.</p>
+
+<h3 id="remove-unnecessary-trigonometry">Remove Unnecessary Trigonometry</h3>
+<p>For the <a href="#procedural-wheel">ring correction in Figure 05</a>, normalise the point’s XY offset from the centre and multiply by the target radius. This reaches the same position as recovering the angle with <code>atan2()</code> and reconstructing XY with <code>cos()</code> and <code>sin()</code>. At the centre, the offset is zero and has no direction.</p>
+
+<figure class="atlas-schematic" id="ring-normalisation">
+  <figcaption class="atlas-schematic__header">FIGURE 13 · KEEP THE DIRECTION, CHANGE THE RADIUS</figcaption>
+  <div class="atlas-schematic__canvas">
+    <svg viewBox="0 0 420 164" role="img" aria-labelledby="ring-normalisation-title ring-normalisation-description">
+      <title id="ring-normalisation-title">The original and corrected points lie on the same ray</title>
+      <desc id="ring-normalisation-description">P is at (3, 4), five units from the origin. The corrected point is at (4.5, 6), on the same ray and 7.5 units from the origin. Both angle reconstruction and normalisation give this position.</desc>
+      <path d="M125 144V18 M125 144H281" fill="none" stroke="var(--line)" stroke-width=".75"/>
+      <path d="M125 24 A120 120 0 0 1 245 144" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+      <path d="M125 144L173 80" fill="none" stroke="var(--ink)" stroke-width="1"/>
+      <path d="M173 80L197 48" fill="none" stroke="var(--blue)" stroke-width="1.75"/>
+      <circle cx="125" cy="144" r="3" fill="var(--ink)"/>
+      <circle cx="173" cy="80" r="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/>
+      <circle cx="197" cy="48" r="4" fill="var(--blue)"/>
+      <text x="112" y="151" text-anchor="end" fill="var(--muted)">Centre</text>
+      <text x="129" y="79" text-anchor="end" fill="var(--ink)">P (3, 4)</text>
+      <path d="M137 76H161L169 80 M202 48L217 39H234" fill="none" stroke="var(--muted)" stroke-width=".75"/>
+      <text x="240" y="43" fill="var(--blue)">P′ (4.5, 6)</text>
+      <text x="258" y="115" fill="var(--muted)">Target profile</text>
+    </svg>
+  </div>
+  <div class="atlas-schematic__note atlas-schematic__note--inset">The offset (3, 4) has length 5. Divide by 5 to get the unit direction (0.6, 0.8), then multiply by the target radius 7.5 to place the point at (4.5, 6).</div>
+</figure>
+
 <h2 id="math-reference">Mathematical Reference</h2>
 <p>Use radians for angles passed to the trig functions.</p>
 <div class="atlas-table-frame">
@@ -524,9 +610,9 @@
       <tr><th scope="row">Triangle and circle</th><td><code>sin θ = Y/L</code> · <code>cos θ = X/L</code> · <code>tan θ = Y/X</code><br><code>(X, Y) = (r cos θ, r sin θ)</code></td></tr>
       <tr><th scope="row">Tire correction</th><td><code>Δθ = 2π/N</code> · <code>radial gap = r(1 − cos(Δθ/2))</code><br><code>a = atan2(y, x)</code> · <code>(X, Y) = (r cos a, r sin a)</code></td></tr>
       <tr><th scope="row">Fragment direction</th><td><code>(cos φ cos ψ, cos φ sin ψ, sin φ)</code><br>Yaw <var>ψ</var>, pitch <var>φ</var>, Z up.</td></tr>
-      <tr><th scope="row">Boat motion</th><td><code>q = 2π(x/λ − ft)</code> · <code>height = A sin q</code><br><code>slope = (2πA/λ) cos q</code> · <code>pitch = atan(slope)</code></td></tr>
-      <tr><th scope="row">Smoke warp</th><td><code>ΔU = A sin(VF + q)</code> · <code>ΔV = A cos(UF + q)</code><br><code>UVsample = UV + (ΔU, ΔV)</code> · <code>q = tS</code> at constant speed, or advance <var>q</var> by <code>S × Δt</code> each step.</td></tr>
-      <tr><th scope="row">Radial ripple</th><td><code>r = length(uv − impactUV)</code> · <code>s = r − ct</code><br><code>fade = exp(−αr)</code> · <code>pulse = exp(−(s/w)²)</code><br><code>height = fade × pulse × sin(2πs/λ)</code> · <code>w = 1.45λ</code></td></tr>
+      <tr><th scope="row">Boat motion</th><td><code>p ← frac(p + fΔt)</code> · <code>q = 2π(x/λ − p)</code><br><var>p</var> is travel in cycles, <var>f</var> is frequency in Hz.<br><code>height = A sin q</code> · <code>slope = (2πA/λ) cos q</code> · <code>pitch = atan(slope)</code></td></tr>
+      <tr><th scope="row">Smoke warp</th><td><code>q ← (q + SΔt) mod 2π</code> · <code>ΔU = A sin(VF + q)</code> · <code>ΔV = A cos(UF + q)</code><br><code>UVsample = UV + (ΔU, ΔV)</code> · <var>F</var> in rad/UV, <var>S</var> in rad/s.</td></tr>
+      <tr><th scope="row">Radial ripple</th><td><code>r = length(uv − impactUV)</code> · <code>s = r − front</code><br><code>front = c × ageSeconds</code> for a single drop at constant speed <var>c</var>.<br><code>fade = exp(−αr)</code> · <code>pulse = exp(−(s/w)²)</code><br><code>height = fade × pulse × sin(2πs/λ)</code> · <code>w = 1.45λ</code></td></tr>
       <tr><th scope="row">Camera width</th><td><code>W = 2d tan(horizontal FOV / 2)</code><br><var>d</var> is the distance along the centre ray to the perpendicular wall.</td></tr>
     </tbody>
   </table>
@@ -585,7 +671,7 @@
 </main>
 </div>
 <script type="module">
-  import { setupMathLab } from "/lab/atlas-ui/math-lab.js?v=review-295";
+  import { setupMathLab } from "/lab/atlas-ui/math-lab.js?v=review-296";
   import { setupArticleNavigation } from "/lab/atlas-ui/article-navigation.js?v=review-294";
   const article = document.querySelector("main");
   setupArticleNavigation(article);
