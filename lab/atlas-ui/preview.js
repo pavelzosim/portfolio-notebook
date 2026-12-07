@@ -103,7 +103,7 @@ async function index(){
 async function articleRecord(){const original=site.records.find(r=>r.localPath===pages.article);const revision=(await json('./article-revisions.json'))[original.slug];return {record:{...original,...(revision?{summary:revision.summary,outlineStart:1}: {})},path:revision?.path||pages.article};}
 async function article(){const {record,path}=await articleRecord(),source=await doc(path);main.innerHTML=heading(record.title,'blog / '+record.group,record.summary);const body=extractArticleBody(source);adaptArticle(body,escape,{record,groupAdjacentImages:record.slug==='technical-art-compute-shaders-in-unity-introduction'});main.append(body);
  if(body.querySelector('[data-math-controls]')){
-  const {setupMathLab}=await import('./math-lab.js?v=review-295');
+  const {setupMathLab}=await import('./math-lab.js?v=review-296');
   setupMathLab(body,{interactive:!routeParams.has('static')});
  }
  const used=new Set();body.querySelectorAll('h2,h3,h4').forEach((h,i)=>{let id=h.id||'section-'+(i+1);while(used.has(id))id+='-'+(i+1);h.id=id;used.add(id);});const entries=[...body.querySelectorAll('h2[id]')].map(h=>['#'+h.id,h.textContent]);outline('ARTICLE.md',entries,1);if(!routeParams.has('static'))void enhanceArticle(source,body);}
