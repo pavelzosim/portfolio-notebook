@@ -67,6 +67,7 @@ Use this optional registry shape for ordered lessons, chapters, or connected R&D
 - One `h1` identifies the document.
 - `h2` defines major article sections and populates the left navigation.
 - `h3` defines subsections and inherits its section number (01.01, 01.02).
+- Write heading titles without manual section numbers. Atlas supplies the numbering. Refer to other sections by name and link to their anchors so the reference survives reordering.
 - `h4` is a small local label; do not use it to skip hierarchy.
 - Keep short progress notes compact: do not create a numbered section for each paragraph. Use a titled data table for repeated field/value facts and keep explanations of media inside that media's caption. Keep 20 px before a section’s closing rule and 40 px after it. Set regular article prose to 14 px / 1.55 at full inner width with 20 px between paragraphs.
 - Keep paragraphs focused. Prefer concrete implementation language over promotional claims.

@@ -87,7 +87,7 @@
 
   <!-- ══ 01: OVERVIEW ═════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s01">01 System Philosophy & Dual Workflow</h2>
+    <h2 id="s01">System Philosophy & Dual Workflow</h2>
 
     <p>This procedural tire generator is built around real-world automotive dimensions. The focus is not on handcrafted geometry but on procedural logic that remains stable regardless of tread complexity. Instead of modeling the entire tire at once, the system is based on a <strong>repeating tread segment</strong> distributed procedurally across the surface.</p>
 
@@ -120,7 +120,7 @@
 
   <!-- ══ 02: SCALING ══════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s02">02 Scaling & Physical Consistency</h2>
+    <h2 id="s02">Scaling & Physical Consistency</h2>
 
     <p>The goal is to generate a flexible and physically accurate tire model based on standard tire measurements. The system accounts for both symmetrical and asymmetrical tread designs.</p>
 
@@ -171,7 +171,7 @@ f@wheelDiameter  = wheelDiameter / 39.37;</code></pre>
 
   <!-- ══ 03: PATTERN TILING ═══════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s03">03 Pattern Tiling & Angular Correction</h2>
+    <h2 id="s03">Pattern Tiling & Angular Correction</h2>
 
     <p>Once the tire profile is defined, the tread pattern is tiled. The minimum division for tread sections is set to 32 to ensure proper meshing. The tile itself is represented by a curve spanning from the outer circle to the inner circle of the tire.</p>
 
@@ -202,7 +202,7 @@ f@wheelDiameter  = wheelDiameter / 39.37;</code></pre>
 
   <!-- ══ 04: EXTRUSION PREP ════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s04">04 Preparing for Extrusion</h2>
+    <h2 id="s04">Preparing for Extrusion</h2>
 
     <p>After generating the base tire shape, the geometry requires vertical and horizontal division for controlled extrusion. Standard Houdini tools proved inadequate here due to variations in polygon sizes and orientations — which led to the development of a custom subdivision tool.</p>
 
@@ -224,7 +224,7 @@ f@wheelDiameter  = wheelDiameter / 39.37;</code></pre>
 
   <!-- ══ 05: DISPLACEMENT ══════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s05">05 Radial Polygon Displacement</h2>
+    <h2 id="s05">Radial Polygon Displacement</h2>
 
     <p>For final tread height and shape, a dedicated radial displacement tool is used. It supports grouping of edge loops for both symmetrical and asymmetrical tread patterns. Soft selection ensures smooth transitions between displaced areas — providing high precision without hard polygon breaks at pattern boundaries.</p>
 
@@ -243,7 +243,7 @@ f@wheelDiameter  = wheelDiameter / 39.37;</code></pre>
 
   <!-- ══ 06: UV MAPPING ════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s06">06 UV Mapping Strategy</h2>
+    <h2 id="s06">UV Mapping Strategy</h2>
 
     <p>To support both complex tread patterns and sidewall branding, a dual UV mapping approach is employed:</p>
 
@@ -282,7 +282,7 @@ f@wheelDiameter  = wheelDiameter / 39.37;</code></pre>
 
   <!-- ══ 07: SVG EXPORT ════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s07">07 Sidewall Markings & SVG Export</h2>
+    <h2 id="s07">Sidewall Markings & SVG Export</h2>
 
     <p>To allow detailed sidewall customisation, I built an SVG export tool that converts geometry into splines and generates editable vector tiles. These can be edited in external software (Illustrator, Inkscape) and re-applied to the tire model.</p>
 
@@ -325,7 +325,7 @@ with open(filename, 'w') as fp:
 
   <!-- ══ 08: TREAD PATTERN ═════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s08">08 Tread Pattern Creation</h2>
+    <h2 id="s08">Tread Pattern Creation</h2>
 
     <p>The tread pattern workflow balances creative freedom with procedural stability. Artists use standard modelling operations — extrusion, deletion, displacement — while the system handles the complex backend math automatically.</p>
 

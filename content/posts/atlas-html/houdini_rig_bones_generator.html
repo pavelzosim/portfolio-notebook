@@ -158,7 +158,7 @@
        01: OVERVIEW
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s01">01 Overview — Three Core Problems</h2>
+    <h2 id="s01">Overview — Three Core Problems</h2>
 
     <p>When creating skeletons in Houdini, a large part of the work is repetitive. Each joint must be positioned manually, named according to convention, mirrored for symmetry, and connected into a hierarchy. This process repeats for every new model and quickly becomes a bottleneck.</p>
 
@@ -190,7 +190,7 @@
        02: SKELETON CREATION
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s02">02 Skeleton Creation Workflow</h2>
+    <h2 id="s02">Skeleton Creation Workflow</h2>
     <p>The first stage covers joint positioning and naming. Two selection modes handle different topology conditions, and naming is fully automated once the bone name and options are set.</p>
 
     <h3 id="s02-placement">Joint Placement — Edge vs Point Selection</h3>
@@ -244,7 +244,7 @@
        03: HIERARCHY & PARENTING
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s03">03 Hierarchy & Parenting</h2>
+    <h2 id="s03">Hierarchy & Parenting</h2>
     <p>Once joint positions and names are defined, the skeleton hierarchy is created using the parenting workflow. Parent and child joints are assigned in the <strong>parent joint tab</strong>.</p>
 
     <div class="media-frame">
@@ -277,7 +277,7 @@
        04: APEX INTEGRATION
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s04">04 Apex Integration</h2>
+    <h2 id="s04">Apex Integration</h2>
     <p>For more advanced rigs, the skeleton can be extended using <strong>Apex</strong> — Houdini's procedural rig-graph system. Apex operates on top of an existing skeleton and uses tags to build rig logic without modifying the underlying joint hierarchy.</p>
 
     <p>The <span class="atlas-code-inline">rig_bones_generator</span> node outputs three data streams that connect directly to a standard Apex setup:</p>
@@ -313,7 +313,7 @@
        05: FBX EXPORT & ANIMATION RETARGETING
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s05">05 FBX Export & Animation Retargeting</h2>
+    <h2 id="s05">FBX Export & Animation Retargeting</h2>
     <p>For export, the <strong>ROP FBX Character Output</strong> node is used. Connecting the <span class="atlas-code-inline">Skeleton</span> and <span class="atlas-code-inline">Weights</span> outputs is sufficient to export a game-ready FBX file — no additional configuration required for standard engines.</p>
 
     <div class="media-frame">
@@ -347,7 +347,7 @@
        06: PRESET-BASED WORKFLOW
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s06">06 Preset-Based Workflow</h2>
+    <h2 id="s06">Preset-Based Workflow</h2>
     <p>Once configured, the <span class="atlas-code-inline">rig_bones_generator</span> node becomes a <strong>reusable preset</strong>. It can be duplicated across different models where only joint positions need to be reassigned. Naming, hierarchy, mirroring, and connections are handled automatically by the existing configuration.</p>
 
     <div class="atlas-callout atlas-callout--note">

@@ -44,7 +44,7 @@
         </ul>
       </nav>
 
-<h2 id="subshader-setup-in-shaderlab">01 SubShader Setup in ShaderLab</h2>
+<h2 id="subshader-setup-in-shaderlab">SubShader Setup in ShaderLab</h2>
         <p>Every shader must include at least one SubShader. In the SubShader, you define one or more passes (each of which contains your actual shader code) and specify metadata that informs Unity how and when to use that SubShader. This setup is crucial because Unity selects the most compatible SubShader based on your target hardware and active render pipeline.</p>
         <p>Basic Structure Example:</p>
         <pre class="atlas-code-block" data-language="glsl"><code class="language-glsl">SubShader {
@@ -156,7 +156,7 @@
           <i>(Works only with URP/Built-in RP)</i> Tags are labels that show how and when our shaders are processed. Like a GameObject Tag, these can be used to recognize how a shader will be rendered or how a group of shaders will behave graphically.</p>
         </div>
 
-<h2 id="shaderlab-blending-modes">02 ShaderLab Blending Modes</h2>
+<h2 id="shaderlab-blending-modes">ShaderLab Blending Modes</h2>
         <p>Blending is the cornerstone of creating visually rich materials like glass, fire, smoke, and holograms. Let’s break down this critical stage in the rendering pipeline.</p>
         <p>Blending combines the fragment shader’s output color (SrcValue) with the color already in the render target (DstValue). Think of it as layering in Photoshop—but in real-time 3D. This “merging” stage occurs after the fragment shader and is responsible for incorporating transparency, depth, and stencil data into the final pixel color.</p>
         <p>Blending options can be written in different fields: within the SubShader field or the Pass field, the position will depend on the number of passes and the final result that we need.</p>
@@ -357,7 +357,7 @@ SubShader {
           </tbody>
         </table>
 
-<h2 id="shaderlab-alphatomask">03 ShaderLab AlphaToMask</h2>
+<h2 id="shaderlab-alphatomask">ShaderLab AlphaToMask</h2>
         <p>In some cases, standard blending (such as using the "SrcAlpha OneMinusSrcAlpha" blend mode) produces smooth gradients of transparency using fractional alpha values. However, for certain effects—like vegetation cutouts or space portal effects—you might require a binary (on/off) approach to transparency. This is where AlphaToMask comes into play.</p>
         <h3 id="how-alphatomask-works">How AlphaToMask Works</h3>
         <ul>
@@ -399,7 +399,7 @@ SubShader {
           HDRP primarily manages transparency via material settings (like the Surface Type property). Although HDRP often relies on these high-level controls for transparency, AlphaToMask remains available for cases where a hard, masked transparency is required. The command works the same way as in other pipelines, but you might see it used less often because HDRP typically employs its own transparency workflow.</li>
         </ul>
 
-<h2 id="shaderlab-colormask">04 ShaderLab ColorMask</h2>
+<h2 id="shaderlab-colormask">ShaderLab ColorMask</h2>
         <p>The <code>ColorMask</code> command allows you to restrict the GPU to writing only specific color channels (Red, Green, Blue, or Alpha). By default, the GPU writes all channels (RGBA), but you might want to limit the output for certain effects or optimizations.</p>
         <h3 id="how-colormask-works">How ColorMask Works</h3>
         <p><strong>Purpose:</strong> ColorMask lets you select which components of the output color should be written to the render target. This is useful, for example, if you want to create a red-only effect or isolate one channel for debugging.</p>

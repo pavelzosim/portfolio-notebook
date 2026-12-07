@@ -38,14 +38,14 @@
         </ul>
       </nav>
 
-      <h2 id="overview">01 Overview</h2>
+      <h2 id="overview">Overview</h2>
       <p>My procedural maze generator eventually hit an architectural limit: tens of thousands of modular elements, with significant variation, concentrated in a relatively small area. Culling, streaming, World Partition, and HLOD are all valid optimization layers — but my first goal was to improve the underlying representation of the generated content, not to paper over it downstream.</p>
 
       <p>Houdini Engine already supports native ISM/HISM output. My problem was slightly different.</p>
 
       <div class="atlas-section-break" data-index="// § 01"></div>
 
-      <h2 id="gap">02 The gap in native Houdini Engine output</h2>
+      <h2 id="gap">The gap in native Houdini Engine output</h2>
       <p>For gameplay modules, I still needed independent Blueprint Actors — chests, doors, enemies, anything with its own logic. But structural modules (ground, walls, caps) did not need separate Actor-level logic at all. What I wanted was for Houdini points to target specific HISM components inside one Unreal-owned Blueprint container:</p>
 
       <pre class="atlas-code-block"><code>BP_StructuralContainer
@@ -58,7 +58,7 @@
 
       <div class="atlas-section-break" data-index="// § 02"></div>
 
-      <h2 id="contract">03 A typed placement contract</h2>
+      <h2 id="contract">A typed placement contract</h2>
       <p>The HDA now assigns one of two representation modes per point:</p>
 
       <div class="comparison-matrix">
@@ -78,7 +78,7 @@
 
       <div class="atlas-section-break" data-index="// § 03"></div>
 
-      <h2 id="houdini-side">04 Houdini side: authoring the semantic assignment</h2>
+      <h2 id="houdini-side">Houdini side: authoring the semantic assignment</h2>
       <p>On the Houdini asset, each structural module in the registry gets a <span class="atlas-code-inline">structural_type</span>, a <span class="atlas-code-inline">topology_type</span>, and — for the instanced path — a <span class="atlas-code-inline">hism_component_name</span>. The registry resolves those into the container path and component name the Unreal side will look for:</p>
 
       <figure class="media-frame">
@@ -108,7 +108,7 @@
 
       <div class="atlas-section-break" data-index="// § 04"></div>
 
-      <h2 id="unreal-side">05 Unreal side: resolving named HISM components</h2>
+      <h2 id="unreal-side">Unreal side: resolving named HISM components</h2>
       <p>The container Blueprint is an ordinary self-contained Actor with one HISM component per module variant, each given a meaningful component name:</p>
 
       <figure class="media-frame">
@@ -144,7 +144,7 @@
 
       <div class="atlas-section-break" data-index="// § 05"></div>
 
-      <h2 id="before-after">06 Before and after</h2>
+      <h2 id="before-after">Before and after</h2>
       <p>Without this layer, the previous approach spawned one Blueprint Actor per structural instance. On a single generated level that meant thousands of individual, independently-ticking Actors in the Outliner for what is, structurally, repeated static geometry:</p>
 
       <figure class="media-frame">
@@ -161,7 +161,7 @@
 
       <div class="atlas-section-break" data-index="// § 06"></div>
 
-      <h2 id="result">07 Result</h2>
+      <h2 id="result">Result</h2>
       <p>The maze generator was the reason I built this layer, but the architecture itself is not maze-specific. Any high-volume procedural tool that needs more control than direct asset instancing provides — and that has a mix of "this needs its own logic" and "this is just repeated geometry" — can sit on the same contract: a typed placement record, Houdini deciding domain and target, Unreal owning everything about how that target actually renders and behaves.</p>
 
       <div class="atlas-eof-divider"><span class="atlas-eof-divider__line"></span><span class="atlas-eof-divider__meta">// END OF ARTICLE // HOUDINI_UNREAL_TYPED_PLACEMENT_ROUTING // EOF</span><span class="atlas-eof-divider__line"></span></div>

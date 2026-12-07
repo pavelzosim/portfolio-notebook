@@ -105,12 +105,12 @@
   <div class="content-block">
     <div class="atlas-toc">
       <ul class="atlas-toc__list">
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s03"><span class="atlas-toc__num">03</span><span class="atlas-toc__row"><span class="atlas-toc__title">Render Pipeline Stages</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s03"><span class="atlas-toc__num">01</span><span class="atlas-toc__row"><span class="atlas-toc__title">Render Pipeline Stages</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s03-imr"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">IMR vs TBDR — The Core Architectural Split</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s03-earlyz"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Early-Z · HSR · FPK — Depth Elimination</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s03-platforms"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Platform Pipeline Differences</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s03-table"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Pipeline Matrix — All Platforms</span><span class="atlas-toc__dots"></span></span></a></li>
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s04"><span class="atlas-toc__num">04</span><span class="atlas-toc__row"><span class="atlas-toc__title">Buffer Taxonomy</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s04"><span class="atlas-toc__num">02</span><span class="atlas-toc__row"><span class="atlas-toc__title">Buffer Taxonomy</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s04-types"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Every Buffer Type — Where It Lives · When To Use</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s04-apis"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">API Code — Vulkan / DX12 / DX11 / Metal</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s04-names"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Buffer Names Cross-API Reference Table</span><span class="atlas-toc__dots"></span></span></a></li>
@@ -123,7 +123,7 @@
        03: RENDER PIPELINE STAGES
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s03">03 Render Pipeline Stages</h2>
+    <h2 id="s03">Render Pipeline Stages</h2>
     <p>The render pipeline is the sequence of hardware and software stages that transforms geometry and material data into pixel colours in a framebuffer. Understanding which stages are programmable, which are fixed-function, and which behave differently between architectures determines how you write and optimise shader code.</p>
 
     <h3>Universal Stage Sequence</h3>
@@ -282,7 +282,7 @@ VkAttachmentDescription depthAttach = {
       </table>
     </div>
 
-    <div class="atlas-section-break" data-index="// § 03"></div>
+    <div class="atlas-section-break" data-index="// § 01"></div>
   </div>
 
 
@@ -290,7 +290,7 @@ VkAttachmentDescription depthAttach = {
        04: BUFFER TAXONOMY
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s04">04 Buffer Taxonomy</h2>
+    <h2 id="s04">Buffer Taxonomy</h2>
     <p>A GPU buffer is a typed allocation in memory with specific access rules. The type determines where data physically lives, who can read and write it, how the hardware caches it, and at what cost. Choosing the wrong buffer type is one of the most common sources of invisible performance loss — no compiler warning, no crash, just slower rendering.</p>
 
     <h3 id="s04-types">Every Buffer Type — Where It Lives · When To Use</h3>
@@ -498,7 +498,7 @@ vec4 prev = subpassLoad(colorInput); // FREE on Mali/Adreno — on-chip read</co
       </ul>
     </div>
 
-    <div class="atlas-section-break" data-index="// § 04"></div>
+    <div class="atlas-section-break" data-index="// § 02"></div>
   </div>
 
 

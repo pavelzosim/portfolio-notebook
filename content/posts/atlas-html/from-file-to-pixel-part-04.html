@@ -98,15 +98,15 @@
   <div class="content-block">
     <div class="atlas-toc">
       <ul class="atlas-toc__list">
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s07"><span class="atlas-toc__num">07</span><span class="atlas-toc__row"><span class="atlas-toc__title">From File to Pixel — Compilation Pipeline</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s07"><span class="atlas-toc__num">01</span><span class="atlas-toc__row"><span class="atlas-toc__title">From File to Pixel — Compilation Pipeline</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s07-stages"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Compilation Stages: Source → ISA</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s07-variants"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Shader Variants — Combinatorial Explosion</span><span class="atlas-toc__dots"></span></span></a></li>
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s08"><span class="atlas-toc__num">08</span><span class="atlas-toc__row"><span class="atlas-toc__title">GPU Instancing Patterns</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s08"><span class="atlas-toc__num">02</span><span class="atlas-toc__row"><span class="atlas-toc__title">GPU Instancing Patterns</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s08-srp"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">SRP Batcher · GPU Instancing · DrawMeshInstanced · DOTS</span><span class="atlas-toc__dots"></span></span></a></li>
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s09"><span class="atlas-toc__num">09</span><span class="atlas-toc__row"><span class="atlas-toc__title">HLSL / GLSL / MSL — Cross-Language Reference</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s09"><span class="atlas-toc__num">03</span><span class="atlas-toc__row"><span class="atlas-toc__title">HLSL / GLSL / MSL — Cross-Language Reference</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s09-syntax"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Syntax Equivalence Table</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s09-precision"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Precision Qualifiers Across Languages</span><span class="atlas-toc__dots"></span></span></a></li>
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s10"><span class="atlas-toc__num">10</span><span class="atlas-toc__row"><span class="atlas-toc__title">Compute Shaders</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s10"><span class="atlas-toc__num">04</span><span class="atlas-toc__row"><span class="atlas-toc__title">Compute Shaders</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s10-model"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Execution Model · Thread Groups · Shared Memory</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s10-patterns"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Common Patterns: Reduction · Prefix Sum · Tiled</span><span class="atlas-toc__dots"></span></span></a></li>
       </ul>
@@ -118,7 +118,7 @@
        07: FROM FILE TO PIXEL — COMPILATION PIPELINE
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s07">07 From File to Pixel — Compilation Pipeline</h2>
+    <h2 id="s07">From File to Pixel — Compilation Pipeline</h2>
     <p>A shader file is text. A pixel on screen is the result of running compiled machine code on a GPU. Between those two points lies a compilation pipeline with 6–8 stages, each with its own failure modes, performance implications, and platform differences. Understanding this pipeline is the prerequisite for diagnosing shader stutter, variant bloat, and cross-platform discrepancies.</p>
 
     <h3 id="s07-stages">Compilation Stages: Source → ISA</h3>
@@ -234,7 +234,7 @@ class MyShaderStripper : IPreprocessShaders
 // dxc -spirv -T ps_6_5 -E frag shader.hlsl -Fo shader.frag.spv
 // Add -Od for debug info, -O3 for release optimization</code></pre>
 
-    <div class="atlas-section-break" data-index="// § 07"></div>
+    <div class="atlas-section-break" data-index="// § 01"></div>
   </div>
 
 
@@ -242,7 +242,7 @@ class MyShaderStripper : IPreprocessShaders
        08: GPU INSTANCING PATTERNS
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s08">08 GPU Instancing Patterns</h2>
+    <h2 id="s08">GPU Instancing Patterns</h2>
     <p>Instancing is the primary mechanism for rendering thousands of identical (or near-identical) meshes with minimal CPU overhead. The right pattern depends on whether data is static or dynamic, how frequently transforms update, and whether you're in a legacy or modern pipeline.</p>
 
     <div class="atlas-table-frame atlas-table-frame--solid">
@@ -330,7 +330,7 @@ Varyings vert(Attributes input, uint instanceID : SV_InstanceID)
       <p><strong>When to use which:</strong> Static scene objects with material variety → SRP Batcher. Hundreds of objects with per-instance color/scale → GPU Instancing. Thousands of runtime objects → DrawMeshInstancedIndirect with compute culling. Tens of thousands with physics → DOTS Entities Graphics.</p>
     </div>
 
-    <div class="atlas-section-break" data-index="// § 08"></div>
+    <div class="atlas-section-break" data-index="// § 02"></div>
   </div>
 
 
@@ -338,7 +338,7 @@ Varyings vert(Attributes input, uint instanceID : SV_InstanceID)
        09: HLSL / GLSL / MSL CROSS-LANGUAGE REFERENCE
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s09">09 HLSL / GLSL / MSL — Cross-Language Reference</h2>
+    <h2 id="s09">HLSL / GLSL / MSL — Cross-Language Reference</h2>
     <p>All three shader languages express the same GPU concepts — vertex transformation, texture sampling, compute dispatch — with different syntax and slightly different semantics. If you know one, the others are an afternoon of pattern matching. The table below is that pattern match.</p>
 
     <h3 id="s09-syntax">Syntax Equivalence</h3>
@@ -397,7 +397,7 @@ Varyings vert(Attributes input, uint instanceID : SV_InstanceID)
       <p><strong>Precision on desktop vs mobile:</strong> On PC and console, <span class="atlas-code-inline">half</span> and <span class="atlas-code-inline">float</span> compile to the same 32-bit operations — the hint is ignored. On Mali/Adreno/Apple GPU, <span class="atlas-code-inline">half</span> genuinely executes at 16-bit precision with 2× throughput. This makes mobile-targeted shaders meaningfully faster when written with <span class="atlas-code-inline">half</span> for non-position data — but you must verify that 16-bit precision is sufficient for the calculation.</p>
     </div>
 
-    <div class="atlas-section-break" data-index="// § 09"></div>
+    <div class="atlas-section-break" data-index="// § 03"></div>
   </div>
 
 
@@ -405,7 +405,7 @@ Varyings vert(Attributes input, uint instanceID : SV_InstanceID)
        10: COMPUTE SHADERS
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s10">10 Compute Shaders</h2>
+    <h2 id="s10">Compute Shaders</h2>
     <p>Compute shaders run outside the graphics pipeline — no vertex stage, no rasterization, no fixed render targets. They dispatch arbitrary parallel workloads on the GPU: particle simulation, physics, GPU culling, procedural generation, post-processing. Every modern GPU supports them. They are the primary tool for GPU-driven rendering.</p>
 
     <h3 id="s10-model">Execution Model · Thread Groups · Shared Memory</h3>
@@ -603,7 +603,7 @@ void CSLightCull(
       </ul>
     </div>
 
-    <div class="atlas-section-break" data-index="// § 10"></div>
+    <div class="atlas-section-break" data-index="// § 04"></div>
   </div>
 
 

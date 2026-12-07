@@ -325,7 +325,7 @@
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
         <div id="atlas-toc"></div>
-    <h2>01 Physical-Based Sun on Unreal Engine</h2>
+    <h2>Physical-Based Sun on Unreal Engine</h2>
     <p>This post covers an ongoing R&amp;D project: a <strong>no-texture, physically-based sun surface plugin</strong> for Unreal Engine 5.7. The goal was not to make "a nice-looking sun" — it was to build a system where every visual parameter is grounded in <span class="atlas-code-inline">solar_physics</span> and expressible as math, not painted by hand.</p>
     <p>I am documenting this process in real-time. As the project progresses, this report will be updated to reflect the evolving C++ architecture and the math driving the solar photosphere.</p>
 
@@ -377,7 +377,7 @@
        02: PLUGIN ARCHITECTURE
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2>02 Plugin Architecture: UE5 HLSL Compute Shaders</h2>
+    <h2>Plugin Architecture: UE5 HLSL Compute Shaders</h2>
     <p>The system is split across three layers: a C++ ownership layer, a GPU compute pipeline, and an HLSL material library. Data flows strictly downward — the CPU dispatches, the GPU executes, the material assembles.</p>
 
     <!-- CPU Layer -->
@@ -509,7 +509,7 @@
        03: GEOMETRIC LAYERING
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2>03 Geometric Layering</h2>
+    <h2>Geometric Layering</h2>
     <p>The solar body is simulated using three concentric spherical meshes. This cross-section illustrates how the volumes are nested to provide the necessary spatial depth for the photosphere and atmospheric effects.</p>
 
     <div style="margin:var(--atlas-space-md) 0;padding:var(--atlas-space-sm);border:1px solid var(--atlas-border);background:var(--atlas-bg-alt);">
@@ -558,7 +558,7 @@
        04: UV CONTRACT
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2>04 The HLSL Layer Stack: UV Contract</h2>
+    <h2>The HLSL Layer Stack: UV Contract</h2>
     <p>Spatial synchronization across all three atmospheric shells is maintained via a Canonical UV Derivation. This ensures that magnetic field data aligns perfectly between the photosphere and the outer corona.</p>
 
     <div class="atlas-callout atlas-callout--important">
@@ -583,7 +583,7 @@
        05: PHOTOSPHERE — GRANULATION
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2>05 Layer 1: Photosphere — Granulation</h2>
+    <h2>Layer 1: Photosphere — Granulation</h2>
     <p>Hot plasma rises through the solar interior and forms convective cells — granules. Cell centers are bright and hot; boundaries are dark and cool — descending, spent plasma. Mathematically this is inverted Voronoi F1 with domain warping:</p>
 
     <div class="atlas-math-block">
@@ -649,7 +649,7 @@ float bright = lerp(0.78, 1.12, cell) + lane * 0.05;
        06: SUNSPOTS — MAGNETIC SUPPRESSION
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2>06 Layer 2: Sunspots — Magnetic Suppression</h2>
+    <h2>Layer 2: Sunspots — Magnetic Suppression</h2>
     <p>Sunspots are regions where concentrated magnetic flux suppresses convection. Temperature drops from ~5800K at the photosphere to ~3800K in the umbra — dark not because they are painted dark, but because they radiate less energy per unit area.</p>
 
     <p>Spot positions are generated on CPU (<span class="atlas-code-inline">GenerateSpotPositions()</span>) with a deterministic RNG from a seed. Each spot is stored as <span class="atlas-code-inline">FVector4f(U, V, Radius, Polarity)</span>. Polarity alternates following Hale's Polarity Law.</p>
@@ -734,7 +734,7 @@ for (int li = 0; li < 3; li++)
        07: TEMPERATURE PIPELINE
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2>07 Layer 3: Temperature Pipeline</h2>
+    <h2>Layer 3: Temperature Pipeline</h2>
     <p>This is where physics becomes color. Every surface region — granule center, intergranular lane, umbra, penumbra, facula — carries a temperature value in Kelvin. The pipeline in <span class="atlas-code-inline">SunTemperature.ush</span> maps that value to a physically grounded radiance output.</p>
 
     <h3>Granule → Spot → Facula Compositing</h3>
@@ -791,7 +791,7 @@ for (int li = 0; li < 3; li++)
        08: LIMB DARKENING
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2>08 Layer 4: Limb Darkening</h2>
+    <h2>Layer 4: Limb Darkening</h2>
     <p>The solar disc appears darker at the edges because at oblique viewing angles we look through a greater column of photospheric plasma — deeper, hotter layers are hidden. This is not an artistic choice. It is a direct consequence of photospheric opacity.</p>
     <p>The viewing angle cosine <span class="atlas-code-inline">μ = dot(N_world, -V_world)</span> drives two physical models selectable per quality preset:</p>
 
@@ -827,7 +827,7 @@ for (int li = 0; li < 3; li++)
        09: POM ON A SPHERE
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2>09 Layer 5: Parallax Occlusion Mapping on a Sphere</h2>
+    <h2>Layer 5: Parallax Occlusion Mapping on a Sphere</h2>
     <p>POM on a sphere requires latitude-corrected tangent space. A flat TBN doesn't account for the fact that a UV step at the equator covers different physical area than the same step near the poles — which causes POM to stretch at the poles and compress at the equator.</p>
 
     <h3>Latitude-Corrected TBN</h3>
@@ -856,7 +856,7 @@ float2 offset = dir * HeightScale;</code></pre>
        10: CHROMOSPHERE
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2>10 Layer 6: Chromosphere</h2>
+    <h2>Layer 6: Chromosphere</h2>
     <p>The chromosphere is a thin shell of hot plasma above the photosphere, visible primarily at the limb during eclipses. On the disc center it's hidden behind the optically thick photosphere — only at the limb, where we look tangentially through the shell, does it become visible.</p>
 
     <h3>Fresnel Limb Gate</h3>
@@ -897,7 +897,7 @@ float2 offset = dir * HeightScale;</code></pre>
        11: CORONA
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2>11 Layer 7: Corona</h2>
+    <h2>Layer 7: Corona</h2>
     <p>The K-corona — the inner white corona visible during total eclipses — is not thermal emission. It's Thomson scattering of photosphere light off free electrons in the coronal plasma. The color is approximately the photosphere's spectral distribution — white — not a blackbody curve at coronal temperatures.</p>
 
     <pre class="atlas-code-block"><code class="language-c">// K-corona: scattered photosphere light, not temperature emission.
@@ -919,7 +919,7 @@ float3 ScatteredColor = SunColor * ThomsonScatterFactor;</code></pre>
        12: CINEMATIC GRADE
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2>12 Cinematic Grade</h2>
+    <h2>Cinematic Grade</h2>
     <p>Physical blackbody output for a real sun at 5778K is perceptually nearly white — correct physics, poor cinematics. A grade module (<span class="atlas-code-inline">SunGrade.ush</span>) sits between the LUT sample and the final compositor, operating entirely in linear space to preserve HDR fidelity.</p>
 
     <div class="atlas-table-frame atlas-table-frame--solid">
@@ -945,7 +945,7 @@ float3 ScatteredColor = SunColor * ThomsonScatterFactor;</code></pre>
        13: NIAGARA PROMINENCES
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2>13 Niagara: Solar Prominences</h2>
+    <h2>Niagara: Solar Prominences</h2>
     <p>A separate Niagara emitter system handles solar prominences — large magnetic plasma arcs above the chromosphere. The core challenge was GPU-stable particle pairing: prominences require particle pairs (arc start / arc end), and maintaining stable pairs across frames on the GPU is a non-trivial synchronization problem.</p>
 
     <div class="media-frame">
@@ -991,7 +991,7 @@ float3 ScatteredColor = SunColor * ThomsonScatterFactor;</code></pre>
        14: CURRENT STATUS
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2>14 Current Status</h2>
+    <h2>Current Status</h2>
 
     <div class="comparison-matrix">
       <div class="comp-col">

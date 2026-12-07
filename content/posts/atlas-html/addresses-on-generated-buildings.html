@@ -29,7 +29,7 @@
     <div id="site-passport"></div>
     <div class="content-block">
 <nav class="atlas-toc" aria-label="Article table of contents"><ul class="atlas-toc__list"><li class="atlas-toc__item atlas-toc__item--h2"><a href="#overview"><span class="atlas-toc__num">01</span><span class="atlas-toc__row"><span class="atlas-toc__title">Overview</span><span class="atlas-toc__dots"></span></span></a></li><li class="atlas-toc__item atlas-toc__item--h2"><a href="#real-addresses"><span class="atlas-toc__num">02</span><span class="atlas-toc__row"><span class="atlas-toc__title">Borrowing structure from real addresses</span><span class="atlas-toc__dots"></span></span></a></li><li class="atlas-toc__item atlas-toc__item--h2"><a href="#coordinate"><span class="atlas-toc__num">03</span><span class="atlas-toc__row"><span class="atlas-toc__title">One coordinate above the placement pipeline</span><span class="atlas-toc__dots"></span></span></a></li><li class="atlas-toc__item atlas-toc__item--h2"><a href="#buildings"><span class="atlas-toc__num">04</span><span class="atlas-toc__row"><span class="atlas-toc__title">Giving a generated building a number</span><span class="atlas-toc__dots"></span></span></a></li><li class="atlas-toc__item atlas-toc__item--h2"><a href="#entrances"><span class="atlas-toc__num">05</span><span class="atlas-toc__row"><span class="atlas-toc__title">Counting entrances inside their building</span><span class="atlas-toc__dots"></span></span></a></li><li class="atlas-toc__item atlas-toc__item--h2"><a href="#apartments"><span class="atlas-toc__num">06</span><span class="atlas-toc__row"><span class="atlas-toc__title">The second entrance cannot depend on the first visit</span><span class="atlas-toc__dots"></span></span></a></li><li class="atlas-toc__item atlas-toc__item--h2"><a href="#display"><span class="atlas-toc__num">07</span><span class="atlas-toc__row"><span class="atlas-toc__title">Making the resolved number visible</span><span class="atlas-toc__dots"></span></span></a></li><li class="atlas-toc__item atlas-toc__item--h2"><a href="#current-state"><span class="atlas-toc__num">08</span><span class="atlas-toc__row"><span class="atlas-toc__title">Where this stands right now</span><span class="atlas-toc__dots"></span></span></a></li><li class="atlas-toc__item atlas-toc__item--h2"><a href="#whats-next"><span class="atlas-toc__num">09</span><span class="atlas-toc__row"><span class="atlas-toc__title">What's next</span><span class="atlas-toc__dots"></span></span></a></li><li class="atlas-toc__item atlas-toc__item--h2"><a href="#result"><span class="atlas-toc__num">10</span><span class="atlas-toc__row"><span class="atlas-toc__title">Result</span><span class="atlas-toc__dots"></span></span></a></li></ul></nav>
-<h2 id="overview">01 Overview</h2>
+<h2 id="overview">Overview</h2>
 
 
 <p>This article continues the procedural environment series:</p>
@@ -56,7 +56,7 @@
 
 <div class="atlas-section-break" data-index="// § 01 OVERVIEW"></div>
 
-<h2 id="real-addresses">02 Borrowing structure from real addresses</h2>
+<h2 id="real-addresses">Borrowing structure from real addresses</h2>
 
 <p>I have always enjoyed exploring game worlds as much as following their stories and atmosphere. One thing that breaks that sense of exploration for me is an object that clearly suggests interaction but exists only as scenery. A door is the simplest example. Of course, this depends entirely on the type of game: not every environment needs every building to be accessible. But in an exploration-driven space, where locations themselves can carry value, making more of the environment structurally accessible can significantly change how the world feels. For this R&amp;D project, I wanted to push that idea further. Buildings should not only exist as generated geometry; their entrances and apartments should also represent <strong>specific, identifiable places</strong>.</p>
 <p>Suppose the player lives in Building 35, Apartment 15. A decal that says <code class="atlas-code-inline">15</code> is not enough. The system must be able to determine which entrance contains that apartment, which generated door represents it, and which building all of those elements belong to. The visible labels should be consequences of that structure rather than independent values typed onto meshes.</p>
@@ -122,7 +122,7 @@
 
 <div class="atlas-section-break" data-index="// § 02 BORROWING STRUCTURE FROM REAL ADDRESSES"></div>
 
-<h2 id="coordinate">03 One coordinate above the placement pipeline</h2>
+<h2 id="coordinate">One coordinate above the placement pipeline</h2>
 
 <p>A number plate displays an address; it does not own it. Other systems use the same canonical coordinate to identify the location.</p>
 <p>The canonical value is <code class="atlas-code-inline">ST_WorldCoordinate</code>. It carries an ID, a seed and a list of typed address segments. Each <code class="atlas-code-inline">ST_AddressSegment</code> contains both:</p>
@@ -149,7 +149,7 @@
 
 <div class="atlas-section-break" data-index="// § 03 ONE COORDINATE ABOVE THE PLACEMENT PIPELINE"></div>
 
-<h2 id="buildings">04 Giving a generated building a number</h2>
+<h2 id="buildings">Giving a generated building a number</h2>
 
 <p>The generator already publishes wall placements with a semantic group key such as:</p>
 <pre class="atlas-code-block" data-language="CONCEPT"><code>wall_island:7</code></pre>
@@ -197,7 +197,7 @@ wall_island:2</code></pre>
 
 <div class="atlas-section-break" data-index="// § 04 GIVING A GENERATED BUILDING A NUMBER"></div>
 
-<h2 id="entrances">05 Counting entrances inside their building</h2>
+<h2 id="entrances">Counting entrances inside their building</h2>
 
 <p>Its number is not resolved globally. It belongs to one building and receives an order <strong>inside that parent</strong>.</p>
 <p>Each <code class="atlas-code-inline">ST_EntranceNode</code> stores the source placement, parent building group, procedural source order, resolved local order and final entrance number.</p>
@@ -216,7 +216,7 @@ wall_island:2</code></pre>
 
 <div class="atlas-section-break" data-index="// § 05 COUNTING ENTRANCES INSIDE THEIR BUILDING"></div>
 
-<h2 id="apartments">06 The second entrance cannot depend on the first visit</h2>
+<h2 id="apartments">The second entrance cannot depend on the first visit</h2>
 
 <p>Apartment numbers continue across entrances in the same building.</p>
 <p>Suppose two entrances contain 26 apartments each:</p>
@@ -269,7 +269,7 @@ Building 035 / Entrance 002 → Variant A</code></pre>
 
 <div class="atlas-section-break" data-index="// § 06 THE SECOND ENTRANCE CANNOT DEPEND ON THE FIRST VISIT"></div>
 
-<h2 id="display">07 Making the resolved number visible</h2>
+<h2 id="display">Making the resolved number visible</h2>
 
 <p>The address manager writes a generic scalar value:</p>
 <pre class="atlas-code-block" data-language="CONCEPT"><code>Display.Number</code></pre>
@@ -319,7 +319,7 @@ Address material
 
 <div class="atlas-section-break" data-index="// § 07 MAKING THE RESOLVED NUMBER VISIBLE"></div>
 
-<h2 id="current-state">08 Where this stands right now</h2>
+<h2 id="current-state">Where this stands right now</h2>
 <p>The current slice resolves building numbers from authored anchors, entrance numbers from their order inside a building, and apartment ranges from generated door counts. Preset summaries make those counts available before an interior is visited; loaded geometry checks and corrects them.</p>
 <p>The documented first-visit checks cover both entrances in the current 26 + 26 case: visiting 002 first still yields apartments 027–052. The same coordinate now also supports travel into addressed interiors, but the loading and return lifecycle belongs to the next article.</p>
 
@@ -335,13 +335,13 @@ Address material
 
 <div class="atlas-section-break" data-index="// § 08 WHERE THIS STANDS RIGHT NOW"></div>
 
-<h2 id="whats-next">09 What's next</h2>
+<h2 id="whats-next">What's next</h2>
 <p>The next spatial subdivision I want to explore is floors. They can begin as a navigation property; whether they become an address segment depends on what level design needs to identify. Rooms can follow the same principle when a character or script needs a specific destination inside an apartment.</p>
 <p>I also want to develop a library of several hundred entrance, apartment and room presets. That is a later iteration, not the current catalog size. A preset controls the representation of a location; its coordinate preserves which place that representation belongs to.</p>
 <p>The numbering policy can evolve as well: odd/even street sides, district offsets or floor-aware rules are possible extensions. They are not implemented in this slice. Authored anchors and procedural relationships would still provide the control underneath them.</p>
 <div class="atlas-section-break" data-index="// § 09 WHAT'S NEXT"></div>
 
-<h2 id="result">10 Result</h2>
+<h2 id="result">Result</h2>
 
 <p>Generated groups and placements now resolve to a shared <code class="atlas-code-inline">ST_WorldCoordinate</code>. Authored anchors control building numbers, local order controls entrance numbers, and cumulative door counts control apartment ranges—even when earlier entrances have not been visited.</p>
 <p>The HISM label displays one segment of that coordinate. Other systems can use the full address without defining the location again.</p>

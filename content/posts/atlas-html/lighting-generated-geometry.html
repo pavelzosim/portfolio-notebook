@@ -74,7 +74,7 @@
           <li class="atlas-toc__item atlas-toc__item--h2"><a href="#result"><span class="atlas-toc__num">10</span><span class="atlas-toc__row"><span class="atlas-toc__title">Result</span><span class="atlas-toc__dots"></span></span></a></li>
         </ul>
       </nav>
-      <h2 id="overview">01 Overview</h2>
+      <h2 id="overview">Overview</h2>
       <p>This article continues <a href="/post/controlled-procedurality/">Controlled Procedurality</a>, the main write-up on this project's generator and the level design system built around it. That article mentions lighting only in passing, as one example of a rule layered onto placed instances from the Unreal side. This one is entirely about that layer: a superstructure that works with randomization and with lighting synchronized to the material, producing the effect of a lit window, a streetlight with the same kind of control, or any other repeated or standalone object this system scatters.</p>
       <p><b>Implementation context:</b> Unreal Engine 5.8.1, Houdini Engine, and the project’s custom <code class="atlas-code-inline">MazePlacementExtras</code> component.</p>
       <p>I needed windows to light up at dusk and a streetlight to actually cast light on wet asphalt, and the two approaches I reached for first both ran into a wall. A Blueprint Actor per window, each carrying its own light at a socket, gives full control over that one window — but a full Actor per window is expensive to spawn and manage at the density a generated city needs — substantially more UObject and component overhead per copy than a HISM instance carries — and HISM instancing exists specifically to avoid paying that cost. A per-instance random draw in the material instead, along the lines of a <code class="atlas-code-inline">PerInstanceRandom</code> node, is close to free and gives a plausible mix of lit and dark windows — but a shader has no way to know whether that glow corresponds to an actual light-casting source nearby, and no way to be told "turn this one window off" for a story beat. It solves variation. It does not solve synchronization, and it gives no control.</p>
@@ -110,7 +110,7 @@
         <div class="atlas-schematic__note"><b>MODEL</b><span>HDA carries no lighting knowledge; HISM only stores and publishes what the HDA produced. Everything this article covers lives in the third box.</span></div>
       </figure>
       <div class="atlas-section-break" data-index="// § 01 OVERVIEW"></div>
-      <h2 id="not-in-hda">02 Why a lamp is not a generator problem</h2>
+      <h2 id="not-in-hda">Why a lamp is not a generator problem</h2>
       <p>I treat the visible source, its illumination, and any beam or haze as separate controls. An emissive material makes the window or bulb appear bright. A light component provides controllable illumination and shadows. Volumetric fog or an authored effect can make a beam visible when the scene needs it. Not every lamp needs all three.</p>
       <figure class="media-frame">
         <div class="atlas-slider" data-slider>
@@ -143,7 +143,7 @@
       </div>
       <p>Emissive materials can also illuminate the scene through <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine" target="_blank" rel="noopener">Lumen</a>. Small, bright emitters can be noisy, so this setup uses explicit lights for control rather than assuming emissive contributes no light.</p>
       <div class="atlas-section-break" data-index="// § 02 WHY A LAMP IS NOT A GENERATOR PROBLEM"></div>
-      <h2 id="boundary">03 The boundary: what the generator publishes</h2>
+      <h2 id="boundary">The boundary: what the generator publishes</h2>
       <p>The Unreal Consumer publishes a metadata snapshot alongside the HISM instances it creates. In the current adapter, structural placements use domain <code class="atlas-code-inline">structural</code> and props use <code class="atlas-code-inline">prop</code>. Structural records include placement key, topology and floor fields; prop records include key, prop type, scatter identifiers and side. Prop floor fields are currently unavailable. Gameplay and standalone Actor placements do not have this HISM source mapping. Extras reads those fields rather than inferring them from mesh geometry.</p>
       <figure class="media-frame">
         <div class="atlas-slider" data-slider>
@@ -161,7 +161,7 @@
       </figure>
       <p>Extras is a Blueprint-facing component on the container that owns the HISM. It is separate from the generator, and the Consumer rebuilds it automatically after every completed HISM update. Nothing on the Houdini side knows it exists.</p>
       <div class="atlas-section-break" data-index="// § 03 THE BOUNDARY"></div>
-      <h2 id="anchoring">04 Anchoring a light to an instance</h2>
+      <h2 id="anchoring">Anchoring a light to an instance</h2>
       <p>A rule names a source HISM and, optionally, a mesh socket. For each selected instance, the light anchor combines the mesh-local socket transform with that instance’s transform and the configured local offset. A socket belongs to the shared mesh asset; the instance transform is what places that anchor on each copy. With Inherit Source Scale off, the implementation removes scale from the instance transform before combining it with the socket and local offset. This affects anchor spacing as well as the spawned object’s scale; use it deliberately on scaled source meshes.</p>
 
       <h3 id="window-lights">Windows: a rect light at a socket</h3>
@@ -241,7 +241,7 @@
         </table>
       </div>
       <div class="atlas-section-break" data-index="// § 04 ANCHORING A LIGHT TO AN INSTANCE"></div>
-      <h2 id="selection">05 Which ones light up</h2>
+      <h2 id="selection">Which ones light up</h2>
       <p>A rule can select a subset of windows. <b>Instance Order</b> operates on HISM indices, which can refer to different placements after a rebuild. <b>Stable Placement Key</b> bases the decision on placement identity instead. Reordering alone does not change the result when the keys and rule inputs remain unchanged.</p>
 
       <p>In stable mode, the probability decision comes from the rule seed, domain, placement key, and a purpose identifier. A separate purpose produces the priority used for the object cap. The result is deterministic for unchanged inputs; it is not a promise that the final selected set stays fixed when placements or rule settings change.</p>
@@ -273,7 +273,7 @@ selected = takeUpToLimit(sortByStablePriority(eligible), maxObjects)</code></pre
       </figure>
       <p>Floor Indices addresses one axis. There's no equivalent key for position along a floor — a window-column or facade-slot identifier — so a rule can pick a floor, a side, or a scatter group, but not an arbitrary horizontal position within one. Adding that key would turn floor-level banding into addressing individual windows: a grid, in principle capable of spelling something out in lit glass rather than just lighting a band. Per-instance control down to a single point is a planned extension of the same filter mechanism, not something built yet.</p>
       <div class="atlas-section-break" data-index="// § 05 WHICH ONES LIGHT UP"></div>
-      <h2 id="emissive">06 The emissive half: a mask in the material</h2>
+      <h2 id="emissive">The emissive half: a mask in the material</h2>
       <p>A light object alone does not make a window look lit. The glass has to glow in the same places where a light exists. Extras handles this by writing a mask straight into the source HISM: with <b>Write Selection To Custom Data</b> on, an instance gets <code class="atlas-code-inline">1</code> if its light was created and <code class="atlas-code-inline">0</code> in every other case — excluded by probability, by the object limit, or by an invalid asset. The window material reads that channel as per-instance custom data and drives its emissive from it.</p>
 
       <p>The material and light creation therefore share one decision. Keeping them synchronized also requires reserving the chosen custom-data channel, clearing stale values, and reapplying the rule when its configuration changes. Extras rejects conflicting mask writers and scalar bindings with diagnostics; unrelated external writers still need to respect that channel ownership. The interior-room material can choose its cubemap independently of this on/off state.</p>
@@ -368,7 +368,7 @@ else                                          // MODE 3 -- balanced discrete, ev
 
 Mask = selected;
 return finalValue;</code></pre>
-      <p>Mode 1 is a plain weighted coin flip — useful anywhere a material needs its own probability draw independent of the placement-key hash described in section 05. Modes 2 and 3 both pick one of <code class="atlas-code-inline">ValueCount</code> discrete values, but differently: Mode 2 draws uniformly at random, so with enough instances some values run hot and others barely appear; Mode 3 ignores the random draw entirely and instead cycles through every value by instance index, offset by the seed, so every room variant this array holds shows up roughly the same number of times across a whole facade. That is the mode a cubemap array wants — an even spread of interiors reads as variety; a random draw that happens to favor two rooms out of eight reads as a bug. Room variation is intentionally cosmetic and tied to instance index rather than placement key, unlike the lighting selection in section 06 — it is not guaranteed to survive a reorder unchanged, and for which fake room sits behind a window, that trade is fine.</p>
+      <p>Mode 1 is a plain weighted coin flip — useful anywhere a material needs its own probability draw independent of the <a href="#selection">placement-key hash</a>. Modes 2 and 3 both pick one of <code class="atlas-code-inline">ValueCount</code> discrete values, but differently: Mode 2 draws uniformly at random, so with enough instances some values run hot and others barely appear; Mode 3 ignores the random draw entirely and instead cycles through every value by instance index, offset by the seed, so every room variant this array holds shows up roughly the same number of times across a whole facade. That is the mode a cubemap array wants — an even spread of interiors reads as variety; a random draw that happens to favor two rooms out of eight reads as a bug. Room variation is intentionally cosmetic and tied to instance index rather than placement key, unlike the <a href="#emissive">selection shared by lights and materials</a> — it is not guaranteed to survive a reorder unchanged, and for which fake room sits behind a window, that trade is fine.</p>
       <figure class="atlas-schematic" id="random-modes-compared">
         <figcaption class="atlas-schematic__header">FIG 11 — FOUR MODES, FOUR SHAPES OF RANDOM</figcaption>
         <div class="atlas-schematic__canvas"><svg viewBox="0 0 560 400" role="img" aria-labelledby="modes-title modes-desc" xmlns="http://www.w3.org/2000/svg">
@@ -411,9 +411,9 @@ return finalValue;</code></pre>
         <figcaption class="media-caption">FIG 12 — Seed, vertex shader and cubemap slice together, on the same window. <a href="https://www.youtube.com/watch?v=scRmKm3KYqk" target="_blank" rel="noopener">Watch on YouTube</a>.</figcaption>
       </figure>
       <div class="atlas-section-break" data-index="// § 06 THE EMISSIVE HALF"></div>
-      <h2 id="control">07 Control beyond random</h2>
+      <h2 id="control">Control beyond random</h2>
       <p>Random selection answers "which windows, roughly." It does not answer "turn day into night," or "the player needs to notice this exact window, right now," or "this one streetlamp has to flicker because the story needs it to." Those need one control per placement, addressable by name, not a probability draw.</p>
-      <p>For a lamp that only needs to become something else entirely, the Extras metadata filter can already narrow a rule to a specific structural type, floor, or scatter group — the same allowlist fields covered in section 05 — and spawn a Blueprint Actor there instead of the default light. That's a category filter, not an address; it can single out "windows on floor 3," not one arbitrary instance by name. Full runtime control over a light that's already there — dimming it for a day/night cycle, driving a flicker while it keeps casting real light and real shadows, without swapping the object out — goes through a separate general data layer instead: a number per placement, keyed by a name and addressed by a handle made of the source HISM name and the placement key — never an instance index, which is only temporary. The handle is scoped to its owning container. Together with a data key, it resolves through four layers, first match wins.</p>
+      <p>For a lamp that only needs to become something else entirely, the Extras metadata filter can already narrow a rule to a specific structural type, floor, or scatter group — the same <a href="#selection">allowlist fields used during selection</a> — and spawn a Blueprint Actor there instead of the default light. That's a category filter, not an address; it can single out "windows on floor 3," not one arbitrary instance by name. Full runtime control over a light that's already there — dimming it for a day/night cycle, driving a flicker while it keeps casting real light and real shadows, without swapping the object out — goes through a separate general data layer instead: a number per placement, keyed by a name and addressed by a handle made of the source HISM name and the placement key — never an instance index, which is only temporary. The handle is scoped to its owning container. Together with a data key, it resolves through four layers, first match wins.</p>
       <div class="atlas-table-frame">
         <table class="atlas-table">
           <thead><tr><th>Layer</th><th>Where it is set</th><th>Behavior</th></tr></thead>
@@ -440,13 +440,13 @@ return finalValue;</code></pre>
         </svg></div>
         <div class="atlas-schematic__note"><b>MODEL</b><span>The handle is <code class="atlas-code-inline">SourceHismName + PlacementKey</code>, never an instance index — it survives a rebuild, the index does not. The value's meaning — intensity, color temperature, anything else — is defined by whatever reads the channel, not by this pipeline.</span></div>
       </figure>
-      <p>The project's streetlight uses this path for real, continuous control rather than an on/off swap. Its light Blueprint exposes intensity and color temperature as parameters, and those same values drive the pole mesh's emissive through the data layer above, so the glass and the actual light source read from one resolved value instead of two systems that happen to agree for now. A day/night controller can write one override across every streetlight in a level this way. For a window that already has a light — one the rule in section 06 actually created — a scripted beat can override its resolved intensity by placement key, independent of whatever the generated rule would otherwise have produced. It can't conjure a light for a window the selection draw excluded; that's still gated by section 06, not by this layer.</p>
+      <p>The project's streetlight uses this path for real, continuous control rather than an on/off swap. Its light Blueprint exposes intensity and color temperature as parameters, and those same values drive the pole mesh's emissive through the data layer above, so the glass and the actual light source read from one resolved value instead of two systems that happen to agree for now. A day/night controller can write one override across every streetlight in a level this way. For a window that already has a light — one the rule <a href="#emissive">created and marked in the selection mask</a> — a scripted beat can override its resolved intensity by placement key, independent of whatever the generated rule would otherwise have produced. It can't conjure a light for a window the selection draw excluded; that's still gated by the <a href="#selection">selection rules</a>, not by this layer.</p>
       <div class="atlas-callout atlas-callout--note">
-        <p>The light rules in section 06 use the selection mask, a separate 0/1 mechanism with its own lifecycle. The scalar data layer here is what carries an actual value — intensity, color temperature, or anything else keyed by name. Decals and house numbers, covered in a later article, read the same layer for a different kind of value.</p>
+        <p>The light rules use the <a href="#selection-mask">selection mask</a>, a separate 0/1 mechanism with its own lifecycle. The scalar data layer here is what carries an actual value — intensity, color temperature, or anything else keyed by name. Decals and house numbers, covered in a later article, read the same layer for a different kind of value.</p>
       </div>
       <div class="atlas-section-break" data-index="// § 07 CONTROL BEYOND RANDOM"></div>
-      <h2 id="rebuild">08 Surviving a rebuild</h2>
-      <p>The point of all of this is that a rebuild of the maze does not throw the lighting away — for a rule on Stable Placement Key. Every instance is identified by its source HISM name and the placement key from the generator regardless of selection mode, and that identity is what the metadata snapshot republishes on every re-cook or reorder; a window rule reading that key keeps lighting the same logical windows because the placement has the same key, not because it sits at the same position in an array. The streetlight rule shown in section 04 is still on Instance Order — the mechanism supports stability, this particular rule hasn't been switched to use it, and its own selection can shift after a reorder the same way an unconverted window rule's would.</p>
+      <h2 id="rebuild">Surviving a rebuild</h2>
+      <p>The point of all of this is that a rebuild of the maze does not throw the lighting away — for a rule on Stable Placement Key. Every instance is identified by its source HISM name and the placement key from the generator regardless of selection mode, and that identity is what the metadata snapshot republishes on every re-cook or reorder; a window rule reading that key keeps lighting the same logical windows because the placement has the same key, not because it sits at the same position in an array. The <a href="#anchoring">streetlight rule shown earlier</a> is still on Instance Order — the mechanism supports stability, this particular rule hasn't been switched to use it, and its own selection can shift after a reorder the same way an unconverted window rule's would.</p>
       <div class="atlas-table-frame">
         <table class="atlas-table">
           <thead><tr><th>Event</th><th>What happens</th></tr></thead>
@@ -490,14 +490,14 @@ return finalValue;</code></pre>
       </figure>
       <div class="atlas-callout atlas-callout--note"><p><b>Apply without a cook:</b> after changing light rules, press <b>Rebuild Extras</b>. Editing the Details panel alone does not rebuild the lights. After editing scalar data or bindings, use <b>Apply Scalar Custom Data</b> or Rebuild Extras. A Consumer update supplies fresh metadata automatically; Rebuild Extras alone cannot recover missing keys.</p></div>
       <div class="atlas-section-break" data-index="// § 08 SURVIVING A REBUILD"></div>
-      <h2 id="limits">09 Limits, and what this does not do</h2>
+      <h2 id="limits">Limits, and what this does not do</h2>
       <p>The data layer currently writes to the source HISM only; producing a separate generated HISM for extras is a different feature that is not built yet. Removing a scalar binding or disabling scalar projection leaves its last values in the material buffer; selection-mask cleanup is a separate lifecycle. Write the desired defaults before removing a binding if those values should reset. </p>
       <p>Runtime overrides live in memory: keeping them across game sessions needs a save game or adapter on the game side. Authored entries are tied to a handle, so a changed key means a new placement, not a moved one. </p>
       <p>The object cap limits spawned extras, not GPU time. A Blueprint may contain several lights, and cost also depends on shadowing, screen coverage, overlapping lights, fog, and the rendering path. Profile the resulting scene on the target hardware.</p>
 
       <p>None of the layers decides what a value <em>means</em>. That is the point: a scalar tied to a placement can drive the brightness of a lamp today and something entirely unrelated tomorrow.</p>
       <div class="atlas-section-break" data-index="// § 09 LIMITS"></div>
-      <h2 id="result">10 Result</h2>
+      <h2 id="result">Result</h2>
       <p>Zoomed out, this was never really about one lit window or one streetlamp — it's about where a generated game's content lives once meshes stop being the only thing a generator hands off. Environment is meshes: the structural and prop placements Houdini already produces and Unreal already registers into HISM. Lighting turned out to need a layer of its own — engine-side, addressed by the same placement identity, answering to nobody in Houdini — and this project has now proven that layer twice, on a multi-story building's windows and on a street's lamp posts. A material layer looks like a plausible next one, routing a different Material Instance per HISM the way rules already route objects, but that shape hasn't been worked out yet; it's a direction, not a claim.</p>
       <figure class="atlas-schematic" id="layer-stack">
         <figcaption class="atlas-schematic__header">FIG 15 — THREE LAYERS, ONE PLACEMENT IDENTITY</figcaption>

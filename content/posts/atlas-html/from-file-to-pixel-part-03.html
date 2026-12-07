@@ -95,12 +95,12 @@
   <div class="content-block">
     <div class="atlas-toc">
       <ul class="atlas-toc__list">
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s05"><span class="atlas-toc__num">05</span><span class="atlas-toc__row"><span class="atlas-toc__title">Memory Alignment & Struct Packing</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s05"><span class="atlas-toc__num">01</span><span class="atlas-toc__row"><span class="atlas-toc__title">Memory Alignment & Struct Packing</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s05-rules"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">std140 / std430 / cbuffer — Packing Rules</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s05-visual"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Visual Layout — Waste vs Packed</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s05-csharp"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">C# → HLSL Struct Mapping</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s05-table"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Type Size Reference Table</span><span class="atlas-toc__dots"></span></span></a></li>
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s06"><span class="atlas-toc__num">06</span><span class="atlas-toc__row"><span class="atlas-toc__title">CPU→GPU Data Flow</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s06"><span class="atlas-toc__num">02</span><span class="atlas-toc__row"><span class="atlas-toc__title">CPU→GPU Data Flow</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s06-patterns"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Upload Patterns — Static / Dynamic / Streaming</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s06-gc"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">GC Starvation — ComputeBuffer vs NativeArray</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s06-platforms"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Platform Upload Differences</span><span class="atlas-toc__dots"></span></span></a></li>
@@ -114,7 +114,7 @@
        05: MEMORY ALIGNMENT & STRUCT PACKING
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s05">05 Memory Alignment & Struct Packing</h2>
+    <h2 id="s05">Memory Alignment & Struct Packing</h2>
 
     <p>When you write a struct in C# and send it to a GPU buffer, the bytes on both sides must match exactly. The problem is that the GPU and the CPU follow different layout rules. A struct that looks like 20 bytes in C# can silently become 32 bytes in HLSL — and your shader reads garbage from the wrong offset, with no error, no warning, no crash.</p>
 
@@ -293,7 +293,7 @@ CBUFFER_END</code></pre>
       <p><strong>bool on GPU = 4 bytes, not 1.</strong> C# <span class="atlas-code-inline">bool</span> is 1 byte. HLSL <span class="atlas-code-inline">bool</span> is 4 bytes. Never send a C# <span class="atlas-code-inline">bool</span> field directly to a GPU buffer — use <span class="atlas-code-inline">int</span> or pack flags into a <span class="atlas-code-inline">uint</span> bitmask instead.</p>
     </div>
 
-    <div class="atlas-section-break" data-index="// § 05"></div>
+    <div class="atlas-section-break" data-index="// § 01"></div>
   </div>
 
 
@@ -564,7 +564,7 @@ sce::Gnmx::submitAndFlip(cmdBuf, displayBuffer, fence);
       </ul>
     </div>
 
-    <div class="atlas-section-break" data-index="// § 06"></div>
+    <div class="atlas-section-break" data-index="// § 02"></div>
   </div>
 
 

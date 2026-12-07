@@ -88,17 +88,17 @@
   <div class="content-block">
     <div class="atlas-toc">
       <ul class="atlas-toc__list">
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s11"><span class="atlas-toc__num">11</span><span class="atlas-toc__row"><span class="atlas-toc__title">Forward vs Deferred Rendering</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s11"><span class="atlas-toc__num">01</span><span class="atlas-toc__row"><span class="atlas-toc__title">Forward vs Deferred Rendering</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s11-matrix"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Rendering Path Decision Matrix</span><span class="atlas-toc__dots"></span></span></a></li>
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s12"><span class="atlas-toc__num">12</span><span class="atlas-toc__row"><span class="atlas-toc__title">Unity URP — Render Graph Architecture</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s12"><span class="atlas-toc__num">02</span><span class="atlas-toc__row"><span class="atlas-toc__title">Unity URP — Render Graph Architecture</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s12-passes"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Pass Structure · ScriptableRendererFeature</span><span class="atlas-toc__dots"></span></span></a></li>
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s13"><span class="atlas-toc__num">13</span><span class="atlas-toc__row"><span class="atlas-toc__title">Unity HDRP — Advanced Pipeline</span><span class="atlas-toc__dots"></span></span></a></li>
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s14"><span class="atlas-toc__num">14</span><span class="atlas-toc__row"><span class="atlas-toc__title">Unreal Engine — Nanite · Lumen · RDG</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s13"><span class="atlas-toc__num">03</span><span class="atlas-toc__row"><span class="atlas-toc__title">Unity HDRP — Advanced Pipeline</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s14"><span class="atlas-toc__num">04</span><span class="atlas-toc__row"><span class="atlas-toc__title">Unreal Engine — Nanite · Lumen · RDG</span><span class="atlas-toc__dots"></span></span></a></li>
         <li class="atlas-toc__item atlas-toc__item--h3"><a href="#s14-rdg"><span class="atlas-toc__num">—</span><span class="atlas-toc__row"><span class="atlas-toc__title">Render Dependency Graph (RDG)</span><span class="atlas-toc__dots"></span></span></a></li>
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s15"><span class="atlas-toc__num">15</span><span class="atlas-toc__row"><span class="atlas-toc__title">API Decision Matrix</span><span class="atlas-toc__dots"></span></span></a></li>
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s16"><span class="atlas-toc__num">16</span><span class="atlas-toc__row"><span class="atlas-toc__title">Profiling Tools Reference</span><span class="atlas-toc__dots"></span></span></a></li>
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s17"><span class="atlas-toc__num">17</span><span class="atlas-toc__row"><span class="atlas-toc__title">Performance Rules — Quick Reference</span><span class="atlas-toc__dots"></span></span></a></li>
-        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s18"><span class="atlas-toc__num">18</span><span class="atlas-toc__row"><span class="atlas-toc__title">Series Summary</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s15"><span class="atlas-toc__num">05</span><span class="atlas-toc__row"><span class="atlas-toc__title">API Decision Matrix</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s16"><span class="atlas-toc__num">06</span><span class="atlas-toc__row"><span class="atlas-toc__title">Profiling Tools Reference</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s17"><span class="atlas-toc__num">07</span><span class="atlas-toc__row"><span class="atlas-toc__title">Performance Rules — Quick Reference</span><span class="atlas-toc__dots"></span></span></a></li>
+        <li class="atlas-toc__item atlas-toc__item--h2"><a href="#s18"><span class="atlas-toc__num">08</span><span class="atlas-toc__row"><span class="atlas-toc__title">Series Summary</span><span class="atlas-toc__dots"></span></span></a></li>
       </ul>
     </div>
   </div>
@@ -108,7 +108,7 @@
        11: FORWARD vs DEFERRED
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s11">11 Forward vs Deferred Rendering</h2>
+    <h2 id="s11">Forward vs Deferred Rendering</h2>
     <p>The rendering path determines how the engine evaluates lighting: in a single pass per object (Forward) or in two passes where geometry and lighting are fully separated (Deferred). The choice drives G-Buffer memory usage, light count scalability, transparency handling, and MSAA compatibility.</p>
 
     <div class="comparison-matrix">
@@ -156,7 +156,7 @@
       <p><strong>Forward+</strong> (Unity URP Deferred, UE Forward Shading): a hybrid — tiled/clustered light culling in a prepass compute shader outputs per-tile or per-cluster light lists. The forward shading pass then iterates only the lights relevant to each tile. Scales to hundreds of lights without a full G-Buffer. The best mobile path for lit scenes.</p>
     </div>
 
-    <div class="atlas-section-break" data-index="// § 11"></div>
+    <div class="atlas-section-break" data-index="// § 01"></div>
   </div>
 
 
@@ -164,7 +164,7 @@
        12: UNITY URP
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s12">12 Unity URP — Render Graph Architecture</h2>
+    <h2 id="s12">Unity URP — Render Graph Architecture</h2>
     <p>Unity 6 unified URP around a Render Graph system — a frame-graph abstraction that tracks resource lifetimes, automatically manages transient allocations, and enables native async compute scheduling. Custom passes now live in <span class="atlas-code-inline">RecordRenderGraph</span> instead of the old <span class="atlas-code-inline">Execute</span> pattern.</p>
 
     <h3 id="s12-passes">Pass Structure · ScriptableRendererFeature</h3>
@@ -249,7 +249,7 @@ CBUFFER_END</code></pre>
       </table>
     </div>
 
-    <div class="atlas-section-break" data-index="// § 12"></div>
+    <div class="atlas-section-break" data-index="// § 02"></div>
   </div>
 
 
@@ -257,7 +257,7 @@ CBUFFER_END</code></pre>
        13: UNITY HDRP
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s13">13 Unity HDRP — Advanced Pipeline</h2>
+    <h2 id="s13">Unity HDRP — Advanced Pipeline</h2>
     <p>HDRP is a physically-based pipeline targeting high-end PC and current-gen console. From 2026 it enters maintenance mode — no new features, bug fixes only. All novel HDRP features (PLU, Physical Sky, SSR, real-time GI) are being ported to URP. This section documents the current stable HDRP architecture for existing projects.</p>
 
     <div class="atlas-table-frame atlas-table-frame--solid">
@@ -305,7 +305,7 @@ void MySurface_float(
       <p><strong>HDRP in 2026:</strong> maintenance mode. If starting a new project, use URP — it will receive all the features HDRP had, with better mobile/VR compatibility. Migrate existing HDRP projects to URP before Unity 6.7 LTS to stay on a supported path.</p>
     </div>
 
-    <div class="atlas-section-break" data-index="// § 13"></div>
+    <div class="atlas-section-break" data-index="// § 03"></div>
   </div>
 
 
@@ -313,7 +313,7 @@ void MySurface_float(
        14: UNREAL ENGINE
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s14">14 Unreal Engine — Nanite · Lumen · RDG</h2>
+    <h2 id="s14">Unreal Engine — Nanite · Lumen · RDG</h2>
     <p>Unreal 5's three architectural pillars — Nanite, Lumen, and the Render Dependency Graph — represent a shift toward fully GPU-driven, software-defined rendering. Understanding how they interact is essential for custom shader work in UE5.</p>
 
     <h4>Nanite — Software Rasterizer for Micro-Polygons</h4>
@@ -387,7 +387,7 @@ void MainCS(uint3 ThreadId : SV_DispatchThreadID)
     OutputTexture[ThreadId.xy] = col * 0.5f;
 }</code></pre>
 
-    <div class="atlas-section-break" data-index="// § 14"></div>
+    <div class="atlas-section-break" data-index="// § 04"></div>
   </div>
 
 
@@ -395,7 +395,7 @@ void MainCS(uint3 ThreadId : SV_DispatchThreadID)
        15: API DECISION MATRIX
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s15">15 API Decision Matrix</h2>
+    <h2 id="s15">API Decision Matrix</h2>
     <p>Choosing a graphics API is a platform, toolchain, and team decision — not a performance one. Modern engines abstract the API layer. This matrix captures the real-world constraints that drive the choice.</p>
 
     <div class="atlas-table-frame atlas-table-frame--solid">
@@ -424,7 +424,7 @@ void MainCS(uint3 ThreadId : SV_DispatchThreadID)
       <p><strong>Engine decision:</strong> Unity and Unreal both abstract the API layer — you write HLSL, the engine generates Vulkan/Metal/DX12/GL ES calls. You rarely choose the API directly unless writing a custom renderer or plugin. The matrix matters most for engine engineers and low-level graphics programmers.</p>
     </div>
 
-    <div class="atlas-section-break" data-index="// § 15"></div>
+    <div class="atlas-section-break" data-index="// § 05"></div>
   </div>
 
 
@@ -432,7 +432,7 @@ void MainCS(uint3 ThreadId : SV_DispatchThreadID)
        16: PROFILING TOOLS
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s16">16 Profiling Tools Reference</h2>
+    <h2 id="s16">Profiling Tools Reference</h2>
 
     <div class="atlas-table-frame atlas-table-frame--solid">
       <div class="atlas-table-header-solid">[ PROFILING_TOOLS // PLATFORM MATRIX ]</div>
@@ -464,7 +464,7 @@ void MainCS(uint3 ThreadId : SV_DispatchThreadID)
       <li><strong>Mobile: bandwidth reading high →</strong> Check render pass <span class="atlas-code-inline">storeOp</span>. A STORE on depth that should be DONT_CARE is the most common mobile bandwidth bug.</li>
     </ul>
 
-    <div class="atlas-section-break" data-index="// § 16"></div>
+    <div class="atlas-section-break" data-index="// § 06"></div>
   </div>
 
 
@@ -472,7 +472,7 @@ void MainCS(uint3 ThreadId : SV_DispatchThreadID)
        17: PERFORMANCE QUICK REFERENCE
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s17">17 Performance Rules — Quick Reference</h2>
+    <h2 id="s17">Performance Rules — Quick Reference</h2>
 
     <div class="atlas-table-frame atlas-table-frame--solid">
       <div class="atlas-table-header-solid">[ PERF_RULES // UNIVERSAL ]</div>
@@ -497,7 +497,7 @@ void MainCS(uint3 ThreadId : SV_DispatchThreadID)
       </table>
     </div>
 
-    <div class="atlas-section-break" data-index="// § 17"></div>
+    <div class="atlas-section-break" data-index="// § 07"></div>
   </div>
 
 
@@ -505,7 +505,7 @@ void MainCS(uint3 ThreadId : SV_DispatchThreadID)
        18: SERIES SUMMARY
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s18">18 Series Summary</h2>
+    <h2 id="s18">Series Summary</h2>
     <p>Five parts, 18 chapters, one consistent theme: <strong>the hardware determines the tradeoffs, the architecture determines the cost, and the code is just the expression of that understanding.</strong></p>
 
     <div class="atlas-table-frame atlas-table-frame--solid">
@@ -594,7 +594,7 @@ void MainCS(uint3 ThreadId : SV_DispatchThreadID)
       </ul>
     </div>
 
-    <div class="atlas-section-break" data-index="// § 18"></div>
+    <div class="atlas-section-break" data-index="// § 08"></div>
   </div>
 
 
