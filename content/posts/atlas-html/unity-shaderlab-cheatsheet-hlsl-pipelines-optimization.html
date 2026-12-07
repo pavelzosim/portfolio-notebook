@@ -47,7 +47,7 @@
         </ul>
       </nav>
 
-<h2 id="cgprogram-section">01 CGPROGRAM Section</h2>
+<h2 id="cgprogram-section">CGPROGRAM Section</h2>
         <p>The sections we have examined earlier are composed in the ShaderLab declarative language. The true challenge in graphics programming begins here with the CGPROGRAM or HLSLPROGRAM declaration.</p>
         <pre class="atlas-code-block" data-language="glsl"><code class="language-glsl">Shader "CustomPath/ShaderName_simpleColor"
 {
@@ -132,7 +132,7 @@
 }</code></pre>
         <div class="atlas-section-break" data-index="// SECTION"></div>
 
-<h2 id="shader-architecture-technical-reference">02 Shader Architecture Technical Reference</h2>
+<h2 id="shader-architecture-technical-reference">Shader Architecture Technical Reference</h2>
         <div class="atlas-notice">
           <span class="atlas-notice__header">[ 3.0 Component of the shader: Pass ]</span>
           <p>A Pass refers to a Render Pass literally. For those who have worked with rendering in 3D software (e.g., Maya or Blender), this concept will be easier to understand since when an image is being processed, it can generate different layers or passes separately (e.g., color Pass, light Pass, occlusion Pass, etc.) and thus obtain a separate composition in different layers.<br>
@@ -419,7 +419,7 @@ half4 frag(v2f i) : SV_Target {
           </tbody>
         </table>
 
-<h2 id="unity-render-pipeline-fundamentals">03 Unity Render Pipeline Fundamentals</h2>
+<h2 id="unity-render-pipeline-fundamentals">Unity Render Pipeline Fundamentals</h2>
         <p>Unity utilizes three distinct rendering architectures, each tailored to different performance requirements, hardware targets, and pipeline capabilities.</p>
         <h3 id="key-unity-rendering-architectures">Key Unity Rendering Architectures</h3>
         <ul>
@@ -472,7 +472,7 @@ half4 frag(v2f i) : SV_Target {
         </table>
         <div class="atlas-section-break" data-index="// SECTION"></div>
 
-<h2 id="gpu-optimization-essentials-for-shaders">04 GPU Optimization Essentials for Shaders</h2>
+<h2 id="gpu-optimization-essentials-for-shaders">GPU Optimization Essentials for Shaders</h2>
         <p>Writing efficient shader code requires understanding how modern GPU hardware executes logic at the silicon level. Minor syntax adjustments can drastically alter instruction latency and register pressure.</p>
         <h3 id="math-operations-instruction-latency">Math Operations &amp; Instruction Latency</h3>
         <p>GPUs are optimized for parallel multiply-accumulate (MAC) operations, which form the structural building blocks of linear algebra:</p>
@@ -579,7 +579,7 @@ bool isInvalid = isnan(value);</code></pre>
           </li>
         </ul>
 
-<h2 id="cross-pipeline-shader-adaptation-built-in-urp-hdrp">05 Cross-Pipeline Shader Adaptation (Built-in, URP, HDRP)</h2>
+<h2 id="cross-pipeline-shader-adaptation-built-in-urp-hdrp">Cross-Pipeline Shader Adaptation (Built-in, URP, HDRP)</h2>
         <p>Porting legacy shaders into Scriptable Render Pipelines (SRP) requires rewriting architectural layout blocks. Modern pipelines abandon old Cg compiler abstractions in favor of direct, cross-platform HLSL structures.</p>
         <h3 id="urp-shader-implementation-example">URP Shader Implementation Example</h3>
         <pre class="atlas-code-block" data-language="glsl"><code class="language-glsl">Shader "URPExamples/SimpleColor"
@@ -650,7 +650,7 @@ bool isInvalid = isnan(value);</code></pre>
     }
 }</code></pre>
         <div class="atlas-section-break" data-index="// SECTION"></div>
-        <h2 id="key-pipeline-differences-architectural-mappings">06 Key Pipeline Differences &amp; Architectural Mappings</h2>
+        <h2 id="key-pipeline-differences-architectural-mappings">Key Pipeline Differences &amp; Architectural Mappings</h2>
         <p>When migrating shaders across pipelines, use the following structural conversions for include files, space transformations, and sampling macros:</p>
         <h3 id="structural-include-files">Structural Include Files</h3>
         <p>Modern render pipelines break up global dependencies into target-specific shader libraries to avoid bloating memory allocations:</p>
@@ -693,7 +693,7 @@ bool isInvalid = isnan(value);</code></pre>
         <div class="atlas-section-break" data-index="x5"></div>
         <div class="atlas-section-break" data-index="// SECTION"></div>
 
-<h2 id="references-technical-sources">07 References &amp; Technical Sources</h2>
+<h2 id="references-technical-sources">References &amp; Technical Sources</h2>
         <p>Below is the verified verification index of external engineering resources, documentation modules, and research papers utilized throughout this technical pipeline review:</p>
         <ul class="atlas-references-list">
           <li>

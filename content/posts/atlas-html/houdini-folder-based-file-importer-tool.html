@@ -71,7 +71,7 @@
   <div class="content-block">
 
     <div class="atlas-callout atlas-callout--note">
-      <p><strong>Editorial note:</strong> the original post was written as marketing copy. This version adds the technical detail that was missing: why the File Merge SOP bottlenecks at scale, how Python's <span class="atlas-code-inline">os.walk</span> traversal maps to Houdini geometry groups, what local transform correction means in practice, and a breakdown of the performance delta. Sections 02, 03, 04 and all code examples are additions beyond the original text.</p>
+      <p><strong>Editorial note:</strong> the original post was written as marketing copy. This version adds the technical detail that was missing: why the File Merge SOP bottlenecks at scale, how Python's <span class="atlas-code-inline">os.walk</span> traversal maps to Houdini geometry groups, what local transform correction means in practice, and a breakdown of the performance delta. The sections on <a href="#s02">directory traversal</a>, <a href="#s03">local transform correction</a> and <a href="#s04">performance</a>, along with all code examples, are additions beyond the original text.</p>
     </div>
 
     <div class="atlas-toc">
@@ -99,7 +99,7 @@
 
   <!-- ══ 01: THE PROBLEM ══════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s01">01 The Problem — File Merge SOP at Scale</h2>
+    <h2 id="s01">The Problem — File Merge SOP at Scale</h2>
 
     <p>Houdini's built-in <strong>File Merge SOP</strong> handles geometry import through a manually configured file list or a single glob pattern. This works well for a handful of files in a flat directory. It breaks down in three specific ways as asset sets grow:</p>
 
@@ -152,7 +152,7 @@
 
   <!-- ══ 02: HOW IT WORKS ══════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s02">02 How the Tool Works — Directory Traversal</h2>
+    <h2 id="s02">How the Tool Works — Directory Traversal</h2>
 
     <p>The tool uses Python's <span class="atlas-code-inline">os.walk</span> to recursively traverse a root directory. For each subdirectory, it collects geometry files matching a configurable format filter, imports them via Houdini's Python SOP API, and writes primitive group attributes preserving the folder name as the group identifier.</p>
 
@@ -261,7 +261,7 @@ String attribute 'folder_group':
 
   <!-- ══ 03: LOCAL TRANSFORM CORRECTION ═══════════════════════════ -->
   <div class="content-block">
-    <h2 id="s03">03 Local Transform Correction</h2>
+    <h2 id="s03">Local Transform Correction</h2>
 
     <p>A common issue with multi-source geometry imports is <strong>axis orientation mismatch</strong>. OBJ files from different DCCs use different up-axis conventions — Maya exports Y-up, Blender exports Z-up by default, 3ds Max uses Z-up. FBX carries transform metadata but it is frequently ignored or misread by Houdini's importer depending on version and export settings.</p>
 
@@ -300,7 +300,7 @@ String attribute 'folder_group':
 
   <!-- ══ 04: PERFORMANCE ══════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s04">04 Performance Comparison</h2>
+    <h2 id="s04">Performance Comparison</h2>
 
     <p>In a representative test — 3 OBJ files totalling <strong>1,387,781 polygons</strong> — the tool was benchmarked against the equivalent manual File Merge SOP setup:</p>
 
@@ -370,7 +370,7 @@ String attribute 'folder_group':
 
   <!-- ══ 05: PIPELINE POSITION ═════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s05">05 Pipeline Position & Use Cases</h2>
+    <h2 id="s05">Pipeline Position & Use Cases</h2>
 
     <p>The tool sits at the <strong>ingestion stage</strong> of a Houdini pipeline — immediately after receiving external assets, before any procedural processing. Its output is a single merged geometry stream with group and attribute metadata intact, ready for any downstream SOP network.</p>
 

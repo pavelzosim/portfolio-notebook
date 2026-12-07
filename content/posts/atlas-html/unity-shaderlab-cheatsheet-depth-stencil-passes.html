@@ -42,7 +42,7 @@
         </ul>
       </nav>
 
-<h2 id="shaderlab-culling-and-depth-testing">01 ShaderLab Culling and Depth Testing</h2>
+<h2 id="shaderlab-culling-and-depth-testing">ShaderLab Culling and Depth Testing</h2>
         <p>To fully grasp culling and depth testing, you must first understand how the Z-Buffer (or Depth Buffer) works. Every pixel rendered on screen has an associated depth value stored in the Z-Buffer. This value determines whether an object appears in front of or behind another. In simple terms, objects are rendered from the closest to the farthest from the camera, which allows the GPU to discard pixels that should remain hidden when geometry overlaps.</p>
         <p>Before processing a given pixel, the GPU compares the pixel’s depth against the existing value in the Z-Buffer. If the new pixel is closer than the stored value (or meets the specified comparison criteria), it is drawn and its depth is updated; otherwise, it is discarded.</p>
         <p>By manipulating depth-related commands, you can generate various visual effects. Three important ShaderLab commands related to this are Cull, ZWrite, and ZTest.</p>
@@ -305,7 +305,7 @@
         <div class="media-frame">
           <img src="/public/media/posts/unity-shaderlab-cheatsheet/asset-0ffadac9d2348774.png" alt="Stencil Masking Final Composite"> <span class="media-caption">[ Diagram: Frame Buffer Result with ColorMask 0 Masking Enabled ]</span>
         </div>
-        <h2 id="shaderlab-pass">02 ShaderLab Pass</h2>
+        <h2 id="shaderlab-pass">ShaderLab Pass</h2>
         <p>A Pass in rendering refers to generating different layers (e.g., color, light, occlusion) separately in 3D software like Maya or Blender. Each Pass renders one object at a time, equivalent to a draw call, so minimizing passes is crucial to avoid significant graphic load.</p>
         <p>A Pass in ShaderLab represents a single render pass—a discrete set of rendering instructions executed by the GPU for an object. By default, Unity adds one pass inside the SubShader. However, you can define multiple passes if needed. Each pass is equivalent to one draw call, which means that an object with multiple passes is rendered multiple times. This can be useful for creating layered visual effects (such as separate passes for base color, lighting, and occlusion) but can also significantly increase the rendering workload.</p>
         <p>Since each pass equals a draw call, increasing the number of passes can lead to a heavier GPU load. It's best to use the minimum number of passes necessary for your effect.</p>

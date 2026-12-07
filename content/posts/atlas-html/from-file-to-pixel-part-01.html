@@ -119,7 +119,7 @@
        01: GPU EXECUTION MODEL
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s01">01 GPU Execution Model</h2>
+    <h2 id="s01">GPU Execution Model</h2>
     <p>Understanding what a GPU actually is — at the hardware level — is the prerequisite for every performance decision in shader code. The execution model explains why divergence is expensive, why occupancy matters, and why the same code behaves differently on different platforms.</p>
 
     <h3 id="s01-foundation">SIMT, Warps, Wavefronts — Universal Foundation</h3>
@@ -243,7 +243,7 @@ asyncCtx.dispatch(particles.groupsX, 1, 1);</code></pre>
        02: MEMORY HIERARCHY
        ══════════════════════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s02">02 Memory Hierarchy</h2>
+    <h2 id="s02">Memory Hierarchy</h2>
     <p>Every GPU architecture organises memory in the same conceptual hierarchy. The physics is identical: SRAM is fast and small, DRAM is slow and large. Your job as a shader engineer is to keep hot data as high in this hierarchy as possible — every step down costs an order of magnitude in latency.</p>
 
     <h3 id="s02-hierarchy">Universal Hierarchy: Registers → VRAM → PCIe</h3>

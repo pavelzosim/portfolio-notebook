@@ -40,12 +40,12 @@
         </ul>
       </nav>
 
-      <h2 id="overview">01 Overview</h2>
+      <h2 id="overview">Overview</h2>
       <p>This chapter covers a procedural environment creation workflow in Houdini for real-time production pipelines. It walks through building a procedural environment and optimizing its assets for game development, with the focus on modeling, texturing, and preparing assets efficiently while keeping performance suitable for a game engine such as Unity.</p>
       <p><b>Implementation context:</b> Houdini for terrain, road, remeshing, UVs, and baking; Unity for the splat map and wrapped tile atlas shader.</p>
       <div class="atlas-section-break" data-index="// § 01 OVERVIEW"></div>
 
-      <h2 id="scope">02 Project scope</h2>
+      <h2 id="scope">Project scope</h2>
       <p>The goal is to model and texture the provided assets: a modular building, and a terrain with a road. Each asset has a specific low texel density, polygon count, and material usage. The final deliverables are:</p>
       <ul>
         <li>a splat map mask for the terrain;</li>
@@ -59,7 +59,7 @@
       </figure>
       <div class="atlas-section-break" data-index="// § 02 PROJECT SCOPE"></div>
 
-      <h2 id="heightfield-road">03 Heightfield and road alignment</h2>
+      <h2 id="heightfield-road">Heightfield and road alignment</h2>
 
       <h3 id="heightfield">Heightfield generation</h3>
       <p>Generate the terrain and draw the road using curves and the Labs Road Generator, Expand2D, Sweep, or a custom solution. At this stage it is crucial to store masks of the zones and terrain types, because they help with remeshing and with the wrapped tile atlas later.</p>
@@ -147,7 +147,7 @@ function int[] GetPrimsFromEdge(int input, int pt0, int pt1) {
       </figure>
       <div class="atlas-section-break" data-index="// § 03 HEIGHTFIELD AND ROAD ALIGNMENT"></div>
 
-      <h2 id="mesh-zones">04 Dense mesh and terrain zones</h2>
+      <h2 id="mesh-zones">Dense mesh and terrain zones</h2>
 
       <h3 id="to-mesh">Convert the heightfield and store the layers</h3>
       <p>Once the terrain layers are stored in a primitive attribute and the road alignment and smoothing are complete, the heightfield volume can be converted into a dense mesh. This step matters most when texture baking is needed for normal maps, ambient occlusion (AO), or curvature maps.</p>
@@ -164,7 +164,7 @@ function int[] GetPrimsFromEdge(int input, int pt0, int pt1) {
       </figure>
       <div class="atlas-section-break" data-index="// § 04 DENSE MESH AND TERRAIN ZONES"></div>
 
-      <h2 id="remeshing">05 Remeshing and welding to the road</h2>
+      <h2 id="remeshing">Remeshing and welding to the road</h2>
       <p>Remeshing is divided into several substeps to reduce the polycount without losing essential geometry, especially along mesh boundaries.</p>
 
       <h3 id="per-zone">Reduce the polycount per zone</h3>
@@ -198,7 +198,7 @@ function int[] GetPrimsFromEdge(int input, int pt0, int pt1) {
       <div class="atlas-callout atlas-callout--success"><p><b>Result of this stage:</b> the terrain and road form a single game-ready mesh at 3111 triangles in total, and the road mesh is unchanged.</p></div>
       <div class="atlas-section-break" data-index="// § 05 REMESHING AND WELDING TO THE ROAD"></div>
 
-      <h2 id="uv-atlas">06 UVs, splat map, and atlas textures</h2>
+      <h2 id="uv-atlas">UVs, splat map, and atlas textures</h2>
 
       <h3 id="uvs">Auto UVs</h3>
       <p>The mesh gets two UV channels. The first UV is for the Wrapped Tile Atlas: depending on the number of terrain types, the UV can be divided into sections. Here there are three sections, so each tile is equal to x0.5. The second UV channel is used for splat map masking and light baking.</p>
@@ -220,7 +220,7 @@ function int[] GetPrimsFromEdge(int input, int pt0, int pt1) {
       </figure>
       <div class="atlas-section-break" data-index="// § 06 UVS, SPLAT MAP, AND ATLAS TEXTURES"></div>
 
-      <h2 id="shader">07 Shader: splat map and wrapped tile atlas</h2>
+      <h2 id="shader">Shader: splat map and wrapped tile atlas</h2>
       <p>The splat map setup is straightforward: splitting the color channels makes it easy to mask the terrain zones.</p>
       <figure class="media-frame">
         <img src="/public/media/posts/procedural-environment-creation-houdini-chapter-1/asset-51bf0a888bfd7d35.png" alt="Shader graph for the splat map: Sample Texture 2D, Colorspace Conversion, Normalize, and Split nodes on a dark background" loading="lazy">
@@ -248,7 +248,7 @@ function int[] GetPrimsFromEdge(int input, int pt0, int pt1) {
       </figure>
       <div class="atlas-section-break" data-index="// § 07 SHADER"></div>
 
-      <h2 id="result">08 Result and next chapter</h2>
+      <h2 id="result">Result and next chapter</h2>
       <p>The terrain and road are a single low-poly mesh with two UV channels, a baked splat map, and a texture atlas that breaks repetition with a single shader setup. In the next chapter, I'll demonstrate how to create a <b>procedural, optimized modular building</b>.</p>
 
       <hr>

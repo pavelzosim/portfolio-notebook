@@ -90,7 +90,7 @@
 
   <!-- ══ 01: PROBLEM ══════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s01">01 What Problem It Solves</h2>
+    <h2 id="s01">What Problem It Solves</h2>
 
     <p>A cubemap is six square images bolted together in a fixed order — but "fixed" only helps if every tool along the pipeline agrees on what that order is. DirectX expects <span class="atlas-code-inline">+X, −X, +Y, −Y, +Z, −Z</span>. Source frames rendered from a Houdini camera rig, exported from a panorama stitcher, or handed off by another artist rarely arrive labelled that way, and reassembling them by hand in a generic image editor means eyeballing rotations and hoping the skybox doesn't show a seam.</p>
 
@@ -134,7 +134,7 @@
 
   <!-- ══ 02: FACE ASSIGNMENT & PREVIEW ═════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s02">02 Face Assignment &amp; Live Preview</h2>
+    <h2 id="s02">Face Assignment &amp; Live Preview</h2>
 
     <h3 id="s02-auto">Automatic Face Detection</h3>
 
@@ -203,7 +203,7 @@
 
   <!-- ══ 03: OUTPUT FORMATS ══════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s03">03 Output Formats &amp; Export Pipeline</h2>
+    <h2 id="s03">Output Formats &amp; Export Pipeline</h2>
 
     <p>Export always runs on a background thread with progress reported back to the UI, so the window stays responsive on large face sizes. The output filename encodes the size and layout so it's identifiable without reopening the tool:</p>
 
@@ -269,7 +269,7 @@ cubemap_2048px_cubemap.dds</code></pre>
 
   <!-- ══ 04: ARCHITECTURE ══════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s04">04 Architecture &amp; Project Structure</h2>
+    <h2 id="s04">Architecture &amp; Project Structure</h2>
 
     <p>The tool is a Python desktop app (<span class="atlas-code-inline">pywebview</span>) with a clean split between the offline HTML/JS interface and the Python services doing the real work. <span class="atlas-code-inline">app.py</span> is the only supported entry point.</p>
 
@@ -301,7 +301,7 @@ cubemap_2048px_cubemap.dds</code></pre>
 
   <!-- ══ 05: INSTALLATION ══════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s05">05 Installation — Windows &amp; Linux</h2>
+    <h2 id="s05">Installation — Windows &amp; Linux</h2>
 
     <div class="comparison-matrix">
       <div class="comp-col">
@@ -372,7 +372,7 @@ chmod +x lnx_install.sh lnx_RUN.sh
 
   <!-- ══ 06: WORKFLOW ══════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s06">06 Workflow</h2>
+    <h2 id="s06">Workflow</h2>
 
     <div class="atlas-table-frame atlas-table-frame--solid">
       <div class="atlas-table-header-solid">[ WORKFLOW // STEP_BY_STEP ]</div>
@@ -391,7 +391,7 @@ chmod +x lnx_install.sh lnx_RUN.sh
       </table>
     </div>
 
-    <p>The Output Configuration and Export panels are visible in both screenshots in <a href="#s02-preview">§ 02</a> — DDS options (DXGI format, sRGB, DX10, overwrite) on the left, filename preview and progress bar at the bottom right.</p>
+    <p>The Output Configuration and Export panels are visible in both screenshots in <a href="#s02-preview">3D Cube &amp; Inside 360° Preview</a> — DDS options (DXGI format, sRGB, DX10, overwrite) on the left, filename preview and progress bar at the bottom right.</p>
 
     <div class="atlas-section-break" data-index="// § 06"></div>
   </div>
@@ -399,7 +399,7 @@ chmod +x lnx_install.sh lnx_RUN.sh
 
   <!-- ══ 07: SCOPE & LIMITATIONS ═════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s07">07 Current Scope &amp; Limitations</h2>
+    <h2 id="s07">Current Scope &amp; Limitations</h2>
 
     <p>The current release focuses specifically on assembling a single six-image cubemap. A few things are explicitly out of scope for now, called out here rather than left for someone to discover mid-export:</p>
 

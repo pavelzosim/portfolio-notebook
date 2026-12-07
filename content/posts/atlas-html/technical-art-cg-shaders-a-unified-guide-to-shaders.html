@@ -66,14 +66,14 @@ BaseColor = Lerp(DielectricSpecular, Albedo, Metallic);</code></pre>
       <p>Unity organizes shader-related files into several categories, each serving a specific purpose:</p>
       <div class="atlas-table-frame"><table><tr><td>File Type</td><td>Unity</td><td>Unreal</td><td>Purpose</td></tr><tr><td>Text-Based Shaders</td><td>.shader (HLSL/CG)</td><td>.usf (Unreal Shader File) / .ush (Unreal Shader Header)</td><td>Core shader code with vertex/fragment logic.</td></tr><tr><td>Visual Shaders</td><td>.shadergraph (Shader Graph)</td><td>.uasset (Material/ Material Instance)</td><td>Node-based shader creation (no direct code editing).</td></tr><tr><td>Custom Functions</td><td>.hlsl (standalone HLSL files)</td><td>.ush / .usf (HLSL code in Plugins or Engine/Shaders)</td><td>Reusable HLSL functions for Shader Graph or C++ integration.</td></tr><tr><td>Include Files</td><td>.cginc (legacy CG includes) / .hlsl (modern HLSL)</td><td>.ush (shared headers, e.g., Common.ush, Definitions.ush)</td><td>Reusable code snippets (lighting models, math utilities).</td></tr></table></div>
       <h2>Key Corrections &amp; Explanations</h2>
-      <p>1. <strong>Text-Based Shaders</strong></p>
+      <p><strong>Text-Based Shaders</strong></p>
       <ul><li><strong>Unity</strong>:<ul><li>.shader files contain ShaderLab code with CGPROGRAM/HLSLPROGRAM blocks.<br></li></ul></li></ul>
       <ul><li><strong>Unreal</strong>:<ul><li>.usf files define full shaders (e.g., BasePassPixelShader.usf).</li><li>.ush files are headers for shared code (e.g., BRDF.ush).<br></li></ul></li></ul>
-      <p>2. <strong>Visual Shaders</strong></p>
+      <p><strong>Visual Shaders</strong></p>
       <ul><li><strong>Unity</strong>:<ul><li>Shader Graph (.shadergraph) is limited to URP/HDRP.</li><li>Outputs HLSL code automatically.</li></ul></li><li><strong>Unreal</strong>:<ul><li>Material Editor (.uasset) is the primary tool for 90% of shader work.</li><li>Node graphs compile to HLSL via the Material Template system.<br></li></ul></li></ul>
-      <p>3. <strong>Custom Functions</strong></p>
+      <p><strong>Custom Functions</strong></p>
       <ul><li><strong>Unity</strong>:<ul><li>.hlsl files are linked to Shader Graph via the Custom Function Node.</li></ul></li><li><strong>Unreal</strong>:<ul><li>Custom HLSL is added via the Custom Expression node in the Material Editor.</li></ul></li></ul>
-      <p>4. <strong>Include Files</strong></p>
+      <p><strong>Include Files</strong></p>
       <ul><li><strong>Unity</strong>:<ul><li>.cginc (legacy CG) is used in Built-in RP (e.g., UnityCG.cginc).</li><li>.hlsl includes are standard in URP/HDRP.</li></ul></li><li><strong>Unreal</strong>:<ul><li>.ush files (e.g., ShadingModels.ush) define shared lighting logic.</li><li>No equivalent to .cginc – Unreal uses HLSL exclusively.<br></li></ul></li></ul>
       <ol><li><strong>Associations</strong></li></ol>
       <pre><code>Unity

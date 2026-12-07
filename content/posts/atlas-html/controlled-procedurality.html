@@ -77,7 +77,7 @@
         </ul>
       </nav>
 
-      <h2 id="overview">01 Overview</h2>
+      <h2 id="overview">Overview</h2>
       <p>I set out to build a maze generator in Houdini. It didn't stay one — and it was never really about finding the shortest path between two points anyway. Finding a path through a maze is a different problem from deciding what the player encounters along it. What I ended up building is a modular system where abstractions describe <em>rules</em> for how a maze — or any level — gets assembled, and every stage of that assembly supports both randomization and manual placement.</p>
 
       <p>This is also a <b>procedural environment generation</b> pipeline. Structural modules assemble walls, floors, ceilings, and building facades; prop scatter adds objects such as streetlights, benches, and snow; Unreal-side rules layer lighting and other details onto the placed instances. Zone and gameplay rules give those spaces a purpose. The same pipeline supports both environment assembly and level design, with manual control over individual placements.</p>
@@ -114,7 +114,7 @@
         <figcaption class="media-caption">FIG 02 — The same generated layout, cooked into Unreal and running in-engine. Debug view: none — final placement output, not the Houdini authoring view.</figcaption>
       </figure>
 
-      <p>The current demo uses straight wall segments meeting at right angles. This keeps the module set and junction rules manageable while I develop the placement system. The next step is non-orthogonal geometry: more complex modules, more flexible placement steps, and wall and floor scatter that can follow the resulting shapes. Section 09 describes that direction.</p>
+      <p>The current demo uses straight wall segments meeting at right angles. This keeps the module set and junction rules manageable while I develop the placement system. The next step is non-orthogonal geometry: more complex modules, more flexible placement steps, and wall and floor scatter that can follow the resulting shapes. See <a href="#whats-next">What’s next</a> for that direction.</p>
 
 <p>Placement rules accept both random selection and manual entries. In FIG 03, a manual override replaces one wall column with an entrance. Vertical and cap patterns can layer over the base scatter, while weights on the authored variant pools control how often each option is chosen.</p>
 
@@ -135,7 +135,7 @@
 
       <div class="atlas-section-break" data-index="// § 01 OVERVIEW"></div>
 
-      <h2 id="real-maps">02 Borrowing structure from real maps</h2>
+      <h2 id="real-maps">Borrowing structure from real maps</h2>
       <p>A map grid provides a useful model for addressing space. In the <a href="https://earth-info.nga.mil/?action=coordsys&amp;dir=coordsys" target="_blank" rel="noopener">Military Grid Reference System (MGRS)</a>, a grid-zone designation and a 100 km square identifier locate a broad area; paired easting and northing digits refine the reference, down to 1 m with five digits per axis. This describes coordinate precision, not a guarantee of measurement accuracy.</p>
 
       <p>That's one layer: a grid for <em>locating</em> things. It doesn't say anything about what belongs in any given square.</p>
@@ -196,7 +196,7 @@
 
       <div class="atlas-section-break" data-index="// § 02 BORROWING STRUCTURE FROM REAL MAPS"></div>
 
-      <h2 id="cell">03 The cell as the unit of intent</h2>
+      <h2 id="cell">The cell as the unit of intent</h2>
 
       <figure class="media-frame">
         <iframe src="https://www.youtube.com/embed/ciaoVlu47Fg" title="Controlled Procedurality -- a generated level running in the current build" loading="lazy" allowfullscreen></iframe>
@@ -257,7 +257,7 @@
 
       <div class="atlas-section-break" data-index="// § 03 THE CELL AS THE UNIT OF INTENT"></div>
 
-      <h2 id="obstacles-actions">04 Two categories: obstacles and actions</h2>
+      <h2 id="obstacles-actions">Two categories: obstacles and actions</h2>
       <p>Everything the system places falls into one of two buckets.</p>
 
       <div class="comparison-matrix">
@@ -306,7 +306,7 @@
 
       <div class="atlas-section-break" data-index="// § 04 OBSTACLES AND ACTIONS"></div>
 
-      <h2 id="guarantee">05 A guarantee, not a coincidence</h2>
+      <h2 id="guarantee">A guarantee, not a coincidence</h2>
       <p>Doors and keys are one instance of this pattern. Each door carries an index, and the system guarantees a matching key exists somewhere the player can actually reach <em>before</em> that door has to be crossed. That's not validated after the fact and patched to fit — the guarantee is built into how the layout gets generated in the first place.</p>
 
       <figure class="atlas-schematic">
@@ -367,12 +367,12 @@
             <button type="button" class="atlas-btn" data-slider-next aria-label="Next">NEXT ›</button>
           </div>
         </div>
-        <figcaption class="media-caption">FIG 07 — Diagnostic overlay: the progression route and color-coded Key/Door pair connections. Pair connections show associations; they do not independently prove reachability. Captured from the same earlier prototype as the Gameplay scatter figure in §07, not the 3.4 HDA covered elsewhere in this post. Debug view: yes.</figcaption>
+        <figcaption class="media-caption">FIG 07 — Diagnostic overlay: the progression route and color-coded Key/Door pair connections. Pair connections show associations; they do not independently prove reachability. Captured from the same earlier prototype as the <a href="#workflow">Gameplay scatter figure in the artist workflow</a>, not the 3.4 HDA covered elsewhere in this post. Debug view: yes.</figcaption>
       </figure>
 
       <div class="atlas-section-break" data-index="// § 05 A GUARANTEE, NOT A COINCIDENCE"></div>
 
-      <h2 id="rooms">06 Rooms: space with intent</h2>
+      <h2 id="rooms">Rooms: space with intent</h2>
       <p>A room is a separate abstraction — a defined region with its own placement rules. It might be a hall between corridors, or a whole biome. What makes it a room instead of leftover space is that it carries its own unique scatter of objects, distinct from whatever rules govern the corridor around it.</p>
 
       <div class="comparison-matrix">
@@ -423,7 +423,7 @@
 
       <div class="atlas-section-break" data-index="// § 06 ROOMS: SPACE WITH INTENT"></div>
 
-      <h2 id="workflow">07 Why it's built this way, and what it looks like for an artist</h2>
+      <h2 id="workflow">Why it's built this way, and what it looks like for an artist</h2>
       <p>Four things hold the system together: modularity, abstraction, scalability, and the ability to keep adding new abstractions without rebuilding what already exists. A wall, a chest, a door, a room — every one of them is registered the same way, which is what makes it possible to add a fifth or sixth category later without touching the first four.</p>
 
       <p>In practice, the workflow is three steps:</p>
@@ -528,7 +528,7 @@ A and B represent Building Modules</code></pre>
       </figure>
 
       <h3 id="gameplay-domain">Gameplay: the same registration, real behavior on top</h3>
-      <p>Doors, chests, keys, traps, enemies, loot, and rooms all register through the identical Module-style entry — pick an abstract type, assign a representation, done. What's different is that the tool itself already knows what each of these types means: a Door checks the reachability guarantee from §05, a Key carries a lock ID, an Enemy spawn carries its own density and pairing rules. Scatter here doesn't walk a wall run — it picks a point on the floor and drops the registered entity there, Manual or Random exactly like everywhere else, including the player's own start point, which is registered the same way as everything else. Density is a first-class option too: nothing stops one cell from spawning several enemy types at once, each with its own variant weighting, instead of exactly one enemy per cell.</p>
+      <p>Doors, chests, keys, traps, enemies, loot, and rooms all register through the identical Module-style entry — pick an abstract type, assign a representation, done. What's different is that the tool itself already knows what each of these types means: a Door checks the <a href="#guarantee">reachability guarantee</a>, a Key carries a lock ID, an Enemy spawn carries its own density and pairing rules. Scatter here doesn't walk a wall run — it picks a point on the floor and drops the registered entity there, Manual or Random exactly like everywhere else, including the player's own start point, which is registered the same way as everything else. Density is a first-class option too: nothing stops one cell from spawning several enemy types at once, each with its own variant weighting, instead of exactly one enemy per cell.</p>
 
       <p>A Trap doesn't have to sit on a single point, either — the same registration can claim an area spanning several cells at once, set through a size parameter, so one trap reads as a hazard zone instead of one tile. And a spawn point isn't necessarily atomic: the cell it occupies can be subdivided into several sub-cells, each carrying its own Blueprint or object, for finer control over what actually spawns where inside that footprint — a Room with a loot pile in one corner and a guard standing in another, both still coming out of the same registered spawn point.</p>
 
@@ -597,13 +597,13 @@ A and B represent Building Modules</code></pre>
 
       <div class="atlas-section-break" data-index="// § 07 WHY IT'S BUILT THIS WAY"></div>
 
-      <h2 id="current-state">08 Where this stands right now</h2>
+      <h2 id="current-state">Where this stands right now</h2>
       <p>I'm developing a game on top of this pipeline: a maze-like city with a late-1980s USSR aesthetic. The generator provides the layout and placement foundation; gameplay scripting and the game's visual identity are still in progress.</p>
       <p>I'll share development updates, in-engine results, and further breakdowns of the tools here on <a href="/blog/">my blog</a> as the project develops.</p>
 
       <div class="atlas-section-break" data-index="// § 08 WHERE THIS STANDS RIGHT NOW"></div>
 
-      <h2 id="whats-next">09 What's next</h2>
+      <h2 id="whats-next">What's next</h2>
       <p>The next development goal is to move beyond the current 90-degree layout and support more complex generated structures. That means extending the module system, the placement step, and the way walls and floors are scattered.</p>
       <ul>
         <li><b>Non-orthogonal geometry:</b> support angled runs and the junctions where they meet.</li>
@@ -615,7 +615,7 @@ A and B represent Building Modules</code></pre>
 
       <div class="atlas-section-break" data-index="// § 09 WHAT'S NEXT"></div>
 
-      <h2 id="result">10 Result</h2>
+      <h2 id="result">Result</h2>
       <p>The maze is a convenient, testable surface for a system that isn't really about mazes: cells that carry design intent, not just geometry; a grid borrowed from how real maps already work, with a layer of pacing borrowed from how shipped games already zone their levels; and one reachability guarantee reused under different names. Built by one person, for one person to keep shipping content without hand-placing every instance of it.</p>
 
       <figure class="media-frame" id="framework-demo">
@@ -632,11 +632,11 @@ A and B represent Building Modules</code></pre>
           </li>
           <li class="atlas-ref-item">
             <span class="atlas-ref-num">[02]</span>
-            <span class="atlas-ref-body"><span class="atlas-ref-tag">LIVE</span><span class="atlas-ref-title">Houdini to Unreal — Typed Placement Routing for HISM and Blueprint Actors</span> — the registration split (container/HISM vs. individual Blueprint Actor) mentioned in §07, covered end to end.<br><a class="atlas-ref-link" href="/post/houdini-unreal-typed-placement-routing/">pavelzosim.com/post/houdini-unreal-typed-placement-routing</a></span>
+            <span class="atlas-ref-body"><span class="atlas-ref-tag">LIVE</span><span class="atlas-ref-title">Houdini to Unreal — Typed Placement Routing for HISM and Blueprint Actors</span> — the registration split (container/HISM vs. individual Blueprint Actor) mentioned in the artist workflow, covered end to end.<br><a class="atlas-ref-link" href="/post/houdini-unreal-typed-placement-routing/">pavelzosim.com/post/houdini-unreal-typed-placement-routing</a></span>
           </li>
           <li class="atlas-ref-item">
             <span class="atlas-ref-num">[03]</span>
-            <span class="atlas-ref-body"><span class="atlas-ref-tag">LIVE</span><span class="atlas-ref-title">The Light System — Randomized and Synchronized Lighting on Generated Geometry</span> — the MazePlacementExtras layer mentioned in §07, covered end to end: sockets, stable selection, the emissive mask, and the scalar data layer.<br><a class="atlas-ref-link" href="/post/lighting-generated-geometry/">pavelzosim.com/post/lighting-generated-geometry</a></span>
+            <span class="atlas-ref-body"><span class="atlas-ref-tag">LIVE</span><span class="atlas-ref-title">The Light System — Randomized and Synchronized Lighting on Generated Geometry</span> — the MazePlacementExtras layer mentioned in the artist workflow, covered end to end: sockets, stable selection, the emissive mask, and the scalar data layer.<br><a class="atlas-ref-link" href="/post/lighting-generated-geometry/">pavelzosim.com/post/lighting-generated-geometry</a></span>
           </li>
 
 

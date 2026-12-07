@@ -64,7 +64,7 @@
     </div>
   </div>
 </div>
-<h2 id="unity-shaderlab-cheatsheet-introduction">01 Unity ShaderLab Cheatsheet – Introduction</h2>
+<h2 id="unity-shaderlab-cheatsheet-introduction">Unity ShaderLab Cheatsheet – Introduction</h2>
         <p>This Unity ShaderLab cheatsheet provides a structured, production-oriented reference for technical artists working with hand-written shaders in Unity. Whether you’re transitioning from ShaderGraph or diving into hand-written shaders, this guide provides you with an in-depth look at shader code structure, property declaration, and how the GPU processes shader code. We’ll also explore special ShaderLab features such as drawer attributes, tags, and SubShaders, and discuss how these concepts vary across render pipelines (Built-in, URP, HDRP).</p>
         <h3 id="unity-shaderlab-cheatsheet-what-is-shaderlab-in-unity">Unity ShaderLab Cheatsheet: What is ShaderLab in Unity?</h3>
         <p>ShaderLab is Unity’s shader definition language used to structure passes, render states and connect CG/HLSL code.</p>
@@ -286,7 +286,7 @@
         </div>
         <div class="atlas-section-break" data-index="x1"></div>
 
-<h2 id="how-shaderlab-works-with-cg-and-hlsl-in-unity">02 How ShaderLab Works with CG and HLSL in Unity</h2>
+<h2 id="how-shaderlab-works-with-cg-and-hlsl-in-unity">How ShaderLab Works with CG and HLSL in Unity</h2>
         <p>The GPU reads shader code sequentially — from top to bottom. The typical structure of a execution pipeline block inside <code>CGPROGRAM</code> / <code>HLSLPROGRAM</code> environments follows this strict sequence:</p>
         <div class="atlas-pipeline-stack">
           <div class="atlas-pipeline-step">
@@ -459,7 +459,7 @@
         </ul>
         <div class="atlas-section-break" data-index="x2"></div>
 
-<h2 id="shader-identity-property-binding">03 Shader Identity &amp; Property Binding</h2>
+<h2 id="shader-identity-property-binding">Shader Identity &amp; Property Binding</h2>
         <p>Before you dive into writing low-level execution logic, it is essential to declare your shader’s namespace and define its data interface. This section serves as the primary configuration entry point for both the compiler and the Unity Editor UI, handling two critical architecture tasks:</p>
         <ul>
           <li><strong>Establish the Shader’s Identity:</strong><br>
@@ -505,7 +505,7 @@
             <strong>[ Hardware Capture 01.B ]</strong> Inspector namespace resolution. The compiler tokenizes the string literal <code>"CustomPath/ShaderName_simpleColor"</code>, dynamically instantiating the <code>CustomPath</code> folder hierarchy within the Material Selector viewport dropdown.
           </div>
         </div>
-<h2 id="properties-syntax-data-types">04 Properties Syntax &amp; Data Types</h2>
+<h2 id="properties-syntax-data-types">Properties Syntax &amp; Data Types</h2>
         <p>Within the shader declaration, the Properties block allows you to expose parameters to the user. The basic syntax for each property is:</p>
         <pre class="atlas-code-block" data-language="glsl"><code class="language-glsl">PropertyName("Display Name", DataType) = DefaultValue</code></pre>
         <ul>
@@ -549,7 +549,7 @@
           A volumetric texture, used less frequently. May have additional constraints; consult HDRP documentation for detailed behavior.</li>
         </ul>
 
-<h2 id="shaderlab-attribute-drawers">05 ShaderLab Attribute Drawers</h2>
+<h2 id="shaderlab-attribute-drawers">ShaderLab Attribute Drawers</h2>
         <p>Attribute drawers in ShaderLab allow you to customize how properties appear in the Unity Inspector and how they affect shader variants without needing to swap materials. They serve two main purposes:</p>
         <ul>
           <li><strong>Inspector Organization:</strong> They help arrange properties visually for better usability and clarity.</li>

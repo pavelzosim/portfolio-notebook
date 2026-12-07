@@ -87,7 +87,7 @@
 
   <!-- ══ 01: THE PROBLEM ══════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s01">01 The Problem — shop_materialpath and FBX Import</h2>
+    <h2 id="s01">The Problem — shop_materialpath and FBX Import</h2>
 
     <p>Houdini uses the primitive string attribute <span class="atlas-code-inline">shop_materialpath</span> to assign materials to geometry. When you import an FBX file — from a DCC tool, a game engine export, a scan pipeline, or a client asset — Houdini's FBX importer reads the material names embedded in the file and stores them as string attributes on primitives.</p>
 
@@ -131,7 +131,7 @@
 
   <!-- ══ 02: HOW shop_materialpath WORKS ══════════════════════════ -->
   <div class="content-block">
-    <h2 id="s02">02 How shop_materialpath Works in Houdini</h2>
+    <h2 id="s02">How shop_materialpath Works in Houdini</h2>
 
     <p><span class="atlas-code-inline">shop_materialpath</span> is a primitive-level string attribute that Houdini's rendering engine reads per-primitive to resolve material assignment. It must contain a <strong>valid operator path</strong> — the same format as paths in the Houdini scene graph.</p>
 
@@ -165,7 +165,7 @@
 
   <!-- ══ 03: WHAT THE TOOL DOES ════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s03">03 What the Tool Does — String → Valid Path</h2>
+    <h2 id="s03">What the Tool Does — String → Valid Path</h2>
 
     <p>The tool reads a specified string attribute from geometry primitives and generates a valid <span class="atlas-code-inline">shop_materialpath</span> from it. The transformation pipeline runs in order: strip, sanitize, prefix, deduplicate.</p>
 
@@ -276,7 +276,7 @@ s@shop_materialpath = matpath;</code></pre>
 
   <!-- ══ 04: USE CASES ════════════════════════════════════════════ -->
   <div class="content-block">
-    <h2 id="s04">04 Use Cases & Pipeline Fit</h2>
+    <h2 id="s04">Use Cases & Pipeline Fit</h2>
 
     <div class="atlas-table-frame atlas-table-frame--solid">
       <div class="atlas-table-header-solid">[ USE_CASES // PIPELINE CONTEXTS ]</div>
