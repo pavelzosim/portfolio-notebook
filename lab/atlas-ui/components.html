@@ -19,6 +19,13 @@
    <label for="detail-range"><strong>Detail strength</strong> <output id="detail-value" for="detail-range">35</output><span class="range-scale"><input id="detail-range" type="range" name="detail" min="0" max="100" value="35"></span></label>
    <label>Unavailable setting<input value="Requires input frames" disabled></label>
    <label class="control-check"><input type="checkbox" checked><span>Optional setting</span><small class="control-hint">Use for an independent on/off option.</small></label>
+   <div class="control-radio-group" role="radiogroup" aria-labelledby="guide-space-label">
+    <strong id="guide-space-label">Reference space</strong>
+    <div class="control-radio-group__options">
+     <label><input type="radio" name="guide-space" value="local" checked> Local</label>
+     <label><input type="radio" name="guide-space" value="world"> World</label>
+    </div>
+   </div>
   </form>
  </section>
  <section class="document-section" id="states"><header class="section-label"><span>03</span><h2>Empty, warning &amp; error</h2></header>

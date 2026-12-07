@@ -5,7 +5,7 @@ import {setupMaterialPanel} from './material-panel.js?v=review-193';
 import {setupPackerPanel} from './packer-panel.js?v=review-187';
 import {setupToolSidebar} from './tool-sidebar.js?v=review-191';
 /* Canonical site composition shared by public output and the review harness. */
-import {readSourceDocument} from './source-document.js';
+import {readSourceDocument} from './source-document.js?v=review-1';
 const publicPage=document.body.dataset.publicPage;
 const routeParams=new URLSearchParams(location.search);
 if(!publicPage&&routeParams.get('page')==='mathLab'){
@@ -105,6 +105,10 @@ async function article(){const {record,path}=await articleRecord(),source=await 
  if(body.querySelector('[data-math-controls]')){
   const {setupMathLab}=await import('./math-lab.js?v=review-296');
   setupMathLab(body,{interactive:!routeParams.has('static')});
+ }
+ if(body.querySelector('[data-coordinate-demo]')&&!routeParams.has('static')){
+  const {setupCoordinateDiagrams}=await import('./coordinate-diagrams.js?v=review-14');
+  setupCoordinateDiagrams(body);
  }
  const used=new Set();body.querySelectorAll('h2,h3,h4').forEach((h,i)=>{let id=h.id||'section-'+(i+1);while(used.has(id))id+='-'+(i+1);h.id=id;used.add(id);});const entries=[...body.querySelectorAll('h2[id]')].map(h=>['#'+h.id,h.textContent]);outline('ARTICLE.md',entries,1);if(!routeParams.has('static'))void enhanceArticle(source,body);}
 async function project(){} // The shared registry renderer below owns all project pages.
