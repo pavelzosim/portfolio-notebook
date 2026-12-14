@@ -1,0 +1,33 @@
+name: Frame Budget Lab checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/frame-budget-lab.yml'
+      - 'content/posts/index.json'
+      - 'content/posts/atlas-html/frame-budget-and-frame-pacing.html'
+      - 'lab/atlas-ui/index.html'
+      - 'lab/atlas-ui/preview.js'
+      - 'lab/atlas-ui/frame-budget-lab.js'
+      - 'lab/atlas-ui/rendering-lab.js'
+      - 'scripts/frame-budget-core.js'
+      - 'scripts/frame-budget-*.test.cjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check frame budget model, UI and article fallback
+        run: node --test scripts/frame-budget-core.test.cjs scripts/frame-budget-lab.test.cjs scripts/frame-budget-content.test.cjs

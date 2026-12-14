@@ -3,8 +3,6 @@ name: Deploy production to GitHub Pages
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -24,7 +22,6 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Configure Pages
-        if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
         with:
           enablement: true
@@ -62,9 +59,6 @@ jobs:
       - name: Check noise maps and canonical components
         run: node --test scripts/noise-generator-core.test.cjs lab/atlas-ui/contract.test.cjs lab/atlas-ui/project-media.test.cjs lab/atlas-ui/related-records.test.cjs
 
-      - name: Check frame budget model, UI and article fallback
-        run: node --test scripts/frame-budget-core.test.cjs scripts/frame-budget-lab.test.cjs scripts/frame-budget-content.test.cjs
-
       - name: Audit production SEO and internal links
         run: python scripts/audit_site.py
 
@@ -86,7 +80,6 @@ jobs:
           path: _site
 
   deploy:
-    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
