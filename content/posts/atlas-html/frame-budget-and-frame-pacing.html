@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Frame Budget &amp; Frame Pacing / Pavel Zosim</title>
+  <meta name="description" content="An interactive study of frame budgets, CPU and GPU overlap, frames in flight, VSync, throughput and input-to-photon latency.">
+  <link rel="canonical" href="https://www.pavelzosim.com/post/frame-budget-and-frame-pacing/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Frame Budget &amp; Frame Pacing">
+  <meta property="og:description" content="An interactive study of frame budgets, CPU and GPU overlap, frames in flight, VSync, throughput and input-to-photon latency.">
+  <meta property="og:url" content="https://www.pavelzosim.com/post/frame-budget-and-frame-pacing/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Frame Budget &amp; Frame Pacing">
+  <meta name="twitter:description" content="An interactive study of frame budgets, CPU and GPU overlap, frames in flight, VSync, throughput and input-to-photon latency.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Frame Budget & Frame Pacing","description":"An interactive study of frame budgets, CPU and GPU overlap, frames in flight, VSync, throughput and input-to-photon latency.","url":"https://www.pavelzosim.com/post/frame-budget-and-frame-pacing/","mainEntityOfPage":"https://www.pavelzosim.com/post/frame-budget-and-frame-pacing/","dateModified":"2026-12-14","author":{"@type":"Person","name":"Pavel Zosim","url":"https://www.pavelzosim.com/"}}</script>
+</head>
+<body data-detail>
+<main class="atlas-container article-body" id="content">
+  <header id="site-passport">
+    <h1>Frame Budget &amp; Frame Pacing</h1>
+    <p>An interactive study of frame budgets, CPU and GPU overlap, frames in flight, VSync, throughput and input-to-photon latency.</p>
+  </header>
+
+  <h2 id="one-frame-many-clocks">A frame is not one timer</h2>
+  <p>Real-time performance is often reduced to one number: frames per second. That number is useful, but it hides several different processes. The CPU prepares a frame, the GPU executes submitted work, the presentation system schedules an image for the display, and the display scans that image out to the panel.</p>
+  <p>Those processes are connected, but they do not necessarily run one after another. While the GPU executes frame <strong>N</strong>, the CPU may already be preparing frame <strong>N+1</strong>. A frame can therefore have a long end-to-end latency while the pipeline still produces frames at a much shorter interval.</p>
+  <p>To understand performance, keep three questions separate:</p>
+  <ul>
+    <li><strong>How long does one stage take?</strong> This is a service time, such as Game Thread time or GPU time.</li>
+    <li><strong>How often can the pipeline produce a frame?</strong> This is throughput.</li>
+    <li><strong>How long until an input affects the displayed image?</strong> This is input-to-photon latency.</li>
+  </ul>
+
+  <h2 id="display-budget">The display defines a cadence</h2>
+  <p>A display refreshing at a fixed rate provides presentation opportunities at regular intervals. The interval is the display frame budget:</p>
+  <p class="atlas-math-block">T<sub>display</sub> = 1000 / refresh rate</p>
+  <div class="atlas-table-frame">
+    <table class="atlas-table">
+      <caption>Refresh interval examples</caption>
+      <thead><tr><th scope="col">Refresh rate</th><th scope="col">Time between refreshes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">30 Hz</th><td>33.33 ms</td></tr>
+        <tr><th scope="row">60 Hz</th><td>16.67 ms</td></tr>
+        <tr><th scope="row">90 Hz</th><td>11.11 ms</td></tr>
+        <tr><th scope="row">120 Hz</th><td>8.33 ms</td></tr>
+        <tr><th scope="row">144 Hz</th><td>6.94 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>This interval is not a universal CPU budget or a universal GPU budget. It is the cadence the presentation system is trying to meet. A 60 Hz target gives the application a new presentation opportunity every 16.67 ms; it does not mean that every internal stage must add up to exactly 16.67 ms.</p>
+
+  <h2 id="cpu-pipeline">CPU work is a pipeline</h2>
+  <p>For a simplified game-rendering path, consider two CPU stages:</p>
+  <ol>
+    <li><strong>Game Thread</strong> updates gameplay state, transforms, animation state and other data needed for the frame.</li>
+    <li><strong>Render Thread</strong> prepares and submits rendering work for the graphics API and renderer.</li>
+  </ol>
+  <p>For the same frame, the Render Thread depends on data produced by the Game Thread. But the threads do not have to remain idle until the GPU finishes that frame. The Game Thread can begin preparing a later frame while the Render Thread or GPU is still processing earlier work.</p>
+  <p>The CPU stage work for one frame is the sum of Game Thread and Render Thread execution:</p>
+  <p class="atlas-math-block">T<sub>CPU work</sub> = T<sub>Game Thread</sub> + T<sub>Render Thread</sub></p>
+  <p>If the Render Thread worker is still processing an earlier frame, the current frame also waits before that stage can begin. The elapsed CPU path therefore includes that queue delay:</p>
+  <p class="atlas-math-block">T<sub>CPU elapsed</sub> = T<sub>CPU work</sub> + T<sub>Render Thread wait</sub></p>
+  <p>The frame-slot wait before the Game Thread starts is measured separately. The steady-state CPU service interval is different:</p>
+  <p class="atlas-math-block">T<sub>CPU interval</sub> = max(T<sub>Game Thread</sub>, T<sub>Render Thread</sub>)</p>
+  <p>Adding the GPU stage gives the theoretical steady-state pipeline interval, before display pacing and frame-slot backpressure:</p>
+  <p class="atlas-math-block">T<sub>pipeline</sub> = max(T<sub>Game Thread</sub>, T<sub>Render Thread</sub>, T<sub>GPU</sub>)</p>
+  <p>The maximum matters because the stages can overlap across adjacent frames. The sum of the Game Thread, Render Thread and GPU execution times describes the serial work path for one frame before queueing and presentation waits; it is not the steady-state output interval.</p>
+
+  <h2 id="gpu-queue">GPU execution and frames in flight</h2>
+  <p>The GPU consumes submitted work. If the CPU produces frames faster than the GPU can execute them, submissions wait behind earlier work. That wait is GPU queue time; it is not GPU execution time.</p>
+  <p>A renderer also needs a policy for how far the CPU may run ahead. <strong>Frames in flight</strong> is a useful way to describe the number of frames that have entered the CPU-to-GPU pipeline but have not yet been presented. Allowing more frames in flight can keep the GPU supplied with work, but it can also increase the distance between the newest input and the frame currently reaching the display. Restricting the limit too aggressively can remove useful overlap and reduce throughput.</p>
+  <p>Different APIs and engines expose this control through different mechanisms. Microsoft documents the same trade-off for DXGI waitable swap chains: at a 60 Hz target, CPU and GPU work can each take less than 16.7 ms while their combined duration exceeds 16.7 ms; allowing two frames of latency can preserve CPU/GPU parallelism, while a limit of one reduces parallelism and queued work. See <a href="https://learn.microsoft.com/en-us/windows/uwp/gaming/reduce-latency-with-dxgi-1-3-swap-chains" target="_blank" rel="noopener noreferrer">Microsoft's DXGI 1.3 latency guidance</a>. The lab models that trade-off at a higher abstraction level. Its global limit prevents a new Game Thread frame from starting while the configured number of earlier frames remain unpresented. It is not a replica of a particular swap chain, driver queue, Unreal Engine RHI or Unity Player loop.</p>
+
+  <h2 id="presentation">Presentation is another stage</h2>
+  <p>GPU completion does not mean that the image is already visible. With fixed-refresh VSync and FIFO presentation, a completed frame waits for an eligible vertical-blank interval. If it finishes after the next opportunity, it must wait for a later one. Earlier queued presentations can also occupy slots before a newer frame is shown.</p>
+  <p>That is why GPU time, presented frame interval and input-to-photon latency are not interchangeable:</p>
+  <ul>
+    <li><strong>GPU time</strong> measures how long the GPU executes a frame's work.</li>
+    <li><strong>Presented frame interval</strong> measures the time between images becoming eligible for display in this model.</li>
+    <li><strong>Input-to-photon latency</strong> measures the time from input sampling at the start of the Game Thread to an estimated visible response.</li>
+  </ul>
+  <p>The lab assumes fixed refresh and FIFO presentation. Variable Refresh Rate (VRR), tearing, frame dropping and compositor-specific behavior are outside this first model.</p>
+
+  <h2 id="frame-budget-lab">Frame Budget Laboratory</h2>
+  <p>Change the stage durations and the frames-in-flight limit. Follow the selected frame <strong>N</strong> through the CPU, GPU and display lanes. The vertical dashed lines mark display refresh opportunities.</p>
+
+  <figure class="atlas-schematic" data-rendering-lab="frame-budget" aria-labelledby="frame-budget-title">
+    <figcaption class="atlas-schematic__header" id="frame-budget-title">LAB 01 · CPU / GPU PIPELINE AND PRESENTATION</figcaption>
+    <div class="atlas-schematic__canvas">
+      <svg data-frame-budget-timeline viewBox="0 0 760 276" width="100%" role="img" aria-label="A frame pipeline timeline showing Game Thread, Render Thread, GPU execution and display presentation around a selected frame">
+        <title>Default frame budget timeline</title>
+        <text x="8" y="15" fill="var(--muted)" font-size="9">RELATIVE TIME FROM FRAME N INPUT · ms</text>
+        <g stroke="var(--line)" stroke-width=".75" stroke-dasharray="2 3">
+          <line x1="143" y1="24" x2="143" y2="211"/><line x1="234" y1="24" x2="234" y2="211"/><line x1="326" y1="24" x2="326" y2="211"/><line x1="417" y1="24" x2="417" y2="211"/><line x1="509" y1="24" x2="509" y2="211"/><line x1="601" y1="24" x2="601" y2="211"/><line x1="692" y1="24" x2="692" y2="211"/>
+        </g>
+        <g fill="var(--ink)" font-size="10">
+          <text x="8" y="53">GAME THREAD</text><text x="8" y="89">RENDER THREAD</text><text x="8" y="125">GPU WAIT</text><text x="8" y="161">GPU EXECUTION</text><text x="8" y="197">DISPLAY</text>
+        </g>
+        <g stroke="var(--line)" stroke-width=".75">
+          <line x1="128" y1="63" x2="738" y2="63"/><line x1="128" y1="99" x2="738" y2="99"/><line x1="128" y1="135" x2="738" y2="135"/><line x1="128" y1="171" x2="738" y2="171"/><line x1="128" y1="207" x2="738" y2="207"/>
+        </g>
+        <g fill="var(--body-tint)" stroke="var(--strong)">
+          <rect x="143" y="40" width="44" height="20"/><rect x="234" y="40" width="44" height="20"/><rect x="417" y="40" width="44" height="20"/><rect x="509" y="40" width="44" height="20"/>
+          <rect x="187" y="76" width="38" height="20"/><rect x="279" y="76" width="38" height="20"/><rect x="462" y="76" width="38" height="20"/><rect x="553" y="76" width="38" height="20"/>
+          <rect x="225" y="148" width="44" height="20"/><rect x="317" y="148" width="44" height="20"/><rect x="500" y="148" width="44" height="20"/><rect x="592" y="148" width="44" height="20"/>
+        </g>
+        <g fill="var(--note-warning)" stroke="var(--muted)" stroke-dasharray="3 2">
+          <rect x="187" y="40" width="47" height="20"/><rect x="278" y="40" width="48" height="20"/><rect x="461" y="40" width="48" height="20"/><rect x="553" y="40" width="38" height="20"/>
+        </g>
+        <g fill="var(--selected)" stroke="var(--blue)" stroke-width="1">
+          <rect x="326" y="40" width="44" height="20"/><rect x="370" y="76" width="38" height="20"/><rect x="408" y="148" width="44" height="20"/>
+        </g>
+        <g fill="var(--ink)" font-size="9" text-anchor="middle">
+          <text x="165" y="53">N−2</text><text x="256" y="53">N−1</text><text x="348" y="53" fill="var(--blue)">N</text><text x="439" y="53">N+1</text><text x="531" y="53">N+2</text>
+          <text x="206" y="89">N−2</text><text x="298" y="89">N−1</text><text x="389" y="89" fill="var(--blue)">N</text><text x="481" y="89">N+1</text><text x="572" y="89">N+2</text>
+          <text x="247" y="161">N−2</text><text x="339" y="161">N−1</text><text x="430" y="161" fill="var(--blue)">N</text><text x="522" y="161">N+1</text><text x="614" y="161">N+2</text>
+        </g>
+        <g stroke-width="2">
+          <line x1="326" y1="184" x2="326" y2="204" stroke="var(--muted)"/><line x1="417" y1="184" x2="417" y2="204" stroke="var(--muted)"/><line x1="509" y1="184" x2="509" y2="204" stroke="var(--blue)"/><line x1="601" y1="184" x2="601" y2="204" stroke="var(--muted)"/><line x1="692" y1="184" x2="692" y2="204" stroke="var(--muted)"/>
+        </g>
+        <g fill="var(--muted)" font-size="9" text-anchor="middle"><text x="143" y="229">−33.3</text><text x="234" y="229">−16.7</text><text x="326" y="229">0</text><text x="417" y="229">16.7</text><text x="509" y="229">33.3</text><text x="601" y="229">50.0</text><text x="692" y="229">66.7</text></g>
+        <g fill="var(--muted)" font-size="9"><text x="145" y="260">N = selected frame</text><text x="290" y="260">Yellow dashed = CPU wait / backpressure</text><text x="565" y="260">Blue = selected frame</text></g>
+      </svg>
+    </div>
+    <fieldset class="control-group control-group--inset control-group--stack" data-frame-budget-controls disabled>
+      <legend>Pipeline parameters</legend>
+      <div class="field-grid">
+        <label for="fb-refresh-rate"><span><strong>Display refresh</strong> · <output data-frame-budget-control-value="refreshRate">60 Hz</output></span>
+          <select id="fb-refresh-rate"><option value="30">30 Hz</option><option value="60" selected>60 Hz</option><option value="90">90 Hz</option><option value="120">120 Hz</option><option value="144">144 Hz</option></select>
+        </label>
+        <label for="fb-frames-in-flight"><span><strong>Maximum frames in flight</strong> · <output data-frame-budget-control-value="maxFramesInFlight">2 frames</output></span>
+          <span class="range-scale"><input id="fb-frames-in-flight" type="range" min="1" max="3" step="1" value="2"></span>
+        </label>
+        <label for="fb-game-thread"><span><strong>Game Thread</strong> · <output data-frame-budget-control-value="gameThreadMs">8.0 ms</output></span>
+          <span class="range-scale"><input id="fb-game-thread" type="range" min="1" max="30" step="0.5" value="8"></span>
+        </label>
+        <label for="fb-render-thread"><span><strong>Render Thread</strong> · <output data-frame-budget-control-value="renderThreadMs">7.0 ms</output></span>
+          <span class="range-scale"><input id="fb-render-thread" type="range" min="1" max="30" step="0.5" value="7"></span>
+        </label>
+        <label for="fb-gpu-time"><span><strong>GPU execution</strong> · <output data-frame-budget-control-value="gpuMs">8.0 ms</output></span>
+          <span class="range-scale"><input id="fb-gpu-time" type="range" min="1" max="40" step="0.5" value="8"></span>
+        </label>
+      </div>
+      <div class="control-action"><button class="button button--quiet" type="button" data-frame-budget-reset>Reset defaults</button><span class="control-hint">The timeline shows a steady-state frame and its neighbours.</span></div>
+      <div class="control-readout" data-frame-budget-readout aria-live="polite" aria-atomic="true">
+        <div class="field-grid">
+          <p><strong>Frame budget</strong><br><output data-frame-budget-value="budget">16.67 ms</output></p>
+          <p><strong>CPU path elapsed</strong><br><output data-frame-budget-value="cpuPath">15.00 ms</output></p>
+          <p><strong>CPU stage work</strong><br><output data-frame-budget-value="cpuWork">15.00 ms</output></p>
+          <p><strong>Render Thread queue wait</strong><br><output data-frame-budget-value="cpuRenderWait">0.00 ms</output></p>
+          <p><strong>CPU pipeline interval</strong><br><output data-frame-budget-value="cpuService">8.00 ms</output></p>
+          <p><strong>GPU service time</strong><br><output data-frame-budget-value="gpuService">8.00 ms</output></p>
+          <p><strong>Pipeline capacity</strong><br><output data-frame-budget-value="capacity">125.0 FPS</output></p>
+          <p><strong>Presented throughput</strong><br><output data-frame-budget-value="presented">60.0 FPS</output></p>
+          <p><strong>Input-to-photon estimate</strong><br><output data-frame-budget-value="latency">41.67 ms</output></p>
+          <p><strong>CPU frame-slot wait</strong><br><output data-frame-budget-value="cpuWait">8.67 ms</output></p>
+          <p><strong>GPU queue wait</strong><br><output data-frame-budget-value="gpuWait">0.00 ms</output></p>
+          <p><strong>GPU queue depth</strong><br><output data-frame-budget-value="gpuQueue">0 waiting / 0 ahead</output></p>
+          <p><strong>Presentation queue wait</strong><br><output data-frame-budget-value="presentationWait">0.00 ms</output></p>
+          <p><strong>Stage headroom</strong><br><output data-frame-budget-value="headroom">+8.67 ms</output></p>
+          <p><strong>Pipeline state</strong><br><output data-frame-budget-value="bottleneck">Display-paced</output></p>
+          <p><strong>Presented frame intervals</strong><br><output data-frame-budget-value="pacing">16.67 ms – 16.67 ms</output></p>
+          <p><strong>Missed VSync opportunities</strong><br><output data-frame-budget-value="missed">0 over the last 24 frames</output></p>
+          <p><strong>Frames in flight at submit</strong><br><output data-frame-budget-value="framesInFlight">2 / 2</output></p>
+        </div>
+        <p data-frame-budget-state>Display-paced. The theoretical pipeline interval is 8.00 ms; the measured presentation interval in this simulation is 16.67 ms. The selected frame takes 41.67 ms from input sampling to the estimated display response.</p>
+      </div>
+    </fieldset>
+    <div class="atlas-schematic__note atlas-schematic__note--inset"><span><strong>Model:</strong> deterministic single Game Thread, single Render Thread, single GPU queue and fixed-refresh FIFO presentation. The average scanout estimate is half a refresh interval. This is a scheduling model, not a hardware benchmark or an engine capture.</span></div>
+  </figure>
+
+  <h2 id="read-the-lab">Read the timeline</h2>
+  <p>Start with the default values. The CPU path for one frame is 15 ms, but the Game Thread and Render Thread can overlap with adjacent frames. The pipeline service interval is therefore 8 ms, not 15 ms. The GPU also takes 8 ms, so the theoretical pipeline capacity is 125 frames per second. The display still presents at 60 Hz.</p>
+  <p>Now reduce the maximum frames in flight to one. The CPU must wait for the previous frame to be presented before beginning the next one. That removes most cross-frame overlap. Even though each individual stage still fits inside the 16.67 ms display interval, the simulated presentation rate drops. Increase the limit to three and observe the opposite trade-off: throughput may remain unchanged while the selected frame spends longer waiting in the presentation path.</p>
+  <p>Finally, increase GPU execution time. The GPU queue wait and missed VSync opportunities become visible. Compare the pipeline capacity with the presented throughput; the two values answer different questions.</p>
+
+  <h2 id="model-boundaries">Model boundaries</h2>
+  <p>This lab is intentionally deterministic. Each stage takes a constant duration, and the model contains one Game Thread worker, one Render Thread worker, one GPU execution queue and a fixed-refresh FIFO presentation queue. The frames-in-flight limit applies to the number of frames started by the Game Thread but not yet presented.</p>
+  <p>It does not simulate task-graph parallelism, worker threads, multiple command queues, async compute, copy engines, driver scheduling, swap-chain-specific buffering, frame dropping, VRR, compositor scheduling, variable workloads or hardware clock changes. The input-to-photon estimate assumes input is sampled at the start of Game Thread work and adds half a refresh interval for average scanout. It excludes input polling phase, operating-system and compositor delay, panel processing and pixel response.</p>
+  <aside class="atlas-callout atlas-callout--important"><p><strong>Do not treat the output as a prediction of Unreal Engine, Unity or a specific GPU.</strong> Use it to reason about dependencies, overlap, queueing and presentation cadence. Validate actual performance with engine profiling tools and platform timing data.</p></aside>
+
+  <h2 id="references">References</h2>
+  <div class="atlas-refs">
+    <ul class="atlas-ref-list">
+    <li><a href="https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/dxgi-flip-model" target="_blank" rel="noopener noreferrer">Microsoft Learn — DXGI flip model</a>. Presentation queues, VSync statistics and frame pacing behavior.</li>
+    <li><a href="https://learn.microsoft.com/en-us/windows/uwp/gaming/reduce-latency-with-dxgi-1-3-swap-chains" target="_blank" rel="noopener noreferrer">Microsoft Learn — Reduce latency with DXGI 1.3 swap chains</a>. Frame-latency waitable objects and controlling how far rendering runs ahead.</li>
+    <li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/frame-pacing-for-mobile-devices-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic Developer Community — Frame Pacing for Mobile Devices in Unreal Engine</a>. Engine-level frame pacing controls.</li>
+    <li><a href="https://docs.unity3d.com/6000.0/ScriptReference/FrameTimingManager.html" target="_blank" rel="noopener noreferrer">Unity Scripting API — FrameTimingManager</a>. Capturing CPU, GPU and VSync timing data.</li>
+    <li><a href="https://docs.unity3d.com/6000.0/ScriptReference/FrameTiming.html" target="_blank" rel="noopener noreferrer">Unity Scripting API — FrameTiming</a>. Definitions and timestamps for main-thread, render-thread, GPU and presentation timing.</li>
+    </ul>
+  </div>
+  <div class="atlas-eof-divider" aria-hidden="true"></div>
+</main>
+</body>
+</html>

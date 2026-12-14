@@ -1202,6 +1202,35 @@
       "siteDate": "2026-12-06",
       "state": "published",
       "indexable": true
+    },
+    {
+      "id": "RENDER-001",
+      "title": "Frame Budget & Frame Pacing",
+      "kind": "article",
+      "group": "pipeline",
+      "series": {
+        "slug": "inside-the-renderer",
+        "title": "Inside the Renderer",
+        "order": 1
+      },
+      "summary": "An interactive study of frame budgets, CPU and GPU overlap, frames in flight, VSync, throughput and input-to-photon latency.",
+      "tags": [
+        "rendering",
+        "real-time-rendering",
+        "frame-pacing",
+        "gpu",
+        "performance"
+      ],
+      "image": "",
+      "imageAlt": "",
+      "localPath": "/content/posts/atlas-html/frame-budget-and-frame-pacing.html",
+      "sourceUrl": "https://www.pavelzosim.com/post/frame-budget-and-frame-pacing/",
+      "publicUrl": "https://www.pavelzosim.com/post/frame-budget-and-frame-pacing/",
+      "slug": "frame-budget-and-frame-pacing",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "state": "draft",
+      "indexable": false
     }
   ]
 }

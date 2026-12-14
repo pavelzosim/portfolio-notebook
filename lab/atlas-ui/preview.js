@@ -110,6 +110,13 @@ async function article(){const {record,path}=await articleRecord(),source=await 
   const {setupCoordinateDiagrams}=await import('./coordinate-diagrams.js?v=review-14');
   setupCoordinateDiagrams(body);
  }
+ if(body.querySelector('[data-rendering-lab]')&&!routeParams.has('static')){
+  try{
+   await loadScript('/scripts/frame-budget-core.js?v=1');
+   const {setupRenderingLabs}=await import('./rendering-lab.js?v=review-1');
+   setupRenderingLabs(body,{interactive:true});
+  }catch(error){console.warn('Rendering lab initialization failed:',error);}
+ }
  const used=new Set();body.querySelectorAll('h2,h3,h4').forEach((h,i)=>{let id=h.id||'section-'+(i+1);while(used.has(id))id+='-'+(i+1);h.id=id;used.add(id);});const entries=[...body.querySelectorAll('h2[id]')].map(h=>['#'+h.id,h.textContent]);outline('ARTICLE.md',entries,1);if(!routeParams.has('static'))void enhanceArticle(source,body);}
 async function project(){} // The shared registry renderer below owns all project pages.
 async function restoreArticleElements(){
