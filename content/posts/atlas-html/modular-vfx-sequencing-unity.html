@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Modular VFX Sequencing in Unity 6 — From Rupture to Reveal / Pavel Zosim</title>
+  <meta name="description" content="A technical art study of independent VFX controllers, data-driven timing, animated material states, and a cinematic reveal sequence in Unity 6 URP.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://www.pavelzosim.com/post/modular-vfx-sequencing-unity/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Modular VFX Sequencing in Unity 6 — From Rupture to Reveal">
+  <meta property="og:description" content="Independent VFX controllers and data-driven sequencing, demonstrated through a cinematic reveal.">
+  <meta property="og:url" content="https://www.pavelzosim.com/post/modular-vfx-sequencing-unity/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Modular VFX Sequencing in Unity 6 — From Rupture to Reveal","description":"A technical art study of modular VFX controllers and cinematic sequencing in Unity 6 URP.","url":"https://www.pavelzosim.com/post/modular-vfx-sequencing-unity/","dateModified":"2026-12-16","author":{"@type":"Person","name":"Pavel Zosim","url":"https://www.pavelzosim.com/"}}</script>
+</head>
+<body data-detail>
+<main class="atlas-container article-body" id="content">
+  <header id="site-passport">
+    <h1>Modular VFX Sequencing in Unity 6 — From Rupture to Reveal</h1>
+    <p>Building a reusable animation and VFX sequencing system where a cinematic reveal is assembled from independently controlled effects rather than a single rigid animation.</p>
+  </header>
+
+  <h2 id="context">A short sequence, several different systems</h2>
+  <p>A cinematic reveal can be only a few seconds long, yet it may involve deforming geometry, animated materials, particles, procedural lightning, object movement and camera presentation. The hard part is not necessarily making each effect. It is making them behave like one event while keeping the freedom to revise the timing later.</p>
+  <p>I wanted an authoring setup where the artistic direction could change without rebuilding the effects themselves. The demonstration is a simple narrative: energy accumulates, a container ruptures, an unknown object emerges, its image develops, and the sequence settles into a readable final presentation.</p>
+  <div class="atlas-callout atlas-callout--note"><p><strong>Scope.</strong> This article describes an original, reusable technical approach. The public visual demonstration will use independently created packaging and artwork; no client branding, supplied assets or private production material is included in this draft.</p></div>
+
+  <h2 id="constraints">Production constraints</h2>
+  <p>The sequence needs a reliable reset, repeatable timing, independent control over expensive effects and a stable final state. I also want variations without maintaining two completely separate animations. A stronger presentation may use additional layers and a longer buildup; a simpler one can reuse the same underlying components with reduced intensity and different curves.</p>
+  <p>Visual polish and runtime performance must remain separate questions. A recorded Unity render can demonstrate composition and timing, but it does not establish frame rate or memory cost on target hardware. Those require measurements in an actual player build.</p>
+
+  <h2 id="architecture">Separate visual behavior from orchestration</h2>
+  <p>Each effect controller owns its local behavior: for example, geometry playback, a reveal-mask progression, lightning pulses or radial energy. A higher-level sequencing layer tells the components when to start, how far to progress, and what intensity envelope to apply. Configurable profiles hold the artistic differences between variations.</p>
+  <div class="atlas-table-frame">
+    <table class="atlas-table">
+      <caption>Conceptual responsibility split — not a literal source-code diagram</caption>
+      <thead><tr><th scope="col">Layer</th><th scope="col">Responsibility</th><th scope="col">Examples</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Orchestration</th><td>Global sequence time, transitions, synchronization, reset</td><td>Sequence controller and event timing</td></tr>
+        <tr><th scope="row">Profiles</th><td>Per-variant timing and intensity data</td><td>Animation curves, enable flags, parameters</td></tr>
+        <tr><th scope="row">Effects</th><td>Local visual execution</td><td>Deformation, dissolve, lightning, image reveal</td></tr>
+        <tr><th scope="row">Presentation</th><td>Interaction and the final readable composition</td><td>Input trigger, camera, hero hold, replay</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>This is not intended as a complete replacement for Unity Timeline. Timeline remains useful for authored clips and editorial sequencing; the custom layer addresses effect-specific parameter control, reuse and variations in this particular workflow.</p>
+
+  <h2 id="visual-sequence">From rupture to image development</h2>
+  <p>The reveal is designed with two unequal peaks. The first is a physical event: a brief charge, a fast strike and the breakup of the container. The second is the actual reward: the emerging object's image becomes recognisable and then resolves into its final state. The second peak needs to matter more than the first.</p>
+  <div class="atlas-table-frame">
+    <table class="atlas-table">
+      <caption>Editorial beats and their visual responsibilities</caption>
+      <thead><tr><th scope="col">Beat</th><th scope="col">Visual state</th><th scope="col">Purpose</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Setup</th><td>Still object and a restrained glow</td><td>Establish curiosity</td></tr>
+        <tr><th scope="row">First impact</th><td>Energy strike and controlled destruction</td><td>Release the initial tension</td></tr>
+        <tr><th scope="row">Mystery</th><td>Dark silhouette with a readable outline</td><td>Delay the answer</td></tr>
+        <tr><th scope="row">Development</th><td>A photographic-negative-like image emerges through electrical activity</td><td>Gradual recognition</td></tr>
+        <tr><th scope="row">Payoff</th><td>Full color, brief energy climax, then residual decay</td><td>Reveal the subject and let the viewer inspect it</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The image-development idea borrows a visual metaphor from historical photographic plates: rather than simply fading in an image, the effect makes the reveal feel as though electrical activity is bringing it into existence. This is an artistic analogy, not a simulation of photographic chemistry.</p>
+
+  <h2 id="implementation">The production layers</h2>
+  <h3 id="destruction">Geometry and material transitions</h3>
+  <p>A precomputed deformation exported from Houdini as vertex animation textures (VAT) provides controllable playback for the rupture. Material parameters then handle surface visibility and dissolve. Keeping the geometric and shader timelines distinct makes it possible to overlap the last debris frames with the next reveal state rather than cutting from one completed effect to another.</p>
+  <h3 id="procedural-lightning">Procedural energy</h3>
+  <p>Electric arcs, branches, sparks and broader energy forms have different visual jobs. Local curves govern pulse character while the sequence profile controls the larger envelope. These envelopes should overlap; turning every layer off at the same instant makes the transition feel mechanical.</p>
+  <h3 id="card-material">Image reveal</h3>
+  <p>One set of material controls separates silhouette, negative-like development and full color. The three states must read distinctly even when lightning and background illumination are active. The final reveal should reduce visual noise instead of obscuring the artwork with one more effect.</p>
+
+  <h2 id="demonstration">Interactive result and recorded loop</h2>
+  <div class="atlas-callout atlas-callout--note"><p><strong>Media pending.</strong> The draft article intentionally does not embed the earlier client-facing preview. An independently rendered, rebranded WebM loop and MP4 fallback will be added here after the public assets and footage are ready and checked.</p></div>
+  <p>The planned loop will show one continuous cycle: a waiting object, a single trigger, rupture, materialisation, a short hero hold, then a clear return to the starting state. The point is to show the result first and let the written breakdown explain how the components fit together.</p>
+
+  <h2 id="limitations">Limitations and lessons</h2>
+  <p>More layers do not automatically make a reveal stronger. Readable silhouettes, a clear handoff of energy between objects, contrasting motion speeds and a deliberate final hold are often more useful than additional emission or particle count. A flexible architecture makes these choices easier to test, but it cannot replace artistic iteration.</p>
+  <p>The public WebM will demonstrate visual intent, not interactive runtime behaviour or measured mobile performance. Browser and device benchmarking are separate deliverables if the system is eventually presented as a live build.</p>
+
+  <h2 id="references">References and further study</h2>
+  <div class="atlas-refs">
+    <ol class="atlas-ref-list">
+      <li class="atlas-ref-item"><span class="atlas-ref-num">01</span><span>Unity Manual — <a href="https://docs.unity3d.com/Manual/TimelineSection.html" target="_blank" rel="noopener noreferrer">Timeline</a>, a reference for the built-in sequencing workflow.</span></li>
+      <li class="atlas-ref-item"><span class="atlas-ref-num">02</span><span>SideFX documentation — <a href="https://www.sidefx.com/docs/houdini/nodes/out/labs--vertex_animation_textures-3.0.html" target="_blank" rel="noopener noreferrer">Vertex Animation Textures</a>, an export method for precomputed animation.</span></li>
+    </ol>
+  </div>
+  <div class="atlas-eof-divider" aria-hidden="true"></div>
+</main>
+</body>
+</html>
