@@ -5,7 +5,11 @@
       "title": "From File to Pixel · Part 01: The Machine",
       "kind": "article",
       "group": "foundations",
-      "series": { "slug": "from-file-to-pixel", "title": "From File to Pixel", "order": 1 },
+      "series": {
+        "slug": "from-file-to-pixel",
+        "title": "From File to Pixel",
+        "order": 1
+      },
       "summary": "CPU, GPU, memory, draw calls, and the hardware path behind a rendered frame.",
       "tags": [
         "gpu",
@@ -34,7 +38,11 @@
       "title": "From File to Pixel · Part 02: The Pipeline",
       "kind": "article",
       "group": "foundations",
-      "series": { "slug": "from-file-to-pixel", "title": "From File to Pixel", "order": 2 },
+      "series": {
+        "slug": "from-file-to-pixel",
+        "title": "From File to Pixel",
+        "order": 2
+      },
       "summary": "How authored data becomes commands, buffers, and work for the graphics pipeline.",
       "tags": [
         "gpu",
@@ -57,7 +65,11 @@
       "title": "From File to Pixel · Part 03: The Data",
       "kind": "article",
       "group": "foundations",
-      "series": { "slug": "from-file-to-pixel", "title": "From File to Pixel", "order": 3 },
+      "series": {
+        "slug": "from-file-to-pixel",
+        "title": "From File to Pixel",
+        "order": 3
+      },
       "summary": "Alignment, packing, CPU–GPU transfer, and the cost of data representation.",
       "tags": [
         "gpu",
@@ -80,7 +92,11 @@
       "title": "From File to Pixel · Part 04: The Shader",
       "kind": "article",
       "group": "foundations",
-      "series": { "slug": "from-file-to-pixel", "title": "From File to Pixel", "order": 4 },
+      "series": {
+        "slug": "from-file-to-pixel",
+        "title": "From File to Pixel",
+        "order": 4
+      },
       "summary": "Shader compilation, instancing, compute work, and runtime execution.",
       "tags": [
         "hlsl",
@@ -103,7 +119,11 @@
       "title": "From File to Pixel · Part 05: The Engine",
       "kind": "article",
       "group": "foundations",
-      "series": { "slug": "from-file-to-pixel", "title": "From File to Pixel", "order": 5 },
+      "series": {
+        "slug": "from-file-to-pixel",
+        "title": "From File to Pixel",
+        "order": 5
+      },
       "summary": "Forward and deferred rendering across Unity URP, HDRP, and Unreal Engine.",
       "tags": [
         "unity",
@@ -143,9 +163,9 @@
         "rank": 30,
         "date": "2026.07"
       },
-  "vfxHome": {
-    "recent": true
-  },
+      "vfxHome": {
+        "recent": true
+      },
       "publicUrl": "https://www.pavelzosim.com/post/procedural-sun-ue5-hlsl-compute-shaders/",
       "slug": "procedural-sun-ue5-hlsl-compute-shaders",
       "imageAlt": "Procedural Sun Surface — UE5 HLSL Compute Shader",
@@ -175,9 +195,9 @@
         "rank": 20,
         "date": "2026.08"
       },
-  "vfxHome": {
-    "recent": true
-  },
+      "vfxHome": {
+        "recent": true
+      },
       "publicUrl": "https://www.pavelzosim.com/post/houdini-procedural-explosion-vfx/",
       "slug": "houdini-procedural-explosion-vfx",
       "imageAlt": "Houdini Procedural Explosion VFX",
@@ -224,7 +244,11 @@
       "title": "Houdini to Unreal — HISM and Blueprint Actor Routing",
       "kind": "breakdown",
       "group": "pipeline",
-      "series": { "slug": "procedural-environment-system", "title": "Procedural Environment System", "order": 2 },
+      "series": {
+        "slug": "procedural-environment-system",
+        "title": "Procedural Environment System",
+        "order": 2
+      },
       "summary": "A typed layer over the Houdini Engine API that routes procedural placements to Blueprint Actors or named HISM components in a shared container.",
       "tags": [
         "houdini",
@@ -253,7 +277,11 @@
       "title": "Controlled Procedurality — How a Maze Generator Became a Level Design System",
       "kind": "article",
       "group": "procedural",
-      "series": { "slug": "procedural-environment-system", "title": "Procedural Environment System", "order": 1 },
+      "series": {
+        "slug": "procedural-environment-system",
+        "title": "Procedural Environment System",
+        "order": 1
+      },
       "summary": "Procedural environment generation and level design in Houdini and Unreal: modular structures, prop scatter, lighting, and gameplay placement driven by authored rules.",
       "tags": [
         "procedural",
@@ -282,7 +310,11 @@
       "title": "The Light System — Randomized and Synchronized Lighting on Generated Geometry",
       "kind": "article",
       "group": "procedural",
-      "series": { "slug": "procedural-environment-system", "title": "Procedural Environment System", "order": 3 },
+      "series": {
+        "slug": "procedural-environment-system",
+        "title": "Procedural Environment System",
+        "order": 3
+      },
       "summary": "How lights on windows and streetlights attach to procedurally placed instances in Unreal — sockets, stable selection, a material mask, and data that survives a rebuild.",
       "tags": [
         "procedural",
@@ -345,7 +377,11 @@
       "title": "Unity ShaderLab Cheatsheet — Fundamentals & Properties",
       "kind": "reference",
       "group": "shaders",
-      "series": { "slug": "unity-shaderlab-cheatsheet", "title": "Unity ShaderLab Cheatsheet", "order": 1 },
+      "series": {
+        "slug": "unity-shaderlab-cheatsheet",
+        "title": "Unity ShaderLab Cheatsheet",
+        "order": 1
+      },
       "summary": "ShaderLab fundamentals: file anatomy, CG and HLSL execution, shader identity, Properties syntax, data types, and Inspector drawers.",
       "tags": [
         "unity",
@@ -368,7 +404,11 @@
       "title": "Unity ShaderLab Cheatsheet — Tags & Render States",
       "kind": "reference",
       "group": "shaders",
-      "series": { "slug": "unity-shaderlab-cheatsheet", "title": "Unity ShaderLab Cheatsheet", "order": 2 },
+      "series": {
+        "slug": "unity-shaderlab-cheatsheet",
+        "title": "Unity ShaderLab Cheatsheet",
+        "order": 2
+      },
       "summary": "A practical ShaderLab reference for SubShader tags, render queues, blending, AlphaToMask, and ColorMask across Unity pipelines.",
       "tags": [
         "unity",
@@ -391,7 +431,11 @@
       "title": "Unity ShaderLab Cheatsheet — Depth, Stencil & Passes",
       "kind": "reference",
       "group": "shaders",
-      "series": { "slug": "unity-shaderlab-cheatsheet", "title": "Unity ShaderLab Cheatsheet", "order": 3 },
+      "series": {
+        "slug": "unity-shaderlab-cheatsheet",
+        "title": "Unity ShaderLab Cheatsheet",
+        "order": 3
+      },
       "summary": "ShaderLab depth and visibility controls: Cull, ZWrite, ZTest, stencil masking, render order, and multi-pass rendering.",
       "tags": [
         "unity",
@@ -414,7 +458,11 @@
       "title": "Unity ShaderLab Cheatsheet — HLSL, Pipelines & Optimization",
       "kind": "reference",
       "group": "shaders",
-      "series": { "slug": "unity-shaderlab-cheatsheet", "title": "Unity ShaderLab Cheatsheet", "order": 4 },
+      "series": {
+        "slug": "unity-shaderlab-cheatsheet",
+        "title": "Unity ShaderLab Cheatsheet",
+        "order": 4
+      },
       "summary": "Unity shader program architecture: HLSL stages, semantics, precision, intrinsic functions, render pipelines, optimization, and adaptation.",
       "tags": [
         "unity",
@@ -794,7 +842,11 @@
       "slug": "csharp-variables-lesson-1-part-1",
       "kind": "article",
       "group": "technical-art",
-      "series": { "slug": "csharp-variables", "title": "C# Variables · Lesson 01", "order": 1 },
+      "series": {
+        "slug": "csharp-variables",
+        "title": "C# Variables · Lesson 01",
+        "order": 1
+      },
       "summary": "C# variables lesson 1 part 1 covering advanced variable usage and practical examples. Structured introduction for beginners and technical artists.",
       "tags": [
         "Game Development",
@@ -820,7 +872,11 @@
       "slug": "csharp-variables-lesson-1-part-2",
       "kind": "article",
       "group": "technical-art",
-      "series": { "slug": "csharp-variables", "title": "C# Variables · Lesson 01", "order": 2 },
+      "series": {
+        "slug": "csharp-variables",
+        "title": "C# Variables · Lesson 01",
+        "order": 2
+      },
       "summary": "C# variables lesson 1 part 2 covering advanced variable usage and practical examples. Structured introduction for beginners and technical artists.",
       "tags": [
         "Technical Art",
@@ -844,7 +900,11 @@
       "slug": "csharp-variables-lesson-1-part-3",
       "kind": "article",
       "group": "technical-art",
-      "series": { "slug": "csharp-variables", "title": "C# Variables · Lesson 01", "order": 3 },
+      "series": {
+        "slug": "csharp-variables",
+        "title": "C# Variables · Lesson 01",
+        "order": 3
+      },
       "summary": "C# variables lesson 1 part 3 covering advanced variable usage and practical examples. Structured introduction for beginners and technical artists.",
       "tags": [
         "Technical Art",
@@ -910,10 +970,10 @@
       "datePublished": "2024-10-09",
       "dateModified": "2026-02-04",
       "state": "published",
-  "indexable": true,
-  "vfxHome": {
-    "recent": true
-  }
+      "indexable": true,
+      "vfxHome": {
+        "recent": true
+      }
     },
     {
       "id": "NOTE-013",
@@ -994,9 +1054,9 @@
       "homepage": {
         "highlight": false,
         "rank": 40
-  },
-  "vfxHome": {
-    "recent": true
+      },
+      "vfxHome": {
+        "recent": true
       }
     },
     {
@@ -1005,7 +1065,11 @@
       "slug": "procedural-environment-creation-houdini-chapter-1",
       "kind": "article",
       "group": "houdini",
-      "series": { "slug": "procedural-environment-creation", "title": "Procedural Environment Creation in Houdini", "order": 1 },
+      "series": {
+        "slug": "procedural-environment-creation",
+        "title": "Procedural Environment Creation in Houdini",
+        "order": 1
+      },
       "summary": "Low-poly terrain and road in Houdini for Unity: road alignment, per-zone remeshing, splat map baking, two UV sets, and a wrapped tile atlas shader.",
       "tags": [
         "Game Development",
@@ -1129,7 +1193,11 @@
       "title": "Procedural Address Resolution — From Placement Identity to World Coordinates",
       "kind": "article",
       "group": "procedural",
-      "series": { "slug": "procedural-environment-system", "title": "Procedural Environment System", "order": 4 },
+      "series": {
+        "slug": "procedural-environment-system",
+        "title": "Procedural Environment System",
+        "order": 4
+      },
       "summary": "Deterministic building, entrance and apartment addresses from procedural placement identity, ordered relationships and preset JSON summaries in Houdini and Unreal Engine.",
       "tags": [
         "procedural",
@@ -1155,7 +1223,11 @@
       "title": "Procedural Travel Resolution — From World Coordinates to Loaded Interiors",
       "kind": "article",
       "group": "procedural",
-      "series": { "slug": "procedural-environment-system", "title": "Procedural Environment System", "order": 5 },
+      "series": {
+        "slug": "procedural-environment-system",
+        "title": "Procedural Environment System",
+        "order": 5
+      },
       "summary": "Procedural portals in Houdini and Unreal Engine: address-aware travel, seeded interior variants, streamed levels, arrival anchors and reliable return routes.",
       "tags": [
         "procedural",
@@ -1202,6 +1274,27 @@
       "siteDate": "2026-12-06",
       "state": "published",
       "indexable": true
+    },
+    {
+      "id": "RND-005",
+      "title": "Modular VFX Sequencing in Unity 6 — From Rupture to Reveal",
+      "kind": "breakdown",
+      "group": "vfx",
+      "summary": "A technical art study of independent VFX controllers, animation profiles, procedural energy, VAT deformation, and cinematic reveal timing in Unity 6 URP.",
+      "tags": [
+        "unity",
+        "vfx",
+        "technical-art",
+        "shader-development",
+        "houdini",
+        "vat"
+      ],
+      "localPath": "/content/posts/atlas-html/modular-vfx-sequencing-unity.html",
+      "publicUrl": "https://www.pavelzosim.com/post/modular-vfx-sequencing-unity/",
+      "slug": "modular-vfx-sequencing-unity",
+      "dateModified": "2026-12-16",
+      "state": "draft",
+      "indexable": false
     }
   ]
 }
