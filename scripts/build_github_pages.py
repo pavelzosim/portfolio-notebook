@@ -135,7 +135,9 @@ def copy_site(revision: str) -> None:
                     (ROOT / "content" / "posts").resolve(): "drafts",
                 }
                 excluded = private.get(Path(directory).resolve())
-                return [excluded] if excluded in names else []
+                return [name for name in names if name == excluded
+                        or (Path(directory).resolve() == ROOT / "content" and name in {"guides", "migration"})
+                        or (name.endswith(".md") and Path(directory).resolve() != ROOT / "content/pages")]
             shutil.copytree(source, OUTPUT / name, ignore=private_authoring)
     for name in SITE_FILES:
         shutil.copy2(ROOT / name, OUTPUT / name)

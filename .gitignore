@@ -10,4 +10,18 @@ __pycache__/
 .gh-auth-*.txt
 .claude/
 /public/media/**
-!/public/media/README.md
+# Local authoring files and private project notes
+*.md
+!/content/pages/about.md
+!/content/pages/contact.md
+/content/guides/
+/content/migration/
+/content/online-tools/plans/
+/content/posts/drafts/
+/content/posts/index-json-entry.json
+.env
+.env.*
+*.bundle
+*.pem
+*.key
+pavelzosim-media.xml
