@@ -128,7 +128,14 @@ def main() -> int:
                 json.loads(payload)
             except ValueError:
                 errors.append(f"Invalid online tool JSON-LD: {record['slug']}")
-        if not (SITE / record["image"].lstrip("/")).is_file():
+        image = record["image"]
+        prefix = "https://media.pavelzosim.com/"
+        if image.startswith(prefix):
+            manifest = json.loads((ROOT / "scripts/media-manifest.json").read_text(encoding="utf-8"))
+            found = urllib.parse.unquote(image[len(prefix):]) in manifest
+        else:
+            found = (SITE / image.lstrip("/")).is_file()
+        if not found:
             errors.append(f"Missing online tool social image: {record['slug']}")
     sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
     redirects = json.loads((SITE / "content/redirects.json").read_text(encoding="utf-8"))

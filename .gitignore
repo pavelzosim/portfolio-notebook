@@ -9,3 +9,5 @@ __pycache__/
 *.pyc
 .gh-auth-*.txt
 .claude/
+/public/media/**
+!/public/media/README.md

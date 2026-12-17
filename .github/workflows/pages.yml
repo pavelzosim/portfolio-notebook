@@ -35,6 +35,9 @@ jobs:
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1
           npx playwright install --with-deps chromium
 
+      - name: Restore verified media for the renderer
+        run: python scripts/media_cdn.py restore
+
       - name: Build production
         run: python scripts/build_github_pages.py --base-path "/"
 
@@ -73,6 +76,11 @@ jobs:
           node scripts/pbr-channel.browser.cjs http://127.0.0.1:8767/online-tools/pbr-channel-packer/
           node scripts/material-map.browser.cjs http://127.0.0.1:8767 /online-tools/normal-map-generator/
           node scripts/material-map-quality.browser.cjs http://127.0.0.1:8767 /online-tools/normal-map-generator/
+
+      - name: Serve published media from R2
+        run: |
+          python scripts/media_cdn.py prepare
+          python scripts/audit_site.py
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
