@@ -9,7 +9,7 @@
  --article-caption-size:.6875rem;--article-code-size:.78125rem;--article-code-leading:1.55;
  --article-block-gap:20px;--article-paragraph-gap:20px;--article-subsection-gap:28px;--article-section-pause:40px;--article-section-rule:1.5px;
  --article-muted:#5c5752;--article-blue:#162d78;
- --schematic-width:640px;--schematic-label-size:12px;--schematic-detail-size:10px;
+ --schematic-red:color-mix(in srgb,#b33730 25%,var(--surface));--schematic-width:640px;--schematic-label-size:12px;--schematic-detail-size:10px;
  --schematic-guide-stroke:.75px;--schematic-stroke:1px;--schematic-primary-stroke:1.75px;
  --schematic-point-radius:3px;--schematic-sample-radius:1.5px;
 }

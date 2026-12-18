@@ -1,6 +1,32 @@
 {
   "records": [
     {
+      "id": "RND-005",
+      "title": "From Simulation to Reveal: Building a Modular VFX System in Unity",
+      "kind": "breakdown",
+      "group": "vfx",
+      "summary": "Houdini Vellum, Vertex Animation Textures, Attribute-Driven Shading, Procedural Lightning and Data-Driven Sequencing.",
+      "tags": [
+        "unity",
+        "vfx",
+        "technical-art",
+        "shader-development",
+        "houdini",
+        "vat"
+      ],
+      "localPath": "/content/posts/atlas-html/modular-vfx-sequencing-unity.html",
+      "slug": "modular-vfx-sequencing-unity",
+      "dateModified": "2026-12-18",
+      "state": "published",
+      "indexable": true,
+      "outlineStart": 1,
+      "sourceUrl": "https://www.pavelzosim.com/post/modular-vfx-sequencing-unity/",
+      "publicUrl": "https://www.pavelzosim.com/post/modular-vfx-sequencing-unity/",
+      "image": "/public/media/posts/modular-vfx-sequencing-unity/reveal-final-poster.jpg",
+      "imageAlt": "The foil wrapper before the card reveal in Unity",
+      "datePublished": "2026-12-18"
+    },
+    {
       "id": "NOTE-001",
       "title": "From File to Pixel · Part 01: The Machine",
       "kind": "article",

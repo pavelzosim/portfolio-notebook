@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>From Simulation to Reveal: Building a Modular VFX System in Unity / Pavel Zosim</title>
+  <meta name="description" content="Houdini Vellum, Vertex Animation Textures, Attribute-Driven Shading, Procedural Lightning and Data-Driven Sequencing.">
+  <meta name="robots" content="index,follow">
+</head>
+<body>
+<div class="atlas-container">
+<div class="content-block">
+  <h2 id="overview">Overview</h2>
+  <figure class="media-frame" id="reveal-final">
+    <video controls muted playsinline preload="none" poster="/public/media/posts/modular-vfx-sequencing-unity/reveal-final-poster.jpg?v=6" src="/public/media/posts/modular-vfx-sequencing-unity/reveal-final.mp4?v=7" aria-label="Collectible card reveal in Unity 6 URP" aria-describedby="reveal-caption"></video>
+    <figcaption class="media-caption" id="reveal-caption"><strong>FIG 01 — FINAL RESULT / UNITY 6 URP</strong> · The foil lights up along the printed stripes before the pack splits. Watch the spiral open over the raised hand, then follow the card as it turns to show the reverse.</figcaption>
+  </figure>
+  <p>This is an interactive collectible card reveal built in Unity 6 URP. Hold the pack to charge it and the foil splits open. A moving mask exposes the picture in stages while electrical discharges trace the card and cross its face. One sequence coordinates the package, card and lightning so I can retime the picture without rebaking the wrapper.</p>
+  <p>I start with the architecture and timeline, then follow the wrapper from Houdini into vertex animation textures (VAT), the card material and the procedural lightning. I finish with the memory and rendering costs of that sequence in Unity.</p>
+  <p>Unity 6000.6.10f1 · URP · Houdini · Vellum · VAT · HLSL · C#</p>
+  <nav class="atlas-toc" aria-label="Article table of contents"><ul class="atlas-toc__list">
+    <li class="atlas-toc__item atlas-toc__item--h2"><a href="#overview"><span class="atlas-toc__num">01</span><span class="atlas-toc__row"><span class="atlas-toc__title">Overview — The finished reveal</span><span class="atlas-toc__dots"></span></span></a></li>
+    <li class="atlas-toc__item atlas-toc__item--h2"><a href="#architecture"><span class="atlas-toc__num">02</span><span class="atlas-toc__row"><span class="atlas-toc__title">Architecture — One clock, separate tracks</span><span class="atlas-toc__dots"></span></span></a></li>
+    <li class="atlas-toc__item atlas-toc__item--h2"><a href="#visual-sequence"><span class="atlas-toc__num">03</span><span class="atlas-toc__row"><span class="atlas-toc__title">Sequence — Where the tracks overlap</span><span class="atlas-toc__dots"></span></span></a></li>
+    <li class="atlas-toc__item atlas-toc__item--h2"><a href="#procedural-package"><span class="atlas-toc__num">04</span><span class="atlas-toc__row"><span class="atlas-toc__title">Package — Houdini, VAT and the tear</span><span class="atlas-toc__dots"></span></span></a></li>
+    <li class="atlas-toc__item atlas-toc__item--h2"><a href="#card-material"><span class="atlas-toc__num">05</span><span class="atlas-toc__row"><span class="atlas-toc__title">Card — Depth, parallax and reveal</span><span class="atlas-toc__dots"></span></span></a></li>
+    <li class="atlas-toc__item atlas-toc__item--h2"><a href="#procedural-lightning"><span class="atlas-toc__num">06</span><span class="atlas-toc__row"><span class="atlas-toc__title">Lightning — From the rim to the sparks</span><span class="atlas-toc__dots"></span></span></a></li>
+    <li class="atlas-toc__item atlas-toc__item--h2"><a href="#composition"><span class="atlas-toc__num">07</span><span class="atlas-toc__row"><span class="atlas-toc__title">Composition — Camera, light and timing</span><span class="atlas-toc__dots"></span></span></a></li>
+    <li class="atlas-toc__item atlas-toc__item--h2"><a href="#mobile"><span class="atlas-toc__num">08</span><span class="atlas-toc__row"><span class="atlas-toc__title">Performance and limits — Texture memory and the VAT test</span><span class="atlas-toc__dots"></span></span></a></li>
+    <li class="atlas-toc__item atlas-toc__item--h2"><a href="#conclusion"><span class="atlas-toc__num">09</span><span class="atlas-toc__row"><span class="atlas-toc__title">What I can change now — Results and next steps</span><span class="atlas-toc__dots"></span></span></a></li>
+    <li class="atlas-toc__item atlas-toc__item--h2"><a href="#references"><span class="atlas-toc__num">10</span><span class="atlas-toc__row"><span class="atlas-toc__title">References and further study — Tools and documentation</span><span class="atlas-toc__dots"></span></span></a></li>
+  </ul></nav>
+  <h2 id="architecture">Architecture</h2>
+  <p>The slash, the moving foil and the first glimpse of the card need to line up. I give them a shared clock and separate animation tracks. A reveal profile stores the timing, the orchestrator evaluates it, and each controller translates the result into a visible change.</p>
+  <div class="atlas-uml-diag" id="reveal-flow">
+    <div class="atlas-uml-diag__header">REVEAL SYSTEM / ASSETS AND RUNTIME</div>
+    <svg viewBox="0 0 560 304" role="img" aria-labelledby="flow-title flow-desc">
+      <title id="flow-title">How the reveal reaches the screen</title>
+      <desc id="flow-desc">Houdini supplies the package mesh, vertex colors and baked animation. In Unity a completed hold starts the clock. The orchestrator reads the clock and reveal profile and sends track values to the visual controllers.</desc>
+      <defs><marker id="guide-flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+      <g class="diagram-node">
+        <rect x="12" y="16" width="140" height="52"/><rect x="184" y="16" width="148" height="52"/><rect x="378" y="16" width="168" height="52"/>
+        <rect x="184" y="100" width="148" height="38"/><rect x="184" y="170" width="148" height="36"/>
+        <rect x="12" y="250" width="122" height="38"/><rect x="148" y="250" width="110" height="38"/><rect x="272" y="250" width="110" height="38"/><rect x="396" y="250" width="150" height="38"/>
+      </g>
+      <g class="diagram-label" text-anchor="middle">
+        <text x="82" y="37">INPUT</text><text x="82" y="54">Hold to charge</text>
+        <text x="258" y="37">UNITY</text><text x="258" y="54">Sequence clock</text>
+        <text x="462" y="37">REVEAL PROFILE</text><text x="462" y="54">Tracks and curves</text>
+        <text x="258" y="123">Orchestrator</text><text x="258" y="192">Controllers</text>
+        <text x="73" y="273">Package</text><text x="203" y="273">Card</text><text x="327" y="273">Lightning</text><text x="471" y="273">Camera / Radial FX</text>
+        <text x="75" y="112">HOUDINI</text><text x="75" y="131">Vellum → VAT</text><text x="75" y="150">Meshes and RGB</text>
+      </g>
+      <g class="diagram-edge"><path d="M152 42H184"/><path d="M258 68V100"/><path d="M462 68V119H332"/><path d="M258 138V170"/><path d="M75 160V250"/><path d="M258 206V226H114V250"/><path d="M203 226V250"/><path d="M258 226H471V250"/><path d="M327 226V250"/></g>
+    </svg>
+  </div>
+  <h3 id="input">From the hold to the sequence clock</h3>
+  <p>Drag to turn the pack or hold to charge it. Release early and the charge fades. A full charge starts the selected reveal profile. This article follows Grail, the eight-second profile used in the presentation scene.</p>
+  <p>Houdini supplies the mesh, vertex colors and vertex animation textures (VAT) that store the motion and normals of the foil. A separate track controls how the foil disappears. Here is how that dissolve reaches the screen.</p>
+  <div class="atlas-table-frame atlas-table-frame--solid"><div class="atlas-table-header-solid">PROFILE → SCREEN / DISSOLVE</div><table class="atlas-table">
+  <thead><tr><th scope="col">Layer</th><th scope="col">Decision</th><th scope="col">Example</th></tr></thead><tbody>
+  <tr><th scope="row">Reveal profile</th><td>Which curve and time window to use</td><td>Delay the start of the dissolve</td></tr>
+  <tr><th scope="row">Orchestrator</th><td>What value the track has now</td><td>Evaluate progress at the current sequence time</td></tr>
+  <tr><th scope="row">Object controller</th><td>Where to send the result</td><td>Update the package material</td></tr>
+  <tr><th scope="row">Shader, particles or geometry</th><td>How to turn a value into a visible change</td><td>Compare progress with the erosion field</td></tr>
+  </tbody></table></div>
+  <h3 id="local-time">Editing a beat without stretching the whole shot</h3>
+  <p>Each track has its own start time, duration and curve. The orchestrator reads the shared clock and works out how far each track has progressed. I can change one track without stretching the others.</p>
+  <p>Suppose the opening looks good but the image becomes readable too soon. I can move the development track later while keeping the silhouette in place. If the gap now feels empty, I can extend the contour pulse without changing the arc geometry or slowing the rupture.</p>
+  <p>I save each variation as a Unity <code class="atlas-code-inline">ScriptableObject</code>. A quieter reveal can use the same controllers with fewer active tracks.</p>
+  <h3 id="effect-layers">Effect layers and what can be swapped</h3>
+  <p>How much of this reveal would survive a change from lightning to fire? I designed the layers around this particular shot. A profile can change when a strike lands or how bright it gets. Replacing the strike itself takes more work.</p>
+  <div class="atlas-uml-diag" id="reveal-layers">
+    <div class="atlas-uml-diag__header">REVEAL LAYERS / DASHED OUTLINE = PROPOSED REPLACEMENT</div>
+    <svg viewBox="0 0 560 206" role="img" aria-labelledby="effect-stack-title effect-stack-desc">
+      <title id="effect-stack-title">Five layers of the card reveal</title>
+      <desc id="effect-stack-desc">Timing supports the package, card, energy and framing. The dashed energy layer marks the proposed replacement of lightning with fire.</desc>
+      <g class="diagram-node"><rect x="12" y="12" width="536" height="30"/></g>
+      <text x="26" y="31" font-weight="600">Framing</text><text x="144" y="31">Camera impulses and radial light</text>
+      <g class="diagram-scope"><rect x="12" y="50" width="536" height="30"/></g>
+      <text x="26" y="69" font-weight="600">Energy</text><text x="144" y="69">Lightning contour, arcs and sparks</text>
+      <g class="diagram-node"><rect x="12" y="88" width="536" height="30"/></g>
+      <text x="26" y="107" font-weight="600">Card</text><text x="144" y="107">Silhouette, spiral and artwork</text>
+      <g class="diagram-node"><rect x="12" y="126" width="536" height="30"/></g>
+      <text x="26" y="145" font-weight="600">Package</text><text x="144" y="145">Charge, tear and dissolve</text>
+      <g class="diagram-node"><rect x="12" y="164" width="536" height="30"/></g>
+      <text x="26" y="183" font-weight="600">Timing</text><text x="144" y="183">Shared clock and profile curves</text>
+    </svg>
+  </div>
+  <p>The sequence controls when the energy appears and how strong it gets. The lightning generator owns the path around the card, so a replacement effect would need access to that geometry.</p>
+  <p>For a fire variation I could keep the timing curves and extract the path calculation to place emitters along the rim. I would need a flame shader, new particles and a controller that handles playback and reset. I would then check whether the flames obscure the artwork and measure overdraw where they overlap. I have not tested this variation.</p>
+  <h3 id="extension">Implementation details and replay</h3>
+  <p>During playback the wrapper must never close again. I keep VAT progress moving forward and retain the furthest dissolve value reached. In preview I can scrub the dissolve backward to inspect the edge.</p>
+  <p>To check replay, I interrupt a bright reveal and start a profile with lightning disabled. I look for leftover sparks or glow and check that the foil is intact and the card has returned to its starting angle.</p>
+  <h2 id="visual-sequence">Sequence</h2>
+  <p>Here’s how those independent tracks play together. The pack charges, the seal breaks, the card emerges, the image develops and the finished card settles. The diagram starts at full charge. Read down the tracks at A and B to see which effects overlap.</p>
+  <figure class="atlas-schematic" id="animation-layers">
+    <div class="atlas-schematic__header">FIG 02 — GRAIL / SEQUENCE TIME (s)</div>
+    <div class="atlas-schematic__canvas">
+      <svg viewBox="0 0 420 306" role="img" aria-labelledby="layers-title layers-desc" fill="var(--ink)">
+        <title id="layers-title">Selected Grail tracks over eight seconds</title>
+        <desc id="layers-desc">VAT and dissolve run together from 1.5 to 3 seconds. The silhouette begins to clear at 2.85 seconds. Lightning starts at 3.3 seconds. The card radial track peaks at 7.05 seconds.</desc>
+        <text text-anchor="middle" font-size="12" x="82" y="14">0</text><path d="M82 23V280" stroke="var(--line)"/>
+        <text text-anchor="middle" font-size="12" x="123.5" y="14">1</text><path d="M123.5 23V280" stroke="var(--line)"/>
+        <text text-anchor="middle" font-size="12" x="165" y="14">2</text><path d="M165 23V280" stroke="var(--line)"/>
+        <text text-anchor="middle" font-size="12" x="206.5" y="14">3</text><path d="M206.5 23V280" stroke="var(--line)"/>
+        <text text-anchor="middle" font-size="12" x="248" y="14">4</text><path d="M248 23V280" stroke="var(--line)"/>
+        <text text-anchor="middle" font-size="12" x="289.5" y="14">5</text><path d="M289.5 23V280" stroke="var(--line)"/>
+        <text text-anchor="middle" font-size="12" x="331" y="14">6</text><path d="M331 23V280" stroke="var(--line)"/>
+        <text text-anchor="middle" font-size="12" x="372.5" y="14">7</text><path d="M372.5 23V280" stroke="var(--line)"/>
+        <text text-anchor="middle" font-size="12" x="414" y="14">8</text><path d="M414 23V280" stroke="var(--line)"/>
+        <g transform="translate(0 24)"><text y="18" font-size="12">Tear light</text>
+        <rect x="143.42" width="29.88" y="2" height="22" fill="var(--ink)" fill-opacity=".085"/><path d="M143.42 24.00 L147.01 3.00 L155.37 12.45 L173.3 24.00" stroke="var(--ink)" stroke-width="1.75" fill="none"/>
+        </g>
+        <g transform="translate(0 56)"><text y="18" font-size="12">VAT motion</text>
+        <rect x="144.25" width="62.25" y="2" height="22" fill="var(--ink)" fill-opacity=".085"/><path d="M144.25 24.00 L146.74 20.43 L162.93 19.38 L178.49 15.60 L194.05 6.15 L206.5 3.00" stroke="var(--ink)" stroke-width="1.75" fill="none"/>
+        </g>
+        <g transform="translate(0 88)"><text y="18" font-size="12">Dissolve</text>
+        <rect x="144.25" width="62.25" y="2" height="22" fill="var(--ink)" fill-opacity=".085"/><path d="M144.25 24.00 L206.5 3.00" stroke="var(--ink)" stroke-width="1.75" fill="none"/>
+        </g>
+        <g transform="translate(0 120)"><text y="18" font-size="12">Silhouette</text>
+        <rect x="82" width="174.3" y="2" height="22" fill="var(--ink)" fill-opacity=".085"/><path d="M82 3.00 L200.27 3.00 L256.3 24.00" stroke="var(--ink)" stroke-width="1.75" fill="none"/>
+        </g>
+        <g transform="translate(0 152)"><text y="18" font-size="12">Develop</text>
+        <rect x="260.45" width="66.4" y="2" height="22" fill="var(--ink)" fill-opacity=".085"/><path d="M260.45 24.00 L277.05 21.48 L301.95 11.40 L326.85 3.00" stroke="var(--ink)" stroke-width="1.75" fill="none"/>
+        </g>
+        <g transform="translate(0 184)"><text y="18" font-size="12">Fill</text>
+        <rect x="326.85" width="58.1" y="2" height="22" fill="var(--ink)" fill-opacity=".085"/><path d="M326.85 24.00 L339.3 21.90 L355.9 12.45 L384.95 3.00" stroke="var(--ink)" stroke-width="1.75" fill="none"/>
+        </g>
+        <g transform="translate(0 216)"><text y="18" font-size="12">Lightning</text>
+        <rect x="218.95" width="195.05" y="2" height="22" fill="var(--ink)" fill-opacity=".085"/><path d="M218.95 24.00 L233.48 18.75 L256.3 12.45 L277.05 16.65 L310.25 10.35 L339.3 6.15 L368.35 3.00 L384.95 10.35 L414 24.00" stroke="var(--ink)" stroke-width="1.75" fill="none"/>
+        </g>
+        <g transform="translate(0 248)"><text y="18" font-size="12">Radial FX</text>
+        <rect x="82" width="83" y="2" height="22" fill="var(--ink)" fill-opacity=".085"/><path d="M82 24.00 L91.96 7.20 L100.26 3.00 L143.82 6.96 L165 24.00" stroke="var(--ink)" stroke-width="1.75" fill="none"/>
+        <rect x="345.52" width="68.48" y="2" height="22" fill="var(--ink)" fill-opacity=".085"/><path d="M345.52 24.00 L357.98 18.75 L374.58 3.00 L384.95 11.40 L414 24.00" stroke="var(--ink)" stroke-width="1.75" fill="none"/>
+        </g>
+        <path d="M203.39 23V284" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="203.39" y="298" text-anchor="middle" font-size="12" font-weight="bold">A</text>
+        <path d="M374.57 23V284" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="374.57" y="298" text-anchor="middle" font-size="12" font-weight="bold">B</text>
+      </svg>
+    </div>
+    <figcaption class="atlas-schematic__note"><b>TIME →</b><span>Zero marks the end of the input hold. Shading shows authored track windows. Lines connect normalized key values, omitting interpolation and held values after each window. The last row combines the package and card radial tracks.</span></figcaption>
+  </figure>
+  <p><strong>A — Handoff.</strong> The card starts to emerge while the last strips of foil are still moving. The spiral has a moment to read before the lightning brightens.</p>
+  <p><strong>B — Payoff.</strong> Lightning peaks just before the rays behind the card. The image reaches full color as both lights begin to fade.</p>
+  <figure class="media-frame" id="grail-profile">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/grail-profile.png" width="820" height="492" loading="lazy" alt="Unity profile settings with the VAT Time and Dissolve Progress tracks expanded. Both start at 1.5 seconds and run for 1.5 seconds with different curves.">
+    <figcaption class="media-caption"><strong>FIG 03 — GRAIL / UNITY TRACK SETTINGS</strong> · Both tracks start and end together. The upper curve moves the foil. The lower curve controls how much of it disappears.</figcaption>
+  </figure>
+  <h2 id="procedural-package">Package</h2>
+  <p>When the hold reaches full charge, a bright slash runs down the foil. The two sides curl apart and their edges break into particles. I use one cut line to guide the slash, separate the simulated film and direct the dissolve.</p>
+  <h3 id="mesh-preparation">Two meshes for different jobs</h3>
+  <p>The simulation and delivery meshes have different jobs. In Houdini the first Vellum solve shapes the film with cloth, seam and pressure constraints around a deck collider. The rip stage cuts the film along a curve and runs a second Vellum solve. The delivery branch reduces the film, restores source IDs and prepares corner UVs for export. Keeping the reduction fixed lets the bake reuse the same addresses across frames.</p>
+  <h3 id="wrapper-stages">From flat film to the delivery mesh</h3>
+  <figure class="media-frame atlas-image-slider" data-image-slider id="houdini-stages">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/houdini-flat.jpg" width="1600" height="1200" loading="lazy" alt="Colour-coded regions of the flat wrapper with a regular grid" data-caption="MESH · Flat regions">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/houdini-fold.jpg" width="1600" height="1200" loading="lazy" alt="Folded film with a vertical seam down the back" data-caption="MESH · Initial pose">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/houdini-vellum.jpg" width="1600" height="1200" loading="lazy" alt="Wrinkles along both sealed ends after the Vellum solve" data-caption="SIM · Vellum, frame 8">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/houdini-cut.jpg" width="1600" height="1200" loading="lazy" alt="A diagonal opening extends down from the top seal" data-caption="RIPPER · Frame 21">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/houdini-open.jpg" width="1600" height="1200" loading="lazy" alt="The two sides curl apart around an empty wedge" data-caption="RIPPER · Frame 30">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/houdini-compose.jpg" width="1600" height="1200" loading="lazy" alt="The inner surface is visible through the open wrapper" data-caption="COMPOSE · Frame 30">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/houdini-delivery.jpg" width="1600" height="1200" loading="lazy" alt="Triangulated wrapper with the torn silhouette intact" data-caption="DELIVERY · Low-res mesh">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/houdini-mask.jpg" width="1600" height="1200" loading="lazy" alt="Vertex colours transition from orange along the cut to blue at the outer corners" data-caption="DELIVERY · Vertex colour">
+    <figcaption class="media-caption"><strong>FIG 04 — HOUDINI / WRAPPER BREAKDOWN</strong> · Eight OpenGL views from five stages of the Houdini network. The last four views share the same frame and camera.</figcaption>
+  </figure>
+  <h3 id="implementation">Vellum and custom VAT playback</h3>
+  <p id="destruction">When the foil curls, the highlight has to travel with the fold. I bake the motion and the surface normals together so I can change the timing in Unity without running Vellum again.</p>
+  <p>My Houdini exporter checks the corner mapping and surface UVs against the first frame. If either changes, the bake stops before a vertex can pick up another corner’s motion.</p>
+  <figure class="media-frame" id="vat-bake">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/vat-bake.png" width="820" height="410" loading="lazy" alt="Houdini DELIVERY_CONTROL with the VAT tab open, frames 8 through 121 and export buttons for LQ and HQ.">
+    <figcaption class="media-caption"><strong>FIG 05 — HOUDINI / VAT EXPORT</strong> · I use the LQ branch for this reveal. The frame range sets the samples stored in the textures. The Unity profile controls how quickly the player sees them.</figcaption>
+  </figure>
+  <p>At a crease, two corners can move together but face different directions. They share an address only if their normals match throughout the bake and they belong to the same point.</p>
+  <p>The exporter writes two EXRs with the same layout. One stores how far each vertex has moved from the first frame. The other stores its signed XYZ normal. The FBX carries the rest mesh and lookup coordinates. A JSON file records the layout and animated bounds.</p>
+  <h3 id="vat-addressing">Keeping the right vertex on the right fold</h3>
+  <p>Each vertex carries its texture address in the second UV set, so import order can change safely. In Shader Graph, UV1 feeds LookupUV and the sequence supplies VAT Time.</p>
+  <figure class="media-frame" id="vat-shader-graph">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/vat-shader-graph.png" width="905" height="796" loading="lazy" alt="Position VAT, Normal VAT and UV1 wired into PackageVAT in Unity Shader Graph. Its outputs feed Position, Normal and Tangent in the Vertex block.">
+    <figcaption class="media-caption"><strong>FIG 06 — UNITY / SHADER GRAPH</strong> · The PackageVAT custom function reads both maps in the vertex stage. The lower UV2 and UV3 inputs belong to the optional neighbor reconstruction path, disabled for this mesh.</figcaption>
+  </figure>
+  <p>The shader moves the vertex, updates its normal and rotates the tangent so the printed foil catches light as it bends.</p>
+  <p>Adjacent texels can describe opposite sides of the cut. Filtering across them would pull unrelated vertices together. I use point sampling and read the same vertex in the two frames on either side of the requested time.</p>
+  <details>
+    <summary><strong>VAT lookup — mesh and texture layout</strong></summary>
+  <div class="atlas-table-frame atlas-table-frame--solid"><div class="atlas-table-header-solid">WRAPPER / IMPORTED VAT</div><table class="atlas-table">
+    <thead><tr><th>Input</th><th>Presentation mesh</th></tr></thead><tbody>
+    <tr><td>Houdini points</td><td>7,317</td></tr>
+    <tr><td>Unity vertices</td><td>26,727</td></tr>
+    <tr><td>Lookup coordinates</td><td>Second UV set (UV1)</td></tr>
+    <tr><td>Bake range</td><td>Frames 8–121 (114 samples)</td></tr>
+    <tr><td>Rows per sample</td><td>14</td></tr>
+    <tr><td>Position and normal maps</td><td>2,048 × 1,596 each</td></tr>
+  </tbody></table></div>
+  <p><strong>Import note.</strong> Treat both VAT maps as linear data with sRGB off. Use a format that preserves negative components, such as RGBAHalf. Unsigned BC6H loses the negative parts of the normals and changes the highlights on the foil.</p>
+  <p>I store the center of each texel in UV1. The shader keeps the column fixed and advances 14 rows per sample. At sample 7.25 it blends 75% of sample 7 with 25% of sample 8, then normalizes the interpolated normal for lighting.</p>
+  </details>
+  <h3 id="pack-charge">Lighting the printed foil</h3>
+  <p>As the viewer holds the pack, I use the metallic channel of the packed texture to pick out the lettering and diagonal stripes. A separate glow builds behind the wrapper, leaving the darker areas of the print intact.</p>
+  <h3 id="attributes">Attribute-driven tear and dissolve</h3>
+  <p>The shader gets spatial information from vertex colors independently of the animation clock. In Grail, tear progress runs from 1.30 to 1.38 s. Tear intensity starts at 1.48 s, just before the foil moves. This distinction matters when diagnosing a missing tip. Progress can already be complete when the light becomes visible.</p>
+  <div class="atlas-table-frame atlas-table-frame--solid"><div class="atlas-table-header-solid">Geometry and shading / data entering Unity</div><table class="atlas-table">
+  <thead><tr><th scope="col">Source</th><th scope="col">Meaning</th><th scope="col">What changes during playback</th></tr></thead><tbody>
+  <tr><th scope="row">Position VAT</th><td>Offset from the rest pose</td><td>Vertex position</td></tr>
+  <tr><th scope="row">Normal VAT</th><td>Surface orientation</td><td>Direction of the highlight</td></tr>
+  <tr><th scope="row">Material UV</th><td>Artwork and surface texture address</td><td>The surface moves with its artwork</td></tr>
+  <tr><th scope="row">VAT lookup UV</th><td>Address within a frame block</td><td>The selected block advances</td></tr>
+  <tr><th scope="row">Vertex color R</th><td>Weight along the cut edge</td><td>Limits where the slash can appear</td></tr>
+  <tr><th scope="row">Vertex color G</th><td>Coordinate along the cut</td><td>Locates the moving bright tip</td></tr>
+  <tr><th scope="row">Vertex color B</th><td>Distance field for erosion</td><td>Orders the surface as it dissolves</td></tr>
+  <tr><th scope="row">Shader parameters</th><td>Progress, intensity and softness</td><td>Control the timing and width of each transition</td></tr>
+  </tbody></table></div>
+  <p>The RGB values stay on the mesh. The animated quantities are the thresholds and intensities evaluated against them. There is no animated vertex-color texture in this playback path.</p>
+  <p>For the slash, red limits the affected strip and green tells the shader how far along that strip a point lies. A narrow band around the current progress value creates a bright leading tip. For the dissolve, noise breaks up the blue distance field before the advancing threshold removes the surface. The two fronts can travel at different speeds.</p>
+  <figure class="media-frame" id="package-vat-breakdown">
+    <video controls muted playsinline preload="none" poster="/public/media/posts/modular-vfx-sequencing-unity/package-vat-breakdown-edge.jpg" src="/public/media/posts/modular-vfx-sequencing-unity/package-vat-breakdown.mp4" aria-label="FIG 07 — GEOMETRY VS ATTRIBUTE-DRIVEN FX" aria-describedby="package-vat-breakdown-caption"></video>
+    <figcaption class="media-caption" id="package-vat-breakdown-caption"><strong>FIG 07 — GEOMETRY VS ATTRIBUTE-DRIVEN FX</strong> · The same opening plays three times at about 45% speed. At 0.0 s only the baked motion drives the tear. At 2.4 s the bright edge joins it. At 4.8 s the dissolve starts eating into that edge. The card and particle layers are hidden.</figcaption>
+  </figure>
+  <h3 id="vat-lighting">Keeping the highlight on the fold</h3>
+  <p>The presentation material uses baked normals. The shader rotates the rest tangent toward the animated normal, but a normal alone cannot recover twist around that axis. An optional path reads two neighboring positions at both sample times and reconstructs a geometric normal from the cross product of the deformed edges.</p>
+  <p>The delivery mesh has no valid neighbor data in UV3 and UV4, so the controller keeps the baked normals active. I check those channels on import before enabling reconstruction.</p>
+  <p>The final video and wrapper breakdown predate the Windows import fix. I checked the highlights separately in matched renders. At rest the shader uses the mesh normals. In the presentation scene, changing the normal texture affected the highlights on the moving folds but left the closed pack unchanged.</p>
+  <h2 id="card-material">Card</h2>
+  <p>As the foil clears, watch the raised hand in the breakdown. At first it appears only inside the moving spiral. Then its outline catches the light, the silver image develops and the printed colors come through. I use the same artwork throughout, but each stage reads a different part of it.</p>
+  <figure class="media-frame" id="card-materialization">
+    <video controls muted playsinline preload="none" poster="/public/media/posts/modular-vfx-sequencing-unity/card-materialization-opening.jpg?v=5" src="/public/media/posts/modular-vfx-sequencing-unity/card-materialization.mp4?v=5" aria-label="FIG 08 — MATERIAL STATE TRANSITION" aria-describedby="card-materialization-caption"></video>
+    <figcaption class="media-caption" id="card-materialization-caption"><strong>FIG 08 — MATERIAL STATE TRANSITION</strong> · With the camera fixed and the wrapper, lightning and radial glow hidden, follow the raised hand from the rotating mask through the negative to full color.</figcaption>
+  </figure>
+  <h3 id="card-comfy">Preparing two maps from one illustration in ComfyUI</h3>
+  <p>I resize the illustration once to keep both maps aligned. Depth Anything V2 estimates relief and Realistic Lineart traces the drawing. I import both maps with sRGB off so Unity reads the values as data.</p>
+  <figure class="media-frame" id="card-texture-flow">
+    <a href="/public/media/posts/modular-vfx-sequencing-unity/comfy-workflow.png" target="_blank" rel="noopener"><img src="/public/media/posts/modular-vfx-sequencing-unity/comfy-workflow.png" width="3835" height="2018" loading="lazy" alt="ComfyUI workflow with Depth Anything V2 above the Realistic Lineart branch. Each branch ends in a separate Save Image node."></a>
+    <figcaption class="media-caption"><strong>FIG 09 — COMFYUI / DEPTH MAP &amp; OUTLINE</strong> · Follow the two connections from the 1,024 × 1,024 image. The upper branch estimates depth and the lower branch extracts lines. <a href="/public/media/posts/modular-vfx-sequencing-unity/comfy-workflow.png" target="_blank" rel="noopener">Open full workflow</a></figcaption>
+  </figure>
+  <figure class="media-frame" id="card-map-comparison">
+    <div class="atlas-table-frame atlas-table-frame--solid"><table class="atlas-table">
+      <thead><tr><th scope="col">Source</th><th scope="col">Depth</th><th scope="col">Line Mask</th></tr></thead>
+      <tbody><tr>
+        <td><a href="/public/media/posts/modular-vfx-sequencing-unity/comfy-source.png" target="_blank" rel="noopener"><img src="/public/media/posts/modular-vfx-sequencing-unity/comfy-source.png" width="2048" loading="lazy" alt="Original Techno Mage illustration with purple lightning around a raised hand"></a></td>
+        <td><a href="/public/media/posts/modular-vfx-sequencing-unity/comfy-depth.png" target="_blank" rel="noopener"><img src="/public/media/posts/modular-vfx-sequencing-unity/comfy-depth.png" width="2048" loading="lazy" alt="Depth map with the hand brighter than the cloak and background"></a></td>
+        <td><a href="/public/media/posts/modular-vfx-sequencing-unity/comfy-lines.png" target="_blank" rel="noopener"><img src="/public/media/posts/modular-vfx-sequencing-unity/comfy-lines.png" width="2048" loading="lazy" alt="Line mask tracing the fingers, folds of the cloak and lightning"></a></td>
+      </tr></tbody>
+    </table></div>
+    <figcaption class="media-caption"><strong>FIG 10 — ONE INPUT / TWO MAPS</strong> · Compare the raised hand across the three images. Depth brings the palm forward. The line mask picks out individual fingers and the lightning between them. Open any image at 2,048 × 2,048.</figcaption>
+  </figure>
+  <details id="comfy-download">
+    <summary><strong>Run the ComfyUI workflow on your own artwork</strong></summary>
+  <div class="atlas-download-wrap">
+    <a class="atlas-download-btn" href="/content/posts/downloads/modular-vfx-sequencing-unity/comfyui-depth-line-mask.json" download="comfyui-depth-line-mask.json">Download ComfyUI workflow ↓ JSON</a>
+  </div>
+  <p>The JSON contains the graph only. In ComfyUI Manager, install <a href="https://github.com/kijai/ComfyUI-DepthAnythingV2" target="_blank" rel="noopener noreferrer">ComfyUI-DepthAnythingV2</a> for the depth map and <a href="https://github.com/Fannovel16/comfyui_controlnet_aux" target="_blank" rel="noopener noreferrer">comfyui_controlnet_aux</a> for the Realistic Lineart node. Restart ComfyUI after installing both.</p>
+  <p>The depth node downloads <a href="https://huggingface.co/Kijai/DepthAnythingV2-safetensors/blob/main/depth_anything_v2_vitl_fp32.safetensors" target="_blank" rel="noopener noreferrer">Depth Anything V2 Large (ViT-L, FP32)</a> on first use. For manual setup, <a href="https://huggingface.co/Kijai/DepthAnythingV2-safetensors/resolve/main/depth_anything_v2_vitl_fp32.safetensors">download the weights</a> and save the file in <code class="atlas-code-inline">ComfyUI/models/depthanything/</code> without renaming it.</p>
+  <p><strong>Model license.</strong> This graph uses Large, licensed under CC BY-NC 4.0 for noncommercial use. For commercial projects, review the <a href="https://github.com/DepthAnything/Depth-Anything-V2#license" target="_blank" rel="noopener noreferrer">model licenses</a> before running it. Small uses Apache 2.0 and requires a different checkpoint.</p>
+  <ol>
+    <li>Drag the JSON onto the ComfyUI canvas.</li>
+    <li>Choose your artwork in <strong>Load Image</strong>. Use a square image or pad it first. The shared resize stretches the input to a square.</li>
+    <li>Select <strong>Run</strong>. In the ComfyUI output folder, look for two 2,048 × 2,048 PNGs with the prefixes <code class="atlas-code-inline">Depth</code> and <code class="atlas-code-inline">LineMask</code>.</li>
+  </ol>
+  </details>
+  <h3 id="silhouette">Two uses of depth</h3>
+  <p>The shader needs the artwork to feel embossed when the card tilts, but it also needs a recognizable image before the printed color appears. Follow the wire from ParallaxUV to Sample Texture 2D below. The red channel of that sample feeds both the photographic plate and the spiral.</p>
+  <figure class="media-frame" id="card-depth-graph">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/card-depth-graph.png" width="890" height="858" loading="lazy" alt="CardPOM offsets the UVs used to sample the depth texture. The red channel connects to Depth on CardPhotographicPlate.">
+    <figcaption class="media-caption"><strong>FIG 11 — SHADER GRAPH / ARTWORK AND DEPTH</strong> · CardPOM chooses where to sample. CardPhotographicPlate uses the sampled value to separate the foreground from the background.</figcaption>
+  </figure>
+  <p>Inside <code class="atlas-code-inline">CardPOM</code>, white represents nearer surfaces. I trace the viewing direction through the height field in the artwork rectangle. The material uses two steps looking straight at the card and up to six at grazing angles. I fade the offset near the border to keep the print inside its frame.</p>
+  <h3 id="vortex">A spiral mask with parallax</h3>
+  <p>Only the opening spins. Inside <code class="atlas-code-inline">CardSilhouette</code>, I combine the angle around the center with the logarithm of the radius. Void Twist controls the winding and Void Speed moves the bands. Inside each band I use the inverted depth value to shade the drawing in dark ink. The hand stays registered to the card while the bands pass over it.</p>
+  <figure class="media-frame" id="card-vortex-graph">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/card-vortex-graph.png" width="787" height="628" loading="lazy" alt="CardSilhouette combines PlateDepth with VoidUV, VoidViewTS and controls for speed, twist, vignette and parallax.">
+    <figcaption class="media-caption"><strong>FIG 12 — SHADER GRAPH / VORTEX</strong> · VoidViewTS supplies the viewing direction. PlateDepth supplies the image visible through the openings. The spiral math lives inside the custom function.</figcaption>
+  </figure>
+  <p>The vortex has its own parallax. I intersect the view ray with a recessed cone, so the center shifts more than the rim during the gentle tilt. A soft trailing edge gives each band a short tail. As the card levels out, the bands widen and the cone flattens. The developing image comes through those same openings.</p>
+  <h3 id="development">From engraving to full color</h3>
+  <p>Depth Min and Depth Max soften the boundary of the first pale silhouette. The engraving track then brings in finer marks. I multiply the line mask by Plate Engraving and use that result to blend the plate toward silver along the strokes.</p>
+  <figure class="media-frame" id="card-engraving-graph">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/card-engraving-graph.png" width="460" height="314" loading="lazy" alt="The red channel of LineMask is multiplied by the animated Plate Engraving value.">
+    <figcaption class="media-caption"><strong>FIG 13 — SHADER GRAPH / ENGRAVING</strong> · The texture sets the location of each stroke. The sequence controls when it becomes visible.</figcaption>
+  </figure>
+  <p>As development advances, a separate emulsion texture decides which areas develop first. Artwork luminance supplies the shading in the silver image. Finally, the fill track advances a flipbook mask that reveals the printed color underneath.</p>
+  <h3 id="lookdev">Checking the surface after the flash</h3>
+  <p>I rotate the finished card and watch the border. The vortex should be gone, the normal map should catch the light and the relief should stay inside the artwork.</p>
+  <h2 id="procedural-lightning">Lightning</h2>
+  <p>Once the spiral exposes the drawing, I want the card to stay recognizable even when a strike cuts across the artwork. Watch the outline in the four passes below. It stays connected while the shorter strokes appear, split and fade.</p>
+  <figure class="media-frame" id="lightning-breakdown">
+    <video controls muted playsinline preload="none" poster="/public/media/posts/modular-vfx-sequencing-unity/lightning-breakdown-contacts.jpg" src="/public/media/posts/modular-vfx-sequencing-unity/lightning-breakdown.mp4" aria-label="FIG 14 — ELECTRICAL LAYERS" aria-describedby="lightning-breakdown-caption"></video>
+    <figcaption class="media-caption" id="lightning-breakdown-caption"><strong>FIG 14 — ELECTRICAL LAYERS</strong> · The same 1.4 seconds from the reveal play four times at half speed with the card hidden. The rim appears first. Edge filaments join at 2.8 s, crossing arcs and branches at 5.6 s, then sparks and contact flashes at 8.4 s.</figcaption>
+  </figure>
+  <h3 id="lightning-objects">Inside the card prefab</h3>
+  <p>The orchestrator passes progress and intensity to <code class="atlas-code-inline">CardVFXController</code>. The name <code class="atlas-code-inline">CardLightningPulsePreview</code> describes its editor preview mode. At runtime the same component takes direction from the controller through <code class="atlas-code-inline">SetExternalState</code>. On replay the controller calls <code class="atlas-code-inline">ResetExternal</code>.</p>
+  <p>Expand <code class="atlas-code-inline">FX_Lightning</code> under the card and the four passes become easier to read. The first four children draw the strokes. The last two are particle systems that carry the flash beyond the lifetime of a line.</p>
+  <figure class="media-frame" id="lightning-hierarchy">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/lightning-hierarchy.png" width="480" height="283" loading="lazy" alt="Unity Hierarchy showing Lightning_Main, Lightning_Branches, Lightning_Arcs and Lightning_ArcBranches above SparkSpray and Hotspots under FX_Lightning.">
+    <figcaption class="media-caption"><strong>FIG 15 — UNITY / LIGHTNING HIERARCHY</strong> · The entire effect turns with the card. The contour and the crossing arcs each have their own branches.</figcaption>
+  </figure>
+  <h3 id="contour">A path that fits the card</h3>
+  <p>The generator reads the front mesh bounds and constructs a rounded path around the perimeter. Working in the card’s local space keeps the stroke attached during rotation. A small offset lifts the ribbon from the surface. The rim stays continuous. Small changes in width and a traveling highlight keep the outline moving even between strikes.</p>
+  <p>At 2.8 s in the breakdown, <code class="atlas-code-inline">Lightning_Branches</code> samples the rim to grow short filaments. At 5.6 s, the main arc connects two points on that same rim. Its branches follow the bent arc, so their roots stay attached even as the stroke changes shape.</p>
+  <h3 id="discharges">Choosing when the shape changes</h3>
+  <p>Try following one end of a strike. Its starting point holds the same place along the rim for the lifetime of the arc. The other end searches along the edge. When a new strike begins, I step the source around the perimeter and give the new branches a fresh seed.</p>
+  <figure class="media-frame" id="lightning-settings">
+    <img src="/public/media/posts/modular-vfx-sequencing-unity/lightning-settings.png" width="740" height="546" loading="lazy" alt="Unity controls for electrical motion, arc reach and lifetime, crossing discharges and dynamic branches in the presentation scene.">
+    <figcaption class="media-caption"><strong>FIG 16 — UNITY / DISCHARGE SETTINGS</strong> · As intensity rises, the rim changes shape 8 to 15 times per second while the main arc lasts 0.48 to 0.28 seconds.</figcaption>
+  </figure>
+  <h3 id="lightning-shading">Drawing the core and halo</h3>
+  <p>The generated ribbon gives the shader a coordinate across its width. An HLSL custom function in Shader Graph uses that coordinate twice. A narrow high-dynamic-range core defines the sharp stroke. A wider colored halo carries the glow into the surrounding image. Widening the second profile can make a discharge feel stronger without turning the core into a thick stripe.</p>
+  <p>The pulse controller sends <code class="atlas-code-inline">_Pulse</code> through a <code class="atlas-code-inline">MaterialPropertyBlock</code>. That gives each renderer its own intensity while sharing the material. The local pulse shapes a single strike. The sequence track controls the larger interval in which strikes are allowed to build and decay.</p>
+  <h3 id="sparks">Attaching particles to the stroke</h3>
+  <p>Contact flashes stay near the discharge. Spray particles leave it and continue moving after the ribbon dims. To place those particles, the emitter caches the line points and segment lengths. Sampling by distance along the line avoids concentrating sparks wherever the generator happened to add more subdivisions.</p>
+  <h2 id="composition">Composition</h2>
+  <p>The framing tracks follow the same cues as the wrapper. Two camera impulses push in opposite directions, first as the slash lands and then as the foil separates. The card tilts independently, which is why the vortex still shows parallax in the fixed-camera breakdown.</p>
+  <p>The rays behind the pack and card use one radial effect. I take the stronger of the two tracks so the light stays continuous as attention shifts from the wrapper to the card.</p>
+  <p>I let the sparks outlive the strongest light, then bring the illumination down far enough to judge the material under a stable highlight. If the card only looks convincing during the flash, the final hold exposes the problem.</p>
+  <h2 id="mobile">Performance and limits</h2>
+  <p>I kept the foil detailed because the viewer can turn it in close-up. In 42 matched Windows renders, switching the normals from RGBAHalf to signed 8-bit reduced the VAT pair from 49.88 to 37.41 MiB. The highlight held its shape, but rendering showed no consistent speed gain. I kept half precision for now.</p>
+  <h3 id="quality-budget">Where I spent the budget</h3>
+  <p>I reduced the wrapper mesh and used baked normals, with half-precision position and normal maps on the mobile targets. The rotating spiral reuses the card’s depth sample. Its soft trail comes from the shape of the mask, so it needs no history buffer.</p>
+  <p>The mobile quality preset is the default for Android and iOS. Its URP asset sets render scale to 1, MSAA to 2× and HDR on. It does not request camera depth or opaque textures by default. The card samples its own depth map. These are project settings, and a camera or a renderer feature can still request additional work.</p>
+  <p>Each RGBAHalf texel occupies eight bytes. At 2,048 × 1,596 the pair requires 49.875 MiB for the base levels alone. Unity reports one mip level and RGBAHalf platform overrides for both mobile targets. The active FBX also has Read/Write enabled, so the texture estimate excludes a CPU-readable mesh copy as well as render targets and other assets.</p>
+  <p>The baked path reads two position and two normal samples per vertex. It avoids the four extra position samples needed by the neighbor-based path.</p>
+
+  <h3 id="texture-budget">Where the texture memory goes</h3>
+  <p>I counted 18 distinct 2D textures referenced by renderer materials in the presentation scene, including inactive renderers. Together they account for 84.06 MiB in the reference test. The wrapper animation alone uses 59% of that total.</p>
+  <div class="atlas-uml-diag" id="texture-map"><div class="atlas-uml-diag__header">[ TEXTURE MAP / 2 MiB PER CELL ]</div>
+  <svg viewBox="0 0 720 332" role="img" aria-labelledby="vat-map-title vat-map-desc" fill="var(--ink)">
+  <title id="vat-map-title">Texture payload by system in the reference build</title><desc id="vat-map-desc">VAT position 24.938 MiB, VAT normal 24.938 MiB, Wrapper 10.667 MiB, Card surfaces 21.333 MiB, Reveal masks 1.333 MiB, Shared FX 0.833 MiB, Particle sprite 0.021 MiB. Hatched areas show the rest of the scale.</desc>
+  <defs><pattern id="vat-hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M-1 1L1-1M0 6L6 0M5 7L7 5" stroke="var(--line)" fill="none"/></pattern></defs>
+  <g>
+    <rect x="12" y="17" width="24" height="16" fill="var(--schematic-red)"/><text x="46" y="30">Texture data</text>
+    <rect x="214" y="17" width="24" height="16" fill="url(#vat-hatch)" stroke="var(--strong)"/><text x="248" y="30">Rest of scale</text>
+    <text x="708" y="30" text-anchor="end" font-weight="600">Total 84.06 MiB</text>
+    <path d="M12 49H708" stroke="var(--line)"/>
+  </g>
+  <g transform="translate(0 60)"><text x="8" y="19">System</text><text x="712" y="19" text-anchor="end">MiB</text><text x="144" y="19" text-anchor="middle">0</text><text x="268" y="19" text-anchor="middle">8</text><text x="392" y="19" text-anchor="middle">16</text><text x="516" y="19" text-anchor="middle">24</text><text x="640" y="19" text-anchor="middle">32</text>
+  <g><title>VAT position · 24.938 MiB</title><text x="8" y="47">VAT position</text><rect x="144" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="144" y="30" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="175" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="175" y="30" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="206" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="206" y="30" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="237" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="237" y="30" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="268" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="268" y="30" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="299" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="299" y="30" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="330" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="330" y="30" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="361" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="361" y="30" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="392" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="392" y="30" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="423" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="423" y="30" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="454" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="454" y="30" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="485" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="485" y="30" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="516" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="516" y="30" width="14.532" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="547" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="578" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="609" y="30" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><text x="712" y="47" text-anchor="end">24.94</text></g>
+<g><title>VAT normal · 24.938 MiB</title><text x="8" y="81">VAT normal</text><rect x="144" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="144" y="64" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="175" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="175" y="64" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="206" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="206" y="64" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="237" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="237" y="64" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="268" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="268" y="64" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="299" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="299" y="64" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="330" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="330" y="64" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="361" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="361" y="64" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="392" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="392" y="64" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="423" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="423" y="64" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="454" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="454" y="64" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="485" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="485" y="64" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="516" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="516" y="64" width="14.532" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="547" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="578" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="609" y="64" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><text x="712" y="81" text-anchor="end">24.94</text></g>
+<g><title>Wrapper · 10.667 MiB</title><text x="8" y="115">Wrapper</text><rect x="144" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="144" y="98" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="175" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="175" y="98" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="206" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="206" y="98" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="237" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="237" y="98" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="268" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="268" y="98" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="299" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="299" y="98" width="10.335" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="330" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="361" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="392" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="423" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="454" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="485" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="516" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="547" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="578" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="609" y="98" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><text x="712" y="115" text-anchor="end">10.67</text></g>
+<g><title>Card surfaces · 21.333 MiB</title><text x="8" y="149">Card surfaces</text><rect x="144" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="144" y="132" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="175" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="175" y="132" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="206" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="206" y="132" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="237" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="237" y="132" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="268" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="268" y="132" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="299" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="299" y="132" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="330" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="330" y="132" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="361" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="361" y="132" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="392" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="392" y="132" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="423" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="423" y="132" width="31.000" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="454" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="454" y="132" width="20.668" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="485" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="516" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="547" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="578" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="609" y="132" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><text x="712" y="149" text-anchor="end">21.33</text></g>
+<g><title>Reveal masks · 1.333 MiB</title><text x="8" y="183">Reveal masks</text><rect x="144" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="144" y="166" width="20.667" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="175" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="206" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="237" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="268" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="299" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="330" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="361" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="392" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="423" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="454" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="485" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="516" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="547" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="578" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="609" y="166" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><text x="712" y="183" text-anchor="end">1.33</text></g>
+<g><title>Shared FX · 0.833 MiB</title><text x="8" y="217">Shared FX</text><rect x="144" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="144" y="200" width="12.917" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="175" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="206" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="237" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="268" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="299" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="330" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="361" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="392" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="423" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="454" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="485" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="516" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="547" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="578" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="609" y="200" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><text x="712" y="217" text-anchor="end">0.83</text></g>
+<g><title>Particle sprite · 0.021 MiB</title><text x="8" y="251">Particles</text><rect x="144" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="144" y="234" width="0.323" height="24" fill="var(--schematic-red)" stroke="var(--muted)"/><rect x="175" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="206" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="237" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="268" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="299" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="330" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="361" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="392" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="423" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="454" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="485" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="516" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="547" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="578" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><rect x="609" y="234" width="31.000" height="24" fill="url(#vat-hatch)" stroke="var(--muted)"/><text x="712" y="251" text-anchor="end">0.02</text></g></g></svg></div>
+  <h3 id="vat-comparison">Can the foil keep its highlights with smaller normals?</h3>
+  <div class="atlas-table-frame atlas-table-frame--solid"><div class="atlas-table-header-solid">VAT NORMALS / WINDOWS PLAYER · 1920 × 1080</div><table class="atlas-table">
+  <thead><tr><th scope="col">Measure</th><th scope="col">A · RGBAHalf</th><th scope="col">B · RGBA8 SNORM</th></tr></thead><tbody>
+  <tr><th scope="row">Normal map</th><td>24.94 MiB</td><td>12.47 MiB</td></tr>
+  <tr><th scope="row">Position + normal</th><td>49.88 MiB</td><td>37.41 MiB</td></tr>
+  <tr><th scope="row">Scene textures per variant</th><td>84.06 MiB</td><td>71.59 MiB</td></tr>
+  <tr><th scope="row">Median render + readback</th><td>0.803 ms</td><td>0.809 ms</td></tr>
+  <tr><th scope="row">95th percentile</th><td>1.025 ms</td><td>1.043 ms</td></tr>
+  </tbody></table></div>
+  <p>On the upper left fold, the highlight kept its shape and position. The average difference inside the highlight was less than one level per color channel on an 8-bit scale. Still frames can miss shimmer in motion.</p>
+  <details>
+    <summary><strong>How I counted textures and compared 42 poses</strong></summary>
+  <p>I counted each texture once, including its mip levels. The shared row covers the radial mask and aura noise used by several materials. The particle row covers only the dedicated sprite. The simulation buffers, meshes, render targets and driver allocations sit outside this calculation.</p>
+  <p>I calculated the sizes from dimensions and runtime formats in a Windows build. I matched both VAT textures to their mobile import settings. The other textures retain Windows compression, so the total is specific to this test.</p>
+  <p>Houdini stores signed XYZ normals. I kept positions in RGBAHalf and rounded each normal component to the nearest signed 8-bit value on a scale of −127 to 127. The GPU returns signed floats on sampling, so the same shader could interpolate and normalize both versions.</p>
+  <p>I rendered the same 42 poses in both formats, alternating the order over eight passes on an RTX 4060 Laptop GPU. The timings include a synchronous pixel readback. The memory figures show what each version would require on its own.</p>
+  </details>
+  <p><strong>Desktop playback.</strong> An earlier Windows test showed a brief 35–38 ms delay at startup. That build imported signed normals as unsigned BC6H. I have since corrected the import. I have yet to isolate the delay or measure sustained performance on a phone.</p>
+  <h2 id="conclusion">What I can change now</h2>
+  <p>I can hold the card in silhouette longer and move the lightning peak with it, all without reopening Houdini. The two half-precision VAT maps took 49.88 MiB in the Windows test. Smaller normals saved a quarter of that memory without a consistent speed gain.</p>
+  <p>Replacing lightning with fire would test how much of that timing survives a different effect. I haven’t tried that yet. My next test is to repeat the opening with the corrected normal import, isolate the startup spike I saw on Windows and measure sustained playback on a phone.</p>
+  <h2 id="references">References and further study</h2>
+  <p>These references cover the sequencing and animation techniques behind the Unity and Houdini stages.</p>
+  <div class="atlas-refs">
+    <div class="atlas-table-header-solid">[ PRIMARY REFERENCES ]</div>
+    <ul class="atlas-ref-list">
+      <li class="atlas-ref-item"><span class="atlas-ref-num">[01]</span><span class="atlas-ref-body">Unity Manual — <a class="atlas-ref-link" href="https://docs.unity.cn/6000.2/Documentation/Manual/com.unity.timeline.html" target="_blank" rel="noopener noreferrer">Timeline</a>, a comparison with the built-in workflow. The reveal uses a custom C# clock.</span></li>
+      <li class="atlas-ref-item"><span class="atlas-ref-num">[02]</span><span class="atlas-ref-body">SideFX documentation — <a class="atlas-ref-link" href="https://www.sidefx.com/docs/houdini/nodes/out/labs--vertex_animation_textures-3.0.html" target="_blank" rel="noopener noreferrer">Vertex Animation Textures</a>, background on VAT workflows. The custom playback described here uses its own data layout.</span></li>
+    </ul>
+  </div>
+  <div class="atlas-eof-divider"><span class="atlas-eof-divider__line"></span><span class="atlas-eof-divider__meta">// END OF ARTICLE // FROM SIMULATION TO REVEAL // EOF</span><span class="atlas-eof-divider__line"></span></div>
+</div>
+</div>
+</body>
+</html>

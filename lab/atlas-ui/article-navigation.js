@@ -33,15 +33,18 @@ export function centerSchematic(svg){
 }
 
 export function setupArticleSchematics(root){
- const diagrams=[...root.querySelectorAll('.atlas-schematic__canvas>svg[viewBox]')].filter(svg=>!measuredSchematics.has(svg));
+ const diagrams=[...root.querySelectorAll('.atlas-schematic__canvas>svg[viewBox],.atlas-uml-diag>svg[viewBox]')].filter(svg=>!measuredSchematics.has(svg));
  if(!diagrams.length)return;
  const resize=new ResizeObserver(entries=>{
   for(const {target:svg,contentRect:{width,height}} of entries){
    const box=svg.viewBox.baseVal;
    if(!width||!height||!box.width||!box.height)continue;
    const scale=Math.min(width/box.width,height/box.height);
-   // Labels share a rendered size on desktop and shrink together on narrow panels.
-   svg.style.setProperty('--schematic-scale',Math.min(1,width/420)/scale);
+   // Convert rendered CSS pixels to each SVG’s coordinate system.
+   const body=svg.closest('.article-body') || root;
+   const font=parseFloat(getComputedStyle(body).fontSize);
+   const label=parseFloat(getComputedStyle(svg).getPropertyValue('--schematic-label-size'));
+   svg.style.setProperty('--schematic-scale',Math.min(1,width/420,font/label)/scale);
    svg.dataset.schematicScale='';
    centerSchematic(svg);
   }
