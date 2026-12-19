@@ -140,14 +140,6 @@ test('registered article sources and representative media resolve to owned files
   else if(row.image.startsWith('https://media.pavelzosim.com/'))assert(manifest.has(decodeURIComponent(new URL(row.image).pathname.slice(1))),`media manifest entry missing: ${row.slug} ${row.image}`);
  }
 });
-test('production output excludes draft and local authoring paths',()=>{
- const output=path.join(repositoryRoot,'_site','content','posts');
- const privatePaths=paths=>paths.filter(file=>file==='drafts'||file.startsWith('drafts/')||file==='atlas-html'||file.startsWith('atlas-html/')||file==='index-json-entry.json');
- assert.deepEqual(privatePaths(['drafts/example.html','index-json-entry.json']),['drafts/example.html','index-json-entry.json']);
- assert.equal(fs.existsSync(path.join(output,'drafts')),false,'draft directory leaked to production output');
- assert.equal(fs.existsSync(path.join(output,'atlas-html')),false,'source HTML routes leaked to production output');
- assert.equal(fs.existsSync(path.join(output,'index-json-entry.json')),false,'authoring scratch registry entry leaked to production output');
-});
 test('canonical tokens retain approved Atlas typography and navigation foundation',()=>{
  const tokens=read('tokens.css');
  assert.match(tokens,/--font:'JetBrains Mono','Courier New',monospace/);

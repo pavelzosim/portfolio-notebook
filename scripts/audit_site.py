@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import tempfile
 import urllib.parse
 from collections import Counter
 from html.parser import HTMLParser
@@ -75,6 +76,54 @@ def media_manifest_key(value: str) -> str | None:
     return None
 
 
+def production_output_violations(site: Path) -> list[str]:
+    """Require a built site and reject authoring-only post sources in it."""
+    if not site.is_dir():
+        return ["Production output directory is missing"]
+    required = ("index.html", "content/posts/index.json")
+    missing = [relative for relative in required if not (site / relative).is_file()]
+    if missing:
+        return [f"Production output is incomplete; missing {relative}" for relative in missing]
+
+    posts = site / "content" / "posts"
+    forbidden = ("drafts", "atlas-html", "index-json-entry.json")
+    return [
+        f"Forbidden authoring path in production output: content/posts/{relative}"
+        for relative in forbidden
+        if (posts / relative).exists()
+    ]
+
+
+def check_production_output_examples() -> None:
+    """Prove missing builds and each forbidden authoring path fail in isolation."""
+    with tempfile.TemporaryDirectory(prefix="atlas-production-output-") as temporary:
+        root = Path(temporary) / "_site"
+        assert "Production output directory is missing" in production_output_violations(root)
+
+        root.mkdir()
+        (root / "index.html").write_text("<!doctype html>", encoding="utf-8")
+        posts = root / "content" / "posts"
+        posts.mkdir(parents=True)
+        (posts / "index.json").write_text('{"records":[]}', encoding="utf-8")
+        assert production_output_violations(root) == []
+
+        for relative in ("drafts/example.html", "atlas-html/example.html", "index-json-entry.json"):
+            isolated = Path(temporary) / relative.replace("/", "_")
+            site = isolated / "_site"
+            content_posts = site / "content" / "posts"
+            content_posts.mkdir(parents=True)
+            (site / "index.html").write_text("<!doctype html>", encoding="utf-8")
+            (content_posts / "index.json").write_text('{"records":[]}', encoding="utf-8")
+            forbidden = content_posts / relative
+            if relative.endswith(".html"):
+                forbidden.parent.mkdir(parents=True, exist_ok=True)
+            forbidden.write_text("forbidden", encoding="utf-8")
+            violations = production_output_violations(site)
+            marker = relative.split("/", maxsplit=1)[0]
+            assert any(marker in violation for violation in violations), (relative, violations)
+    print("Production output examples: 5 PASS")
+
+
 def check_media_reference_examples() -> None:
     """Keep the R2 URL-to-manifest check honest with isolated examples."""
     manifest = {"posts/example/image.webp"}
@@ -106,6 +155,13 @@ def check_fragment_examples() -> None:
 def main() -> int:
     check_media_reference_examples()
     check_fragment_examples()
+    check_production_output_examples()
+    output_errors = production_output_violations(SITE)
+    if output_errors:
+        for error in output_errors:
+            print(f"ERROR: {error}")
+        print(f"Result: {len(output_errors)} error(s), 0 warning(s)")
+        return 1
     errors: list[str] = []
     warnings: list[str] = []
     canonicals: dict[str, str] = {}

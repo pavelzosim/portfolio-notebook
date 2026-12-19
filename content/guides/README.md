@@ -24,6 +24,10 @@ This folder routes work to the existing Atlas contracts. Repository-wide instruc
 
    Channel selection, English post drafts, media permissions, and release checks.
 
+## Operational runbooks
+
+- [CI, production release, and recovery](../../ARCHITECTURE.md#production-recovery) — shared validation, Pages event gates, rollback procedure, Gumroad refresh assessment, and GitHub settings to verify.
+
 ## Visual and architectural references
 
 - Rendered component catalogue: `/blog/style-guide/`

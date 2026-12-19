@@ -51,8 +51,40 @@ Published media belongs under `public/media/posts/<slug>/`, `projects/<slug>/`, 
 
 ## Build, checks, and release
 
-Local preview and production builds use `scripts/build_github_pages.py`; Python, Node.js, and the pinned Playwright renderer/browser are required. `_site/` is generated output. Production build and audit steps are defined in `.github/workflows/pages.yml`; the workflow deploys after the build job succeeds. It runs on pushes to `main` and also supports `workflow_dispatch`. Verify repository/environment settings before relying on a branch restriction for manual dispatch; the workflow file itself does not add one.
+Local preview and production builds use `scripts/build_github_pages.py`; Python, Node.js, and the pinned Playwright renderer/browser are required. `_site/` is generated output. `scripts/validate_site.py` is the single source of commands for local and CI quality gates: it restores verified media, runs source-only `.test.cjs` suites under `scripts/` and `lab/atlas-ui/`, performs one production-like build, then runs generated-output and SEO checks plus browser checks. It prepares production media URLs and repeats the generated-output audit on the final artifact. The artifact audit requires expected build files and includes isolated negative examples for a missing output directory and leaked drafts, `atlas-html`, or `index-json-entry.json`. Run it with `python scripts/validate_site.py --base-path /`.
 
-Existing checks are the quality gate foundation: CSS/navigation contracts, Atlas component and registry tests, tool algorithm tests, SEO/link audit, and canonical browser/tool audits. Run the applicable existing checks for implementation work and report exact results. Do not duplicate test suites for the same contract or claim tests were run when they were only inspected.
+`.github/workflows/pages.yml` runs validation for pull requests targeting `main` and for manual dispatches from any branch. Only pushes to `main` upload a Pages artifact and deploy it, after successful validation. The deploy job uses the existing `github-pages` environment, is guarded to `push` on `refs/heads/main`, and consumes the same run's artifact without rebuilding. The workflow grants `contents: read` by default and grants `pages: write` plus `id-token: write` only to deploy. Repository branch protection and environment policies remain external settings.
+
+| Event | Branch/ref | Validate | Upload Pages artifact | Deploy |
+| --- | --- | --- | --- | --- |
+| `pull_request` | PR targeting `main`, any head branch | Yes | No | No |
+| `workflow_dispatch` | Any selected branch | Yes | No | No |
+| `push` | `main` | Yes | After validation succeeds | After validation succeeds |
+| `push` | Other branches | No automatic run; use manual dispatch | No | No |
+
+PR checks, manual checks, and production validation use separate concurrency groups. Optional checks cannot cancel production validation. The production deploy job has its own group with `cancel-in-progress: false`, so another run cannot interrupt an active deployment.
+
+Do not duplicate test suites for the same contract or claim tests were run when they were only inspected. Report exact commands and results for checks that were performed.
+
+### Production recovery
+
+To recover a previous working version, identify the failed production run and last successful source SHA in Actions. Create a branch from current `main`, revert the faulty commit or commits in reverse dependency order, and open a pull request. Do not reset or rewrite `main` history. After review and successful validation, merge the recovery PR; the normal `main` push validates and deploys that same source build. Verify the homepage, affected canonical routes, media, and browser console after deployment. If reverting would discard later valid work, use a focused fix-forward PR. External failures such as a media origin or repository environment setting require repair in their owning system as well as verification of the site.
+
+### Gumroad refresh assessment
+
+Gumroad purchase links are external checkout destinations, but site rendering, article content, product records, and the current homepage shelf do not depend on a live Gumroad API. At committed `HEAD`, the homepage shelf uses `<article class="gumroad-shelf__slide">` records. `scripts/update_gumroad_shelf.py` only parses the former anchor format and exits as not applicable for the current article format. The scheduled refresh therefore currently has no data to update on `main`; its scraper reads public product pages without an API key, and fresh price/sales counts are not required to render the site.
+
+The unchanged `gumroad-refresh.yml` has `contents: write` and pushes directly to the branch checked out by the run, bypassing PR review. A push made with `GITHUB_TOKEN` does not start ordinary `push` workflows, so it is not a dependable trigger for the Pages deployment. PRs created or updated with that token may require a maintainer to approve their workflow run. If a refresh requirement is confirmed later, prefer an update branch and PR; until an automation identity is approved for the required checks, a maintainer can manually dispatch `pages.yml` against that branch. A GitHub App or other token that automatically triggers PR checks needs a separate security review and approval. If live counts are no longer needed, retire the schedule in a separately reviewed change. See [GitHub's `GITHUB_TOKEN` event behavior](https://docs.github.com/en/actions/concepts/security/github_token).
+
+### GitHub settings to verify after approval
+
+- Set the Pages source to GitHub Actions.
+- Restrict the existing `github-pages` environment to `main`. Decide whether to require deployment reviewers and whether to prevent self-review.
+- Protect `main`: require PRs and the validation status check, block force pushes, and review any bot exception separately.
+- Set the repository's default Actions token permissions to read-only and permit the workflow's job-level deploy permissions.
+- After a real Actions run, select the stable validation check name as a required status check.
+- Review the repository's allowed-actions policy for the actions referenced by `pages.yml`.
+
+These repository and environment settings cannot be verified from local workflow files. GitHub documents [environment deployment protections](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments) and the [workflow permission model](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions).
 
 Production publication is separate from local review and build approval. Preserve the user's branch and working changes. Before any release action, confirm its exact candidate and obtain explicit release authorization. After an authorized release, verify workflow completion and the affected production routes; do not infer release success from a local build.
