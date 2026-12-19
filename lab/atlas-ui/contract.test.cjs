@@ -127,7 +127,10 @@ test('registered article sources and representative media resolve to owned files
  const posts=readJson('content/posts/index.json').records;
  const projects=readJson('content/projects/index.json').projects;
  const tools=readJson('content/online-tools/index.json').records;
- const existsInRepository=localPath=>fs.existsSync(path.join(repositoryRoot,localPath.replace(/^\//,'')));
+ const sourcePath=localPath=>localPath.startsWith('/ui/atlas/')
+  ?path.join(repositoryRoot,'lab','atlas-ui',localPath.slice('/ui/atlas/'.length))
+  :path.join(repositoryRoot,localPath.replace(/^\//,''));
+ const existsInRepository=localPath=>fs.existsSync(sourcePath(localPath));
  for(const row of posts)assert(existsInRepository(row.localPath),`article source missing: ${row.slug}`);
  for(const row of tools)assert(existsInRepository(row.localPath),`tool source missing: ${row.slug}`);
  for(const row of projects)assert(existsInRepository(`/projects/${row.slug}/index.html`),`project source missing: ${row.slug}`);

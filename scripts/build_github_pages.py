@@ -376,6 +376,10 @@ def prepare_static_loading(records: list[dict]) -> None:
                 return tag
             url = href.group(1)
             target = OUTPUT / url.lstrip("/").split("?")[0] if url.startswith("/") else page.parent / url.split("?")[0]
+            if not target.is_file() and url.startswith("/lab/atlas-ui/"):
+                mirrored_asset = OUTPUT / "ui" / "atlas" / url.removeprefix("/lab/atlas-ui/").split("?")[0]
+                if mirrored_asset.is_file():
+                    target = mirrored_asset
             css = flatten(target)
             if not css.strip():
                 return ""
@@ -388,12 +392,41 @@ def prepare_static_loading(records: list[dict]) -> None:
         page.write_text(document, encoding="utf-8", newline="\n")
 
 
-def transform_site(base_path: str, noindex: bool) -> None:
+def rewrite_local_preview_links(document: str, records: list[dict]) -> str:
+    """Map loopback-only Lab links to the equivalent public production routes."""
+    routes = {
+        record["slug"]: urllib.parse.urlsplit(record["publicUrl"]).path
+        for record in records
+        if record.get("slug") and record.get("publicUrl")
+    }
+    pattern = re.compile(
+        r'''(?P<quote>["'])/lab/atlas-ui/\?page=article(?:&amp;|&)slug=(?P<slug>[a-z0-9-]+)(?P=quote)''',
+        re.IGNORECASE,
+    )
+
+    def replace(match: re.Match[str]) -> str:
+        route = routes.get(match.group("slug"))
+        return f'{match.group("quote")}{route}{match.group("quote")}' if route else match.group(0)
+
+    document = pattern.sub(replace, document)
+    fixture_routes = {
+        "project": "/projects/nasa-first-woman/",
+        "tool": "/online-tools/sprite-sheet-assembly/",
+    }
+    fixture_pattern = re.compile(r'''(?P<quote>["'])\?page=(?P<page>project|tool)(?P=quote)''')
+    return fixture_pattern.sub(
+        lambda match: f'{match.group("quote")}{fixture_routes[match.group("page")]}{match.group("quote")}',
+        document,
+    )
+
+
+def transform_site(base_path: str, noindex: bool, records: list[dict]) -> None:
     for path in OUTPUT.rglob("*"):
         if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
             continue
         text = path.read_text(encoding="utf-8")
         if path.suffix.lower() == ".html":
+            text = rewrite_local_preview_links(text, records)
             text = add_favicon(text)
             text = add_clock(text)
             relative = path.relative_to(OUTPUT).as_posix()
@@ -469,6 +502,8 @@ def validate_site(base_path: str, noindex: bool) -> None:
 def copy_canonical_assets(revision: str) -> None:
     owner = ROOT / "lab" / "atlas-ui"
     assets = OUTPUT / "ui" / "atlas"
+    registry = json.loads((OUTPUT / "content" / "posts" / "index.json").read_text(encoding="utf-8"))
+    posts = [record for record in registry["records"] if record.get("state") == "published" and record.get("indexable", True)]
     assets.mkdir(parents=True, exist_ok=True)
     for source in owner.iterdir():
         if source.suffix in {".js", ".css", ".json", ".jpg", ".png", ".svg"}:
@@ -478,6 +513,7 @@ def copy_canonical_assets(revision: str) -> None:
                 text = re.sub(r'(\.js)\?v=review-\d+', rf'\1?v=release-{revision}', text)
                 text = re.sub(r"(from ['\"]\./[^'\"?]+\.js)(['\"])", rf'\1?v=release-{revision}\2', text)
                 text = re.sub(r"(from ['\"]/scripts/[^'\"?]+\.js)(['\"])", rf'\1?v=release-{revision}\2', text)
+                text = rewrite_local_preview_links(text, posts)
                 (assets / source.name).write_text(text, encoding="utf-8")
     (assets / "release.json").write_text(json.dumps({"version": revision}), encoding="utf-8")
 
@@ -552,7 +588,7 @@ def main() -> None:
         materialize_canonical_design()
     materialize_legacy_redirects()
     reuse_identical_media()
-    transform_site(base_path, args.noindex)
+    transform_site(base_path, args.noindex, records)
     write_discovery_files(records, args.noindex)
     validate_site(base_path, args.noindex)
     print(f"Built {OUTPUT} with base path {base_path or '/'}; noindex={args.noindex}")

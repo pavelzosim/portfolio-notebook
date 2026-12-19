@@ -21,15 +21,17 @@ DOMAIN = "www.pavelzosim.com"
 class DocumentParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.references: list[tuple[str, str]] = []
+        self.references: list[tuple[str, str, bool]] = []
         self.images_without_alt = 0
         self.ids: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        shape = values.get("data-material-shape")
+        interactive_control = tag == "a" and shape and values.get("href") == f"#{shape}"
         for attribute in ("href", "src", "poster"):
             if values.get(attribute):
-                self.references.append((attribute, values[attribute] or ""))
+                self.references.append((attribute, values[attribute] or "", bool(interactive_control)))
         if values.get("id"):
             self.ids.append(values["id"] or "")
         if tag == "img" and not (values.get("alt") or "").strip():
@@ -86,6 +88,19 @@ def check_fragment_examples() -> None:
     identifiers = {"section-1", "table-of-contents"}
     assert fragment_is_valid("section-1", identifiers)
     assert not fragment_is_valid("missing-section", identifiers)
+    parser = DocumentParser()
+    parser.feed(
+        '<a href="#cube" data-material-shape="cube">Switch</a>'
+        '<a href="#cube">Regular link</a>'
+    )
+    assert parser.references == [("href", "#cube", True), ("href", "#cube", False)]
+    unchecked = [
+        value
+        for attribute, value, interactive_control in parser.references
+        if attribute == "href" and not interactive_control
+    ]
+    assert unchecked == ["#cube"]
+    assert not fragment_is_valid(urllib.parse.urlsplit(unchecked[0]).fragment, set())
 
 
 def main() -> int:
@@ -96,7 +111,7 @@ def main() -> int:
     canonicals: dict[str, str] = {}
     titles: dict[str, str] = {}
     document_ids: dict[Path, set[str]] = {}
-    references_to_check: list[tuple[Path, str, str]] = []
+    references_to_check: list[tuple[Path, str, str, bool]] = []
     media_manifest = set(json.loads((ROOT / "scripts" / "media-manifest.json").read_text(encoding="utf-8")))
     documents = list(SITE.rglob("*.html"))
     for path in documents:
@@ -112,7 +127,7 @@ def main() -> int:
         if duplicate_ids:
             errors.append(f"Duplicate HTML ids in {relative}: {', '.join(duplicate_ids)}")
         document_ids[path.resolve()] = set(parser.ids)
-        for _, value in parser.references:
+        for _, value, _ in parser.references:
             target = local_target(value, path)
             if target is not None:
                 if not target.is_relative_to(SITE.resolve()):
@@ -122,7 +137,10 @@ def main() -> int:
             media_key = media_manifest_key(value)
             if media_key is not None and media_key not in media_manifest:
                 errors.append(f"Missing published media manifest entry in {relative}: {value}")
-        references_to_check.extend((path.resolve(), attribute, value) for attribute, value in parser.references)
+        references_to_check.extend(
+            (path.resolve(), attribute, value, interactive_control)
+            for attribute, value, interactive_control in parser.references
+        )
         canonical = re.search(r'<link\b[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', text, re.I)
         if canonical and 'data-atlas-redirect' not in text:
             url = canonical.group(1)
@@ -136,8 +154,8 @@ def main() -> int:
                 warnings.append(f"Duplicate title: {titles[normalized]} and {relative}")
             titles[normalized] = relative
 
-    for source_path, attribute, value in references_to_check:
-        if attribute != "href":
+    for source_path, attribute, value, interactive_control in references_to_check:
+        if attribute != "href" or interactive_control:
             continue
         fragment = urllib.parse.urlsplit(value).fragment
         if not fragment:
@@ -159,7 +177,7 @@ def main() -> int:
         document = (SITE / view / "index.html").read_text(encoding="utf-8")
         parser = DocumentParser()
         parser.feed(document)
-        links = {value for attribute, value in parser.references if attribute == "href"}
+        links = {value for attribute, value, _ in parser.references if attribute == "href"}
         for href in expected:
             if href not in links:
                 errors.append(f"Missing static catalogue link in {view}/: {href}")

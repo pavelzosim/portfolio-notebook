@@ -385,7 +385,7 @@
       "publicUrl": "https://www.pavelzosim.com/post/unity-shaderlab-cheatsheet/",
       "slug": "unity-shaderlab-cheatsheet",
       "imageAlt": "Unity ShaderLab Cheatsheet — Fundamentals & Properties",
-      "datePublished": "",
+      "datePublished": "2025-12-19",
       "dateModified": "2026-08-24",
       "indexable": true
     },
@@ -408,7 +408,7 @@
       "publicUrl": "https://www.pavelzosim.com/post/unity-shaderlab-cheatsheet-render-states/",
       "slug": "unity-shaderlab-cheatsheet-render-states",
       "imageAlt": "Unity ShaderLab Cheatsheet — Tags & Render States",
-      "datePublished": "",
+      "datePublished": "2025-12-19",
       "dateModified": "2026-08-24",
       "indexable": true
     },
@@ -431,7 +431,7 @@
       "publicUrl": "https://www.pavelzosim.com/post/unity-shaderlab-cheatsheet-depth-stencil-passes/",
       "slug": "unity-shaderlab-cheatsheet-depth-stencil-passes",
       "imageAlt": "Unity ShaderLab Cheatsheet — Depth, Stencil & Passes",
-      "datePublished": "",
+      "datePublished": "2025-12-19",
       "dateModified": "2026-08-24",
       "indexable": true
     },
@@ -454,7 +454,7 @@
       "publicUrl": "https://www.pavelzosim.com/post/unity-shaderlab-cheatsheet-hlsl-pipelines-optimization/",
       "slug": "unity-shaderlab-cheatsheet-hlsl-pipelines-optimization",
       "imageAlt": "Unity ShaderLab Cheatsheet — HLSL, Pipelines & Optimization",
-      "datePublished": "",
+      "datePublished": "2025-12-19",
       "dateModified": "2026-08-24",
       "indexable": true
     },
@@ -520,6 +520,7 @@
       "kind": "tool",
       "group": "tools",
       "summary": "Build and maintain shop_materialpath values from structured string attributes.",
+      "image": "/ui/atlas/material-path-manager.jpg",
       "tags": [
         "houdini",
         "vex",
@@ -928,7 +929,7 @@
         "Unreal Engine",
         "VFX"
       ],
-      "image": "",
+      "image": "/public/media/home/vfx-flipbooks/02-fire-timeline.jpg",
       "imageAlt": "FX Flame simulation vertex animation",
       "localPath": "/content/posts/atlas-html/fx-flame-simulation-vertex-animation.html",
       "sourceUrl": "https://www.pavelzosim.com/post/fx-flame-simulation-vertex-animation/",
