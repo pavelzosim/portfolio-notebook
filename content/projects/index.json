@@ -214,9 +214,14 @@
       "sourceUrl": "https://www.pavelzosim.com/projects/nasa-first-woman",
       "awards": [
         {
-          "label": "2022 Webby Awards — Webby Winner & People’s Voice Winner",
+          "label": "2022 Webby Awards — Webby Winner",
           "category": "Integrated Mobile Experience",
-          "url": "https://www.nasa.gov/reference/nasa-webby-award-winners/"
+          "url": "https://winners.webbyawards.com/2022/apps-software-immersive/app-features/integrated-mobile-experience/218744/first-woman-nasas-promise-for-humanity"
+        },
+        {
+          "label": "2022 Webby Awards — People’s Voice Winner",
+          "category": "Integrated Mobile Experience",
+          "url": "https://winners.webbyawards.com/2022/apps-software-immersive/app-features/integrated-mobile-experience/218744/first-woman-nasas-promise-for-humanity"
         }
       ],
       "externalVideo": {
