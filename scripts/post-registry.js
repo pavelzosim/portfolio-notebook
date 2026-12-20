@@ -31,7 +31,30 @@
     return element;
   };
 
-  const postUrl = post => post.localPath || post.sourceUrl;
+  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const postUrl = post => {
+    if (isLocal && post.slug && post.localPath?.startsWith('/content/posts/atlas-html/')) {
+      return '/lab/atlas-ui/?page=article&slug=' + encodeURIComponent(post.slug);
+    }
+    return post.localPath || post.sourceUrl;
+  };
+  window.atlasPostUrl = postUrl;
+  window.atlasRewriteLocalPostLinks = (root, records) => {
+    if (!isLocal) return;
+    const targets = new Map();
+    for (const post of records) {
+      const target = postUrl(post);
+      if (!target?.startsWith('/lab/atlas-ui/')) continue;
+      for (const path of [post.localPath, post.publicUrl]) {
+        if (path) targets.set(new URL(path, location.origin).pathname, target);
+      }
+    }
+    for (const link of root.querySelectorAll('a[href]:not([download])')) {
+      if (link.origin !== location.origin) continue;
+      const target = targets.get(link.pathname);
+      if (target) link.setAttribute('href', target + link.hash);
+    }
+  };
   const recencyDate = post => post.siteDate || post.datePublished;
   const recencyKey = post => Date.parse(recencyDate(post)) || 0;
   const displayDate = iso => iso ? iso.slice(0, 7).replace('-', '.') : '—';
@@ -41,13 +64,12 @@
   // homepage flag needed — a new published record appears on its own, the oldest
   // one already showing rolls off. `filter` narrows the eligible records beyond
   // the baseline published+indexable check (e.g. resource-only, or resource-excluded).
-  window.atlasRenderRecentList = (target, records, { limit = 5, filter = () => true } = {}) => {
+  window.atlasRenderRecentList = (target, records, { limit = 5, filter = () => true, preserveOrder = false } = {}) => {
     if (!target) return;
     target.replaceChildren();
-    records
-      .filter(post => post.state === 'published' && post.indexable !== false && filter(post))
-      .slice()
-      .sort((a, b) => recencyKey(b) - recencyKey(a))
+    const eligible = records.filter(post => post.state === 'published' && post.indexable !== false && filter(post));
+    if (!preserveOrder) eligible.sort((a, b) => recencyKey(b) - recencyKey(a));
+    eligible
       .slice(0, limit)
       .forEach(post => {
         const row = make('a');

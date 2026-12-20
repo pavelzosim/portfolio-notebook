@@ -2,6 +2,7 @@
   "projects": [
     {
       "id": "PRJ-001",
+      "disciplines": ["technical-art"],
       "slug": "nasa-first-woman",
       "title": "NASA First Woman — XR Educational Platform",
       "type": "XR / educational platform",
@@ -287,6 +288,7 @@
     },
     {
       "id": "PRJ-002",
+      "disciplines": ["technical-art", "realtime-vfx"],
       "slug": "meta-blumhouse-xr-experience",
       "title": "Meta × Blumhouse — Enhanced Cinema",
       "type": "XR / cinematic real-time VFX",
@@ -390,6 +392,7 @@
     },
     {
       "id": "PRJ-003",
+      "disciplines": ["technical-art"],
       "slug": "airport-interaction-screen",
       "title": "Airport Operations Interaction Screen",
       "type": "Interactive / aviation visualization",
@@ -573,6 +576,7 @@
     },
     {
       "id": "PRJ-004",
+      "disciplines": ["technical-art", "realtime-vfx"],
       "slug": "deloitte-virtual-factory",
       "title": "Deloitte Virtual Factory — AR Digital Twin",
       "type": "AR / digital twin / multiplayer installation",
@@ -871,6 +875,7 @@
     },
     {
       "id": "PRJ-005",
+      "disciplines": ["realtime-vfx"],
       "slug": "quantum-fiber-speed-zone",
       "title": "Quantum Fiber × Seahawks — Speed Zone",
       "type": "Interactive installation / real-time game",

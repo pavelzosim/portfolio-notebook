@@ -1,3 +1,25 @@
+export function renderVfxGallery(vfx, records){
+ const grid=vfx.querySelector('.vfx-grid');
+ const template=grid.querySelector('.vfx-loop');
+ const ordered=records.filter(record=>record.state==='published').sort((a,b)=>
+  Number(b.homepage.highlight)-Number(a.homepage.highlight)||a.homepage.rank-b.homepage.rank);
+ const initialCount=ordered.filter(record=>record.homepage.highlight).length;
+ const figures=ordered.map((record,index)=>{
+  const figure=template.cloneNode(true);
+  figure.hidden=index>=initialCount;
+  const video=figure.querySelector('video');
+  video.dataset.src=record.video;
+  video.poster=record.poster;
+  video.setAttribute('aria-label',record.description);
+  figure.querySelector('figcaption span').textContent=record.id;
+  figure.querySelector('figcaption strong').textContent=record.title;
+  figure.querySelector('figcaption small').textContent=record.caption||'';
+  return figure;
+ });
+ grid.replaceChildren(...figures);
+ return initialCount;
+}
+
 export function setupVfxGallery(vfx,{initialCount=8}={}){
  if(!vfx||vfx.dataset.galleryReady)return;vfx.dataset.galleryReady='true';
  const loops=[...vfx.querySelectorAll('.vfx-loop')],button=vfx.querySelector('[data-vfx-more]'),count=vfx.querySelector('[data-vfx-count]');

@@ -1,0 +1,248 @@
+/* Home-only visual corrections for the isolated review draft. */
+body[data-clean-home] .review-bar {
+  display: none;
+}
+
+.overview-draft .title-role {
+  text-wrap: balance;
+}
+
+.overview-draft .overview-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.overview-draft .profile-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1350px) {
+  .overview-draft .profile-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+body:has(#overview.intro-profile) {
+  --muted: var(--article-muted);
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__slide img {
+  display: block;
+  height: 112px;
+  margin-bottom: 0;
+  border: 0;
+  background: transparent;
+  object-fit: contain;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__slide strong {
+  display: -webkit-box;
+  min-height: 3.2em;
+  margin: 8px 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__slide > span {
+  display: -webkit-box;
+  min-height: 6.4em;
+  max-height: 6.4em;
+  margin: 0 0 12px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+body:has(#overview.intro-profile) #passport [data-gumroad-shelf] {
+  min-height: 395px;
+}
+
+body:has(#overview.intro-profile) #passport [data-online-tools-shelf] {
+  min-height: 456px;
+}
+
+body:has(#overview.intro-profile) #passport [data-online-tools-shelf] .gumroad-shelf__slide > span {
+  min-height: 12.8em;
+  max-height: 12.8em;
+  -webkit-line-clamp: 8;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf {
+  margin-bottom: 24px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf > p {
+  margin: 0 0 12px;
+  padding: 0 0 8px;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__viewport {
+  display: grid;
+  padding: 0;
+  border: 0;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__viewport > .gumroad-shelf__slide {
+  display: block;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__viewport > .gumroad-shelf__slide[hidden] {
+  display: none;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__slide {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__slide em {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+  font-style: normal;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__slide i {
+  color: #1a4d1a;
+  font-style: normal;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__action {
+  min-height: 32px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid rgba(0, 0, 170, .2);
+  background: transparent;
+  color: var(--blue);
+  font: 400 var(--label)/1.4 var(--font);
+  letter-spacing: normal;
+  text-decoration: none;
+  text-transform: none;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__action:hover,
+body:has(#overview.intro-profile) #passport .gumroad-shelf__action:focus-visible {
+  border-color: rgba(0, 0, 170, .35);
+  background: var(--hover);
+  color: var(--blue);
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__action:focus-visible {
+  outline: 1px solid rgba(0, 0, 170, .45);
+  outline-offset: 2px;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__action:active {
+  background: rgba(0, 0, 170, .1);
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__nav {
+  margin-top: 12px;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__nav button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--blue);
+  font: 400 var(--ui)/1.6 var(--font);
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__nav output {
+  color: var(--ink);
+  font: 400 var(--ui)/1.6 var(--font);
+}
+
+body:has(#overview.intro-profile) .commander {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  z-index: 30;
+  height: 42px;
+  padding: 5px 8px;
+  display: grid;
+  gap: 4px;
+  overflow: visible;
+  border-top: 0;
+  background: #000;
+  color: #fff;
+}
+
+body:has(#overview.intro-profile) .commander a {
+  position: relative;
+  min-width: 0;
+  min-height: 32px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  border: 0;
+  background: #008181;
+  color: #fff;
+  font: var(--ui)/1.6 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .12s ease, color .12s ease, box-shadow .12s ease, transform .08s ease;
+}
+
+body:has(#overview.intro-profile) .commander a:hover,
+body:has(#overview.intro-profile) .commander a:focus-visible {
+  background: #0000aa;
+  color: #fff;
+  box-shadow: none;
+}
+
+body:has(#overview.intro-profile) .commander a:active {
+  background: #0000aa;
+  color: #fff;
+}
+
+body:has(#overview.intro-profile) .commander a:first-child[aria-current] {
+  background: #0000aa;
+  color: #fff;
+}
+
+body:has(#overview.intro-profile) .commander kbd {
+  min-width: 25px;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  body:has(#overview.intro-profile) .commander {
+    height: 38px;
+    padding: 5px 8px;
+    display: flex;
+    overflow-x: auto;
+  }
+
+  body:has(#overview.intro-profile) .commander a {
+    flex: 0 0 auto;
+  }
+
+  body:has(#overview.intro-profile) .commander a span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(#overview.intro-profile) .commander a {
+    transition: none;
+  }
+}

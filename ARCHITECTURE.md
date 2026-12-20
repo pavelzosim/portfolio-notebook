@@ -25,6 +25,22 @@
 
 When a responsibility changes, update its existing owner and links from this map. Do not create a parallel registry, renderer, component library, stylesheet, or contract for the same responsibility.
 
+### Current production UI reference
+
+The currently rendered page at https://www.pavelzosim.com/ is the sole source of truth for the site's current visual and functional state. UI parity reviews compare that live page directly with the draft using the same viewport, browser zoom, and interface state. Repository `index.html`, legacy CSS, unused components, and historical implementations are not evidence of the current production UI. The Atlas Style Guide and its review rules own the implementation constraints for an Atlas candidate; they do not supersede the live production page as the reference for current behavior and appearance.
+
+### Homepage Highlights & Index
+
+For homepage sections with a Highlights and Index pair, inherit the editorial Highlights selection and order from the live production page unless the author approves a change. Show up to four Highlights and up to five eligible Index entries from the section’s existing registry. By default, generate the Index in alphabetical order by displayed title, grouping published, indexable parts of each series in a single entry. Keep section-specific ordering where separately approved. A record may appear in both views. Keep its permanent registry ID and canonical destination, omit empty cards, and link Browse All to the full published catalogue.
+
+Online Tools remains a separate section with its existing catalogue. Preserve the existing Gumroad integration and commercial destinations when updating Tools & Assets.
+
+### Professional disciplines
+
+The publication and project registries own the `disciplines` array. Allowed keys are `technical-art`, `procedural-environments`, and `realtime-vfx`. Use each key at most once per record. An empty array is valid when the record does not demonstrate one of the defined disciplines. Assign keys from the actual material or documented personal contribution. Editorial sections, content types, tags, and series retain their existing responsibilities.
+
+The draft catalogue accepts a `discipline` filter independently of `section` and excludes archived and non-indexable publications. Home indexes use the same publication eligibility and group matching parts by existing series IDs. Future portfolios at `/technical-art/`, `/procedural-environments/`, and `/realtime-vfx/` can select publications and projects from these same registries, retaining canonical destinations and one item per record ID. These routes are reserved for a later phase.
+
 ## Article source, adaptation, and rendering
 
 Published article records in `content/posts/index.json` identify their source with `localPath`, their stable route with `publicUrl`, and their metadata with registry fields. The normal source is `content/posts/atlas-html/<slug>.html`. The optional `lab/atlas-ui/article-revisions.json` maps a record to an explicitly maintained editorial revision under `lab/atlas-ui/articles/`; it does not define a second article template.

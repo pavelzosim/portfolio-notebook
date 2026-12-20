@@ -2,6 +2,8 @@
   "records": [
     {
       "id": "RND-005",
+      "disciplines": ["technical-art", "realtime-vfx"],
+      "section": "rd",
       "title": "From Simulation to Reveal: Building a Modular VFX System in Unity",
       "kind": "breakdown",
       "group": "vfx",
@@ -28,6 +30,8 @@
     },
     {
       "id": "NOTE-001",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "From File to Pixel · Part 01: The Machine",
       "kind": "article",
       "group": "foundations",
@@ -57,6 +61,8 @@
     },
     {
       "id": "NOTE-002",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "From File to Pixel · Part 02: The Pipeline",
       "kind": "article",
       "group": "foundations",
@@ -80,6 +86,8 @@
     },
     {
       "id": "NOTE-003",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "From File to Pixel · Part 03: The Data",
       "kind": "article",
       "group": "foundations",
@@ -103,6 +111,8 @@
     },
     {
       "id": "NOTE-004",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "From File to Pixel · Part 04: The Shader",
       "kind": "article",
       "group": "foundations",
@@ -126,6 +136,8 @@
     },
     {
       "id": "NOTE-005",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "From File to Pixel · Part 05: The Engine",
       "kind": "article",
       "group": "foundations",
@@ -149,6 +161,8 @@
     },
     {
       "id": "RND-001",
+      "disciplines": ["technical-art", "realtime-vfx"],
+      "section": "rd",
       "title": "Procedural Sun Surface — UE5 HLSL Compute Shader",
       "kind": "r&d",
       "group": "shaders",
@@ -181,6 +195,8 @@
     },
     {
       "id": "RND-002",
+      "disciplines": ["technical-art", "realtime-vfx"],
+      "section": "rd",
       "title": "Houdini Procedural Explosion VFX",
       "kind": "breakdown",
       "group": "vfx",
@@ -223,6 +239,8 @@
     },
     {
       "id": "RND-003",
+      "disciplines": ["realtime-vfx"],
+      "section": "rd",
       "title": "Greyhound Racing — Procedural Race Simulation",
       "kind": "breakdown",
       "group": "vfx",
@@ -247,6 +265,8 @@
     },
     {
       "id": "RND-004",
+      "disciplines": ["technical-art", "procedural-environments"],
+      "section": "rd",
       "title": "Houdini to Unreal — HISM and Blueprint Actor Routing",
       "kind": "breakdown",
       "group": "pipeline",
@@ -276,6 +296,8 @@
     },
     {
       "id": "NOTE-018",
+      "disciplines": ["technical-art", "procedural-environments"],
+      "section": "rd",
       "title": "Controlled Procedurality — How a Maze Generator Became a Level Design System",
       "kind": "article",
       "group": "procedural",
@@ -305,6 +327,8 @@
     },
     {
       "id": "NOTE-019",
+      "disciplines": ["technical-art", "procedural-environments"],
+      "section": "rd",
       "title": "The Light System — Randomized and Synchronized Lighting on Generated Geometry",
       "kind": "article",
       "group": "procedural",
@@ -335,6 +359,8 @@
     },
     {
       "id": "CASE-001",
+      "disciplines": ["technical-art", "procedural-environments"],
+      "section": "rd",
       "title": "Procedural Interiors with Houdini & USD",
       "kind": "case study",
       "group": "pipeline",
@@ -368,6 +394,8 @@
     },
     {
       "id": "REF-001",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "Unity ShaderLab Cheatsheet — Fundamentals & Properties",
       "kind": "reference",
       "group": "shaders",
@@ -391,6 +419,8 @@
     },
     {
       "id": "REF-002",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "Unity ShaderLab Cheatsheet — Tags & Render States",
       "kind": "reference",
       "group": "shaders",
@@ -414,6 +444,8 @@
     },
     {
       "id": "REF-003",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "Unity ShaderLab Cheatsheet — Depth, Stencil & Passes",
       "kind": "reference",
       "group": "shaders",
@@ -437,6 +469,8 @@
     },
     {
       "id": "REF-004",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "Unity ShaderLab Cheatsheet — HLSL, Pipelines & Optimization",
       "kind": "reference",
       "group": "shaders",
@@ -460,6 +494,8 @@
     },
     {
       "id": "TOOL-001",
+      "disciplines": ["technical-art"],
+      "section": "tools-assets",
       "title": "Sprite Sheet Assembly Tool",
       "kind": "tool",
       "group": "tools",
@@ -493,6 +529,8 @@
     },
     {
       "id": "TOOL-002",
+      "disciplines": ["technical-art"],
+      "section": "tools-assets",
       "title": "Houdini Folder-Based File Importer",
       "kind": "tool",
       "group": "tools",
@@ -516,6 +554,8 @@
     },
     {
       "id": "TOOL-003",
+      "disciplines": ["technical-art"],
+      "section": "tools-assets",
       "title": "Houdini Material Path Manager",
       "kind": "tool",
       "group": "tools",
@@ -539,6 +579,8 @@
     },
     {
       "id": "TOOL-004",
+      "disciplines": ["technical-art"],
+      "section": "tools-assets",
       "title": "Houdini to After Effects Data Export",
       "kind": "tool",
       "group": "tools",
@@ -568,6 +610,8 @@
     },
     {
       "id": "TOOL-005",
+      "disciplines": ["technical-art"],
+      "section": "tools-assets",
       "title": "Procedural Skeleton Generator",
       "kind": "tool",
       "group": "tools",
@@ -601,6 +645,8 @@
     },
     {
       "id": "TOOL-006",
+      "disciplines": ["technical-art"],
+      "section": "tools-assets",
       "title": "Procedural Tire Generator",
       "kind": "tool",
       "group": "tools",
@@ -635,6 +681,8 @@
     },
     {
       "id": "TOOL-007",
+      "disciplines": ["technical-art"],
+      "section": "tools-assets",
       "title": "FolderTree.Parser",
       "kind": "tool",
       "group": "tools",
@@ -668,6 +716,8 @@
     },
     {
       "id": "TOOL-008",
+      "disciplines": ["technical-art"],
+      "section": "tools-assets",
       "title": "JackPressed Image Tool",
       "kind": "tool",
       "group": "tools",
@@ -691,6 +741,8 @@
     },
     {
       "id": "ASSET-001",
+      "disciplines": [],
+      "section": "tools-assets",
       "title": "Low-Poly Dumpster",
       "kind": "asset",
       "group": "assets",
@@ -724,6 +776,8 @@
     },
     {
       "id": "ASSET-002",
+      "disciplines": [],
+      "section": "tools-assets",
       "title": "Modular Market Shelf",
       "kind": "asset",
       "group": "assets",
@@ -747,6 +801,8 @@
     },
     {
       "id": "NOTE-006",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "A Unified Guide to Shaders",
       "kind": "guide",
       "group": "shaders",
@@ -768,6 +824,8 @@
     },
     {
       "id": "NOTE-007",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "Compute Shaders in Unity — Introduction",
       "kind": "lesson",
       "group": "shaders",
@@ -790,6 +848,8 @@
     },
     {
       "id": "ASSET-003",
+      "disciplines": [],
+      "section": "tools-assets",
       "title": "Low-Poly Piggy Bank 3D Model",
       "slug": "3d-model-low-poly-piggy-bank",
       "kind": "asset",
@@ -817,6 +877,8 @@
     },
     {
       "id": "NOTE-008",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "C# Variables Lesson 1 Part 1",
       "slug": "csharp-variables-lesson-1-part-1",
       "kind": "article",
@@ -843,6 +905,8 @@
     },
     {
       "id": "NOTE-009",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "C# Variables Lesson 1 Part 2",
       "slug": "csharp-variables-lesson-1-part-2",
       "kind": "article",
@@ -867,6 +931,8 @@
     },
     {
       "id": "NOTE-010",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "C# Variables Lesson 1 Part 3",
       "slug": "csharp-variables-lesson-1-part-3",
       "kind": "article",
@@ -891,6 +957,8 @@
     },
     {
       "id": "NOTE-011",
+      "disciplines": ["technical-art"],
+      "section": "rd",
       "title": "Enemy System Progress + Player/Camera Integration",
       "slug": "enemy-system-progress-player-camera-integration",
       "kind": "article",
@@ -914,6 +982,8 @@
     },
     {
       "id": "NOTE-012",
+      "disciplines": ["technical-art", "realtime-vfx"],
+      "section": "rd",
       "title": "FX Flame simulation vertex animation",
       "slug": "fx-flame-simulation-vertex-animation",
       "kind": "article",
@@ -944,6 +1014,8 @@
     },
     {
       "id": "NOTE-013",
+      "disciplines": ["technical-art"],
+      "section": "tools-assets",
       "title": "Video-to-Text Transcription Tool — Local Offline CLI Workflow",
       "slug": "local-video-to-text-transcription-tool",
       "kind": "article",
@@ -971,6 +1043,8 @@
     },
     {
       "id": "ASSET-004",
+      "disciplines": [],
+      "section": "tools-assets",
       "title": "Low Poly Slot Machine 3D Model",
       "slug": "low-poly-slot-machine-3d-model",
       "kind": "asset",
@@ -995,6 +1069,8 @@
     },
     {
       "id": "NOTE-014",
+      "disciplines": ["realtime-vfx"],
+      "section": "rd",
       "title": "Soft-Body Simulation of Many Objects — Controlled Chaos as a Procedural Camera Transition (Houdini)",
       "slug": "procedural-camera-transition-controlled-chaos-houdini",
       "kind": "article",
@@ -1028,6 +1104,8 @@
     },
     {
       "id": "NOTE-015",
+      "disciplines": ["technical-art", "procedural-environments"],
+      "section": "articles",
       "title": "Procedural Environment Creation in Houdini, Chapter 1 — Low-Poly Terrain, Road, and Splat Maps for Unity",
       "slug": "procedural-environment-creation-houdini-chapter-1",
       "kind": "article",
@@ -1064,6 +1142,8 @@
     },
     {
       "id": "NOTE-016",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "Technical Art Coordinate Transformation Systems",
       "slug": "technical-art-basics-coordinate-transformation-systems",
       "kind": "article",
@@ -1088,6 +1168,8 @@
     },
     {
       "id": "ASSET-005",
+      "disciplines": [],
+      "section": "tools-assets",
       "title": "Water Cooler 3D Model",
       "slug": "water-cooler-3d-model",
       "kind": "asset",
@@ -1120,6 +1202,8 @@
     },
     {
       "id": "TOOL-009",
+      "disciplines": ["technical-art"],
+      "section": "tools-assets",
       "title": "Cubemap Assembly Tool",
       "kind": "tool",
       "group": "tools",
@@ -1153,6 +1237,8 @@
     },
     {
       "id": "NOTE-020",
+      "disciplines": ["technical-art", "procedural-environments"],
+      "section": "rd",
       "title": "Procedural Address Resolution — From Placement Identity to World Coordinates",
       "kind": "article",
       "group": "procedural",
@@ -1179,6 +1265,8 @@
     },
     {
       "id": "NOTE-021",
+      "disciplines": ["technical-art", "procedural-environments"],
+      "section": "rd",
       "title": "Procedural Travel Resolution — From World Coordinates to Loaded Interiors",
       "kind": "article",
       "group": "procedural",
@@ -1204,6 +1292,8 @@
     },
     {
       "id": "MATH-001",
+      "disciplines": ["technical-art"],
+      "section": "articles",
       "title": "Sin, Cos and Tan in Technical Art",
       "kind": "article",
       "group": "technical-art",

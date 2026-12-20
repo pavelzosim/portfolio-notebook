@@ -1,6 +1,8 @@
 # Canonical design system
 
-The user approved the Atlas Style Guide on 2026-10-23 as the single source of truth for visual components and article styling.
+The currently rendered production site at https://www.pavelzosim.com/ is the sole reference for the site's current visual and functional state. For parity reviews, compare that live page directly with the draft at the same viewport, browser zoom, and interface state. Do not infer current production behavior or appearance from the repository's `index.html`, legacy CSS, unused components, or historical implementations. The Atlas Style Guide governs how the isolated Atlas candidate is implemented; it does not replace the live production page as the current-state reference.
+
+The user approved the Atlas Style Guide on 2026-10-23 as the single source of truth for approved Atlas candidate components and article styling.
 
 - Before UI work or article authoring, read `lab/atlas-ui/REVIEW-RULES.md` and inspect `/lab/atlas-ui/?page=components`.
 - Reuse approved components and shared implementations. Do not create page-specific visual variants or duplicate style definitions.

@@ -81,14 +81,30 @@ test('preview is noindex, outside deployment allowlist, and loads only candidate
  const html=read('index.html');
  assert.match(html,/<meta name="robots" content="noindex,nofollow">/);
  const sheets=[...html.matchAll(/rel="stylesheet" href="([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(sheets.map(s=>s.split('?')[0]),['./tokens.css','./shell.css','./components.css','./fixtures.css']);
+ assert.deepEqual(sheets.map(s=>s.split('?')[0]),['./tokens.css','./shell.css','./components.css','./home-draft.css','./fixtures.css']);
  assert(sheets.every(s=>/\?v=review-\d+$/.test(s)));
  const builder=fs.readFileSync(path.join(__dirname,'../../scripts/build_github_pages.py'),'utf8');
  assert(!builder.match(/SITE_DIRECTORIES\s*=\s*\([^\n]*["']lab["']/));
  assert(!html.includes('analytics'));
 });
+test('home-draft stylesheet rules are scoped to Home and stay out of public stylesheet links',()=>{
+ const css=read('home-draft.css').replace(/\/\*[\s\S]*?\*\//g,'');
+ const scope=/^(?:body\[data-clean-home\] |\.overview-draft |body:has\(#overview\.intro-profile\)(?: |$))/;
+ const rules=[...css.matchAll(/([^{}]+)\{/g)].map(match=>match[1].trim());
+ assert(rules.length>0);
+ for(const rule of rules){
+  if(/^@media\s/.test(rule))continue;
+  for(const selector of rule.split(',').map(value=>value.trim())){
+   assert.match(selector,scope,`Unscoped Home Draft selector: ${selector}`);
+   assert.doesNotMatch(selector,/[+~]/,`Home Draft selector may target a sibling: ${selector}`);
+  }
+ }
+ const renderer=fs.readFileSync(path.join(__dirname,'../../scripts/render_canonical_site.cjs'),'utf8');
+ assert.match(renderer,/for\(const file of \['tokens','shell','components','fixtures'\]\)/);
+ assert.doesNotMatch(renderer,/home-draft/);
+});
 test('candidate modules do not import legacy CSS or force declarations',()=>{
- for(const file of ['tokens.css','shell.css','components.css','fixtures.css']){
+ for(const file of ['tokens.css','shell.css','components.css','home-draft.css','fixtures.css']){
   const css=read(file);assert(!css.includes('!important'),file);
   assert(!/@import(?![^;]*fonts\.googleapis\.com)/.test(css),file);
  }

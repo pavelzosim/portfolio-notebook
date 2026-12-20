@@ -10,7 +10,7 @@
     return element;
   };
 
-  const postUrl = post => post.localPath || post.sourceUrl;
+  const postUrl = post => window.atlasPostUrl(post);
   const sorted = posts => posts.slice().sort((a, b) => (a.toolsHome.rank ?? 0) - (b.toolsHome.rank ?? 0));
 
   const renderHighlights = posts => {
