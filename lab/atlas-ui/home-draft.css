@@ -1,248 +1,620 @@
-/* Home-only visual corrections for the isolated review draft. */
-body[data-clean-home] .review-bar {
-  display: none;
-}
-
-.overview-draft .title-role {
-  text-wrap: balance;
-}
-
-.overview-draft .overview-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-sm);
-  margin-top: var(--space-sm);
-}
-
-.overview-draft .profile-facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-@media (max-width: 1350px) {
-  .overview-draft .profile-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
+/* Atlas V2 Home review. The Lab harness is the only stylesheet entry point. */
+body[data-clean-home] .review-bar { display: none; }
 body:has(#overview.intro-profile) {
-  --muted: var(--article-muted);
+  --space-micro:2px;
+  --space-xs:4px;
+  --space-sm:8px;
+  --space-md:12px;
+  --space-flow:16px;
+  --space-compact:20px;
+  --space-group:24px;
+  --space-section:32px;
+  --space-cluster:40px;
+  --space-transition:48px;
+  --space-major:64px;
+  --paper:#e9e0d3;
+  --surface:#f7f0e5;
+  --body-tint:#eee4d6;
+  --ink:#211d18;
+  --secondary:#483e34;
+  --muted:#635648;
+  --blue:#173c9a;
+  --hover:#e8e9f5;
+  --selected:#dbe2f5;
+  --green:#275634;
+  --achievement-ink:#67451d;
+  --achievement-surface:#efe0c5;
+  --line:#c4b5a3;
+  --border-color:var(--line);
+  --control-line:#857563;
+  --shell-width:1648px;
+  --left:196px;
+  --right:224px;
+  --gutter:24px;
+  --inset:32px;
+  --bar-height:56px;
+  --body:14px;
+  --ui:13px;
+  --label:12px;
+  --meta:11px;
+  --micro:10px;
+  --reading-measure:76ch;
+  background-image:none;
 }
 
-body:has(#overview.intro-profile) #passport .gumroad-shelf__slide img {
-  display: block;
-  height: 112px;
-  margin-bottom: 0;
-  border: 0;
-  background: transparent;
-  object-fit: contain;
+body:has(#overview.intro-profile) .shell {
+  padding:var(--space-sm) var(--space-group);
+  background:var(--paper);
+  font-weight:500;
 }
 
-body:has(#overview.intro-profile) #passport .gumroad-shelf__slide strong {
-  display: -webkit-box;
-  min-height: 3.2em;
-  margin: 8px 0;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--ink);
+body:has(#overview.intro-profile) .shell nav a {
+  padding:var(--space-sm);
 }
 
-body:has(#overview.intro-profile) #passport .gumroad-shelf__slide > span {
-  display: -webkit-box;
-  min-height: 6.4em;
-  max-height: 6.4em;
-  margin: 0 0 12px;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  font-size: 12px;
-  line-height: 1.6;
+body:has(#overview.intro-profile) .shell nav a[aria-current],
+body:has(#overview.intro-profile) .rail a[aria-current] {
+  color:var(--blue);
+  background:var(--selected);
 }
 
-body:has(#overview.intro-profile) #passport [data-gumroad-shelf] {
-  min-height: 395px;
+body:has(#overview.intro-profile) .workspace {
+  width:min(var(--shell-width),calc(100% - 2 * var(--space-group)));
+  margin-top:var(--space-group);
 }
 
-body:has(#overview.intro-profile) #passport [data-online-tools-shelf] {
-  min-height: 456px;
+body:has(#overview.intro-profile) #content {
+  border:0;
+  box-shadow:none;
 }
 
-body:has(#overview.intro-profile) #passport [data-online-tools-shelf] .gumroad-shelf__slide > span {
-  min-height: 12.8em;
-  max-height: 12.8em;
-  -webkit-line-clamp: 8;
+body:has(#overview.intro-profile) #content > .document-section {
+  gap:var(--space-flow);
+  padding:var(--space-section) var(--inset);
+}
+
+body:has(#overview.intro-profile) #content > .document-section > .section-label {
+  gap:var(--space-md);
+  padding-bottom:var(--space-sm);
+  border-bottom-color:var(--control-line);
+}
+
+body:has(#overview.intro-profile) .section-label h2 {
+  font-size:18px;
+  line-height:1.3;
+  font-weight:700;
+  letter-spacing:-.025em;
+  text-transform:none;
+}
+
+body:has(#overview.intro-profile) .section-label em {
+  font-size:var(--micro);
+  letter-spacing:.04em;
+  text-align:right;
+}
+
+body:has(#overview.intro-profile) .section-intro,
+body:has(#overview.intro-profile) .vfx-intro {
+  font-size:var(--ui);
+  color:var(--secondary);
+  line-height:1.6;
+  max-width:var(--reading-measure);
+}
+
+body:has(#overview.intro-profile) .section-split {
+  font-size:14px;
+  font-weight:600;
+  color:var(--secondary);
+  margin-top:var(--space-sm);
+}
+
+body:has(#overview.intro-profile) .section-foot {
+  gap:var(--space-sm) var(--space-flow);
+  line-height:1.5;
+}
+
+body:has(#overview.intro-profile) .section-foot .atlas-btn-shadow {
+  margin:0;
+  background:none;
+}
+
+body:has(#overview.intro-profile) .section-foot .atlas-btn {
+  transform:none;
+  border:1px solid var(--control-line);
+  background:var(--surface);
+  color:var(--blue);
+}
+
+body:has(#overview.intro-profile) #content > #overview.document-section {
+  padding-block:var(--space-group);
+}
+
+body:has(#overview.intro-profile) #overview .breadcrumb {
+  font-size:var(--meta);
+}
+
+body:has(#overview.intro-profile) #overview .hero-row {
+  align-items:start;
+  gap:var(--space-group);
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+}
+
+body:has(#overview.intro-profile) #overview .hero-row h1 {
+  font-size:36px;
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:-.045em;
+  margin:0 0 var(--space-md);
+}
+
+body:has(#overview.intro-profile) #overview .title-role {
+  font-size:21px;
+  font-weight:600;
+  line-height:1.32;
+  letter-spacing:-.035em;
+  margin-top:var(--space-sm);
+  text-wrap:balance;
+}
+
+body:has(#overview.intro-profile) #overview .tagline-mark {
+  font-size:var(--meta);
+  font-weight:600;
+  letter-spacing:.06em;
+  margin:0 0 var(--space-md);
+}
+
+body:has(#overview.intro-profile) #overview .abstract {
+  color:var(--secondary);
+  margin:0 0 var(--space-md);
+  line-height:1.55;
+}
+
+body:has(#overview.intro-profile) #overview .abstract:last-child {
+  margin-bottom:0;
+}
+
+body:has(#overview.intro-profile) #overview .hero-video {
+  margin:0;
+}
+
+body:has(#overview.intro-profile) #overview .overview-actions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--space-sm);
+  margin-top:var(--space-sm);
+}
+
+body:has(#overview.intro-profile) #overview .overview-actions a {
+  min-height:40px;
+  padding:var(--space-sm);
+  font-size:var(--label);
+  font-weight:600;
+}
+
+body:has(#overview.intro-profile) #overview .profile-facts {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  border:0;
+  background:var(--body-tint);
+}
+
+body:has(#overview.intro-profile) #overview .profile-facts > div {
+  display:grid;
+  align-content:start;
+  gap:var(--space-xs);
+  padding:var(--space-md);
+  font-size:var(--meta);
+}
+
+body:has(#overview.intro-profile) #overview .profile-facts > div:not(:first-child) {
+  border-inline-start:1px solid var(--line);
+}
+
+body:has(#overview.intro-profile) #overview .profile-facts dd {
+  color:var(--ink);
+  margin:0;
+  line-height:1.45;
+  text-wrap:balance;
+}
+
+body:has(#overview.intro-profile) #overview .profile-facts dd span {
+  color:var(--green);
+}
+
+body:has(#overview.intro-profile) #overview .command {
+  min-height:40px;
+  border-color:var(--control-line);
+}
+
+body:has(#overview.intro-profile) #overview .command input {
+  border:0;
+  color:var(--ink);
+}
+
+body:has(#overview.intro-profile) #overview .command input::placeholder {
+  color:var(--muted);
+  opacity:1;
+}
+
+body:has(#overview.intro-profile) .highlight-strip,
+body:has(#overview.intro-profile) .vfx-grid {
+  gap:var(--space-md);
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+body:has(#overview.intro-profile) .highlight-card,
+body:has(#overview.intro-profile) .vfx-loop {
+  background:var(--body-tint);
+  border:0;
+  border-bottom:1px solid var(--control-line);
+}
+
+body:has(#overview.intro-profile) .highlight-card img {
+  height:auto;
+  aspect-ratio:16/10;
+  object-fit:cover;
+}
+
+body:has(#overview.intro-profile) #blog .highlight-card img {
+  object-fit:contain;
+  background:#ded5c8;
+}
+
+body:has(#overview.intro-profile) .highlight-meta,
+body:has(#overview.intro-profile) .vfx-loop figcaption {
+  padding:var(--space-md);
+  gap:var(--space-xs);
+}
+
+body:has(#overview.intro-profile) .highlight-meta strong,
+body:has(#overview.intro-profile) .vfx-loop strong {
+  font-size:14px;
+  line-height:1.38;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+
+body:has(#overview.intro-profile) .highlight-meta small,
+body:has(#overview.intro-profile) .vfx-loop small {
+  font-size:var(--label);
+  line-height:1.45;
+  color:var(--secondary);
+}
+
+body:has(#overview.intro-profile) .highlight-kind {
+  font-size:var(--micro);
+  font-weight:500;
+  letter-spacing:.045em;
+}
+
+body:has(#overview.intro-profile) #projects .highlight-meta {
+  gap:var(--space-sm);
+}
+
+body:has(#overview.intro-profile) #projects .highlight-award {
+  color:var(--achievement-ink);
+  background:var(--achievement-surface);
+  font-size:var(--meta);
+  line-height:1.42;
+  border-inline-start:2px solid var(--achievement-ink);
+}
+
+body:has(#overview.intro-profile) #projects .highlight-award strong {
+  font:inherit;
+  font-weight:700;
+}
+
+body:has(#overview.intro-profile) .highlight-card .card-actions {
+  margin-top:auto;
+  padding:0 var(--space-md) var(--space-sm);
+}
+
+body:has(#overview.intro-profile) .home-records {
+  border-top:1px solid var(--control-line);
+}
+
+body:has(#overview.intro-profile) .home-records > a {
+  grid-template-columns:72px 82px minmax(0,1fr) 20px;
+  padding:var(--space-sm) var(--space-xs);
+  gap:var(--space-md);
+}
+
+body:has(#overview.intro-profile) .home-records.project-records > a {
+  grid-template-columns:72px minmax(0,1fr) 96px 20px;
+}
+
+body:has(#overview.intro-profile) .home-records .record-main strong {
+  font-size:14px;
+  font-weight:600;
+  line-height:1.4;
+}
+
+body:has(#overview.intro-profile) .home-records .record-summary,
+body:has(#overview.intro-profile) .home-records .record-tags {
+  font-size:var(--label);
+  color:var(--secondary);
+  line-height:1.45;
+}
+
+body:has(#overview.intro-profile) .home-records .record-kind,
+body:has(#overview.intro-profile) .home-records .record-date,
+body:has(#overview.intro-profile) .home-records .record-state {
+  font-size:var(--meta);
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+
+body:has(#overview.intro-profile) .home-records .record-arrow {
+  justify-self:end;
+}
+
+body:has(#overview.intro-profile) a.highlight-card:hover,
+body:has(#overview.intro-profile) .highlight-card:focus-within,
+body:has(#overview.intro-profile) .home-records > a:hover {
+  background:var(--hover);
+  border-bottom-color:var(--blue);
+}
+
+body:has(#overview.intro-profile) a:focus-visible,
+body:has(#overview.intro-profile) button:focus-visible,
+body:has(#overview.intro-profile) input:focus-visible,
+body:has(#overview.intro-profile) summary:focus-visible {
+  outline:2px solid var(--blue);
+  outline-offset:2px;
+}
+
+body:has(#overview.intro-profile) .button--outline,
+body:has(#overview.intro-profile) .gumroad-shelf__nav button,
+body:has(#overview.intro-profile) .browser-tools-nav .button,
+body:has(#overview.intro-profile) .vfx-more {
+  border-color:var(--control-line);
+}
+
+body:has(#overview.intro-profile) .rail {
+  top:calc(var(--bar-height) + var(--space-flow));
+  max-height:calc(100dvh - var(--bar-height) - var(--space-major));
+}
+
+body:has(#overview.intro-profile) #outline .wire-block {
+  margin-bottom:var(--space-flow);
+}
+
+body:has(#overview.intro-profile) .rail-title,
+body:has(#overview.intro-profile) .meta-block > p {
+  font-size:var(--meta);
+  font-weight:600;
+  letter-spacing:.055em;
+  margin-bottom:var(--space-sm);
+}
+
+body:has(#overview.intro-profile) #outline nav a {
+  padding:var(--space-xs) var(--space-sm);
+  font-size:var(--label);
+  line-height:1.45;
+}
+
+body:has(#overview.intro-profile) #outline nav a[aria-current] {
+  font-weight:700;
+  border-left-width:3px;
+}
+
+body:has(#overview.intro-profile) #passport .meta-block {
+  margin-bottom:var(--space-flow);
 }
 
 body:has(#overview.intro-profile) #passport .gumroad-shelf {
-  margin-bottom: 24px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  padding:var(--space-md);
+  margin-bottom:var(--space-flow);
+  border:0;
+  border-top:1px solid var(--control-line);
+  background:var(--body-tint);
 }
 
-body:has(#overview.intro-profile) #passport .gumroad-shelf > p {
-  margin: 0 0 12px;
-  padding: 0 0 8px;
+body:has(#overview.intro-profile) #passport .gumroad-shelf__slide img {
+  height:96px;
+  object-fit:contain;
 }
 
-body:has(#overview.intro-profile) #passport .gumroad-shelf__viewport {
-  display: grid;
-  padding: 0;
-  border: 0;
+body:has(#overview.intro-profile) #passport .gumroad-shelf__slide strong {
+  min-height:2.85em;
+  margin:var(--space-sm) 0 var(--space-xs);
+  line-height:1.4;
 }
 
-body:has(#overview.intro-profile) #passport .gumroad-shelf__viewport > .gumroad-shelf__slide {
-  display: block;
-}
-
-body:has(#overview.intro-profile) #passport .gumroad-shelf__viewport > .gumroad-shelf__slide[hidden] {
-  display: none;
-}
-
-body:has(#overview.intro-profile) #passport .gumroad-shelf__slide {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-body:has(#overview.intro-profile) #passport .gumroad-shelf__slide em {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 0;
-  border-top: 1px dashed var(--line);
-  font-size: 12px;
-  font-style: normal;
-}
-
-body:has(#overview.intro-profile) #passport .gumroad-shelf__slide i {
-  color: #1a4d1a;
-  font-style: normal;
+body:has(#overview.intro-profile) #passport .gumroad-shelf__slide > span {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:4;
+  min-height:5.8em;
+  max-height:5.8em;
+  overflow:hidden;
+  margin:0 0 var(--space-sm);
+  font-size:var(--label);
+  line-height:1.45;
 }
 
 body:has(#overview.intro-profile) #passport .gumroad-shelf__action {
-  min-height: 32px;
-  margin: 0;
-  padding: 6px 10px;
-  border: 1px solid rgba(0, 0, 170, .2);
-  background: transparent;
-  color: var(--blue);
-  font: 400 var(--label)/1.4 var(--font);
-  letter-spacing: normal;
-  text-decoration: none;
-  text-transform: none;
-}
-
-body:has(#overview.intro-profile) #passport .gumroad-shelf__action:hover,
-body:has(#overview.intro-profile) #passport .gumroad-shelf__action:focus-visible {
-  border-color: rgba(0, 0, 170, .35);
-  background: var(--hover);
-  color: var(--blue);
-}
-
-body:has(#overview.intro-profile) #passport .gumroad-shelf__action:focus-visible {
-  outline: 1px solid rgba(0, 0, 170, .45);
-  outline-offset: 2px;
-}
-
-body:has(#overview.intro-profile) #passport .gumroad-shelf__action:active {
-  background: rgba(0, 0, 170, .1);
-}
-
-body:has(#overview.intro-profile) #passport .gumroad-shelf__nav {
-  margin-top: 12px;
-}
-
-body:has(#overview.intro-profile) #passport .gumroad-shelf__nav button {
-  min-width: 32px;
-  min-height: 32px;
-  padding: 1px 6px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--blue);
-  font: 400 var(--ui)/1.6 var(--font);
+  align-self:start;
+  border-color:var(--control-line);
 }
 
 body:has(#overview.intro-profile) #passport .gumroad-shelf__nav output {
-  color: var(--ink);
-  font: 400 var(--ui)/1.6 var(--font);
+  font-variant-numeric:tabular-nums;
+}
+
+body:has(#overview.intro-profile) .vfx-loop video {
+  aspect-ratio:1;
+  object-fit:contain;
+}
+
+body:has(#overview.intro-profile) .vfx-controls {
+  padding-block:var(--space-xs);
+}
+
+body:has(#overview.intro-profile) .page-footer {
+  width:min(var(--shell-width),calc(100% - 2 * var(--space-group)));
+  margin:var(--space-group) auto 0;
+  padding:var(--space-flow) 0;
 }
 
 body:has(#overview.intro-profile) .commander {
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  z-index: 30;
-  height: 42px;
-  padding: 5px 8px;
-  display: grid;
-  gap: 4px;
-  overflow: visible;
-  border-top: 0;
-  background: #000;
-  color: #fff;
+  display:grid;
+  grid-template-columns:repeat(9,minmax(0,1fr));
+  gap:var(--space-xs);
+  padding:var(--space-xs) var(--space-sm);
+  background:#282521;
+  border-top:1px solid #282521;
+  overflow-x:auto;
 }
 
 body:has(#overview.intro-profile) .commander a {
-  position: relative;
-  min-width: 0;
-  min-height: 32px;
-  padding: 4px 10px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  border: 0;
-  background: #008181;
-  color: #fff;
-  font: var(--ui)/1.6 var(--font);
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color .12s ease, color .12s ease, box-shadow .12s ease, transform .08s ease;
-}
-
-body:has(#overview.intro-profile) .commander a:hover,
-body:has(#overview.intro-profile) .commander a:focus-visible {
-  background: #0000aa;
-  color: #fff;
-  box-shadow: none;
-}
-
-body:has(#overview.intro-profile) .commander a:active {
-  background: #0000aa;
-  color: #fff;
-}
-
-body:has(#overview.intro-profile) .commander a:first-child[aria-current] {
-  background: #0000aa;
-  color: #fff;
+  justify-content:center;
+  min-height:36px;
+  padding:var(--space-xs) var(--space-sm);
+  font-size:var(--label);
+  background:#39342e;
+  color:#fcf3e5;
 }
 
 body:has(#overview.intro-profile) .commander kbd {
-  min-width: 25px;
-  color: #fff;
-  font: inherit;
-  font-weight: 700;
+  font-weight:700;
+  color:#d9c7ac;
 }
 
+body:has(#overview.intro-profile) .commander .command-number {
+  color:inherit;
+}
+
+body:has(#overview.intro-profile) .commander a[aria-current],
+body:has(#overview.intro-profile) .commander a:hover,
+body:has(#overview.intro-profile) .commander a:focus-visible {
+  color:white;
+  background:var(--blue);
+}
+
+body:has(#overview.intro-profile) .commander a[aria-current] {
+  box-shadow:inset 0 2px #e4eaff;
+  font-weight:700;
+}
+
+body:has(#overview.intro-profile) .commander a:focus-visible {
+  outline-color:white;
+  outline-offset:-3px;
+}
+
+body:has(#overview.intro-profile) .commander a::after {
+  content:none;
+}
+@media (max-width: 1350px) {
+body:has(#overview.intro-profile) .workspace {
+  --left:168px;
+  --right:196px;
+  --gutter:20px;
+  --inset:24px;
+}
+body:has(#overview.intro-profile) #overview .title-role {
+  font-size:20px;
+}
+body:has(#overview.intro-profile) #overview .profile-facts {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+}
 @media (max-width: 1100px) {
-  body:has(#overview.intro-profile) .commander {
-    height: 38px;
-    padding: 5px 8px;
-    display: flex;
-    overflow-x: auto;
-  }
-
-  body:has(#overview.intro-profile) .commander a {
-    flex: 0 0 auto;
-  }
-
-  body:has(#overview.intro-profile) .commander a span {
-    display: none;
-  }
+body:has(#overview.intro-profile) .workspace {
+  grid-template-columns:152px minmax(0,1fr);
+  gap:var(--space-flow);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  body:has(#overview.intro-profile) .commander a {
-    transition: none;
-  }
+body:has(#overview.intro-profile) #passport {
+  grid-column:2;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--space-flow);
+}
+body:has(#overview.intro-profile) .rail {
+  top:104px;
+}
+body:has(#overview.intro-profile) .highlight-strip,
+body:has(#overview.intro-profile) .vfx-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+body:has(#overview.intro-profile) .commander {
+  display:flex;
+}
+body:has(#overview.intro-profile) .commander a {
+  flex:0 0 auto;
+}
+}
+@media (max-width: 760px) {
+body:has(#overview.intro-profile) .workspace {
+  display:block;
+  width:calc(100% - 2 * var(--space-sm));
+  margin-top:var(--space-sm);
+  --inset:var(--space-flow);
+}
+body:has(#overview.intro-profile) .shell {
+  padding:var(--space-sm) var(--space-md);
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--space-xs);
+}
+body:has(#overview.intro-profile) .shell nav {
+  grid-column:1;
+  gap:0;
+}
+body:has(#overview.intro-profile) .shell nav a {
+  padding:var(--space-xs) var(--space-sm);
+  font-size:var(--label);
+}
+body:has(#overview.intro-profile) #outline {
+  position:static;
+  max-height:none;
+}
+body:has(#overview.intro-profile) #outline .wire-block {
+  width:112px;
+  margin-inline:auto;
+}
+body:has(#overview.intro-profile) #outline nav {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+body:has(#overview.intro-profile) #outline .rail-links {
+  margin-top:var(--space-sm);
+}
+body:has(#overview.intro-profile) #overview .hero-row {
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--space-flow);
+}
+body:has(#overview.intro-profile) #overview .hero-row h1 {
+  font-size:32px;
+}
+body:has(#overview.intro-profile) #content > .document-section {
+  padding-block:var(--space-group);
+}
+body:has(#overview.intro-profile) .section-label {
+  flex-wrap:wrap;
+}
+body:has(#overview.intro-profile) .section-label em {
+  margin-left:0;
+}
+body:has(#overview.intro-profile) .home-records > a,
+body:has(#overview.intro-profile) .home-records.project-records > a {
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:var(--space-xs) var(--space-sm);
+}
+body:has(#overview.intro-profile) .home-records .record-main {
+  grid-column:1;
+}
+body:has(#overview.intro-profile) .home-records .record-date,
+body:has(#overview.intro-profile) .home-records .record-kind,
+body:has(#overview.intro-profile) .home-records .record-state {
+  grid-row:1;
+}
+body:has(#overview.intro-profile) #passport {
+  grid-template-columns:minmax(0,1fr);
+  max-height:none;
+  margin-top:var(--space-flow);
+  border:0;
+}
+body:has(#overview.intro-profile) .page-footer {
+  width:calc(100% - 2 * var(--space-flow));
+}
 }

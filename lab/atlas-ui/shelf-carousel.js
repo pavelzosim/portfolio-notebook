@@ -20,7 +20,7 @@ export function loadStoreTools(){
   }));return products.filter(Boolean);
  })();
 }
-async function populateStore(root){
+async function populateStore(root,homeDraft){
  const shelves=[...root.querySelectorAll('[data-gumroad-shelf]')];if(!shelves.length)return;
  const products=await loadStoreTools();
  for(const shelf of shelves){if(shelf.dataset.storePopulated)continue;shelf.dataset.storePopulated='true';
@@ -28,15 +28,18 @@ async function populateStore(root){
   const limit=Number(shelf.dataset.catalogueLimit)||products.length;
   for(const product of products.slice(0,limit)){
    const slide=document.createElement('article');slide.className='gumroad-shelf__slide';slide.dataset.toolId=product.id;
-   const image=document.createElement('img');image.src=product.image;image.alt=product.imageAlt||product.title;image.loading='lazy';
+   const image=document.createElement('img');
+   image.src=homeDraft&&product.image==='/ui/atlas/material-path-manager.jpg'
+    ?new URL('./material-path-manager.jpg',import.meta.url).pathname:product.image;
+   image.alt=product.imageAlt||product.title;image.loading='lazy';
    const title=document.createElement('strong');title.textContent=product.title;const summary=document.createElement('span');summary.textContent=product.summary;
    const buy=document.createElement('a');buy.className='gumroad-shelf__action button button--outline';buy.href=product.purchaseUrl;buy.target='_blank';buy.rel='noopener noreferrer';buy.textContent='Buy →';slide.append(image,title,summary,buy);viewport.append(slide);
   }
  }
 }
-export async function setupShelfCarousels(root){
+export async function setupShelfCarousels(root,{homeDraft=false}={}){
  try{await populateOnline(root);}catch(error){console.error(error);}
- try{await populateStore(root);}catch(error){root.querySelectorAll('[data-gumroad-shelf]').forEach(shelf=>{shelf.hidden=true;});console.error(error);}
+ try{await populateStore(root,homeDraft);}catch(error){root.querySelectorAll('[data-gumroad-shelf]').forEach(shelf=>{shelf.hidden=true;});console.error(error);}
  root.querySelectorAll('[data-gumroad-shelf],[data-online-tools-shelf]').forEach(shelf=>{
   if(shelf.dataset.carouselReady)return;shelf.dataset.carouselReady='true';
   const slides=[...shelf.querySelectorAll('.gumroad-shelf__slide')];if(!slides.length)return;

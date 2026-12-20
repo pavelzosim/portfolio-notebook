@@ -14,7 +14,14 @@ export function setupNavigation(page){
   if(main.bottom<=innerHeight-64)active=outline.at(-1);
   for(const item of outline){if(item===active)item.link.setAttribute('aria-current','location');else item.link.removeAttribute('aria-current');}
   if(page==='home'){
-   const matching=[...document.querySelectorAll('.commander a')].find(a=>a.hash==='#'+active.target.id);
+   const draftPages={projects:'projects',tools:'tools','online-tools':'index',blog:'blog',overview:'home'};
+   const isArtDirection=document.body.hasAttribute('data-home-art-direction');
+   const matches=a=>a.hash==='#'+active.target.id||(isArtDirection&&!a.hash&&new URLSearchParams(a.search).get('page')===draftPages[active.target.id]);
+   if(isArtDirection)for(const a of shell.querySelectorAll('nav a')){
+    if(matches(a))a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+   }
+   const matching=[...document.querySelectorAll('.commander a')].find(matches);
    const fallback=document.querySelector('.commander a[href="?page=home"],.commander a[href="/"]');
    for(const a of document.querySelectorAll('.commander a')){a.removeAttribute('aria-current');if(a===(matching||fallback))a.setAttribute('aria-current','location');}
   }

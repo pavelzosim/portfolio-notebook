@@ -15,7 +15,7 @@ if(!publicPage&&routeParams.get('page')==='mathLab'){
  history.replaceState(null,'','?'+routeParams);
 }
 const routeSlug=document.body.dataset.slug||routeParams.get('slug');
-import {setupNavigation} from './navigation.js?v=review-23';
+import {setupNavigation} from './navigation.js?v=review-24';
 import {setupHomeInteractions} from './home.js?v=review-194';
 import {renderTools} from './tools.js?v=review-138';
 import {renderBlog} from './blog.js?v=review-120';
@@ -25,7 +25,7 @@ import {relatedRecords,selectRelatedArticles} from './related-records.js?v=revie
 import {setupCompressorPanel} from './compressor-panel.js?v=review-126';
 import {setupNoisePanel,setupNoisePresets} from './noise-panel.js?v=review-131';
 import {createControlDisclosure} from './control-disclosure.js?v=review-84';
-import {setupShelfCarousels} from './shelf-carousel.js?v=review-185';
+import {setupShelfCarousels} from './shelf-carousel.js?v=review-186';
 import {renderRecordPreviews} from './record-preview.js?v=review-184';
 import {setupProductLists} from './product-list.js?v=review-108';
 import {setupToolCatalog,toolRoutes} from './tool-catalog.js?v=review-195';
@@ -59,8 +59,8 @@ const loadScript=src=>new Promise((resolve,reject)=>{const el=document.createEle
 function clean(element){element.querySelectorAll('script,style,link').forEach(e=>e.remove());element.querySelectorAll('[style]').forEach(e=>e.removeAttribute('style'));return element;}
 function sourceRail(source){const rail=source.querySelector('.meta-rail');if(rail)right.replaceChildren(...clean(rail).childNodes);}
 function localToolLinks(root){root.querySelectorAll('a[href="/online-tools/sprite-sheet-assembly/"]').forEach(a=>a.href='?page=tool');}
-function shelves(){setupShelfCarousels(document);}
-function renderHomeDraftProjects(section, records, {includeAirportContribution=false}={}){
+function shelves(options){return setupShelfCarousels(document,options);}
+function renderHomeDraftProjects(section, records, {artDirection=false}={}){
  const contributions = {
   'PRJ-001': {
    lines: ['Art Direction · Technical Art', 'UI Design · Motion Graphics'],
@@ -72,7 +72,7 @@ function renderHomeDraftProjects(section, records, {includeAirportContribution=f
    summary: 'Developed real-time visual effects and shaders for the immersive cinema experience.',
    webbyNomination: 'https://winners.webbyawards.com/2026/apps-software-immersive/immersive-experiences/best-immersive-technology-innovation/382577/blumhouse-enhanced-cinema',
   },
-  ...(includeAirportContribution?{'PRJ-003': {
+  ...(artDirection?{'PRJ-003': {
    summary: 'Designed an interactive airport experience around a continuous flight cycle, coordinating dozens of aviation technologies through timed hotspots, camera navigation and timeline controls.',
   }}:{}),
   'PRJ-004': {
@@ -97,7 +97,15 @@ function renderHomeDraftProjects(section, records, {includeAirportContribution=f
  };
  const updateRecognition = (element, id) => {
   if(!element)return;
-  if(recognition[id])setLines(element,recognition[id]);
+  if(recognition[id]&&artDirection){
+   const [scope,...awards]=recognition[id];
+   element.replaceChildren(scope);
+   for(const award of awards){
+    const result=document.createElement('strong');
+    result.textContent=award;
+    element.append(document.createElement('br'),result);
+   }
+  }else if(recognition[id])setLines(element,recognition[id]);
   else if(id==='PRJ-004'||id==='PRJ-005')element.prepend('Project award · ');
  };
  const projectPath = record => '/projects/' + record.slug + '/';
@@ -215,7 +223,14 @@ async function home(){
  const source=await doc('/');
  main.replaceChildren(...clean(source.querySelector('main')).childNodes);
  const homeDraft=!publicPage&&!routeParams.has('static');
- if(!publicPage)renderHomeDraftProjects(main.querySelector('#projects'),site.projects,{includeAirportContribution:homeDraft});
+ if(homeDraft){
+  document.body.dataset.homeArtDirection='';
+  main.querySelector('#notes').before(main.querySelector('#projects'));
+  main.querySelectorAll(':scope > section[id] > .section-label > span:first-child').forEach((label,index)=>{
+   label.textContent='§ '+String(index+2).padStart(2,'0');
+  });
+ }
+ if(!publicPage)renderHomeDraftProjects(main.querySelector('#projects'),site.projects,{artDirection:homeDraft});
  const overview=main.querySelector('#overview');
  overview?.classList.add('intro-profile');
  if(!publicPage&&overview){
@@ -262,10 +277,15 @@ async function home(){
   const editorial=!publicPage&&homeEditorialSections.find(item=>'#'+item.anchor===href);
   return [href,editorial?editorial.nav:a.querySelector('b').textContent];
  });
- outline('CONTENTS.md',entries,1);
+ const homeLabels={projects:'Selected Projects',notes:'Research & Development',environment:'Procedural Environments',vfx:'VFX, Shaders & Simulations',tools:'Tools & Assets',blog:'Technical Articles',specialization:'Technical Specialization'};
+ const orderedEntries=homeDraft?[...main.querySelectorAll(':scope > section[id]')].map(section=>{
+  const href='#'+section.id;
+  return [href,homeLabels[section.id]||entries.find(entry=>entry[0]===href)?.[1]||section.id];
+ }):entries;
+ outline('CONTENTS.md',orderedEntries,1);
  const wire=source.querySelector('.wire-block');if(wire)left.prepend(clean(wire));
  const contacts=source.querySelector('.rail-links');if(contacts)left.append(clean(contacts));
- sourceRail(source);localToolLinks(main);localToolLinks(right);shelves();
+ sourceRail(source);localToolLinks(main);localToolLinks(right);shelves({homeDraft});
  await loadScript('/scripts/post-registry.js?v=3');
  // Renderers contain content selection only; no legacy styles or shell handlers.
  const ready=type=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error(`${type}: registry render timed out`)),10000);document.addEventListener(type,()=>{clearTimeout(timer);resolve();},{once:true});});
