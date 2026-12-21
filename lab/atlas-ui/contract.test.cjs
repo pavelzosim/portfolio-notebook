@@ -87,7 +87,7 @@ test('preview is noindex, outside deployment allowlist, and loads only candidate
  assert(!builder.match(/SITE_DIRECTORIES\s*=\s*\([^\n]*["']lab["']/));
  assert(!html.includes('analytics'));
 });
-test('home-draft stylesheet rules are scoped to Home and stay out of public stylesheet links',()=>{
+test('Home stylesheet rules and public stylesheet links are scoped to Home',()=>{
  const css=read('home-draft.css').replace(/\/\*[\s\S]*?\*\//g,'');
  const scope=/^(?:body\[data-clean-home\] |\.overview-draft |body:has\(#overview\.intro-profile\)(?: |$))/;
  const rules=[...css.matchAll(/([^{}]+)\{/g)].map(match=>match[1].trim());
@@ -100,8 +100,8 @@ test('home-draft stylesheet rules are scoped to Home and stay out of public styl
   }
  }
  const renderer=fs.readFileSync(path.join(__dirname,'../../scripts/render_canonical_site.cjs'),'utf8');
- assert.match(renderer,/for\(const file of \['tokens','shell','components','fixtures'\]\)/);
- assert.doesNotMatch(renderer,/home-draft/);
+ assert.match(renderer,/if\(page==='home'\)styles\.push\('home-draft'\)/);
+ assert.equal((renderer.match(/'home-draft'/g)||[]).length,1);
 });
 test('candidate modules do not import legacy CSS or force declarations',()=>{
  for(const file of ['tokens.css','shell.css','components.css','home-draft.css','fixtures.css']){

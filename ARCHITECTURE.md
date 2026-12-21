@@ -53,7 +53,7 @@ For production, `scripts/build_github_pages.py` copies the site inputs, material
 
 ## Styles and components
 
-`lab/atlas-ui/` is the approved canonical component implementation used by both the review harness and production renderer. Its key CSS owners are `tokens.css` (tokens), `shell.css` (workspace shell and layout), and `components.css` (component faces). `fixtures.css` arranges catalogue examples; it is not an additional component owner. Shared behavior lives in the lab's JavaScript modules.
+`lab/atlas-ui/` is the approved canonical component implementation used by both the review harness and production renderer. Its key CSS owners are `tokens.css` (tokens), `shell.css` (workspace shell and layout), and `components.css` (component faces). `fixtures.css` arranges catalogue examples; it is not an additional component owner. Shared behavior lives in the lab's JavaScript modules. The canonical Home route uses the same V3 renderer, registries, and Home-only `lab/atlas-ui/home-draft.css` as Clean Draft. The build links this stylesheet only from the public Home route and retains the public Privacy link.
 
 The `styles/` tree contains the compatibility and existing non-canonical page entry points. `styles/atlas.css` orchestrates the shared Atlas framework and homepage modules. `indexes.css`, `projects.css`, `posts.css`, and `legacy-posts.css` are specialized entry points. `home.css` remains a compatibility shim for existing embeds and cached URLs. Follow each entry point's imports and the current CSS contract tests; do not duplicate a canonical lab component in `styles/` or a page source.
 

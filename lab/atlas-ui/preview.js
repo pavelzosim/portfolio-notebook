@@ -36,7 +36,7 @@ import {setupArticleNavigation,createDraftSeriesNavigation,createSeriesNavigatio
 import {setupSpritePanel} from './sprite-panel.js?v=review-122';
 import {renderArticlePassport} from './article-passport.js?v=review-166';
 import {completeStyleGuide} from './style-guide.js?v=review-299';
-import {createSiteRoutes} from './site-routes.js?v=review-197';
+import {createSiteRoutes} from './site-routes.js?v=review-198';
 import {adaptArticle,extractArticleBody,enhanceArticle} from './article-adapter.js?v=review-272';
 import {renderSiteReview} from './site-review.js?v=review-145';
 let site;
@@ -249,8 +249,10 @@ function renderEditorialHome(records,{homeDraft}){
   const footerLink=document.createElement('a');
   footerLink.href='#'+item.anchor;
   footerLink.textContent=item.nav;
-  if(pageFooter?.textContent.trim())pageFooter.append(' · ');
-  pageFooter?.append(footerLink);
+  if(pageFooter&&!pageFooter.querySelector('a[href="'+footerLink.getAttribute('href')+'"]')){
+   if(pageFooter.textContent.trim())pageFooter.append(' · ');
+   pageFooter.append(footerLink);
+  }
  }
 }
 
@@ -279,15 +281,15 @@ function renderProceduralEnvironments(records,{homeDraft}){
 async function home(){
  const source=await doc('/');
  main.replaceChildren(...clean(source.querySelector('main')).childNodes);
- const homeDraft=!publicPage&&!routeParams.has('static');
+ const homeDraft=publicPage==='home'||(!publicPage&&!routeParams.has('static'));
  if(homeDraft){
   document.body.dataset.homeArtDirection='';
   main.querySelector('#notes').before(main.querySelector('#projects'));
  }
- if(!publicPage)renderHomeDraftProjects(main.querySelector('#projects'),site.projects,{artDirection:homeDraft});
+ if(homeDraft||!publicPage)renderHomeDraftProjects(main.querySelector('#projects'),site.projects,{artDirection:homeDraft});
  const overview=main.querySelector('#overview');
  overview?.classList.add('intro-profile');
- if(!publicPage&&overview){
+ if((homeDraft||!publicPage)&&overview){
   overview.classList.add('overview-draft');
   overview.querySelector('.doc-flags')?.remove();
   overview.querySelector('.title-role').textContent='Technical Artist / Realtime\u00a0VFX';
@@ -376,7 +378,7 @@ async function home(){
    editorialIndex(registry.records,'tools-assets'),{preserveOrder:true});
   toolsSection.querySelector('.section-foot a').textContent='Browse all Tools & Assets →';
  }
- if(!publicPage){
+ if(homeDraft||!publicPage){
   renderEditorialHome(registry.records,{homeDraft});
   renderProceduralEnvironments(registry.records,{homeDraft});
  }
@@ -622,8 +624,8 @@ async function blog(){
  right.replaceChildren(clean(source.querySelector('[data-gumroad-shelf]')),clean(source.querySelector('[data-online-tools-shelf]')));
  right.querySelectorAll('.gumroad-shelf__action').forEach(a=>{a.classList.remove('atlas-btn--quiet');a.classList.add('button--outline');a.textContent='Buy →';});localToolLinks(right);shelves();
  renderBlog({main,left,registry,escape,heading,
-  editorialSection:!publicPage?routeParams.get('section'):null,
-  discipline:!publicPage?routeParams.get('discipline'):null});
+  editorialSection:routeParams.get('section'),
+  discipline:routeParams.get('discipline')});
 }
 async function components(){
  await loadScript('/scripts/post-registry.js?v=2');
