@@ -1,4 +1,5 @@
 /* Candidate index: content stays in the published registry. */
+import {disciplineTitles,isPublished} from './editorial-index.js?v=2';
 export function blogChapterHeading(name,count,escape){return `<header class="blog-chapter-heading"><h3>${escape(name)}</h3><span>${count} ${count===1?'record':'records'}</span></header>`;}
 export function blogSubcategory(record){
  const tags=(record.tags||[]).map(t=>t.toLowerCase());
@@ -17,9 +18,13 @@ export function blogSubcategory(record){
  if(record.group==='python-tools')return 'Local CLI workflows';
  return 'Development records';
 }
-export function renderBlog({main,left,registry,escape,heading}){
+export function renderBlog({main,left,registry,escape,heading,editorialSection,discipline}){
  const chapterId=(g,name)=>`blog-volume-${g}-${name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}`;
- const records=registry.records.filter(r=>r.state==='published'&&r.indexable!==false);
+ const editorialTitle=editorialSection==='rd'?'Research & Development':editorialSection==='articles'?'Technical Articles':'';
+ const disciplineTitle=Object.hasOwn(disciplineTitles,discipline)?disciplineTitles[discipline]:'';
+ const records=registry.records.filter(record=>isPublished(record)
+  && (!editorialTitle||record.section===editorialSection)
+  && (!disciplineTitle||record.disciplines?.includes(discipline)));
  const params=new URLSearchParams(location.search),groups=[...new Set(records.map(r=>r.group))];
  const labels={foundations:'Foundations',shaders:'Shaders',vfx:'VFX & simulations',pipeline:'Pipeline',procedural:'Procedural systems',tools:'Tools',assets:'Assets','technical-art':'Technical art',archive:'Archive',houdini:'Houdini','python-tools':'Python tools'};
  const summaries={
@@ -38,7 +43,7 @@ export function renderBlog({main,left,registry,escape,heading}){
  const ordered=['foundations','procedural','shaders','vfx','pipeline','technical-art','houdini','tools','python-tools','assets','archive'].filter(g=>groups.includes(g));
  let group=groups.includes(params.get('group'))?params.get('group'):'all';
  let platform=['houdini','unreal','unity','foundation'].includes(params.get('platform'))?params.get('platform'):'all';
- main.innerHTML=heading('Technical notes index','blog / index','Long-form technical notes about rendering, procedural systems, shaders, production tooling, and the decisions behind real-time work.')+'<section class="document-section"><form class="resource-search" role="search"><label for="blog-query">Filter records</label><input id="blog-query" type="search" placeholder="Title, topic or tag" aria-describedby="blog-count"><label for="blog-sort">Sort</label><select id="blog-sort"><option value="newest">Newest first</option><option value="title">Title A–Z</option></select><output id="blog-count" role="status"></output></form></section><div id="blog-results"></div>';
+ main.innerHTML=heading(disciplineTitle||editorialTitle||'Technical notes index','blog / index','Long-form technical notes about rendering, procedural systems, shaders, production tooling, and the decisions behind real-time work.')+'<section class="document-section"><form class="resource-search" role="search"><label for="blog-query">Filter records</label><input id="blog-query" type="search" placeholder="Title, topic or tag" aria-describedby="blog-count"><label for="blog-sort">Sort</label><select id="blog-sort"><option value="newest">Newest first</option><option value="title">Title A–Z</option></select><output id="blog-count" role="status"></output></form></section><div id="blog-results"></div>';
  left.innerHTML='<p class="rail-title">BLOG_INDEX.md</p><nav><a href="#blog-records">00 Index</a></nav><div class="resource-filters" role="group" aria-label="Filter by topic"><p class="eyebrow">TOPIC</p>'+['all',...groups].map(g=>`<button type="button" class="filter-chip" data-group="${escape(g)}">${escape(g==='all'?'All':g.replaceAll('-',' '))}</button>`).join('')+'</div>';
  const query=main.querySelector('#blog-query'),sort=main.querySelector('#blog-sort'),results=main.querySelector('#blog-results');query.value=params.get('q')||'';sort.value=params.get('sort')==='title'?'title':'newest';
  const platforms=document.createElement('div');platforms.className='resource-platform';platforms.setAttribute('role','group');platforms.setAttribute('aria-label','Filter by platform or foundations');

@@ -10,13 +10,14 @@
     return element;
   };
 
-  const postUrl = post => post.localPath || post.sourceUrl;
+  const postUrl = post => window.atlasPostUrl(post);
   const sorted = posts => posts.slice().sort((a, b) => (a.toolsHome.rank ?? 0) - (b.toolsHome.rank ?? 0));
 
   const renderHighlights = posts => {
     highlightTarget.replaceChildren();
     posts.filter(post => post.image).slice(0, 4).forEach(post => {
       const article = make('article', 'highlight-card');
+      article.dataset.postId = post.id;
       const cover = make('a', 'card-cover');
       cover.href = postUrl(post);
       const image = document.createElement('img');

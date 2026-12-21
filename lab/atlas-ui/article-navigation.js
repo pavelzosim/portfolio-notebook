@@ -1,23 +1,27 @@
 export function createDraftSeriesNavigation(record,records){
  if(record.state!=='draft'||!record.series)return null;
  const entries=records.filter(entry=>entry.state==='draft'&&entry.indexable===false&&entry.series?.slug===record.series.slug).sort((a,b)=>a.series.order-b.series.order);
+ return createSeriesNavigation(record,entries,{draft:true});
+}
+
+export function createSeriesNavigation(record,entries,{draft=false}={}){
  const index=entries.findIndex(entry=>entry.id===record.id);if(index<0)return null;
  const element=(tag,className,text)=>{const node=document.createElement(tag);node.className=className;if(text!==undefined)node.textContent=text;return node;};
  const title=entry=>entry.title.replace(/^Technical Art Foundations · \d+: /,'');
- const href=entry=>'?page=article&slug='+encodeURIComponent(entry.slug)+'&draft=1';
- const nav=element('nav','atlas-series-nav');nav.setAttribute('aria-label',record.series.title+' draft reading order');
+ const href=entry=>'?page=article&slug='+encodeURIComponent(entry.slug)+(draft?'&draft=1':'');
+ const nav=element('nav','atlas-series-nav');nav.setAttribute('aria-label',record.series.title+' reading order');
  const list=element('ul','atlas-series-nav__parts');
  for(const entry of entries){
   const current=entry.id===record.id,part=element('li','atlas-series-nav__part'+(current?' atlas-series-nav__part--current':'')),link=element('a','');link.href=href(entry);
   if(current)link.setAttribute('aria-current','page');
-  link.append(element('span','atlas-series-nav__num',String(entry.series.order).padStart(2,'0')),element('span','atlas-series-nav__title',title(entry)),element('span','atlas-series-nav__status',current?'CURRENT':'DRAFT'));
+  link.append(element('span','atlas-series-nav__num',String(entry.series.order).padStart(2,'0')),element('span','atlas-series-nav__title',title(entry)),element('span','atlas-series-nav__status',current?'CURRENT':draft?'DRAFT':'LIVE'));
   part.append(link);list.append(part);
  }
  const adjacent=element('div','atlas-part-nav');
  for(const [entry,direction]of [[entries[index-1],'prev'],[entries[index+1],'next']]){
   if(!entry){adjacent.append(document.createElement('div'));continue;}
   const link=element('a','atlas-part-nav__btn atlas-part-nav__btn--'+direction);link.href=href(entry);
-  link.append(element('span','atlas-part-nav__direction',direction==='prev'?'← PREVIOUS':'NEXT →'),element('span','atlas-part-nav__label',title(entry)),element('span','atlas-part-nav__sub','DRAFT / PART '+String(entry.series.order).padStart(2,'0')));adjacent.append(link);
+  link.append(element('span','atlas-part-nav__direction',direction==='prev'?'← PREVIOUS':'NEXT →'),element('span','atlas-part-nav__label',title(entry)),element('span','atlas-part-nav__sub',(draft?'DRAFT / ':'')+'PART '+String(entry.series.order).padStart(2,'0')));adjacent.append(link);
  }
  nav.append(list,adjacent);return nav;
 }

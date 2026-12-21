@@ -6,7 +6,9 @@ from __future__ import annotations
 import json
 import re
 import sys
+import tempfile
 import urllib.parse
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from build_github_pages import validate_discovery
@@ -20,42 +22,153 @@ DOMAIN = "www.pavelzosim.com"
 class DocumentParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.references: list[tuple[str, str]] = []
+        self.references: list[tuple[str, str, bool]] = []
         self.images_without_alt = 0
+        self.ids: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        shape = values.get("data-material-shape")
+        interactive_control = tag == "a" and shape and values.get("href") == f"#{shape}"
         for attribute in ("href", "src", "poster"):
             if values.get(attribute):
-                self.references.append((attribute, values[attribute] or ""))
+                self.references.append((attribute, values[attribute] or "", bool(interactive_control)))
+        if values.get("id"):
+            self.ids.append(values["id"] or "")
         if tag == "img" and not (values.get("alt") or "").strip():
             self.images_without_alt += 1
 
 
-def local_target(value: str) -> Path | None:
+def local_target(value: str, document_path: Path | None = None) -> Path | None:
     parsed = urllib.parse.urlparse(value)
     if parsed.scheme in {"mailto", "tel", "data", "javascript"} or value.startswith("#"):
+        if value.startswith("#") and document_path is not None:
+            return document_path
         return None
     if parsed.scheme in {"http", "https"} and parsed.netloc.lower() != DOMAIN:
         return None
     if parsed.netloc and parsed.netloc.lower() != DOMAIN:
         return None
     path = urllib.parse.unquote(parsed.path)
-    if not path.startswith("/"):
+    if not path and document_path is not None:
+        target = document_path
+    elif path.startswith("/"):
+        target = SITE / path.lstrip("/")
+    elif path and document_path is not None:
+        target = document_path.parent / path
+    else:
         return None
-    target = SITE / path.lstrip("/")
     if path.endswith("/") or target.is_dir():
         target = target / "index.html"
     elif not target.suffix and not target.exists():
         target = target / "index.html"
-    return target
+    return target.resolve()
+
+
+def fragment_is_valid(fragment: str, identifiers: set[str]) -> bool:
+    return not fragment or urllib.parse.unquote(fragment) in identifiers
+
+
+def media_manifest_key(value: str) -> str | None:
+    parsed = urllib.parse.urlsplit(value)
+    if parsed.scheme in {"http", "https"} and parsed.netloc.lower() == "media.pavelzosim.com":
+        return urllib.parse.unquote(parsed.path.lstrip("/"))
+    return None
+
+
+def production_output_violations(site: Path) -> list[str]:
+    """Require a built site and reject authoring-only post sources in it."""
+    if not site.is_dir():
+        return ["Production output directory is missing"]
+    required = ("index.html", "content/posts/index.json")
+    missing = [relative for relative in required if not (site / relative).is_file()]
+    if missing:
+        return [f"Production output is incomplete; missing {relative}" for relative in missing]
+
+    posts = site / "content" / "posts"
+    forbidden = ("drafts", "atlas-html", "index-json-entry.json")
+    return [
+        f"Forbidden authoring path in production output: content/posts/{relative}"
+        for relative in forbidden
+        if (posts / relative).exists()
+    ]
+
+
+def check_production_output_examples() -> None:
+    """Prove missing builds and each forbidden authoring path fail in isolation."""
+    with tempfile.TemporaryDirectory(prefix="atlas-production-output-") as temporary:
+        root = Path(temporary) / "_site"
+        assert "Production output directory is missing" in production_output_violations(root)
+
+        root.mkdir()
+        (root / "index.html").write_text("<!doctype html>", encoding="utf-8")
+        posts = root / "content" / "posts"
+        posts.mkdir(parents=True)
+        (posts / "index.json").write_text('{"records":[]}', encoding="utf-8")
+        assert production_output_violations(root) == []
+
+        for relative in ("drafts/example.html", "atlas-html/example.html", "index-json-entry.json"):
+            isolated = Path(temporary) / relative.replace("/", "_")
+            site = isolated / "_site"
+            content_posts = site / "content" / "posts"
+            content_posts.mkdir(parents=True)
+            (site / "index.html").write_text("<!doctype html>", encoding="utf-8")
+            (content_posts / "index.json").write_text('{"records":[]}', encoding="utf-8")
+            forbidden = content_posts / relative
+            if relative.endswith(".html"):
+                forbidden.parent.mkdir(parents=True, exist_ok=True)
+            forbidden.write_text("forbidden", encoding="utf-8")
+            violations = production_output_violations(site)
+            marker = relative.split("/", maxsplit=1)[0]
+            assert any(marker in violation for violation in violations), (relative, violations)
+    print("Production output examples: 5 PASS")
+
+
+def check_media_reference_examples() -> None:
+    """Keep the R2 URL-to-manifest check honest with isolated examples."""
+    manifest = {"posts/example/image.webp"}
+    assert media_manifest_key("https://media.pavelzosim.com/posts/example/image.webp") in manifest
+    assert media_manifest_key("https://media.pavelzosim.com/posts/missing/image.webp") not in manifest
+    assert media_manifest_key("https://example.com/posts/example/image.webp") is None
+
+
+def check_fragment_examples() -> None:
+    """Exercise both a valid and a broken authored anchor."""
+    identifiers = {"section-1", "table-of-contents"}
+    assert fragment_is_valid("section-1", identifiers)
+    assert not fragment_is_valid("missing-section", identifiers)
+    parser = DocumentParser()
+    parser.feed(
+        '<a href="#cube" data-material-shape="cube">Switch</a>'
+        '<a href="#cube">Regular link</a>'
+    )
+    assert parser.references == [("href", "#cube", True), ("href", "#cube", False)]
+    unchecked = [
+        value
+        for attribute, value, interactive_control in parser.references
+        if attribute == "href" and not interactive_control
+    ]
+    assert unchecked == ["#cube"]
+    assert not fragment_is_valid(urllib.parse.urlsplit(unchecked[0]).fragment, set())
 
 
 def main() -> int:
+    check_media_reference_examples()
+    check_fragment_examples()
+    check_production_output_examples()
+    output_errors = production_output_violations(SITE)
+    if output_errors:
+        for error in output_errors:
+            print(f"ERROR: {error}")
+        print(f"Result: {len(output_errors)} error(s), 0 warning(s)")
+        return 1
     errors: list[str] = []
     warnings: list[str] = []
     canonicals: dict[str, str] = {}
     titles: dict[str, str] = {}
+    document_ids: dict[Path, set[str]] = {}
+    references_to_check: list[tuple[Path, str, str, bool]] = []
+    media_manifest = set(json.loads((ROOT / "scripts" / "media-manifest.json").read_text(encoding="utf-8")))
     documents = list(SITE.rglob("*.html"))
     for path in documents:
         relative = path.relative_to(SITE).as_posix()
@@ -66,10 +179,24 @@ def main() -> int:
         parser.feed(text)
         if parser.images_without_alt:
             warnings.append(f"{relative}: {parser.images_without_alt} image(s) without alt")
-        for _, value in parser.references:
-            target = local_target(value)
-            if target is not None and not target.exists():
-                errors.append(f"Broken internal reference in {relative}: {value}")
+        duplicate_ids = sorted(identifier for identifier, count in Counter(parser.ids).items() if count > 1)
+        if duplicate_ids:
+            errors.append(f"Duplicate HTML ids in {relative}: {', '.join(duplicate_ids)}")
+        document_ids[path.resolve()] = set(parser.ids)
+        for _, value, _ in parser.references:
+            target = local_target(value, path)
+            if target is not None:
+                if not target.is_relative_to(SITE.resolve()):
+                    errors.append(f"Internal reference escapes generated site in {relative}: {value}")
+                elif not target.exists():
+                    errors.append(f"Broken internal reference in {relative}: {value}")
+            media_key = media_manifest_key(value)
+            if media_key is not None and media_key not in media_manifest:
+                errors.append(f"Missing published media manifest entry in {relative}: {value}")
+        references_to_check.extend(
+            (path.resolve(), attribute, value, interactive_control)
+            for attribute, value, interactive_control in parser.references
+        )
         canonical = re.search(r'<link\b[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', text, re.I)
         if canonical and 'data-atlas-redirect' not in text:
             url = canonical.group(1)
@@ -83,6 +210,18 @@ def main() -> int:
                 warnings.append(f"Duplicate title: {titles[normalized]} and {relative}")
             titles[normalized] = relative
 
+    for source_path, attribute, value, interactive_control in references_to_check:
+        if attribute != "href" or interactive_control:
+            continue
+        fragment = urllib.parse.urlsplit(value).fragment
+        if not fragment:
+            continue
+        target = local_target(value, source_path)
+        if target is None or target.suffix.lower() != ".html" or target not in document_ids:
+            continue
+        if not fragment_is_valid(fragment, document_ids[target]):
+            errors.append(f"Broken internal fragment in {source_path.relative_to(SITE)}: {value}")
+
     registry = json.loads((SITE / "content" / "posts" / "index.json").read_text(encoding="utf-8"))
     records = [record for record in registry["records"] if record.get("state") == "published" and record.get("indexable", True)]
     projects = json.loads((SITE / "content/projects/index.json").read_text(encoding="utf-8"))["projects"]
@@ -94,7 +233,7 @@ def main() -> int:
         document = (SITE / view / "index.html").read_text(encoding="utf-8")
         parser = DocumentParser()
         parser.feed(document)
-        links = {value for attribute, value in parser.references if attribute == "href"}
+        links = {value for attribute, value, _ in parser.references if attribute == "href"}
         for href in expected:
             if href not in links:
                 errors.append(f"Missing static catalogue link in {view}/: {href}")

@@ -2,6 +2,18 @@
   "projects": [
     {
       "id": "PRJ-001",
+      "projectRelease": {
+        "date": "2021-09-25",
+        "sourceUrl": "https://www.nasa.gov/news-release/nasa-releases-interactive-graphic-novel-first-woman/"
+      },
+      "recognitionSources": [
+        {
+          "kind": "Personal credit",
+          "label": "Pavel Zosim — verified Webby credit",
+          "url": "https://winners.webbyawards.com/winner/pavel-zosim"
+        }
+      ],
+      "disciplines": ["technical-art"],
       "slug": "nasa-first-woman",
       "title": "NASA First Woman — XR Educational Platform",
       "type": "XR / educational platform",
@@ -292,6 +304,18 @@
     },
     {
       "id": "PRJ-002",
+      "projectRelease": {
+        "date": "2025-10-09",
+        "sourceUrl": "https://www.meta.com/experiences/blumhouse-enhanced-cinema/8960685570655986/"
+      },
+      "recognitionSources": [
+        {
+          "kind": "Project nomination",
+          "label": "Blumhouse Enhanced Cinema — Webby nomination",
+          "url": "https://winners.webbyawards.com/2026/apps-software-immersive/immersive-experiences/best-immersive-technology-innovation/382577/blumhouse-enhanced-cinema"
+        }
+      ],
+      "disciplines": ["technical-art", "realtime-vfx"],
       "slug": "meta-blumhouse-xr-experience",
       "title": "Meta × Blumhouse — Enhanced Cinema",
       "type": "XR / cinematic real-time VFX",
@@ -395,6 +419,8 @@
     },
     {
       "id": "PRJ-003",
+      "projectParticipationYear": 2020,
+      "disciplines": ["technical-art"],
       "slug": "airport-interaction-screen",
       "title": "Airport Operations Interaction Screen",
       "type": "Interactive / aviation visualization",
@@ -578,6 +604,12 @@
     },
     {
       "id": "PRJ-004",
+      "projectRelease": {
+        "date": "2020-06-15",
+        "sourceUrl": "https://coffeewithmriotaconnectedtechnologiesseries.libsyn.com/digital-twin-ola-takes-over-the-virtual-factory-chat-with-the-app-creators",
+        "edition": "Virtual Factory 3.0"
+      },
+      "disciplines": ["technical-art", "realtime-vfx"],
       "slug": "deloitte-virtual-factory",
       "title": "Deloitte Virtual Factory — AR Digital Twin",
       "type": "AR / digital twin / multiplayer installation",
@@ -876,6 +908,8 @@
     },
     {
       "id": "PRJ-005",
+      "projectParticipationYear": 2024,
+      "disciplines": ["realtime-vfx"],
       "slug": "quantum-fiber-speed-zone",
       "title": "Quantum Fiber × Seahawks — Speed Zone",
       "type": "Interactive installation / real-time game",

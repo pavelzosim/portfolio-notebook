@@ -4,9 +4,11 @@ export function matchesResource(record,{kind='all',platform='all',query=''}={}){
  const tags=(record.tags||[]).map(tag=>tag.toLocaleLowerCase());
  return (kind==='all'||record.kind===kind)&&(platform==='all'||tags.includes(platform))&&[record.title,record.summary,...tags].join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
 }
-export async function renderTools({main,left,right,registry,escape,heading,syncUrl=true}){
+export async function renderTools({main,left,right,registry,escape,heading,syncUrl=true,editorial=false}){
  // Candidate-only preview from the article's workflow video (n_h78ddRw3k).
- const records=registry.records.filter(r=>r.resource&&r.state==='published'&&r.indexable!==false).map(withResourceMedia);
+ const records=registry.records
+  .filter(r=>(r.resource||(editorial&&r.section==='tools-assets'))&&r.state==='published'&&r.indexable!==false)
+  .map(r=>withResourceMedia(r.resource?r:{...r,kind:'tool'}));
  const params=new URLSearchParams(syncUrl?location.search:'');
  let kind=['tool','asset'].includes(params.get('kind'))?params.get('kind'):'all';
  let platform=['cli','houdini'].includes(params.get('platform'))?params.get('platform'):'all';

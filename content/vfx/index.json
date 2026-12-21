@@ -1,0 +1,478 @@
+{
+  "records": [
+    {
+      "id": "LOOP-022",
+      "title": "Collectible Card Reveal",
+      "description": "Collectible card pack opening and reveal with realtime VFX",
+      "video": "/public/media/home/vfx-flipbooks/card-unpack.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/card-unpack-poster.webp",
+      "category": "Real-time VFX",
+      "technologies": [
+        "Unity",
+        "Houdini",
+        "VAT",
+        "URP",
+        "Vellum"
+      ],
+      "caption": "Unity · Houdini · VAT · realtime VFX",
+      "homepage": {
+        "highlight": true,
+        "rank": 1,
+        "technologyLimit": 3
+      },
+      "relatedArticles": [
+        "RND-005"
+      ],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "SHADER-001",
+      "title": "Glass Block (No Translucency)",
+      "description": "Glass block shader practice loop, using an opaque material instead of translucency",
+      "video": "/public/media/home/vfx-flipbooks/22-glassblock-shader-non-translucent.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/22-glassblock-shader-non-translucent.jpg",
+      "category": "Shader Development",
+      "technologies": [
+        "Unreal Engine 5",
+        "Substance Designer",
+        "Opaque material"
+      ],
+      "caption": "opaque material trick · UE5 · 00:15",
+      "homepage": {
+        "highlight": true,
+        "rank": 2,
+        "technologyLimit": 2
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-001",
+      "title": "Layered Render",
+      "description": "Layered render practice loop",
+      "video": "/public/media/home/vfx-flipbooks/01-final-render.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/01-final-render.jpg",
+      "category": "FX Simulation",
+      "technologies": [
+        "Houdini",
+        "Unity",
+        "Unreal Engine"
+      ],
+      "caption": "final_render.mp4 · 00:06",
+      "homepage": {
+        "highlight": true,
+        "rank": 3
+      },
+      "relatedArticles": [
+        "RND-002"
+      ],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-002",
+      "title": "Fire Timeline",
+      "description": "Fire timeline practice loop",
+      "video": "/public/media/home/vfx-flipbooks/02-fire-timeline.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/02-fire-timeline.jpg",
+      "category": "FX Simulation",
+      "technologies": [
+        "Houdini",
+        "VAT",
+        "Unity",
+        "Unreal Engine"
+      ],
+      "caption": "fire timeline · 00:15",
+      "homepage": {
+        "highlight": true,
+        "rank": 4
+      },
+      "relatedArticles": [
+        "NOTE-012"
+      ],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-003",
+      "title": "Falling Pigs",
+      "description": "Falling pigs simulation practice loop",
+      "video": "/public/media/home/vfx-flipbooks/03-falling-pigs.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/03-falling-pigs.jpg",
+      "category": "Soft Body Simulation",
+      "technologies": [
+        "Houdini",
+        "Vellum"
+      ],
+      "caption": "3D simulation study · 00:03",
+      "homepage": {
+        "highlight": true,
+        "rank": 5
+      },
+      "relatedArticles": [
+        "NOTE-014"
+      ],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-004",
+      "title": "Ocean Spectrum",
+      "description": "Ocean spectrum practice loop",
+      "video": "/public/media/home/vfx-flipbooks/04-ocean-spectrum.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/04-ocean-spectrum.jpg",
+      "category": "Ocean Simulation",
+      "technologies": [
+        "Houdini",
+        "Flipbook"
+      ],
+      "caption": "ocean flipbook · 00:02",
+      "homepage": {
+        "highlight": true,
+        "rank": 6,
+        "technologyLimit": 1
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-005",
+      "title": "Storm Ocean",
+      "description": "Storm ocean simulation practice loop",
+      "video": "/public/media/home/vfx-flipbooks/05-storm-ocean.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/05-storm-ocean.jpg",
+      "category": "Ocean Simulation",
+      "technologies": [
+        "Houdini"
+      ],
+      "caption": "ocean simulation · 00:06",
+      "homepage": {
+        "highlight": true,
+        "rank": 7
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-006",
+      "title": "Solar Surface",
+      "description": "Solar surface simulation practice loop",
+      "video": "/public/media/home/vfx-flipbooks/06-solar-surface.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/06-solar-surface.jpg",
+      "category": "Real-time Simulation",
+      "technologies": [
+        "Unreal Engine 5",
+        "Houdini",
+        "Niagara",
+        "HLSL"
+      ],
+      "caption": "procedural surface · 00:04",
+      "homepage": {
+        "highlight": true,
+        "rank": 8
+      },
+      "relatedArticles": [
+        "RND-001"
+      ],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-007",
+      "title": "Tsunami",
+      "description": "Tsunami simulation practice loop",
+      "video": "/public/media/home/vfx-flipbooks/07-tsunami.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/07-tsunami.jpg",
+      "category": "Fluid Simulation",
+      "technologies": [
+        "Houdini"
+      ],
+      "caption": "fluid simulation · 00:04",
+      "homepage": {
+        "highlight": false,
+        "rank": 9
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-008",
+      "title": "Particle Collision A",
+      "description": "Particle collision A practice loop",
+      "video": "/public/media/home/vfx-flipbooks/08-particle-collision-a.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/08-particle-collision-a.jpg",
+      "category": "Particle Simulation",
+      "technologies": [
+        "Houdini"
+      ],
+      "caption": "particle study · 00:05",
+      "homepage": {
+        "highlight": false,
+        "rank": 10
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-009",
+      "title": "Particle Collision B",
+      "description": "Particle collision B practice loop",
+      "video": "/public/media/home/vfx-flipbooks/09-particle-collision-b.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/09-particle-collision-b.jpg",
+      "category": "Particle Simulation",
+      "technologies": [
+        "Houdini"
+      ],
+      "caption": "particle study · 00:02",
+      "homepage": {
+        "highlight": false,
+        "rank": 11
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-010",
+      "title": "Dynamic Cloud",
+      "description": "Dynamic cloud practice loop",
+      "video": "/public/media/home/vfx-flipbooks/10-dynamic-cloud.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/10-dynamic-cloud.jpg",
+      "category": "Smoke Simulation",
+      "technologies": [
+        "Houdini",
+        "Flipbook"
+      ],
+      "caption": "cloud flipbook · 00:20",
+      "homepage": {
+        "highlight": false,
+        "rank": 12,
+        "technologyLimit": 1
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-011",
+      "title": "Particles to Three.js",
+      "description": "A commercial motion graphics project developed at bully! entertainment for a UK telecommunications client. The workflow involved transferring Cinema 4D animation to Three.js through Houdini for WebGL rendering.",
+      "video": "/public/media/home/vfx-flipbooks/11-particles-to-threejs.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/11-particles-to-threejs.jpg",
+      "category": "Motion Graphics",
+      "technologies": [
+        "Cinema 4D",
+        "Houdini",
+        "Three.js",
+        "WebGL"
+      ],
+      "caption": "runtime transfer R&D · 00:04",
+      "homepage": {
+        "highlight": false,
+        "rank": 13
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-012",
+      "title": "Bridge Destruction",
+      "description": "Bridge destruction practice loop",
+      "video": "/public/media/home/vfx-flipbooks/12-bridge-destruction.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/12-bridge-destruction.jpg",
+      "category": "Destruction Simulation",
+      "technologies": [
+        "Houdini"
+      ],
+      "caption": "destruction study · 00:03",
+      "homepage": {
+        "highlight": false,
+        "rank": 14
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-013",
+      "title": "Holographic Training",
+      "description": "Holographic training practice loop",
+      "video": "/public/media/home/vfx-flipbooks/13-holographic-training.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/13-holographic-training.jpg",
+      "category": "Motion Graphics",
+      "technologies": [
+        "Cinema 4D"
+      ],
+      "caption": "realtime look-dev · 00:03",
+      "homepage": {
+        "highlight": false,
+        "rank": 15
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-014",
+      "title": "Rainfall / Grass",
+      "description": "Rainfall on grass practice loop",
+      "video": "/public/media/home/vfx-flipbooks/14-rainfall-grass.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/14-rainfall-grass.jpg",
+      "category": "Particle Simulation",
+      "technologies": [
+        "Houdini"
+      ],
+      "caption": "weather study · 00:05",
+      "homepage": {
+        "highlight": false,
+        "rank": 16
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-015",
+      "title": "School of Fish",
+      "description": "School of fish simulation practice loop",
+      "video": "/public/media/home/vfx-flipbooks/15-school-of-fish.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/15-school-of-fish.jpg",
+      "category": "Procedural Animation",
+      "technologies": [
+        "Houdini",
+        "Particles"
+      ],
+      "caption": "crowd motion study · 00:08",
+      "homepage": {
+        "highlight": false,
+        "rank": 17
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-016",
+      "title": "Ice Attack",
+      "description": "Ice attack VFX practice loop",
+      "video": "/public/media/home/vfx-flipbooks/16-ice-attack.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/16-ice-attack.jpg",
+      "category": "Real-time VFX",
+      "technologies": [
+        "Unreal Engine"
+      ],
+      "caption": "game VFX study · 00:02",
+      "homepage": {
+        "highlight": false,
+        "rank": 18
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-017",
+      "title": "Fire Sword B",
+      "description": "Fire sword B VFX practice loop",
+      "video": "/public/media/home/vfx-flipbooks/17-fire-sword-b.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/17-fire-sword-b.jpg",
+      "category": "Real-time VFX",
+      "technologies": [
+        "Unreal Engine"
+      ],
+      "caption": "game VFX study · 00:02",
+      "homepage": {
+        "highlight": false,
+        "rank": 19
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-018",
+      "title": "Fire Sword A",
+      "description": "Fire sword A VFX practice loop",
+      "video": "/public/media/home/vfx-flipbooks/18-fire-sword-a.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/18-fire-sword-a.jpg",
+      "category": "Real-time VFX",
+      "technologies": [
+        "Unreal Engine"
+      ],
+      "caption": "game VFX study · 00:04",
+      "homepage": {
+        "highlight": false,
+        "rank": 20
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-019",
+      "title": "Robotic Assembly Line",
+      "description": "A procedural animation study using Houdini COPs and attributes to control robotic arm movements and synchronize object generation along a conveyor belt.",
+      "video": "/public/media/home/vfx-flipbooks/19-ice-fabric.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/19-ice-fabric.jpg",
+      "category": "Procedural Animation",
+      "technologies": [
+        "Houdini",
+        "COPs"
+      ],
+      "caption": "Houdini · COPs · procedural animation",
+      "homepage": {
+        "highlight": false,
+        "rank": 21
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-020",
+      "title": "Liquids",
+      "description": "Liquids VFX practice loop",
+      "video": "/public/media/home/vfx-flipbooks/20-liquids.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/20-liquids.jpg",
+      "category": "Fluid Simulation",
+      "technologies": [
+        "Houdini",
+        "Particles"
+      ],
+      "caption": "fluid study · 00:04",
+      "homepage": {
+        "highlight": false,
+        "rank": 22
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    },
+    {
+      "id": "LOOP-021",
+      "title": "Tire Smoke",
+      "description": "Tire smoke VFX practice loop",
+      "video": "/public/media/home/vfx-flipbooks/21-tire-smoke.mp4",
+      "poster": "/public/media/home/vfx-flipbooks/21-tire-smoke.jpg",
+      "category": "FX Simulation",
+      "technologies": [
+        "Houdini"
+      ],
+      "caption": "vehicle VFX study · 00:06",
+      "homepage": {
+        "highlight": false,
+        "rank": 23
+      },
+      "relatedArticles": [],
+      "relatedProjects": [],
+      "state": "published"
+    }
+  ]
+}

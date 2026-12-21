@@ -1,32 +1,32 @@
-name: Deploy production to GitHub Pages
+name: Validate and deploy Atlas
 
 on:
-  push:
+  pull_request:
     branches: [main]
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
+    concurrency:
+      group: atlas-validation-${{ github.event.pull_request.number || (github.event_name == 'push' && 'production' || github.ref) }}
+      cancel-in-progress: ${{ github.event_name != 'push' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+      - name: Set up Python
+        uses: actions/setup-python@v7
         with:
-          enablement: true
+          python-version: '3.13'
 
-      - uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
 
@@ -35,65 +35,29 @@ jobs:
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1
           npx playwright install --with-deps chromium
 
-      - name: Restore verified media for the renderer
-        run: python scripts/media_cdn.py restore
+      - name: Run the shared site validation pipeline
+        run: python scripts/validate_site.py --base-path /
 
-      - name: Build production
-        run: python scripts/build_github_pages.py --base-path "/"
-
-      - name: Check analytics consent and conversion events
-        run: node --test scripts/analytics.test.cjs
-
-      - name: Check CSS contract and navigation commands
-        run: node --test scripts/css-contract.test.cjs scripts/site-navigation.test.cjs
-
-      - name: Check sprite-sheet assembly algorithms
-        run: node --test scripts/sprite-sheet-core.test.cjs
-
-      - name: Check image-compressor export algorithms
-        run: node --test scripts/image-compressor-core.test.cjs
-
-      - name: Check PBR channel data and PNG encoding
-        run: node --test scripts/pbr-channel-core.test.cjs
-
-      - name: Check material-map numerical contracts
-        run: node --test scripts/material-map-core.test.cjs scripts/sdf-core.test.cjs scripts/flow-core.test.cjs
-
-      - name: Check noise maps and canonical components
-        run: node --test scripts/noise-generator-core.test.cjs lab/atlas-ui/contract.test.cjs lab/atlas-ui/project-media.test.cjs lab/atlas-ui/related-records.test.cjs
-
-      - name: Audit production SEO and internal links
-        run: python scripts/audit_site.py
-
-      - name: Check canonical public pages and tool exports
-        run: |
-          python -m http.server 8767 --bind 127.0.0.1 --directory _site >/tmp/atlas-site.log 2>&1 &
-          ATLAS_SERVER_PID=$!
-          trap 'kill "$ATLAS_SERVER_PID"' EXIT
-          node scripts/audit_canonical_browser.cjs
-          node scripts/flow.browser.cjs http://127.0.0.1:8767 /online-tools/flow-map-generator/
-          node scripts/sdf.browser.cjs http://127.0.0.1:8767 /online-tools/sdf-texture-generator/
-          node scripts/pbr-channel.browser.cjs http://127.0.0.1:8767/online-tools/pbr-channel-packer/
-          node scripts/material-map.browser.cjs http://127.0.0.1:8767 /online-tools/normal-map-generator/
-          node scripts/material-map-quality.browser.cjs http://127.0.0.1:8767 /online-tools/normal-map-generator/
-
-      - name: Serve published media from R2
-        run: |
-          python scripts/media_cdn.py prepare
-          python scripts/audit_site.py
-
-      - name: Upload Pages artifact
+      - name: Upload production Pages artifact
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
   deploy:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.validate.result == 'success' }}
+    needs: validate
+    runs-on: ubuntu-latest
+    concurrency:
+      group: atlas-production-deployment
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy validated Pages artifact
         id: deployment
         uses: actions/deploy-pages@v4

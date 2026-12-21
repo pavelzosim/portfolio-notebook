@@ -12,9 +12,21 @@ __pycache__/
 /public/media/**
 # Local authoring files and private project notes
 *.md
+!/README.md
+!/AGENTS.md
+!/ARCHITECTURE.md
+!/content/README.md
+!/lab/atlas-ui/README.md
+!/lab/atlas-ui/REVIEW-RULES.md
 !/content/pages/about.md
 !/content/pages/contact.md
-/content/guides/
+!/content/guides/
+/content/guides/*
+!/content/guides/README.md
+!/content/guides/article-authoring.md
+!/content/guides/seo-indexing-analytics.md
+!/content/guides/ui-ux-design-system.md
+!/content/guides/social-publishing.md
 /content/migration/
 /content/online-tools/plans/
 /content/posts/drafts/

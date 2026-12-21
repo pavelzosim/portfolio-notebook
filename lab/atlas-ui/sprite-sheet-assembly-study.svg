@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 264" role="img" aria-labelledby="title desc">
+  <title id="title">Sprite sheet assembly diagram</title>
+  <desc id="desc">Four animation frames become a two-by-two atlas in reading order. The third frame is highlighted in blue on both sides.</desc>
+  <defs>
+    <path vector-effect="non-scaling-stroke" id="frame-1" d="M0-5V5M-5 0H5"/>
+    <path vector-effect="non-scaling-stroke" id="frame-2" d="M0-13V13M-13 0H13M-6-6L6 6M-6 6L6-6"/>
+    <path vector-effect="non-scaling-stroke" id="frame-3" d="M0-16L4-5L16 0L4 5L0 16L-4 5L-16 0L-4-5Z"/>
+    <path vector-effect="non-scaling-stroke" id="frame-4" d="M0-16V-10M0 10V16M-16 0H-10M10 0H16M-10-10L-7-7M7 7L10 10M-10 10L-7 7M7-7L10-10"/>
+  </defs>
+  <g fill="#242628" font-family="monospace">
+    <text x="24" y="37" font-size="21" font-weight="700">FRAMES</text>
+    <text x="306" y="37" font-size="21" font-weight="700">ATLAS</text>
+    <path d="M24 51H456M24 225H456" fill="none" stroke="#242628" stroke-opacity=".36" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path d="M208 142H281M271 133L281 142L271 151" fill="none" stroke="#242628" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path d="M306 72H456V212H306ZM381 72V212M306 142H456" fill="none" stroke="#242628" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <g transform="translate(24 72)" color="#242628">
+      <rect width="73" height="63" fill="none" fill-opacity=".09" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <text x="7" y="17" font-size="13" fill="currentColor">01</text>
+      <use href="#frame-1" x="36.5" y="36.5" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g transform="translate(112 72)" color="#242628">
+      <rect width="73" height="63" fill="none" fill-opacity=".09" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <text x="7" y="17" font-size="13" fill="currentColor">02</text>
+      <use href="#frame-2" x="36.5" y="36.5" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g transform="translate(24 149)" color="#0000aa">
+      <rect width="73" height="63" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <text x="7" y="17" font-size="13" fill="currentColor">03</text>
+      <use href="#frame-3" x="36.5" y="36.5" fill="currentColor" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g transform="translate(112 149)" color="#242628">
+      <rect width="73" height="63" fill="none" fill-opacity=".09" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <text x="7" y="17" font-size="13" fill="currentColor">04</text>
+      <use href="#frame-4" x="36.5" y="36.5" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g transform="translate(306 72)" color="#242628">
+      <text x="7" y="17" font-size="13" fill="currentColor">01</text>
+      <use href="#frame-1" x="37.5" y="40" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g transform="translate(381 72)" color="#242628">
+      <text x="7" y="17" font-size="13" fill="currentColor">02</text>
+      <use href="#frame-2" x="37.5" y="40" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g transform="translate(306 142)" color="#0000aa">
+      <rect width="75" height="70" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <text x="7" y="17" font-size="13" fill="currentColor">03</text>
+      <use href="#frame-3" x="37.5" y="40" fill="currentColor" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g transform="translate(381 142)" color="#242628">
+      <text x="7" y="17" font-size="13" fill="currentColor">04</text>
+      <use href="#frame-4" x="37.5" y="40" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </g>
+    <text x="24" y="249" font-size="13">04 INPUT FRAMES</text>
+    <text x="306" y="249" font-size="13">2 &#215; 2 GRID</text>
+  </g>
+</svg>
