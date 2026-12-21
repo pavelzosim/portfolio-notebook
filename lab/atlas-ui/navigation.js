@@ -11,7 +11,14 @@ export function setupNavigation(page){
   let active=outline[0];
   for(const item of outline)if(item.target.getBoundingClientRect().top<=edge)active=item;
   const main=document.querySelector('main').getBoundingClientRect();
-  if(main.bottom<=innerHeight-64)active=outline.at(-1);
+  if(main.bottom<=innerHeight-64){
+   // A requested heading near the top can still be visible when scrolling reaches its limit.
+   const anchor=page==='home'&&document.body.hasAttribute('data-home-art-direction')
+    ?outline.find(item=>item.link.hash===location.hash)
+    :null;
+   const bounds=anchor?.target.getBoundingClientRect();
+   active=bounds&&bounds.top<=edge+64&&bounds.bottom>edge?anchor:outline.at(-1);
+  }
   for(const item of outline){if(item===active)item.link.setAttribute('aria-current','location');else item.link.removeAttribute('aria-current');}
   if(page==='home'){
    const draftPages={projects:'projects',tools:'tools','online-tools':'index',blog:'blog',overview:'home'};
@@ -22,7 +29,7 @@ export function setupNavigation(page){
     else a.removeAttribute('aria-current');
    }
    const matching=[...document.querySelectorAll('.commander a')].find(matches);
-   const fallback=document.querySelector('.commander a[href="?page=home"],.commander a[href="/"]');
+   const fallback=document.querySelector('.commander a[href="?page=home"],.commander a[href="?page=home&clean=1"],.commander a[href="/"]');
    for(const a of document.querySelectorAll('.commander a')){a.removeAttribute('aria-current');if(a===(matching||fallback))a.setAttribute('aria-current','location');}
   }
  };

@@ -124,6 +124,7 @@ body:has(#overview.intro-profile) .section-label em {
 }
 
 body:has(#overview.intro-profile) .section-intro,
+body:has(#overview.intro-profile) #contacts .contact-lead,
 body:has(#overview.intro-profile) .vfx-intro {
   font-size:var(--label);
   color:var(--secondary);
@@ -133,6 +134,25 @@ body:has(#overview.intro-profile) .vfx-intro {
 
 body:has(#overview.intro-profile) .vfx-intro {
   font-size:14px;
+}
+
+body:has(#overview.intro-profile) #contacts .contact-panel dl > div {
+  padding:var(--space-md) var(--space-flow);
+}
+
+body:has(#overview.intro-profile) #contacts .contact-panel dt {
+  font-size:var(--meta);
+  line-height:1.5;
+}
+
+body:has(#overview.intro-profile) #contacts .contact-panel dd a {
+  color:var(--blue);
+}
+
+@media (min-width:761px) {
+  body:has(#overview.intro-profile) #contacts .contact-panel dl > div:not(:first-child) {
+    border-inline-start:var(--border-width) solid var(--border-color);
+  }
 }
 
 body:has(#overview.intro-profile) .section-split {
@@ -179,6 +199,12 @@ body:has(#overview.intro-profile) #overview .hero-row {
   margin-bottom:var(--space-flow);
 }
 
+@media (min-width:1440px) {
+  body:has(#overview.intro-profile) #overview .hero-row {
+    margin-bottom:var(--space-sm);
+  }
+}
+
 body:has(#overview.intro-profile) #overview .hero-row h1 {
   color:var(--ink);
   margin:0;
@@ -217,7 +243,7 @@ body:has(#overview.intro-profile) #overview .hero-video {
 }
 
 body:has(#overview.intro-profile) #overview .profile-row {
-  margin-bottom:var(--space-flow);
+  margin-bottom:var(--space-md);
   color:#0A0A0A;
 }
 
@@ -686,6 +712,18 @@ body:has(#overview.intro-profile) #passport .meta-block {
   margin-bottom:var(--space-flow);
 }
 
+body:has(#overview.intro-profile) #passport > .meta-block:first-child > ul {
+  margin-block:0;
+}
+
+body:has(#overview.intro-profile) #passport > .meta-block:first-child > ul > li {
+  margin-bottom:0;
+}
+
+body:has(#overview.intro-profile) #passport > .meta-block:first-child > ul > li:not(:first-child) {
+  margin-top:var(--space-xs);
+}
+
 body:has(#overview.intro-profile) #passport .gumroad-shelf {
   padding:var(--space-md);
   margin-bottom:var(--space-flow);
@@ -722,6 +760,34 @@ body:has(#overview.intro-profile) #passport .gumroad-shelf__action {
   align-self:start;
   font-size:var(--meta);
   line-height:1.4;
+}
+
+body:has(#overview.intro-profile) #passport [data-gumroad-shelf] .gumroad-shelf__action:hover:not(:focus-visible) {
+  border-color:transparent;
+}
+
+body:has(#overview.intro-profile) #passport [data-gumroad-shelf],
+body:has(#overview.intro-profile) #passport [data-online-tools-shelf] {
+  padding-block:var(--space-sm);
+  background:var(--document-paper);
+}
+
+body:has(#overview.intro-profile) #passport [data-gumroad-shelf] .gumroad-shelf__slide strong,
+body:has(#overview.intro-profile) #passport [data-online-tools-shelf] .gumroad-shelf__slide strong {
+  margin-top:var(--space-xs);
+}
+
+body:has(#overview.intro-profile) #passport [data-gumroad-shelf] .gumroad-shelf__slide > span,
+body:has(#overview.intro-profile) #passport [data-online-tools-shelf] .gumroad-shelf__slide > span {
+  margin-bottom:var(--space-xs);
+}
+
+body:has(#overview.intro-profile) #passport [data-gumroad-shelf] .gumroad-shelf__nav,
+body:has(#overview.intro-profile) #passport [data-online-tools-shelf] .gumroad-shelf__nav {
+  display:flex;
+  width:fit-content;
+  margin-inline:auto;
+  margin-top:var(--space-sm);
 }
 
 body:has(#overview.intro-profile) #passport .gumroad-shelf__nav output {
@@ -968,4 +1034,8 @@ body:has(#overview.intro-profile) #passport {
 body:has(#overview.intro-profile) .page-footer {
   width:calc(100% - 2 * var(--space-flow));
 }
+}
+
+body:has(#overview.intro-profile) #passport > .meta-block > .tag-cloud {
+  gap:var(--space-xs);
 }

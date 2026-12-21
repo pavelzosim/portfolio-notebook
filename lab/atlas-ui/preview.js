@@ -15,7 +15,7 @@ if(!publicPage&&routeParams.get('page')==='mathLab'){
  history.replaceState(null,'','?'+routeParams);
 }
 const routeSlug=document.body.dataset.slug||routeParams.get('slug');
-import {setupNavigation} from './navigation.js?v=review-24';
+import {setupNavigation} from './navigation.js?v=review-26';
 import {setupHomeInteractions} from './home.js?v=review-199';
 import {renderTools} from './tools.js?v=review-138';
 import {renderBlog} from './blog.js?v=review-120';
@@ -26,7 +26,7 @@ import {setupCompressorPanel} from './compressor-panel.js?v=review-126';
 import {setupNoisePanel,setupNoisePresets} from './noise-panel.js?v=review-131';
 import {createControlDisclosure} from './control-disclosure.js?v=review-84';
 import {setupShelfCarousels} from './shelf-carousel.js?v=review-186';
-import {applyShadedHighlight,renderRecordPreviews} from './record-preview.js?v=review-186';
+import {applyShadedHighlight,renderRecordPreviews} from './record-preview.js?v=review-187';
 import {setupProductLists} from './product-list.js?v=review-108';
 import {setupToolCatalog,toolRoutes} from './tool-catalog.js?v=review-195';
 import {renderProjectCards} from './project-card.js?v=review-114';
@@ -226,6 +226,7 @@ const homeEditorialSections = [
 
 function renderEditorialHome(records,{homeDraft}){
  const pageFooter=document.querySelector('.page-footer');
+ if(homeDraft&&routeParams.get('clean')==='1')pageFooter?.querySelector('[data-review-footer-note]')?.remove();
  for(const item of homeEditorialSections){
   const section = main.querySelector('#'+item.anchor);
   section.querySelector('h2').textContent = item.title;
@@ -237,7 +238,7 @@ function renderEditorialHome(records,{homeDraft}){
   description.textContent = item.description;
   strip.before(description);
   const highlights = item.highlights.map(id => records.find(record => record.id === id && isPublished(record))).filter(Boolean);
-  renderRecordPreviews(strip,highlights,{limit:4,shaded:homeDraft&&item.key==='rd'});
+  renderRecordPreviews(strip,highlights,{limit:4,shaded:homeDraft,showKind:item.key==='articles'});
   section.querySelector('.section-split span').textContent = 'Latest · index';
   window.atlasRenderRecentList(section.querySelector('[data-home-recent],[data-blog-recent]'),editorialIndex(records,item.key),{preserveOrder:homeDraft});
   const footer = section.querySelector('.section-foot');
@@ -248,7 +249,8 @@ function renderEditorialHome(records,{homeDraft}){
   const footerLink=document.createElement('a');
   footerLink.href='#'+item.anchor;
   footerLink.textContent=item.nav;
-  pageFooter?.append(' · ',footerLink);
+  if(pageFooter?.textContent.trim())pageFooter.append(' · ');
+  pageFooter?.append(footerLink);
  }
 }
 
@@ -256,6 +258,7 @@ function renderProceduralEnvironments(records,{homeDraft}){
  const discipline='procedural-environments';
  const section=main.querySelector('#environment');
  section.querySelector('h2').textContent=disciplineTitles[discipline];
+ if(homeDraft)section.querySelector('.section-label em').textContent='HIGHLIGHTS';
  section.querySelector('.section-intro').textContent='Procedural world building, modular architecture, terrain generation and environment systems. From Houdini asset generation to runtime integration in Unreal Engine and Unity.';
  const strip=section.querySelector('[data-env-highlights]');
  const eligible=records.filter(record=>isPublished(record)&&record.disciplines?.includes(discipline));
@@ -342,6 +345,12 @@ async function home(){
  const wire=source.querySelector('.wire-block');if(wire)left.prepend(clean(wire));
  const contacts=source.querySelector('.rail-links');if(contacts)left.append(clean(contacts));
  sourceRail(source);localToolLinks(main);localToolLinks(right);
+ if(homeDraft){
+  for(const nav of right.querySelectorAll(':is([data-gumroad-shelf],[data-online-tools-shelf]) .gumroad-shelf__nav')){
+   nav.classList.add('browser-tools-pagination');
+   nav.querySelectorAll('button').forEach(button=>button.classList.add('button'));
+  }
+ }
  const homeShelves=shelves({homeDraft});
  await loadScript('/scripts/post-registry.js?v=3');
  // Renderers contain content selection only; no legacy styles or shell handlers.
@@ -353,6 +362,7 @@ async function home(){
  await rendered;
  if(homeDraft){
   const toolsSection=main.querySelector('#tools');
+  toolsSection.querySelector('.section-label em').textContent='HIGHLIGHTS';
   const highlightedTools=new Map(registry.records.filter(record=>record.toolsHome?.highlight)
    .map(record=>[record.id,record]));
   toolsSection.querySelectorAll('[data-tools-highlights] .highlight-card').forEach(card=>{
@@ -406,6 +416,32 @@ async function home(){
    if(heading.closest('#projects'))heading.textContent='Selected Projects';
    heading.prepend(label,' ');
   });
+ }
+ if(homeDraft){
+  const cv=main.querySelector('#specialization .author-record-line a[download]');
+  const action=document.createElement('span');
+  action.className='atlas-btn-shadow';
+  cv.replaceWith(action);
+  action.append(cv);
+
+  const onlineTools=main.querySelector('#online-tools');
+  const nav=onlineTools.querySelector('.browser-tools-nav');
+  const footer=onlineTools.querySelector('.section-foot');
+  const browse=footer.querySelector('a');
+  const previous=nav.querySelector('[data-home-tools-prev]');
+  const next=nav.querySelector('[data-home-tools-next]');
+  const pagination=document.createElement('div');
+  pagination.className='browser-tools-pagination';
+  pagination.setAttribute('role','group');
+  pagination.setAttribute('aria-label','Online Tools slides');
+  previous.textContent='\u2190';
+  next.textContent='\u2192';
+  pagination.append(previous,nav.querySelector('[data-home-tools-count]'),next);
+  browse.className='browser-tools-browse';
+  browse.textContent='Browse Online Tools \u2192';
+  nav.classList.add('browser-tools-nav--compact');
+  nav.replaceChildren(pagination,browse);
+  footer.remove();
  }
  await setupHomeInteractions(main,registry.records,{vfxRecords});
  if(homeDraft){
@@ -609,7 +645,11 @@ try{
    if(label?.nodeType!==Node.TEXT_NODE)continue;
    const text=label.textContent.trim();
    if(page==='home'&&!routeParams.has('static')&&link.closest('.commander')){
-    if(text==='Notes'&&routeParams.get('clean')==='1')link.href='?page=home&clean=1#notes';
+    const destination=new URL(link.href);
+    if(routeParams.get('clean')==='1'&&destination.searchParams.get('page')==='home'){
+     destination.searchParams.set('clean','1');
+     link.href=destination.search+destination.hash;
+    }
     continue;
    }
    if(text==='Notes'||text==='Blog'){

@@ -34,7 +34,7 @@ export function applyShadedHighlight(card,{date,dateTime,footer}={}){
  }
 }
 
-export function renderRecordPreviews(target,records,{limit=4,shaded=false}={}){
+export function renderRecordPreviews(target,records,{limit=4,shaded=false,showKind=false}={}){
  target.replaceChildren();
  for(const record of records.filter(r=>r.image).slice(0,limit)){
   const card=document.createElement('a');card.className='highlight-card';card.href=record.localPath||record.publicUrl||record.sourceUrl;
@@ -49,10 +49,12 @@ export function renderRecordPreviews(target,records,{limit=4,shaded=false}={}){
   if(shaded){
    card.setAttribute('aria-label',record.title);
    const technologies=record.tags.map(tag=>technologyNames.get(tag.toLowerCase())).filter(Boolean);
-   const footer=technologies.length?document.createElement('span'):null;
+   const footerLabels=[...new Set(technologies)];
+   if(showKind&&record.kind)footerLabels.unshift(record.kind.toUpperCase());
+   const footer=footerLabels.length?document.createElement('span'):null;
    if(footer){
     footer.className='highlight-technologies';
-    footer.textContent=[...new Set(technologies)].join(' · ');
+    footer.textContent=footerLabels.join(' · ');
    }
    const dateTime=record.datePublished;
    applyShadedHighlight(card,{date:dateTime?.slice(0,7).replace('-','.'),dateTime,footer});
