@@ -17,6 +17,7 @@
     highlightTarget.replaceChildren();
     posts.filter(post => post.image).slice(0, 4).forEach(post => {
       const article = make('article', 'highlight-card');
+      article.dataset.postId = post.id;
       const cover = make('a', 'card-cover');
       cover.href = postUrl(post);
       const image = document.createElement('img');

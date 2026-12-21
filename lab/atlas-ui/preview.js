@@ -16,17 +16,17 @@ if(!publicPage&&routeParams.get('page')==='mathLab'){
 }
 const routeSlug=document.body.dataset.slug||routeParams.get('slug');
 import {setupNavigation} from './navigation.js?v=review-24';
-import {setupHomeInteractions} from './home.js?v=review-194';
+import {setupHomeInteractions} from './home.js?v=review-199';
 import {renderTools} from './tools.js?v=review-138';
 import {renderBlog} from './blog.js?v=review-120';
 import {disciplineTitles,editorialIndex,isPublished,publishedSeriesParts} from './editorial-index.js?v=3';
-import {renderProject} from './project.js?v=review-180';
+import {renderProject} from './project.js?v=review-181';
 import {relatedRecords,selectRelatedArticles} from './related-records.js?v=review-195';
 import {setupCompressorPanel} from './compressor-panel.js?v=review-126';
 import {setupNoisePanel,setupNoisePresets} from './noise-panel.js?v=review-131';
 import {createControlDisclosure} from './control-disclosure.js?v=review-84';
 import {setupShelfCarousels} from './shelf-carousel.js?v=review-186';
-import {renderRecordPreviews} from './record-preview.js?v=review-184';
+import {applyShadedHighlight,renderRecordPreviews} from './record-preview.js?v=review-186';
 import {setupProductLists} from './product-list.js?v=review-108';
 import {setupToolCatalog,toolRoutes} from './tool-catalog.js?v=review-195';
 import {renderProjectCards} from './project-card.js?v=review-114';
@@ -35,8 +35,8 @@ import {createToolFeedback} from './tool-feedback.js?v=review-128';
 import {setupArticleNavigation,createDraftSeriesNavigation,createSeriesNavigation} from './article-navigation.js?v=review-313';
 import {setupSpritePanel} from './sprite-panel.js?v=review-122';
 import {renderArticlePassport} from './article-passport.js?v=review-166';
-import {completeStyleGuide} from './style-guide.js?v=review-294';
-import {createSiteRoutes} from './site-routes.js?v=review-196';
+import {completeStyleGuide} from './style-guide.js?v=review-299';
+import {createSiteRoutes} from './site-routes.js?v=review-197';
 import {adaptArticle,extractArticleBody,enhanceArticle} from './article-adapter.js?v=review-272';
 import {renderSiteReview} from './site-review.js?v=review-145';
 let site;
@@ -61,16 +61,15 @@ function sourceRail(source){const rail=source.querySelector('.meta-rail');if(rai
 function localToolLinks(root){root.querySelectorAll('a[href="/online-tools/sprite-sheet-assembly/"]').forEach(a=>a.href='?page=tool');}
 function shelves(options){return setupShelfCarousels(document,options);}
 function renderHomeDraftProjects(section, records, {artDirection=false}={}){
+ const projectYear = record => record.projectParticipationYear ?? Number(record.projectRelease?.date.slice(0,4) || 0);
  const contributions = {
   'PRJ-001': {
    lines: ['Art Direction · Technical Art', 'UI Design · Motion Graphics'],
    summary: 'Art direction, technical art, UI design and motion graphics for NASA’s interactive XR educational experience.',
-   personalCredit: 'https://winners.webbyawards.com/winner/pavel-zosim',
   },
   'PRJ-002': {
    lines: ['Real-time VFX · Shader Development'],
    summary: 'Developed real-time visual effects and shaders for the immersive cinema experience.',
-   webbyNomination: 'https://winners.webbyawards.com/2026/apps-software-immersive/immersive-experiences/best-immersive-technology-innovation/382577/blumhouse-enhanced-cinema',
   },
   ...(artDirection?{'PRJ-003': {
    summary: 'Designed an interactive airport experience around a continuous flight cycle, coordinating dozens of aviation technologies through timed hotspots, camera navigation and timeline controls.',
@@ -115,16 +114,51 @@ function renderHomeDraftProjects(section, records, {artDirection=false}={}){
  const selected = cards.filter(card => byPath.has(card.getAttribute('href'))).slice(0, 4);
  selected.forEach(card => {
   const {id} = byPath.get(card.getAttribute('href'));
-  if(contributions[id])setLines(card.querySelector('small'),contributions[id].lines);
+  if(contributions[id]?.lines)setLines(card.querySelector('small'),contributions[id].lines);
   updateRecognition(card.querySelector('.highlight-award'),id);
  });
+ if(artDirection){
+  const airport = records.find(record => record.id === 'PRJ-003');
+  const speedZoneIndex = selected.findIndex(card => byPath.get(card.getAttribute('href')).id === 'PRJ-005');
+  if(airport?.image && speedZoneIndex !== -1){
+   const card = selected[speedZoneIndex].cloneNode(true);
+   card.href = projectPath(airport);
+   const image = card.querySelector('img');
+   image.src = airport.image;
+   image.alt = '';
+   card.querySelector('.highlight-kind').textContent = airport.metaType;
+   card.querySelector('strong').textContent = airport.title;
+   card.querySelector('small').textContent = airport.role;
+   card.querySelector('.highlight-award')?.remove();
+   selected[speedZoneIndex] = card;
+  }
+  const crop = {
+   'PRJ-001':'50% 41%',
+   'PRJ-002':'50% 63%',
+   'PRJ-003':'75% 50%',
+   'PRJ-004':'50% 47%',
+  };
+  for(const card of selected){
+   const record=byPath.get(card.getAttribute('href'));
+   const {id}=record;
+   const award=card.querySelector('.highlight-award');
+   card.dataset.projectHighlight='';
+   if(crop[id])card.querySelector('img').style.objectPosition=crop[id];
+   applyShadedHighlight(card,{date:projectYear(record),footer:award});
+   if(award){
+    if(id==='PRJ-004')award.firstChild.replaceWith('Project Awards',document.createElement('br'));
+    else if(recognition[id])award.firstChild.textContent=id==='PRJ-002'?'Project Nominations':'Project Awards';
+   }
+  }
+ }
  highlights.replaceChildren(...selected);
 
  const index = section.querySelector('.project-records');
  const originalRows = new Map([...index.querySelectorAll('a[href]')].map(row => [row.getAttribute('href'), row]));
  const template = index.firstElementChild;
  const collator = new Intl.Collator('en');
- const ordered = [...records].sort((a,b) => collator.compare(a.title,b.title) || collator.compare(a.id,b.id));
+ const yearOrder = (a,b) => projectYear(b)-projectYear(a);
+ const ordered = [...records].sort((a,b) => (artDirection?yearOrder(a,b):0) || collator.compare(a.title,b.title) || collator.compare(a.id,b.id));
  const rows = ordered.slice(0, 5).map(record => {
   const path = projectPath(record);
   const original = originalRows.get(path);
@@ -133,6 +167,18 @@ function renderHomeDraftProjects(section, records, {artDirection=false}={}){
   row.querySelector('.record-date').textContent = record.id;
   row.querySelector('.record-main strong').textContent = record.title;
   row.querySelector('.record-summary').textContent = contributions[record.id]?.summary || record.summary;
+  if(artDirection){
+   row.removeAttribute('role');
+   row.dataset.projectId=record.id;
+   const date=row.querySelector('.record-date');
+   const discipline=row.querySelector('.record-state');
+   const year=projectYear(record);
+   date.textContent=year||'—';
+   if(!year)date.setAttribute('aria-label','Project date unconfirmed');
+   discipline.textContent=(record.disciplines||[]).map(id=>disciplineTitles[id]).filter(Boolean).join(' · ');
+   row.querySelector('.highlight-award')?.remove();
+   return row;
+  }
   if(original)updateRecognition(row.querySelector('.highlight-award'),record.id);
   if(!original){
    row.querySelector('.record-state').textContent = record.metaType || record.type;
@@ -149,11 +195,19 @@ function renderHomeDraftProjects(section, records, {artDirection=false}={}){
  });
  index.replaceChildren(...rows);
  const sources = section.querySelector('.section-foot > span');
+ if(artDirection){
+  index.setAttribute('role','group');
+  index.setAttribute('aria-label','Project records');
+  const action=section.querySelector('.section-foot .atlas-btn');
+  action.textContent='Browse all projects →';
+  sources.remove();
+  return;
+ }
  const emmy = records.find(record => record.id === 'PRJ-002')?.awards?.find(award => award.url?.includes('televisionacademy.com'));
  for(const [label, url] of [
-  ['NASA · verified Webby credit', contributions['PRJ-001'].personalCredit],
+  ['NASA · verified Webby credit', records.find(record=>record.id==='PRJ-001')?.recognitionSources?.[0]?.url],
   ['Blumhouse · Television Academy', emmy?.url],
-  ['Blumhouse · Webby nomination', contributions['PRJ-002'].webbyNomination],
+  ['Blumhouse · Webby nomination', records.find(record=>record.id==='PRJ-002')?.recognitionSources?.[0]?.url],
  ]){
   if(!url)continue;
   const link = document.createElement('a');
@@ -164,13 +218,13 @@ function renderHomeDraftProjects(section, records, {artDirection=false}={}){
 }
 
 const homeEditorialSections = [
- {anchor:'notes', key:'rd', title:'Research & Development', nav:'R&D', highlights:['RND-005','NOTE-018','RND-004','RND-001'],
+ {anchor:'notes', key:'rd', title:'Research & Development', nav:'R&D', highlights:['NOTE-018','RND-002','TOOL-005','TOOL-006'],
   description:'Experiments, production techniques and engineering decisions behind procedural systems, real-time graphics and technical art workflows.'},
  {anchor:'blog', key:'articles', title:'Technical Articles', nav:'Articles', highlights:['MATH-001','NOTE-001','REF-001','NOTE-016'],
   description:'Technical guides, interactive explanations and practical references covering mathematics, rendering, shaders and computer graphics.'},
 ];
 
-function renderEditorialHome(records){
+function renderEditorialHome(records,{homeDraft}){
  const pageFooter=document.querySelector('.page-footer');
  for(const item of homeEditorialSections){
   const section = main.querySelector('#'+item.anchor);
@@ -182,10 +236,10 @@ function renderEditorialHome(records){
   description.className = 'section-intro';
   description.textContent = item.description;
   strip.before(description);
-  const highlights = item.highlights.map(id => records.find(record => record.id === id && record.section === item.key && isPublished(record))).filter(Boolean);
-  renderRecordPreviews(strip,highlights,{limit:4});
+  const highlights = item.highlights.map(id => records.find(record => record.id === id && isPublished(record))).filter(Boolean);
+  renderRecordPreviews(strip,highlights,{limit:4,shaded:homeDraft&&item.key==='rd'});
   section.querySelector('.section-split span').textContent = 'Latest · index';
-  window.atlasRenderRecentList(section.querySelector('[data-home-recent],[data-blog-recent]'),editorialIndex(records,item.key));
+  window.atlasRenderRecentList(section.querySelector('[data-home-recent],[data-blog-recent]'),editorialIndex(records,item.key),{preserveOrder:homeDraft});
   const footer = section.querySelector('.section-foot');
   footer.firstElementChild.textContent = item.title;
   const browse = footer.querySelector('a');
@@ -198,22 +252,22 @@ function renderEditorialHome(records){
  }
 }
 
-function renderProceduralEnvironments(records){
+function renderProceduralEnvironments(records,{homeDraft}){
  const discipline='procedural-environments';
  const section=main.querySelector('#environment');
  section.querySelector('h2').textContent=disciplineTitles[discipline];
  section.querySelector('.section-intro').textContent='Procedural world building, modular architecture, terrain generation and environment systems. From Houdini asset generation to runtime integration in Unreal Engine and Unity.';
  const strip=section.querySelector('[data-env-highlights]');
  const eligible=records.filter(record=>isPublished(record)&&record.disciplines?.includes(discipline));
- const highlights=['NOTE-018','CASE-001','RND-004','NOTE-015']
+ const highlights=['NOTE-019','NOTE-015','RND-004','CASE-001']
   .map(id=>eligible.find(record=>record.id===id)).filter(Boolean);
- renderRecordPreviews(strip,highlights,{limit:4});
+ renderRecordPreviews(strip,highlights,{limit:4,shaded:homeDraft});
  const index=document.createElement('div');
  index.className='home-records';
  index.setAttribute('role','list');
  index.setAttribute('aria-label','Latest procedural environment records');
  strip.after(index);
- window.atlasRenderRecentList(index,editorialIndex(records,null,{discipline}));
+ window.atlasRenderRecentList(index,editorialIndex(records,null,{discipline}),{preserveOrder:homeDraft});
  const browse=section.querySelector('.section-foot a');
  browse.href='?page=blog&discipline='+discipline;
  browse.textContent='Browse all procedural environments →';
@@ -226,9 +280,6 @@ async function home(){
  if(homeDraft){
   document.body.dataset.homeArtDirection='';
   main.querySelector('#notes').before(main.querySelector('#projects'));
-  main.querySelectorAll(':scope > section[id] > .section-label > span:first-child').forEach((label,index)=>{
-   label.textContent='§ '+String(index+2).padStart(2,'0');
-  });
  }
  if(!publicPage)renderHomeDraftProjects(main.querySelector('#projects'),site.projects,{artDirection:homeDraft});
  const overview=main.querySelector('#overview');
@@ -238,46 +289,51 @@ async function home(){
   overview.querySelector('.doc-flags')?.remove();
   overview.querySelector('.title-role').textContent='Technical Artist / Realtime\u00a0VFX';
   overview.querySelector('.tagline-mark').textContent='CODE × ART → AUTOMATE';
-  const [bio, projects] = overview.querySelectorAll('.hero-text .abstract');
-  bio.textContent = 'I build procedural systems, real-time visual effects, shaders and production tools for games and immersive experiences.';
-  projects.innerHTML = 'My work includes <a href="?page=project&slug=nasa-first-woman">NASA’s First Woman</a>, <a href="?page=project&slug=meta-blumhouse-xr-experience">Blumhouse Enhanced Cinema</a> with Nexus Studios, and <a href="?page=project&slug=deloitte-virtual-factory">Deloitte’s Virtual Factory</a>.';
-  const video=overview.querySelector('.hero-video');
-  const message=overview.querySelector('.profile-row .hero-cta');
-  const cv=main.querySelector('#about a[download]');
-  if(video&&message&&cv){
-   const actions=document.createElement('div');
-   actions.className='overview-actions';
-   const download=cv.cloneNode(true);
-   download.className='button button--outline';
-   message.className='button';
-   message.textContent='Write a message →';
-   actions.append(download,message);
-   video.append(actions);
+  if(homeDraft){
+   overview.querySelector('.profile-row .hero-cta').textContent='Write a message →';
+  }else{
+   const [bio, projects] = overview.querySelectorAll('.hero-text .abstract');
+   bio.textContent = 'I build procedural systems, real-time visual effects, shaders and production tools for games and immersive experiences.';
+   projects.innerHTML = 'My work includes <a href="?page=project&slug=nasa-first-woman">NASA’s First Woman</a>, <a href="?page=project&slug=meta-blumhouse-xr-experience">Blumhouse Enhanced Cinema</a> with Nexus Studios, and <a href="?page=project&slug=deloitte-virtual-factory">Deloitte’s Virtual Factory</a>.';
+   const video=overview.querySelector('.hero-video');
+   const message=overview.querySelector('.profile-row .hero-cta');
+   const cv=main.querySelector('#about a[download]');
+   if(video&&message&&cv){
+    const actions=document.createElement('div');
+    actions.className='overview-actions';
+    const download=cv.cloneNode(true);
+    download.className='button button--outline';
+    message.className='button';
+    message.textContent='Write a message →';
+    actions.append(download,message);
+    video.append(actions);
+   }
+   const profileFacts = [
+    ['Experience', '18+ yrs CG · 6+ yrs Real-time'],
+    ['Core Tools', 'Houdini · Unreal Engine · Unity'],
+    ['Location', 'Chișinău, Moldova'],
+    ['Availability', 'Open to opportunities'],
+   ];
+   overview.querySelectorAll('.profile-facts > div').forEach((field, index) => {
+    const [label, value] = profileFacts[index];
+    field.querySelector('dt').textContent = label;
+    const definition = field.querySelector('dd');
+    const statusMarker = definition.querySelector('span');
+    if (statusMarker) definition.replaceChildren(statusMarker, ' ' + value);
+    else definition.textContent = value;
+   });
   }
-  const profileFacts = [
-   ['Experience', '18+ yrs CG · 6+ yrs Real-time'],
-   ['Core Tools', 'Houdini · Unreal Engine · Unity'],
-   ['Location', 'Chișinău, Moldova'],
-   ['Availability', 'Open to opportunities'],
-  ];
-  overview.querySelectorAll('.profile-facts > div').forEach((field, index) => {
-   const [label, value] = profileFacts[index];
-   field.querySelector('dt').textContent = label;
-   const definition = field.querySelector('dd');
-   const statusMarker = definition.querySelector('span');
-   if (statusMarker) definition.replaceChildren(statusMarker, ' ' + value);
-   else definition.textContent = value;
-  });
  }
  main.querySelectorAll('.doc-section,.doc-head').forEach(el=>{el.classList.remove('doc-section','doc-head');el.classList.add('document-section');});
  main.querySelectorAll('div.record-list').forEach(el=>{el.classList.remove('record-list');el.classList.add('home-records');});
+ if(homeDraft)main.querySelector('#tools > details.home-store')?.remove();
  setupProductLists(main);
  const entries=[...source.querySelectorAll('.rail>ol a')].map(a=>{
   const href=a.getAttribute('href');
   const editorial=!publicPage&&homeEditorialSections.find(item=>'#'+item.anchor===href);
   return [href,editorial?editorial.nav:a.querySelector('b').textContent];
  });
- const homeLabels={projects:'Selected Projects',notes:'Research & Development',environment:'Procedural Environments',vfx:'VFX, Shaders & Simulations',tools:'Tools & Assets',blog:'Technical Articles',specialization:'Technical Specialization'};
+ const homeLabels={overview:'Overview',projects:'Projects',notes:'R&D',environment:'Environments',vfx:'VFX',tools:'Tools & Assets','online-tools':'Online Tools',blog:'Articles',specialization:'Specialization',contacts:'Contacts'};
  const orderedEntries=homeDraft?[...main.querySelectorAll(':scope > section[id]')].map(section=>{
   const href='#'+section.id;
   return [href,homeLabels[section.id]||entries.find(entry=>entry[0]===href)?.[1]||section.id];
@@ -285,43 +341,101 @@ async function home(){
  outline('CONTENTS.md',orderedEntries,1);
  const wire=source.querySelector('.wire-block');if(wire)left.prepend(clean(wire));
  const contacts=source.querySelector('.rail-links');if(contacts)left.append(clean(contacts));
- sourceRail(source);localToolLinks(main);localToolLinks(right);shelves({homeDraft});
+ sourceRail(source);localToolLinks(main);localToolLinks(right);
+ const homeShelves=shelves({homeDraft});
  await loadScript('/scripts/post-registry.js?v=3');
  // Renderers contain content selection only; no legacy styles or shell handlers.
  const ready=type=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error(`${type}: registry render timed out`)),10000);document.addEventListener(type,()=>{clearTimeout(timer);resolve();},{once:true});});
  const rendered=Promise.all([ready('homepage:records-ready'),ready('tools:records-ready')]);
  await loadScript('/scripts/home-content.js?v=9');
- await loadScript('/scripts/tools-content.js?v=7');
+ await loadScript('/scripts/tools-content.js?v=8');
  const registry=await window.atlasFetchRegistry('/content/posts/index.json');
  await rendered;
  if(homeDraft){
   const toolsSection=main.querySelector('#tools');
+  const highlightedTools=new Map(registry.records.filter(record=>record.toolsHome?.highlight)
+   .map(record=>[record.id,record]));
+  toolsSection.querySelectorAll('[data-tools-highlights] .highlight-card').forEach(card=>{
+   const dateTime=highlightedTools.get(card.dataset.postId)?.datePublished;
+   applyShadedHighlight(card,{date:dateTime?.slice(0,7).replace('-','.'),dateTime});
+   card.querySelector('.card-actions').classList.add('shaded-highlight-footer');
+  });
   toolsSection.querySelector('.section-intro').textContent='Procedural tools, pipeline automation, and production-ready assets developed to streamline workflows across Houdini, game engines, and digital content creation.';
   toolsSection.querySelector('.section-split span').textContent='Tools & Assets Index';
   window.atlasRenderRecentList(toolsSection.querySelector('[data-tools-recent]'),
-   editorialIndex(registry.records,'tools-assets',{sort:'title'}),{preserveOrder:true});
+   editorialIndex(registry.records,'tools-assets'),{preserveOrder:true});
   toolsSection.querySelector('.section-foot a').textContent='Browse all Tools & Assets →';
  }
  if(!publicPage){
-  renderEditorialHome(registry.records);
-  renderProceduralEnvironments(registry.records);
+  renderEditorialHome(registry.records,{homeDraft});
+  renderProceduralEnvironments(registry.records,{homeDraft});
  }
  else renderRecordPreviews(main.querySelector('[data-home-highlights]'),registry.records
   .filter(record=>record.homepage?.highlight).sort((a,b)=>(a.homepage.rank??0)-(b.homepage.rank??0)));
- await loadScript('./wireframe-shape.js?v=review-104');
+ await loadScript('./wireframe-shape.js?v=review-105');
  let vfxRecords;
  if(homeDraft){
   const vfx=main.querySelector('[data-vfx-section]');
   vfx.querySelector('h2').textContent='VFX, Shaders & Simulations';
   vfx.querySelector('.vfx-intro').textContent='A selection of visual effects, shader experiments, procedural animations and simulations, exploring both real-time and offline techniques.';
   const discipline='realtime-vfx';
-  window.atlasRenderRecentList(vfx.querySelector('[data-vfx-recent]'),editorialIndex(registry.records,null,{discipline}));
+  window.atlasRenderRecentList(vfx.querySelector('[data-vfx-recent]'),editorialIndex(registry.records,null,{discipline}),{preserveOrder:true});
   const browse=vfx.querySelector('.section-foot a');
   browse.href='?page=blog&discipline='+discipline;
   browse.textContent='Browse all VFX articles →';
   ({records:vfxRecords}=await json('/content/vfx/index.json'));
+  for(const id of ['projects','notes','environment','vfx','tools','blog']){
+   const section=main.querySelector('#'+id);
+   const index=section.querySelector('.home-records');
+   index.classList.add('home-section-index');
+   index.setAttribute('role','group');
+   for(const row of index.querySelectorAll(':scope > a')){
+    row.removeAttribute('role');
+    const kind=row.querySelector('.record-kind');
+    if(kind)row.querySelector('.record-arrow').before(kind);
+   }
+
+   const footer=section.querySelector('.section-foot');
+   footer.querySelector(':scope > span:not(.atlas-btn-shadow)')?.remove();
+   footer.classList.add('home-browse-action');
+  }
+  main.querySelectorAll(':scope > section[id] > .section-label > span:first-child').forEach((label,index)=>{
+   const heading=label.parentElement.querySelector('h2');
+   label.className='section-number';
+   label.textContent=String(index+2).padStart(2,'0')+'.';
+   if(heading.closest('#projects'))heading.textContent='Selected Projects';
+   heading.prepend(label,' ');
+  });
  }
  await setupHomeInteractions(main,registry.records,{vfxRecords});
+ if(homeDraft){
+  await homeShelves;
+  const mark='/public/media/online-tools/sprite-sheet-assembly-mark.svg';
+  const art=new URL('./sprite-sheet-assembly-study.svg?v=2',import.meta.url).href;
+  for(const image of document.querySelectorAll('#online-tools img[src="'+mark+'"],#passport [data-online-tools-shelf] img[src="'+mark+'"]')){
+   image.src=art;
+   image.alt='Four animation frames arranged in a 2 by 2 sprite sheet, with frame 3 highlighted.';
+   const label=image.closest('figure')?.querySelector('figcaption span');
+   if(label)label.textContent='4 frames \u2192 2 \u00d7 2 grid';
+  }
+ }
+ if(homeDraft){
+  const search=overview.querySelector('#siteSearch');
+  search.placeholder='Search projects, articles, tools…';
+  search.setAttribute('aria-keyshortcuts','/');
+  document.addEventListener('keydown',event=>{
+   if(event.defaultPrevented||event.isComposing||event.ctrlKey||event.metaKey||event.altKey)return;
+   if(event.key==='Escape'&&document.activeElement===search){
+    event.preventDefault();
+    search.value='';
+    search.dispatchEvent(new Event('input',{bubbles:true}));
+    search.blur();
+   }else if(event.key==='/'&&!event.target.closest('input,textarea,select,[contenteditable],dialog[open]')){
+    event.preventDefault();
+    search.focus();
+   }
+  });
+ }
 }
 async function index(){
  const [source,registry]=await Promise.all([doc(pages.index),json('/content/online-tools/index.json')]);
@@ -494,6 +608,10 @@ try{
    const label=link.lastChild;
    if(label?.nodeType!==Node.TEXT_NODE)continue;
    const text=label.textContent.trim();
+   if(page==='home'&&!routeParams.has('static')&&link.closest('.commander')){
+    if(text==='Notes'&&routeParams.get('clean')==='1')link.href='?page=home&clean=1#notes';
+    continue;
+   }
    if(text==='Notes'||text==='Blog'){
     const rd=text==='Notes';
     label.textContent=(label.textContent.startsWith(' ')?' ':'')+(rd?'R&D':'Articles');

@@ -1,6 +1,6 @@
 // Branch-only full-site routes. Content stays in the existing registries.
 export async function createSiteRoutes(){
- const [posts,projects]=await Promise.all(['/content/posts/index.json','/content/projects/index.json'].map(async path=>{const response=await fetch(path);if(!response.ok)throw Error('Registry unavailable: '+path);return response.json();}));
+ const [posts,projects]=await Promise.all(['/content/posts/index.json','/content/projects/index.json'].map(async path=>{const response=await fetch(path,{cache:'no-store'});if(!response.ok)throw Error('Registry unavailable: '+path);return response.json();}));
  const records=posts.records.filter(r=>r.state==='published'&&r.indexable!==false),routes=new Map();
  const production=document.body.hasAttribute('data-public-page');
  // Private drafts are opt-in in the lab and never enter public route discovery.

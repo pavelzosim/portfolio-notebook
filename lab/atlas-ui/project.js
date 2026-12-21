@@ -25,7 +25,8 @@ export function renderProject({record,layout={},projects=[],posts=[],main,left,r
  const recognitionFacts=record.slug==='nasa-first-woman'?(record.results||[]).filter(text=>!/1\.5 million|325K|350K|Frank Rubio|Webby|People.s Voice/i.test(text)):[...(record.results||[]),...(record.outcome?[record.outcome]:[])];
  const awards=(record.awards||[]).map(a=>`<tr><th scope="row">Award</th><td><a href="${escape(a.url)}" target="_blank" rel="noopener noreferrer">${escape(a.label)}</a>${a.category?`<br>${escape(a.category)}`:''}</td></tr>`).join('');
  const issFact=record.externalVideo?(record.results||[]).find(text=>/Frank Rubio|aboard the ISS/i.test(text)):'';
- const recognitionRows=awards+(issFact?`<tr><th scope="row">ISS</th><td>${escape(issFact)}</td></tr>`:'')+(recognitionFacts.length?`<tr><th scope="row">Use & longevity</th><td><ul>${recognitionFacts.map(text=>`<li>${escape(text)}</li>`).join('')}</ul></td></tr>`:'');
+ const sources=(record.recognitionSources||[]).map(source=>`<tr><th scope="row">${escape(source.kind)}</th><td><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)}</a></td></tr>`).join('');
+ const recognitionRows=awards+sources+(issFact?`<tr><th scope="row">ISS</th><td>${escape(issFact)}</td></tr>`:'')+(recognitionFacts.length?`<tr><th scope="row">Use & longevity</th><td><ul>${recognitionFacts.map(text=>`<li>${escape(text)}</li>`).join('')}</ul></td></tr>`:'');
  const recognitionTable=recognitionRows?`<div class="atlas-table-frame atlas-table-frame--solid"><div class="atlas-table-header-solid">[ RECOGNITION // PRODUCTION RECORD ]</div><table class="atlas-table" aria-label="Project recognition and use"><tbody>${recognitionRows}</tbody></table></div>`:'';
  add('recognition','Recognition',recognitionTable+(record.externalVideo?video(record.externalVideo,'recognition-video'):''));
  const roleList=main.querySelector('#roleDetails .project-record-list');

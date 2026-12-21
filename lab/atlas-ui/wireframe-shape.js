@@ -9,7 +9,6 @@
   const W = canvas.width, H = canvas.height;
   const cx = W / 2, cy = H / 2;
   const scale = 125;
-  const paperColor = getComputedStyle(document.documentElement).getPropertyValue('--atlas-bg').trim() || '#e6dcd2';
   const gridSnapshot = document.createElement('canvas');
   gridSnapshot.width = W;
   gridSnapshot.height = H;
@@ -284,11 +283,6 @@
     rotY += (targetRotY - rotY) * ease;
 
     ctx.clearRect(0, 0, W, H);
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, 175, 0, Math.PI * 2);
-    ctx.fillStyle = paperColor;
-    ctx.fill();
 
     // Instrument graticule: quiet grey grid, central axes and scale ticks.
     ctx.save();
