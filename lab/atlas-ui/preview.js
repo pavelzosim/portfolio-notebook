@@ -667,6 +667,13 @@ try{
  }
  if(!publicPage&&page==='home'){
   if(routeParams.get('clean')==='1')document.body.dataset.cleanHome='';
+  if(routeParams.get('clean')==='1'&&routeParams.get('analytics-preview')==='1'){
+   const sheet=document.createElement('link');
+   sheet.rel='stylesheet';
+   sheet.href='/styles/framework/11-atlas-consent.css?v=1';
+   document.head.append(sheet);
+   await loadScript('/scripts/analytics.js?v=3');
+  }
   const status=document.querySelector('.system-status');
   if(status){
    const label=status.textContent.trim();
