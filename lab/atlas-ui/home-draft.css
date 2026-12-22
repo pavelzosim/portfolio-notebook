@@ -504,6 +504,10 @@ body:has(#overview.intro-profile) #projects .highlight-award {
   line-height:1.5;
 }
 
+body:has(#overview.intro-profile) #projects .highlight-award-label {
+  color:var(--ga-accent);
+}
+
 body:has(#overview.intro-profile) #projects .highlight-award strong {
   font:inherit;
 }

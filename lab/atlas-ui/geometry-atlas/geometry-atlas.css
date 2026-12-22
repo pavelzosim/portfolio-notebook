@@ -1,4 +1,3 @@
-.geometry-atlas,.geometry-atlas-dialog { --ga-accent:#963d35; }
 .geometry-atlas .wire-wrap { touch-action:none; }
 .geometry-atlas .wire-wrap canvas { max-width:100%;height:auto;aspect-ratio:1; }
 .geometry-atlas .wire-meta { display:grid;grid-template-columns:28px minmax(0,108px) 28px;justify-content:center;align-items:center;height:1.6em; }

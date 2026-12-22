@@ -3,7 +3,7 @@ import {createRenderer,crtConfig} from './renderer.js?v=review-394';
 
 export function setupGeometryAtlas(block,rail){
  if(!block)return;
- const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('./geometry-atlas.css?v=review-396',import.meta.url);
+ const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('./geometry-atlas.css?v=review-398',import.meta.url);
  const stylesReady=new Promise(resolve=>{sheet.onload=sheet.onerror=resolve;});document.head.append(sheet);
  block.classList.add('geometry-atlas');
  const button=block.querySelector('.wire-wrap'),canvas=button.querySelector('canvas'),label=block.querySelector('#shapeName');

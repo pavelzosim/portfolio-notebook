@@ -145,9 +145,12 @@ function renderHomeDraftProjects(section, records, {artDirection=false}={}){
    card.dataset.projectHighlight='';
    if(crop[id])card.querySelector('img').style.objectPosition=crop[id];
    applyShadedHighlight(card,{date:projectYear(record),footer:award});
-   if(award){
-    if(id==='PRJ-004')award.firstChild.replaceWith('Project Awards',document.createElement('br'));
-    else if(recognition[id])award.firstChild.textContent=id==='PRJ-002'?'Project Nominations':'Project Awards';
+   if(award&&(id==='PRJ-004'||recognition[id])){
+    const label=document.createElement('span');
+    label.className='highlight-award-label';
+    label.textContent=id==='PRJ-002'?'Project Nominations':'Project Awards';
+    award.firstChild.replaceWith(label);
+    if(id==='PRJ-004')label.after(document.createElement('br'));
    }
   }
  }
@@ -385,7 +388,7 @@ async function home(){
  else renderRecordPreviews(main.querySelector('[data-home-highlights]'),registry.records
   .filter(record=>record.homepage?.highlight).sort((a,b)=>(a.homepage.rank??0)-(b.homepage.rank??0)));
  if(publicPage==='home'||(homeDraft&&routeParams.get('clean')==='1'&&routeParams.get('geometry')==='1')){
-  const {setupGeometryAtlas}=await import('./geometry-atlas/geometry-atlas.js?v=review-396');
+  const {setupGeometryAtlas}=await import('./geometry-atlas/geometry-atlas.js?v=review-398');
   setupGeometryAtlas(left.querySelector('.wire-block'),left);
  }else await loadScript('./wireframe-shape.js?v=review-105');
  let vfxRecords;
