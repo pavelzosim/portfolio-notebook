@@ -10,6 +10,13 @@ const technologyNames = new Map([
 ]);
 
 export function applyShadedHighlight(card,{date,dateTime,footer}={}){
+ const image=card.querySelector('img');
+ if(image){
+  const media=document.createElement('span');
+  media.className='shaded-highlight-media';
+  image.replaceWith(media);
+  media.append(image);
+ }
  const meta=card.querySelector('.highlight-meta');
  const copy=document.createElement('span');
  copy.className='shaded-highlight-copy';
