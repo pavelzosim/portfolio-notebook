@@ -116,8 +116,14 @@ def rewrite_root_paths(text: str, base_path: str, suffix: str) -> str:
     return text
 
 
+def canonical_asset_sources(owner: Path) -> list[Path]:
+    root_assets = [p for p in owner.iterdir() if p.is_file() and p.suffix in {".js", ".css", ".json", ".jpg", ".png", ".svg"}]
+    geometry_assets = [p for p in (owner / "geometry-atlas").iterdir() if p.is_file() and p.suffix in {".js", ".css"}]
+    return root_assets + geometry_assets
+
+
 def canonical_revision() -> str:
-    owners = [p for p in (ROOT / "lab" / "atlas-ui").iterdir() if p.suffix in {".js", ".css", ".json"}]
+    owners = [p for p in canonical_asset_sources(ROOT / "lab" / "atlas-ui") if p.suffix in {".js", ".css", ".json"}]
     processing = list((ROOT / "scripts").glob("*.js"))
     return hashlib.sha256(b"".join(p.read_bytes() for p in sorted(owners + processing))).hexdigest()[:12]
 
@@ -505,16 +511,17 @@ def copy_canonical_assets(revision: str) -> None:
     registry = json.loads((OUTPUT / "content" / "posts" / "index.json").read_text(encoding="utf-8"))
     posts = [record for record in registry["records"] if record.get("state") == "published" and record.get("indexable", True)]
     assets.mkdir(parents=True, exist_ok=True)
-    for source in owner.iterdir():
-        if source.suffix in {".js", ".css", ".json", ".jpg", ".png", ".svg"}:
-            shutil.copy2(source, assets / source.name)
-            if source.suffix == ".js":
-                text = source.read_text(encoding="utf-8")
-                text = re.sub(r'(\.js)\?v=review-\d+', rf'\1?v=release-{revision}', text)
-                text = re.sub(r"(from ['\"]\./[^'\"?]+\.js)(['\"])", rf'\1?v=release-{revision}\2', text)
-                text = re.sub(r"(from ['\"]/scripts/[^'\"?]+\.js)(['\"])", rf'\1?v=release-{revision}\2', text)
-                text = rewrite_local_preview_links(text, posts)
-                (assets / source.name).write_text(text, encoding="utf-8")
+    for source in canonical_asset_sources(owner):
+        target = assets / source.relative_to(owner)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if source.suffix == ".js":
+            text = source.read_text(encoding="utf-8")
+            text = re.sub(r'(\.(?:js|css))\?v=review-\d+', rf'\1?v=release-{revision}', text)
+            text = re.sub(r"(from ['\"]\./[^'\"?]+\.js)(['\"])", rf'\1?v=release-{revision}\2', text)
+            text = re.sub(r"(from ['\"]/scripts/[^'\"?]+\.js)(['\"])", rf'\1?v=release-{revision}\2', text)
+            target.write_text(rewrite_local_preview_links(text, posts), encoding="utf-8")
+        else:
+            shutil.copy2(source, target)
     (assets / "release.json").write_text(json.dumps({"version": revision}), encoding="utf-8")
 
 

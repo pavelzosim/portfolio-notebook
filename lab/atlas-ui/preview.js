@@ -15,7 +15,7 @@ if(!publicPage&&routeParams.get('page')==='mathLab'){
  history.replaceState(null,'','?'+routeParams);
 }
 const routeSlug=document.body.dataset.slug||routeParams.get('slug');
-import {setupNavigation} from './navigation.js?v=review-26';
+import {setupNavigation} from './navigation.js?v=review-28';
 import {setupHomeInteractions} from './home.js?v=review-199';
 import {renderTools} from './tools.js?v=review-138';
 import {renderBlog} from './blog.js?v=review-120';
@@ -26,7 +26,7 @@ import {setupCompressorPanel} from './compressor-panel.js?v=review-126';
 import {setupNoisePanel,setupNoisePresets} from './noise-panel.js?v=review-131';
 import {createControlDisclosure} from './control-disclosure.js?v=review-84';
 import {setupShelfCarousels} from './shelf-carousel.js?v=review-186';
-import {applyShadedHighlight,renderRecordPreviews} from './record-preview.js?v=review-187';
+import {applyShadedHighlight,renderRecordPreviews} from './record-preview.js?v=review-188';
 import {setupProductLists} from './product-list.js?v=review-108';
 import {setupToolCatalog,toolRoutes} from './tool-catalog.js?v=review-195';
 import {renderProjectCards} from './project-card.js?v=review-114';
@@ -384,7 +384,10 @@ async function home(){
  }
  else renderRecordPreviews(main.querySelector('[data-home-highlights]'),registry.records
   .filter(record=>record.homepage?.highlight).sort((a,b)=>(a.homepage.rank??0)-(b.homepage.rank??0)));
- await loadScript('./wireframe-shape.js?v=review-105');
+ if(publicPage==='home'||(homeDraft&&routeParams.get('clean')==='1'&&routeParams.get('geometry')==='1')){
+  const {setupGeometryAtlas}=await import('./geometry-atlas/geometry-atlas.js?v=review-395');
+  setupGeometryAtlas(left.querySelector('.wire-block'),left);
+ }else await loadScript('./wireframe-shape.js?v=review-105');
  let vfxRecords;
  if(homeDraft){
   const vfx=main.querySelector('[data-vfx-section]');

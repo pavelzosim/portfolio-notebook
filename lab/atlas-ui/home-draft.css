@@ -400,7 +400,7 @@ body:has(#overview.intro-profile) .highlight-kind {
 }
 
 body:has(#overview.intro-profile) #content .highlight-strip [data-shaded-highlight] {
-  --highlight-surface:var(--shaded-body);
+  --highlight-surface:var(--document-paper);
   display:grid;
   grid-row:span 3;
   grid-template-rows:subgrid;
@@ -413,8 +413,17 @@ body:has(#overview.intro-profile) .highlight-strip [data-shaded-highlight] {
   background-color:var(--highlight-surface);
 }
 
-body:has(#overview.intro-profile) #content .highlight-strip [data-shaded-highlight] img {
+body:has(#overview.intro-profile) #content .highlight-strip .shaded-highlight-media {
+  position:relative;
+  min-width:0;
+  align-self:start;
   aspect-ratio:4/3;
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip .shaded-highlight-media img {
+  position:absolute;
+  inset:0;
+  height:100%;
   background:var(--document-paper);
 }
 
