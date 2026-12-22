@@ -385,7 +385,7 @@ async function home(){
  else renderRecordPreviews(main.querySelector('[data-home-highlights]'),registry.records
   .filter(record=>record.homepage?.highlight).sort((a,b)=>(a.homepage.rank??0)-(b.homepage.rank??0)));
  if(publicPage==='home'||(homeDraft&&routeParams.get('clean')==='1'&&routeParams.get('geometry')==='1')){
-  const {setupGeometryAtlas}=await import('./geometry-atlas/geometry-atlas.js?v=review-395');
+  const {setupGeometryAtlas}=await import('./geometry-atlas/geometry-atlas.js?v=review-396');
   setupGeometryAtlas(left.querySelector('.wire-block'),left);
  }else await loadScript('./wireframe-shape.js?v=review-105');
  let vfxRecords;

@@ -3,7 +3,8 @@ import {createRenderer,crtConfig} from './renderer.js?v=review-394';
 
 export function setupGeometryAtlas(block,rail){
  if(!block)return;
- const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('./geometry-atlas.css?v=review-394',import.meta.url);document.head.append(sheet);
+ const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('./geometry-atlas.css?v=review-396',import.meta.url);
+ const stylesReady=new Promise(resolve=>{sheet.onload=sheet.onerror=resolve;});document.head.append(sheet);
  block.classList.add('geometry-atlas');
  const button=block.querySelector('.wire-wrap'),canvas=button.querySelector('canvas'),label=block.querySelector('#shapeName');
  button.removeAttribute('title');button.setAttribute('aria-label','Open Geometry Atlas');button.setAttribute('aria-haspopup','dialog');
@@ -125,13 +126,14 @@ export function setupGeometryAtlas(block,rail){
   opener=from;opening=true;
   try{
    if(!expanded){
-    const {createExpanded}=await import('./expanded.js?v=review-394');
+    const {createExpanded}=await import('./expanded.js?v=review-396');
+    await stylesReady;
     expanded=createExpanded({state,figure,params,cycle,bindDrag,resetOrientation:(yaw=.52,pitch=.44)=>{Object.assign(state,{yaw,pitch});renderNow();},
      update:(next,key)=>{values[state.index]=normalize(figure(),next,key);rebuild();expanded.refresh(false);renderNow();},
      reset:()=>{values[state.index]=defaults(figure());rebuild();expanded.refresh(true);renderNow();},
      onClose:()=>{rebuild();renderNow();opener?.focus({preventScroll:true});}});
    }
-   expanded.dialog.showModal();expanded.refresh(true);rebuild();renderNow();
+   expanded.dialog.showModal();expanded.refresh(true);expanded.fitHeight();rebuild();renderNow();
   }catch(error){
    console.error('Geometry Atlas could not open',error);
    label.textContent='VIEWER UNAVAILABLE';

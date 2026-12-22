@@ -5,7 +5,8 @@
 .geometry-atlas .wire-meta button { position:relative;transform:translateY(-5px);height:26px;padding:0;background:transparent;border:0;color:var(--ink);font:inherit;font-size:17px;cursor:pointer; }
 .geometry-atlas .wire-meta button:is(:hover,:focus-visible),.geometry-atlas-launch:is(:hover,:focus-visible) { color:var(--blue);background:var(--hover); }
 .geometry-atlas-launch { display:none; }
-.geometry-atlas-dialog { box-sizing:border-box;width:min(1040px,calc(100% - 24px));max-width:none;height:min(900px,calc(100dvh - 32px));max-height:none;overflow:auto;scrollbar-gutter:stable;margin:auto;padding:var(--space-group);background:var(--surface);color:var(--ink);border:1px solid var(--strong);border-radius:0;font:var(--body)/1.55 var(--font); }
+.geometry-atlas-dialog { box-sizing:border-box;width:min(1040px,calc(100% - 24px));max-width:none;height:var(--ga-dialog-height,auto);max-height:calc(100dvh - 32px);overflow:auto;scrollbar-gutter:stable;margin:auto;padding:var(--space-group);background:var(--surface);color:var(--ink);border:1px solid var(--strong);border-radius:0;font:var(--body)/1.55 var(--font); }
+.geometry-atlas-dialog.ga-measure { position:fixed;visibility:hidden;height:auto;max-height:none; }
 .geometry-atlas-dialog::backdrop { background:rgba(24,22,20,.22); }
 .ga-masthead { display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);padding-bottom:var(--space-md);border-bottom:1px solid var(--border-color); }
 .ga-masthead h2 { margin:0; }

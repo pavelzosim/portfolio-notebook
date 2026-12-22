@@ -1,6 +1,5 @@
 (() => {
   const measurementId = 'G-LX3PFT5QR4';
-  const consentKey = 'atlas.analytics.consent.v1';
   const localHosts = new Set(['localhost', '127.0.0.1', '0.0.0.0', '::1']);
   const loaderSource = document.currentScript?.src || `${window.location.origin}/scripts/analytics.js`;
   const loaderUrl = new URL(loaderSource, window.location.href);
@@ -9,6 +8,7 @@
 
   const isLocal = localHosts.has(window.location.hostname);
   const isConsentPreview = isLocal && new URLSearchParams(window.location.search).get('analytics-preview') === '1';
+  const consentKey = isConsentPreview ? 'atlas.analytics.preview.consent.v1' : 'atlas.analytics.consent.v1';
   const isProduction = window.location.protocol === 'https:' && window.location.hostname === 'www.pavelzosim.com';
   const isInternal = /^\/(?:content|blog\/style-guide)(?:\/|$)/.test(window.location.pathname);
 
@@ -94,19 +94,11 @@
       </div>`;
 
     banner.querySelector('[data-analytics-accept]').addEventListener('click', () => {
-      if (isConsentPreview) {
-        dismissBanner(banner);
-        return;
-      }
       writeConsent('granted');
       loadGoogleAnalytics();
       dismissBanner(banner);
     });
     banner.querySelector('[data-analytics-decline]').addEventListener('click', () => {
-      if (isConsentPreview) {
-        dismissBanner(banner);
-        return;
-      }
       writeConsent('denied');
       dismissBanner(banner);
     });
