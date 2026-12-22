@@ -31,9 +31,16 @@
 .commander a::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:1px;background:#7dd3fc;transition:width .18s,left .18s}
 .commander a:hover,.commander a:focus-visible{background:var(--command-hover);color:#fff}.commander a:hover::after,.commander a:focus-visible::after{left:15%;width:70%}
 /* Compact Commander review uses the original links and command palette. */
+body:has(>.commander[data-compact]){--compact-command-target:44px}
+body:has(>.commander[data-compact])>.atlas-consent{
+  bottom:calc(var(--compact-command-target) + 10px + 12px + env(safe-area-inset-bottom));
+}
+body:has(>.atlas-consent)>.commander[data-compact]:has(.commander-more[aria-expanded="true"]){
+  z-index:1001;
+}
 .commander[data-compact]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
 .commander[data-compact="wide"]{grid-template-columns:repeat(6,minmax(0,1fr))}
-.commander[data-compact]>a,.commander-more{justify-content:center;min-width:0;min-height:44px;padding:4px;font:inherit;text-align:center;white-space:normal}
+.commander[data-compact]>a,.commander-more{justify-content:center;min-width:0;min-height:var(--compact-command-target);padding:4px;font:inherit;text-align:center;white-space:normal}
 .commander[data-compact]>a kbd{display:none}
 .commander-more{border:0;background:var(--command-rest);color:#fff;cursor:pointer}
 .commander-more:is(:hover,:focus-visible,[aria-expanded="true"]){background:var(--command-hover)}

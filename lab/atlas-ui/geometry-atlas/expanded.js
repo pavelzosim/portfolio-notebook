@@ -1,3 +1,4 @@
+import {figures,defaults} from './figures.js';
 import {createRenderer} from './renderer.js?v=review-394';
 
 const mathNS='http://www.w3.org/1998/Math/MathML';
@@ -129,7 +130,8 @@ export function createExpanded({state,figure,params,cycle,bindDrag,resetOrientat
    </section>
   </div>`;
  document.body.append(dialog);
- const q=s=>dialog.querySelector(s),all=s=>[...dialog.querySelectorAll(s)];
+ let root=dialog;
+ const q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
  const canvas=q('.ga-model'),renderer=createRenderer(canvas,true);
  bindDrag(canvas);
  dialog.addEventListener('close',onClose);
@@ -161,25 +163,25 @@ export function createExpanded({state,figure,params,cycle,bindDrag,resetOrientat
   const next=event.key==='Home'?0:event.key==='End'?languages.length-1:(languages.indexOf(language)+languages.length+(event.key==='ArrowLeft'?-1:1))%languages.length;
   language=languages[next];showCode();q('#ga-tab-'+language).focus();
  });
- function showCode(){
-  all('[role="tab"]').forEach(tab=>{const selected=tab.dataset.lang===language;tab.tabIndex=selected?0:-1;tab.setAttribute('aria-selected',String(selected));});
-  q('#ga-code-panel').setAttribute('aria-labelledby','ga-tab-'+language);
-  q('.ga-code-note').textContent=notes[language];
-  q('.ga-math').hidden=language!=='math';
-  q('.ga-implementation pre').hidden=language==='math';
-  const source=language==='math'
-   ?[figure().domain,...Object.entries(params()).map(([k,v])=>k+' = '+v),...figure().formulas.map(pair=>pair.join(' = ')),...figure().calculateProperties(params()).map(pair=>pair.join(': '))].join('\n')
-   :figure().generateCode(language,params());
-  showSnippet(code,source,language);
+ function showCode(item=figure(),values=params(),selectedLanguage=language){
+  all('[role="tab"]').forEach(tab=>{const selected=tab.dataset.lang===selectedLanguage;tab.tabIndex=selected?0:-1;tab.setAttribute('aria-selected',String(selected));});
+  q('#ga-code-panel').setAttribute('aria-labelledby','ga-tab-'+selectedLanguage);
+  q('.ga-code-note').textContent=notes[selectedLanguage];
+  q('.ga-math').hidden=selectedLanguage!=='math';
+  q('.ga-implementation pre').hidden=selectedLanguage==='math';
+  const source=selectedLanguage==='math'
+   ?[item.domain,...Object.entries(values).map(([k,v])=>k+' = '+v),...item.formulas.map(pair=>pair.join(' = ')),...item.calculateProperties(values).map(pair=>pair.join(': '))].join('\n')
+   :item.generateCode(selectedLanguage,values);
+  showSnippet(q('code'),source,selectedLanguage);
   q('.ga-copy-status').textContent='';
  }
  copy.addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(code.textContent);q('.ga-copy-status').textContent='Copied';}
   catch{q('.ga-copy-status').textContent='Clipboard unavailable. Select the text to copy it.';}
  });
- function makeParameters(){
+ function makeParameters(item){
   const container=q('.ga-parameters');container.replaceChildren();
-  for(const parameter of figure().parameters){
+  for(const parameter of item.parameters){
    const row=document.createElement('div');row.className='ga-parameter';
    const title=document.createElement('label');title.textContent=parameter.label;title.htmlFor='ga-'+parameter.key+'-number';
    row.append(title);
@@ -197,19 +199,52 @@ export function createExpanded({state,figure,params,cycle,bindDrag,resetOrientat
    container.append(row);
   }
  }
- function refresh(changed){
+ function refresh(changed,item=figure(),values=params()){
   if(changed){
-   q('.ga-kicker').textContent='GEOMETRY ATLAS · FIG. '+figure().number+' · '+figure().category.toUpperCase();
-   q('#ga-title').textContent=figure().name;q('.ga-definition').textContent=figure().definition;q('.ga-domain').textContent=figure().domain;
-   q('.ga-equations').replaceChildren(...figure().formulas.map(pair=>equation(...pair)));
-   makeParameters();
+   q('.ga-kicker').textContent='GEOMETRY ATLAS · FIG. '+item.number+' · '+item.category.toUpperCase();
+   q('#ga-title').textContent=item.name;q('.ga-definition').textContent=item.definition;q('.ga-domain').textContent=item.domain;
+   q('.ga-equations').replaceChildren(...item.formulas.map(pair=>equation(...pair)));
+   makeParameters(item);
   }
-  all('[data-key]').forEach(input=>{input.value=params()[input.dataset.key];});
+  all('[data-key]').forEach(input=>{input.value=values[input.dataset.key];});
   const definitions=q('.ga-properties');definitions.replaceChildren();
-  for(const [key,value] of figure().calculateProperties(params())){
+  for(const [key,value] of item.calculateProperties(values)){
    const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;definitions.append(dt,dd);
   }
-  showCode();
+  showCode(item,values);
  }
- return {dialog,renderer,refresh};
+ let measuredViewport,resizeFrame;
+ function fitHeight(){
+  if(!dialog.open)return;
+  const viewport=window.innerWidth+'x'+window.innerHeight;
+  if(viewport===measuredViewport)return;
+  // Measure the real layout without replacing controls in the active modal.
+  const sample=dialog.cloneNode(true);
+  sample.classList.add('ga-measure');
+  sample.inert=true;
+  document.body.append(sample);
+  let height=0;
+  root=sample;
+  try{
+   for(const item of figures){
+    const values=defaults(item);
+    refresh(true,item,values);
+    for(const lang of languages){
+     showCode(item,values,lang);
+     height=Math.max(height,sample.getBoundingClientRect().height);
+    }
+   }
+  }finally{
+   root=dialog;
+   sample.remove();
+  }
+  dialog.style.setProperty('--ga-dialog-height',Math.ceil(height)+'px');
+  measuredViewport=viewport;
+ }
+ window.addEventListener('resize',()=>{
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame=requestAnimationFrame(fitHeight);
+ });
+ document.fonts.ready.then(()=>{measuredViewport=undefined;fitHeight();});
+ return {dialog,renderer,refresh,fitHeight};
 }
