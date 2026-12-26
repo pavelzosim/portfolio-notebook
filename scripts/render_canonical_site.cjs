@@ -34,7 +34,8 @@ for(const [url,page,slug]of entries){
   const styles=['tokens','shell','components'];
   if(page==='home')styles.push('home-draft');
   styles.push('fixtures');
-  for(const file of styles){const link=document.createElement('link');link.rel='stylesheet';link.href='/ui/atlas/'+file+'.css?v='+assetVersion;head.append(link);}
+  if(page==='home'||page==='index')styles.push('technical-plate');
+  for(const file of styles){const link=document.createElement('link');link.rel='stylesheet';link.href='/ui/atlas/'+file+'.css?v='+assetVersion;if(file==='technical-plate')link.dataset.technicalPlateStyles='';head.append(link);}
   const boot=document.createElement('script');boot.type='module';boot.src='/ui/atlas/preview.js?v='+assetVersion;head.append(boot);
   const body=doc.querySelector('body');body.dataset.publicPage=page;if(slug)body.dataset.slug=slug;
   body.querySelectorAll('script,.review-bar,noscript').forEach(e=>e.remove());

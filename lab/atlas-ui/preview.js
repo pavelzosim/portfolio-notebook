@@ -28,7 +28,7 @@ import {createControlDisclosure} from './control-disclosure.js?v=review-84';
 import {setupShelfCarousels} from './shelf-carousel.js?v=review-186';
 import {applyShadedHighlight,renderRecordPreviews} from './record-preview.js?v=review-188';
 import {setupProductLists} from './product-list.js?v=review-108';
-import {setupToolCatalog,toolRoutes} from './tool-catalog.js?v=review-195';
+import {setupToolCatalog,toolRoutes} from './tool-catalog.js?v=review-403';
 import {renderProjectCards} from './project-card.js?v=review-114';
 import {createShareSection} from './share-controls.js?v=review-119';
 import {createToolFeedback} from './tool-feedback.js?v=review-128';
@@ -56,6 +56,14 @@ const section=(id,title,html)=>`<section class="document-section" id="${id}"><he
 const facts=(label,entries)=>`<div class="meta-block"><p>${escape(label)}</p><dl>${entries.map(([k,v])=>`<dt>${escape(k)}</dt><dd>${escape(v)}</dd>`).join('')}</dl></div>`;
 const outline=(label,entries,start=0)=>{left.innerHTML=`<p class="rail-title">${escape(label)}</p><nav>${entries.map(([href,title],i)=>`<a href="${href}">${String(i+start).padStart(2,'0')} ${escape(title.replace(/^\d+\s+/,''))}</a>`).join('')}</nav>`;};
 const loadScript=src=>new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=new URL(src,import.meta.url).href;el.onload=resolve;el.onerror=()=>reject(Error('Script unavailable: '+src));document.head.append(el);});
+function loadTechnicalPlateStyles(){
+ if(document.querySelector('[data-technical-plate-styles]'))return;
+ const sheet=document.createElement('link');
+ sheet.dataset.technicalPlateStyles='';
+ sheet.rel='stylesheet';
+ sheet.href=new URL('./technical-plate.css?v=review-403',import.meta.url);
+ document.head.append(sheet);
+}
 function clean(element){element.querySelectorAll('script,style,link').forEach(e=>e.remove());element.querySelectorAll('[style]').forEach(e=>e.removeAttribute('style'));return element;}
 function sourceRail(source){const rail=source.querySelector('.meta-rail');if(rail)right.replaceChildren(...clean(rail).childNodes);}
 function localToolLinks(root){root.querySelectorAll('a[href="/online-tools/sprite-sheet-assembly/"]').forEach(a=>a.href='?page=tool');}
@@ -463,10 +471,7 @@ async function home(){
    if(label)label.textContent='4 frames \u2192 2 \u00d7 2 grid';
   }
   if(publicPage==='home'||(!publicPage&&routeParams.get('clean')==='1'&&routeParams.get('plates')!=='0')){
-   const sheet=document.createElement('link');
-   sheet.rel='stylesheet';
-   sheet.href=new URL('./technical-plate.css?v=review-4',import.meta.url);
-   document.head.append(sheet);
+   loadTechnicalPlateStyles();
    const {mountTechnicalPlates}=await import('./technical-plate-home.js?v=review-4');
    mountTechnicalPlates(main.querySelector('#online-tools'),right.querySelector('[data-online-tools-shelf]'));
   }
@@ -493,7 +498,9 @@ async function index(){
  const [source,registry]=await Promise.all([doc(pages.index),json('/content/online-tools/index.json')]);
  const records=registry.records.filter(record=>record.state==='published'&&record.indexable!==false);
  main.replaceChildren(...clean(source.querySelector('main')).childNodes);
- setupToolCatalog(main,records);
+ const technicalPlates=publicPage==='index'||(!publicPage&&routeParams.get('plates')!=='0');
+ if(technicalPlates)loadTechnicalPlateStyles();
+ setupToolCatalog(main,records,{technicalPlates});
  localToolLinks(main);
  outline('ONLINE_TOOLS.md',[['?page=index','Index'],...records.map(record=>[`?page=${toolRoutes[record.slug]}`,record.title.replace(/ Tool$| for Technical Artists$/g,'')])]);
  const links=[...left.querySelectorAll('nav a')];records.forEach((record,i)=>{links[i+1].textContent=`${record.id.split('-').at(-1).replace(/^0/,'')} ${record.title.replace(/ Tool$| for Technical Artists$/g,'')}`;});
