@@ -5,6 +5,7 @@
   background:#00000003;
 }
 [data-online-tools-shelf] .technical-plate { height:96px }
+.tool-catalog-card .technical-plate { color:var(--ink) }
 .technical-plate-sheet {
   width:min(100% - 32px, 680px);
   margin:var(--space-group) auto;
