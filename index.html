@@ -273,7 +273,17 @@
       </aside>
   </div>
 
-  <footer><span>pavelzosim / technical systems notebook</span><span>CC BY-NC-ND 4.0</span><a href="#top">return 0; ↑</a></footer>
+  <footer class="home-footer">
+    <div>
+      <div>pavelzosim / technical systems notebook</div>
+      <div>© <time id="home-copyright-year" datetime="2026">2026</time> Pavel Zosim. All rights reserved.</div>
+    </div>
+    <span>CC BY-NC-ND 4.0</span>
+    <div class="home-footer-links">
+      <a href="/legal/">Legal &amp; Licensing</a>
+      <a href="#top">return 0; ↑</a>
+    </div>
+  </footer>
 
   <nav class="function-bar" aria-label="Keyboard commands">
     <button class="vc-button" type="button" data-command="help"><kbd>F1</kbd><span>Help</span></button>
@@ -295,6 +305,8 @@
 
   <script>
     (() => {
+      const copyrightYear = document.getElementById('home-copyright-year');
+      copyrightYear.dateTime = copyrightYear.textContent = String(new Date().getUTCFullYear());
       const search = document.querySelector('#siteSearch');
       const result = document.querySelector('#searchResult');
       let records = [...document.querySelectorAll('.record-list > a, .project-index > a, .highlight-card')];

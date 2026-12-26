@@ -7,7 +7,7 @@ const assetVersion=JSON.parse(fs.readFileSync(path.join(output,'ui/atlas/release
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const posts=read('content/posts/index.json').records.filter(r=>r.state==='published'&&r.indexable!==false);
 const projects=read('content/projects/index.json').projects,revisions=read('lab/atlas-ui/article-revisions.json');
-const entries=[['/','home'],['/blog/','blog'],['/projects/','projects'],['/tools/','tools'],['/online-tools/','index'],['/online-tools/sprite-sheet-assembly/','tool'],['/online-tools/image-compressor/','compressor'],['/online-tools/noise-generator/','noise'],['/online-tools/pbr-channel-packer/','packer'],['/online-tools/normal-map-generator/','material'],['/online-tools/sdf-texture-generator/','sdf'],['/online-tools/flow-map-generator/','flow'],['/online-tools/shader-memory-layout/','memory'],['/privacy/','privacy'],['/blog/style-guide/','components'],...posts.map(r=>[new URL(r.publicUrl).pathname,'article',r.slug]),...projects.map(r=>['/projects/'+r.slug+'/','project',r.slug])];
+const entries=[['/','home'],['/blog/','blog'],['/projects/','projects'],['/tools/','tools'],['/online-tools/','index'],['/online-tools/sprite-sheet-assembly/','tool'],['/online-tools/image-compressor/','compressor'],['/online-tools/noise-generator/','noise'],['/online-tools/pbr-channel-packer/','packer'],['/online-tools/normal-map-generator/','material'],['/online-tools/sdf-texture-generator/','sdf'],['/online-tools/flow-map-generator/','flow'],['/online-tools/shader-memory-layout/','memory'],['/privacy/','privacy'],['/legal/','legal'],['/blog/style-guide/','components'],...posts.map(r=>[new URL(r.publicUrl).pathname,'article',r.slug]),...projects.map(r=>['/projects/'+r.slug+'/','project',r.slug])];
 const routes=Object.fromEntries(entries.map(([url,page,slug])=>[page+(slug?':'+slug:''),url]));
 routes.article='/post/procedural-travel-resolution/';routes.project='/projects/nasa-first-woman/';
 for(const r of posts)routes[r.localPath]=new URL(r.publicUrl).pathname;
@@ -36,7 +36,7 @@ for(const [url,page,slug]of entries){
   styles.push('fixtures');
   if(page==='home'||page==='index')styles.push('technical-plate');
   for(const file of styles){const link=document.createElement('link');link.rel='stylesheet';link.href='/ui/atlas/'+file+'.css?v='+assetVersion;if(file==='technical-plate')link.dataset.technicalPlateStyles='';head.append(link);}
-  const boot=document.createElement('script');boot.type='module';boot.src='/ui/atlas/preview.js?v='+assetVersion;head.append(boot);
+  const boot=document.createElement('script');boot.type='module';boot.src='/ui/atlas/preview.js?v='+assetVersion;if(page!=='legal')head.append(boot);
   const body=doc.querySelector('body');body.dataset.publicPage=page;if(slug)body.dataset.slug=slug;
   body.querySelectorAll('script,.review-bar,noscript').forEach(e=>e.remove());
   if(page==='home'){
@@ -47,6 +47,9 @@ for(const [url,page,slug]of entries){
   if(page!=='home')footer.replaceChildren();
   if(footer.textContent.trim())footer.append(' · ');
   const privacy=document.createElement('a');privacy.setAttribute('href','/privacy/');privacy.textContent='Privacy';footer.append(privacy);
+  const legal=document.createElement('a');legal.setAttribute('href','/legal/');legal.textContent='Legal & Licensing';
+  const copyright=document.createElement('span');copyright.textContent='© '+new Date().getUTCFullYear()+' Pavel Zosim. All rights reserved.';
+  footer.append(' · ',legal,' · ',copyright);
   body.querySelector('#content').setAttribute('aria-busy','false');
   for(const el of body.querySelectorAll('[data-ready],[data-carousel-ready],[data-store-populated]')){delete el.dataset.ready;delete el.dataset.carouselReady;delete el.dataset.storePopulated;}
   for(const image of body.querySelectorAll('img[src^="/lab/atlas-ui/"]'))image.setAttribute('src',image.getAttribute('src').replace('/lab/atlas-ui/','/ui/atlas/'));

@@ -37,3 +37,8 @@ __pycache__/
 *.pem
 *.key
 pavelzosim-media.xml
+
+!/COPYRIGHT.md
+!/ASSET_LICENSE.md
+!/THIRD_PARTY_NOTICES.md
+!/CRAWLER_POLICY.md
