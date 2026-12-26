@@ -1,0 +1,1054 @@
+/* Atlas V3 Home review. The Lab harness is the only stylesheet entry point. */
+body[data-clean-home] .review-bar { display: none; }
+body:has(#overview.intro-profile) {
+  --space-micro:2px;
+  --space-xs:4px;
+  --space-sm:8px;
+  --space-md:12px;
+  --space-flow:16px;
+  --space-compact:20px;
+  --space-group:24px;
+  --space-section:32px;
+  --space-cluster:40px;
+  --space-transition:48px;
+  --space-major:64px;
+  --paper:#E8E5DF;
+  --surface:#F0EEE9;
+  --home-outer-paper:#E6DCD2;
+  --document-paper:#EEE7DF;
+  --shaded-body:color-mix(in srgb,black 4.5%,var(--document-paper));
+  --body-tint:color-mix(in srgb,var(--paper),var(--surface));
+  --graphite:#303236;
+  --ink:#17243A;
+  --secondary:#50545B;
+  --muted:#626469;
+  --grid:#B9B8B4;
+  --line:var(--grid);
+  --border-color:#C5BDB4;
+  --control-line:#797C82;
+  --shell-width:1648px;
+  --left:196px;
+  --right:224px;
+  --gutter:24px;
+  --inset:32px;
+  --bar-height:56px;
+  --body:13px;
+  --ui:13px;
+  --label:12px;
+  --meta:11px;
+  --micro:10px;
+  --reading-measure:76ch;
+  --interaction-hover:3%;
+  --interaction-focus:8%;
+  --interaction-pressed:12%;
+  background-color:var(--home-outer-paper);
+  background-image:radial-gradient(#00000018 .7px,transparent .7px);
+  background-size:14px 14px;
+  color:var(--graphite);
+  line-height:1.5;
+  font-synthesis-weight:none;
+}
+
+body:has(#overview.intro-profile) .shell {
+  padding:var(--space-sm) var(--space-group);
+  background:var(--home-outer-paper);
+  font-weight:400;
+  font-size:var(--label);
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) .shell nav a {
+  padding:var(--space-sm);
+  line-height:1.4;
+}
+
+@media (width > 1250px) {
+body:has(#overview.intro-profile) .shell {
+  min-height:40px;
+  padding-block:var(--space-xs);
+}
+
+body:has(#overview.intro-profile) .shell nav a {
+  padding:3px 6px;
+}
+}
+
+body:has(#overview.intro-profile) .system-status {
+  font-size:var(--micro);
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) .shell nav a[aria-current],
+body:has(#overview.intro-profile) .rail a[aria-current] {
+  color:var(--blue);
+  background:var(--selected);
+}
+
+body:has(#overview.intro-profile) .workspace {
+  width:min(var(--shell-width),calc(100% - 2 * var(--space-group)));
+  margin-top:var(--space-group);
+}
+
+body:has(#overview.intro-profile) #content {
+  background:var(--document-paper);
+  border:0;
+  outline:1px solid #C5BDB4;
+  outline-offset:-1px;
+  box-shadow:none;
+}
+
+body:has(#overview.intro-profile) #content > .document-section {
+  gap:var(--space-flow);
+  padding:var(--space-section) var(--inset);
+}
+
+body:has(#overview.intro-profile) #content > .document-section > .section-label {
+  gap:var(--space-md);
+  padding-bottom:var(--space-sm);
+  border-bottom-color:var(--border-color);
+}
+
+body:has(#overview.intro-profile) .section-label h2 {
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.4;
+  font-weight:700;
+  text-transform:none;
+}
+
+body:has(#overview.intro-profile) .section-label em {
+  font-size:var(--micro);
+  letter-spacing:.04em;
+  text-align:right;
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) .section-intro,
+body:has(#overview.intro-profile) #contacts .contact-lead,
+body:has(#overview.intro-profile) .vfx-intro {
+  font-size:var(--label);
+  color:var(--secondary);
+  line-height:1.6;
+  max-width:var(--reading-measure);
+}
+
+body:has(#overview.intro-profile) .vfx-intro {
+  font-size:14px;
+}
+
+body:has(#overview.intro-profile) #contacts .contact-panel dl > div {
+  padding:var(--space-md) var(--space-flow);
+}
+
+body:has(#overview.intro-profile) #contacts .contact-panel dt {
+  font-size:var(--meta);
+  line-height:1.5;
+}
+
+body:has(#overview.intro-profile) #contacts .contact-panel dd a {
+  color:var(--blue);
+}
+
+@media (min-width:761px) {
+  body:has(#overview.intro-profile) #contacts .contact-panel dl > div:not(:first-child) {
+    border-inline-start:var(--border-width) solid var(--border-color);
+  }
+}
+
+body:has(#overview.intro-profile) .section-split {
+  font-size:var(--micro);
+  font-weight:400;
+  color:var(--secondary);
+  margin-top:var(--space-sm);
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) .section-foot {
+  gap:var(--space-sm) var(--space-flow);
+  line-height:1.5;
+}
+
+body:has(#overview.intro-profile) .section-foot .atlas-btn-shadow {
+  margin:0;
+  background:none;
+}
+
+body:has(#overview.intro-profile) .section-foot .atlas-btn {
+  transform:none;
+  border:1px solid var(--strong);
+  background:var(--surface);
+  color:var(--blue);
+  font-size:var(--label);
+  line-height:1.4;
+}
+
+body:has(#overview.intro-profile) #content > #overview.document-section {
+  row-gap:0;
+  padding-block:var(--space-group) var(--space-section);
+}
+
+body:has(#overview.intro-profile) #overview .breadcrumb {
+  font-size:var(--meta);
+  margin:0 0 var(--space-flow);
+}
+
+body:has(#overview.intro-profile) #overview .hero-row {
+  align-items:start;
+  gap:var(--space-group);
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  margin-bottom:var(--space-flow);
+}
+
+@media (min-width:1440px) {
+  body:has(#overview.intro-profile) #overview .hero-row {
+    margin-bottom:var(--space-sm);
+  }
+}
+
+body:has(#overview.intro-profile) #overview .hero-row h1 {
+  color:var(--ink);
+  margin:0;
+  line-height:1.2;
+  letter-spacing:-.025em;
+}
+
+body:has(#overview.intro-profile) #overview .title-role {
+  font-size:20px;
+  font-weight:700;
+  line-height:1.4;
+  margin:0 0 var(--space-xs);
+  text-wrap:balance;
+}
+
+body:has(#overview.intro-profile) #overview .tagline-mark {
+  font-size:var(--meta);
+  font-weight:400;
+  letter-spacing:.04em;
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) #overview .abstract {
+  color:var(--graphite);
+  margin:0 0 var(--space-md);
+  line-height:1.6;
+  font-size:14px;
+}
+
+body:has(#overview.intro-profile) #overview .abstract:last-child {
+  margin-bottom:0;
+}
+
+body:has(#overview.intro-profile) #overview .hero-video {
+  margin:0;
+}
+
+body:has(#overview.intro-profile) #overview .profile-row {
+  margin-bottom:var(--space-md);
+  color:#0A0A0A;
+}
+
+body:has(#overview.intro-profile) #overview .profile-facts > div {
+  font-size:var(--micro);
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) #overview .profile-facts dt {
+  color:#706B66;
+}
+
+body:has(#overview.intro-profile) #overview .hero-cta {
+  font-size:var(--label);
+}
+
+body:has(#overview.intro-profile) #overview #searchForm {
+  height:40px;
+  min-width:0;
+  flex-wrap:nowrap;
+  gap:var(--space-md);
+  padding:0 var(--space-md);
+  border:1px solid var(--border-color);
+  background:var(--surface);
+  color:var(--graphite);
+  font-size:var(--label);
+  transition:background-color 120ms ease-out;
+  line-height:1.6;
+}
+
+@media (hover:hover) {
+body:has(#overview.intro-profile) #overview #searchForm:hover {
+  background-color:color-mix(in srgb,var(--blue) var(--interaction-hover),var(--surface));
+}
+}
+
+body:has(#overview.intro-profile) #overview #searchForm:focus-within {
+  background-color:color-mix(in srgb,var(--blue) var(--interaction-focus),var(--surface));
+}
+
+@media (prefers-reduced-motion:reduce) {
+body:has(#overview.intro-profile) #overview #searchForm {
+  transition:none;
+}
+}
+
+body:has(#overview.intro-profile) #overview #searchForm label,
+body:has(#overview.intro-profile) #overview #searchForm input {
+  font-size:var(--label);
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) #overview #searchForm label {
+  flex:0 0 auto;
+  font-weight:400;
+}
+
+body:has(#overview.intro-profile) #overview #searchForm label span {
+  color:var(--blue);
+}
+
+body:has(#overview.intro-profile) #overview #searchForm input {
+  font-style:normal;
+  font-weight:400;
+  padding:0;
+  border:0;
+  color:inherit;
+  outline:0;
+}
+
+body:has(#overview.intro-profile) #overview #searchForm input::placeholder {
+  color:var(--muted);
+  font-style:italic;
+  font-weight:400;
+  opacity:1;
+  text-overflow:ellipsis;
+}
+
+body:has(#overview.intro-profile) #overview #searchForm kbd {
+  padding:0 var(--space-xs);
+  border:1px solid var(--line);
+  font:inherit;
+  font-size:var(--meta);
+}
+
+body:has(#overview.intro-profile) #overview #searchForm output {
+  color:var(--muted);
+  font-size:var(--micro);
+  line-height:1.6;
+}
+
+@media (max-width:480px) {
+body:has(#overview.intro-profile) #overview #searchForm output {
+  position:absolute;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+}
+
+body:has(#overview.intro-profile) .highlight-strip,
+body:has(#overview.intro-profile) .vfx-grid {
+  gap:var(--space-md);
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+body:has(#overview.intro-profile) .highlight-card,
+body:has(#overview.intro-profile) .vfx-loop {
+  background:var(--body-tint);
+  border:0;
+  border-bottom:1px solid transparent;
+}
+
+body:has(#overview.intro-profile) .highlight-card img {
+  height:auto;
+  aspect-ratio:16/10;
+  object-fit:cover;
+}
+
+body:has(#overview.intro-profile) #blog .highlight-card img {
+  object-fit:contain;
+}
+
+body:has(#overview.intro-profile) .highlight-meta,
+body:has(#overview.intro-profile) .vfx-loop figcaption {
+  padding:var(--space-md);
+  gap:var(--space-xs);
+}
+
+body:has(#overview.intro-profile) .highlight-meta strong,
+body:has(#overview.intro-profile) .vfx-loop strong {
+  font-size:var(--label);
+  line-height:1.5;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+body:has(#overview.intro-profile) .highlight-meta small,
+body:has(#overview.intro-profile) .vfx-loop small {
+  font-size:var(--micro);
+  line-height:1.5;
+  color:var(--secondary);
+}
+
+body:has(#overview.intro-profile) .vfx-loop strong,
+body:has(#overview.intro-profile) .vfx-loop small {
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) .highlight-kind {
+  font-size:var(--micro);
+  font-weight:400;
+  letter-spacing:.045em;
+  line-height:1.5;
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip [data-shaded-highlight] {
+  --highlight-surface:var(--document-paper);
+  display:grid;
+  grid-row:span 3;
+  grid-template-rows:subgrid;
+  row-gap:0;
+  border:1px solid var(--border-color);
+  outline:0;
+}
+
+body:has(#overview.intro-profile) .highlight-strip [data-shaded-highlight] {
+  background-color:var(--highlight-surface);
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip .shaded-highlight-media {
+  position:relative;
+  min-width:0;
+  align-self:start;
+  aspect-ratio:4/3;
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip .shaded-highlight-media img {
+  position:absolute;
+  inset:0;
+  height:100%;
+  background:var(--document-paper);
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip [data-shaded-highlight] .highlight-meta {
+  grid-row:span 2;
+  grid-template-rows:subgrid;
+  gap:6px;
+  padding:10px;
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip [data-shaded-highlight] > .card-cover {
+  display:grid;
+  grid-row:span 2;
+  grid-template-rows:subgrid;
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip [data-shaded-highlight] > .card-cover .highlight-meta {
+  grid-row:auto;
+  grid-template-rows:none;
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip [data-shaded-highlight] > .card-actions {
+  margin:0 10px 10px;
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip .shaded-highlight-copy {
+  display:grid;
+  align-content:start;
+  gap:6px;
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip .shaded-highlight-meta-line {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:var(--space-xs);
+}
+
+body:has(#overview.intro-profile) #tools .shaded-highlight-meta-line > :first-child {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+body:has(#overview.intro-profile) #tools .shaded-highlight-meta-line > time {
+  flex:none;
+  white-space:nowrap;
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip .shaded-highlight-copy > strong {
+  font-size:13px;
+  font-weight:600;
+  line-height:1.38;
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip .shaded-highlight-copy > small {
+  color:var(--ink);
+  font-size:11px;
+  line-height:1.5;
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip [data-shaded-highlight] .highlight-kind {
+  letter-spacing:normal;
+}
+
+body:has(#overview.intro-profile) #content .highlight-strip [data-shaded-highlight] .shaded-highlight-footer {
+  width:auto;
+  padding:7px 0 0;
+  border-top:1px solid var(--border-color);
+  color:var(--muted);
+  font-size:var(--micro);
+  line-height:1.5;
+}
+
+body:has(#overview.intro-profile) #projects .highlight-award {
+  background:transparent;
+  font-size:var(--micro);
+  font-weight:400;
+  line-height:1.5;
+}
+
+body:has(#overview.intro-profile) #projects .highlight-award-label {
+  color:var(--ga-accent);
+}
+
+body:has(#overview.intro-profile) #projects .highlight-award strong {
+  font:inherit;
+}
+
+body:has(#overview.intro-profile) .highlight-card .card-actions {
+  margin-top:auto;
+  padding:0 var(--space-md) var(--space-sm);
+}
+
+body:has(#overview.intro-profile) .home-records {
+  border-top:1px solid var(--border-color);
+}
+
+body:has(#overview.intro-profile) .home-records > a {
+  grid-template-columns:72px 82px minmax(0,1fr) 20px;
+  padding:var(--space-sm) var(--space-xs);
+  gap:var(--space-md);
+}
+
+body:has(#overview.intro-profile) .home-records.project-records > a {
+  grid-template-columns:72px minmax(0,1fr) 96px 20px;
+}
+
+body:has(#overview.intro-profile) #content .home-section-index > a {
+  grid-template-columns:52px minmax(0,1fr) 160px 20px;
+  align-items:baseline;
+}
+
+body:has(#overview.intro-profile) #content .home-browse-action {
+  justify-content:flex-start;
+}
+
+body:has(#overview.intro-profile) #content .home-browse-action .atlas-btn-shadow {
+  margin:0 4px 4px 0;
+}
+
+body:has(#overview.intro-profile) #content .home-browse-action .atlas-btn {
+  transition:background-color 120ms ease-out;
+}
+
+@media (hover:hover) {
+body:has(#overview.intro-profile) #content .home-browse-action .atlas-btn:hover {
+  background-color:color-mix(in srgb,var(--blue) var(--interaction-hover),var(--surface));
+}
+}
+
+body:has(#overview.intro-profile) #content .home-browse-action .atlas-btn:focus-visible {
+  background-color:color-mix(in srgb,var(--blue) var(--interaction-focus),var(--surface));
+}
+
+body:has(#overview.intro-profile) #content .home-browse-action .atlas-btn:active {
+  background-color:color-mix(in srgb,var(--blue) var(--interaction-pressed),var(--surface));
+  transform:translate(4px,4px);
+}
+
+@media (prefers-reduced-motion:reduce) {
+body:has(#overview.intro-profile) #content .home-browse-action .atlas-btn {
+  transition:none;
+}
+}
+
+@media (max-width:760px) {
+body:has(#overview.intro-profile) #content .home-section-index > a {
+  grid-template-columns:34px minmax(0,1fr) 14px;
+  column-gap:var(--space-sm);
+}
+body:has(#overview.intro-profile) #content .home-section-index > a .record-main {
+  grid-area:1 / 2;
+}
+body:has(#overview.intro-profile) #content .home-section-index > a .record-kind,
+body:has(#overview.intro-profile) #content .home-section-index > a .record-state {
+  grid-area:2 / 2;
+  display:block;
+}
+body:has(#overview.intro-profile) #content .home-section-index > a .record-arrow {
+  grid-area:1 / 3;
+}
+}
+
+body:has(#overview.intro-profile) .home-records .record-main strong {
+  font-size:var(--label);
+  font-weight:400;
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) .home-records .record-summary,
+body:has(#overview.intro-profile) .home-records .record-tags {
+  font-size:var(--micro);
+  color:var(--secondary);
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) .home-records .record-kind,
+body:has(#overview.intro-profile) .home-records .record-date,
+body:has(#overview.intro-profile) .home-records .record-state {
+  font-size:var(--micro);
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) .home-records .record-arrow {
+  justify-self:end;
+}
+
+/* Inset contours replace the missing edges without changing component sizes. */
+body:has(#overview.intro-profile) .highlight-card,
+body:has(#overview.intro-profile) .vfx-loop,
+body:has(#overview.intro-profile) #passport .gumroad-shelf {
+  outline:1px solid var(--border-color);
+  outline-offset:-1px;
+}
+
+body:has(#overview.intro-profile) .highlight-strip .highlight-card {
+  transition:background-color 120ms ease-out;
+}
+
+body:has(#overview.intro-profile) .highlight-strip .highlight-card img {
+  /* Keep the existing image backing above the interactive text surface. */
+  background-color:var(--body-tint);
+  background-image:linear-gradient(#00000005,#00000005);
+}
+
+body:has(#overview.intro-profile) #blog .highlight-strip .highlight-card img {
+  background:var(--paper);
+}
+
+@media (hover:hover) {
+body:has(#overview.intro-profile) .highlight-strip .highlight-card:hover {
+  background-color:color-mix(in srgb,var(--blue) var(--interaction-hover),var(--highlight-surface,var(--body-tint)));
+}
+}
+
+body:has(#overview.intro-profile) .highlight-strip .highlight-card:focus-visible,
+body:has(#overview.intro-profile) .highlight-strip .highlight-card:has(:focus-visible) {
+  background-color:color-mix(in srgb,var(--blue) var(--interaction-focus),var(--highlight-surface,var(--body-tint)));
+}
+
+body:has(#overview.intro-profile) .highlight-strip .highlight-card:focus-visible {
+  outline:1px solid var(--border-color);
+  outline-offset:-1px;
+}
+
+body:has(#overview.intro-profile) .highlight-strip .highlight-card:focus-visible .highlight-meta strong,
+body:has(#overview.intro-profile) .highlight-strip .highlight-card .card-cover:focus-visible .highlight-meta strong {
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+body:has(#overview.intro-profile) .highlight-strip .highlight-card:active,
+body:has(#overview.intro-profile) .highlight-strip .highlight-card:has(a:active),
+body:has(#overview.intro-profile) .highlight-strip .highlight-card:has(button:active) {
+  background-color:color-mix(in srgb,var(--blue) var(--interaction-pressed),var(--highlight-surface,var(--body-tint)));
+}
+
+@media (prefers-reduced-motion:reduce) {
+body:has(#overview.intro-profile) .highlight-strip .highlight-card {
+  transition:none;
+}
+}
+
+body:has(#overview.intro-profile) .home-records > a:hover {
+  background:var(--hover);
+  border-bottom-color:var(--blue);
+}
+
+body:has(#overview.intro-profile) a:focus-visible,
+body:has(#overview.intro-profile) button:focus-visible,
+body:has(#overview.intro-profile) input:focus-visible,
+body:has(#overview.intro-profile) summary:focus-visible {
+  outline:2px solid var(--blue);
+  outline-offset:2px;
+}
+
+body:has(#overview.intro-profile) .gumroad-shelf__nav button {
+  border-color:var(--border-color);
+}
+
+body:has(#overview.intro-profile) .rail {
+  top:calc(var(--bar-height) + var(--space-flow));
+  max-height:calc(100dvh - var(--bar-height) - var(--space-major));
+}
+
+body:has(#overview.intro-profile) #passport .meta-block > ul a,
+body:has(#overview.intro-profile) #outline .rail-links a {
+  font-size:var(--label);
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) #outline .wire-block {
+  margin-bottom:var(--space-flow);
+}
+
+body:has(#overview.intro-profile) .rail-title,
+body:has(#overview.intro-profile) .meta-block > p {
+  font-size:var(--meta);
+  font-weight:400;
+  letter-spacing:.055em;
+  margin-bottom:var(--space-sm);
+}
+
+body:has(#overview.intro-profile) #outline nav a {
+  padding:var(--space-xs) var(--space-sm);
+  font-size:var(--label);
+  font-weight:400;
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) #outline nav a[aria-current] {
+  font-weight:400;
+  border-left-width:3px;
+}
+
+body:has(#overview.intro-profile) #passport .meta-block {
+  margin-bottom:var(--space-flow);
+}
+
+body:has(#overview.intro-profile) #passport > .meta-block:first-child > ul {
+  margin-block:0;
+}
+
+body:has(#overview.intro-profile) #passport > .meta-block:first-child > ul > li {
+  margin-bottom:0;
+}
+
+body:has(#overview.intro-profile) #passport > .meta-block:first-child > ul > li:not(:first-child) {
+  margin-top:var(--space-xs);
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf {
+  padding:var(--space-md);
+  margin-bottom:var(--space-flow);
+  border:0;
+  border-top:1px solid transparent;
+  background:var(--body-tint);
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__slide img {
+  height:96px;
+  object-fit:contain;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__slide strong {
+  min-height:2.85em;
+  margin:var(--space-sm) 0 var(--space-xs);
+  line-height:1.6;
+  font-size:var(--label);
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__slide > span {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:4;
+  min-height:4lh;
+  max-height:4lh;
+  overflow:hidden;
+  margin:0 0 var(--space-sm);
+  font-size:var(--label);
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__action {
+  align-self:start;
+  font-size:var(--meta);
+  line-height:1.4;
+}
+
+body:has(#overview.intro-profile) #passport [data-gumroad-shelf] .gumroad-shelf__action:hover:not(:focus-visible) {
+  border-color:transparent;
+}
+
+body:has(#overview.intro-profile) #passport [data-gumroad-shelf],
+body:has(#overview.intro-profile) #passport [data-online-tools-shelf] {
+  padding-block:var(--space-sm);
+  background:var(--document-paper);
+}
+
+body:has(#overview.intro-profile) #passport [data-gumroad-shelf] .gumroad-shelf__slide strong,
+body:has(#overview.intro-profile) #passport [data-online-tools-shelf] .gumroad-shelf__slide strong {
+  margin-top:var(--space-xs);
+}
+
+body:has(#overview.intro-profile) #passport [data-gumroad-shelf] .gumroad-shelf__slide > span,
+body:has(#overview.intro-profile) #passport [data-online-tools-shelf] .gumroad-shelf__slide > span {
+  margin-bottom:var(--space-xs);
+}
+
+body:has(#overview.intro-profile) #passport [data-gumroad-shelf] .gumroad-shelf__nav,
+body:has(#overview.intro-profile) #passport [data-online-tools-shelf] .gumroad-shelf__nav {
+  display:flex;
+  width:fit-content;
+  margin-inline:auto;
+  margin-top:var(--space-sm);
+}
+
+body:has(#overview.intro-profile) #passport .gumroad-shelf__nav output {
+  font-variant-numeric:tabular-nums;
+}
+
+body:has(#overview.intro-profile) .vfx-loop video {
+  aspect-ratio:1;
+  object-fit:contain;
+}
+
+body:has(#overview.intro-profile) #vfx [data-vfx-record]:not([hidden]) {
+  display:flex;
+  flex-direction:column;
+}
+
+body:has(#overview.intro-profile) #vfx [data-vfx-record] figcaption {
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  gap:var(--space-xs);
+  padding:10px;
+  background:var(--shaded-body);
+}
+
+body:has(#overview.intro-profile) #vfx .vfx-record-meta {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:var(--space-xs);
+  font-size:var(--micro);
+  line-height:1.5;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+body:has(#overview.intro-profile) #vfx .vfx-record-meta > :last-child {
+  white-space:nowrap;
+}
+
+body:has(#overview.intro-profile) #vfx [data-vfx-record] strong {
+  font-size:var(--ui);
+  font-weight:500;
+  line-height:1.4;
+}
+
+body:has(#overview.intro-profile) #vfx [data-vfx-record] small {
+  font-size:var(--meta);
+  line-height:1.5;
+}
+
+body:has(#overview.intro-profile) #vfx .vfx-breakdown {
+  align-self:flex-start;
+  margin-top:auto;
+  font-size:var(--meta);
+  line-height:1.5;
+  color:var(--blue);
+}
+
+body:has(#overview.intro-profile) #content .abstract a:hover,
+body:has(#overview.intro-profile) #content .abstract a:focus-visible,
+body:has(#overview.intro-profile) #content .section-foot a:not(.atlas-btn):not(.button):hover,
+body:has(#overview.intro-profile) #content .section-foot a:not(.atlas-btn):not(.button):focus-visible,
+body:has(#overview.intro-profile) #content .card-actions a:hover,
+body:has(#overview.intro-profile) #content .card-actions a:focus-visible,
+body:has(#overview.intro-profile) #content .vfx-breakdown:hover,
+body:has(#overview.intro-profile) #content .vfx-breakdown:focus-visible,
+body:has(#overview.intro-profile) #content .browser-tool-link:hover,
+body:has(#overview.intro-profile) #content .browser-tool-link:focus-visible,
+body:has(#overview.intro-profile) #content .specialization-tags a:hover,
+body:has(#overview.intro-profile) #content .specialization-tags a:focus-visible,
+body:has(#overview.intro-profile) #content #contacts a:hover,
+body:has(#overview.intro-profile) #content #contacts a:focus-visible,
+body:has(#overview.intro-profile) .brand:hover,
+body:has(#overview.intro-profile) .brand:focus-visible,
+body:has(#overview.intro-profile) .rail-links a:hover,
+body:has(#overview.intro-profile) .rail-links a:focus-visible,
+body:has(#overview.intro-profile) .meta-block > ul a:hover,
+body:has(#overview.intro-profile) .meta-block > ul a:focus-visible,
+body:has(#overview.intro-profile) .tag-cloud a:hover,
+body:has(#overview.intro-profile) .tag-cloud a:focus-visible,
+body:has(#overview.intro-profile) .page-footer a:hover,
+body:has(#overview.intro-profile) .page-footer a:focus-visible {
+  background-color:var(--hover);
+  text-decoration:none;
+}
+
+body:has(#overview.intro-profile) #vfx [data-vfx-more][aria-expanded] {
+  min-height:32px;
+  padding:4px var(--space-sm);
+  font-size:var(--meta);
+}
+
+body:has(#overview.intro-profile) #vfx [data-vfx-more][aria-expanded]:active {
+  background:color-mix(in srgb,var(--blue) var(--interaction-pressed),var(--surface));
+}
+
+body:has(#overview.intro-profile) #vfx .vfx-controls:has(.vfx-more[aria-expanded]) {
+  margin-block-start:calc(var(--space-md) - var(--space-flow));
+}
+
+body:has(#overview.intro-profile) .vfx-controls:not(:has(.vfx-more[aria-expanded])) {
+  padding-block:var(--space-xs);
+}
+
+body:has(#overview.intro-profile) .page-footer {
+  width:min(var(--shell-width),calc(100% - 2 * var(--space-group)));
+  margin:var(--space-group) auto 0;
+  padding:var(--space-flow) 0;
+}
+
+body:has(#overview.intro-profile) .commander {
+  color:#0A0A0A;
+  font-size:var(--label);
+  line-height:1.6;
+}
+
+body:has(#overview.intro-profile) #overview .title-name {
+  font-size:30px;
+  font-weight:700;
+  line-height:33.6px;
+  margin-bottom:var(--space-xs);
+}
+
+body:has(#overview.intro-profile) .section-number { color:var(--muted); font-size:var(--micro); line-height:1.6; font-weight:400; font-variant-numeric:tabular-nums; }
+
+body:has(#overview.intro-profile) #overview .abstract a {
+  font-weight:600;
+  text-decoration:none;
+  font-size:var(--ui);
+  line-height:19.5px;
+}
+
+body:has(#overview.intro-profile) #projects .section-foot > span a:not(.atlas-btn) {
+  font-weight:400;
+  text-decoration:none;
+  font-size:var(--micro);
+  line-height:1.6;
+}
+
+@media (width > 1350px) {
+body:has(#overview.intro-profile) .workspace {
+  --left:220px;
+  --right:200px;
+  --gutter:28px;
+  max-width:1440px;
+}
+}
+
+@media (max-width: 1350px) {
+body:has(#overview.intro-profile) .workspace {
+  --left:168px;
+  --right:196px;
+  --gutter:20px;
+  --inset:24px;
+}
+}
+@media (max-width: 1100px) {
+body:has(#overview.intro-profile) .workspace {
+  grid-template-columns:152px minmax(0,1fr);
+  gap:var(--space-flow);
+}
+body:has(#overview.intro-profile) #passport {
+  grid-column:2;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--space-flow);
+}
+body:has(#overview.intro-profile) .rail {
+  top:104px;
+}
+body:has(#overview.intro-profile) .highlight-strip,
+body:has(#overview.intro-profile) .vfx-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+}
+@media (max-width: 760px) {
+body:has(#overview.intro-profile) .workspace {
+  display:block;
+  width:calc(100% - 2 * var(--space-sm));
+  margin-top:var(--space-sm);
+  --inset:var(--space-flow);
+}
+body:has(#overview.intro-profile) .shell {
+  padding:var(--space-sm) var(--space-md);
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--space-xs);
+}
+body:has(#overview.intro-profile) .shell nav {
+  grid-column:1;
+  gap:0;
+}
+body:has(#overview.intro-profile) .shell nav a {
+  padding:var(--space-xs) var(--space-sm);
+  font-size:var(--label);
+}
+body:has(#overview.intro-profile) #outline {
+  position:static;
+  max-height:none;
+}
+body:has(#overview.intro-profile) #outline .wire-block {
+  width:112px;
+  margin-inline:auto;
+}
+body:has(#overview.intro-profile) #outline nav {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+body:has(#overview.intro-profile) #outline .rail-links {
+  margin-top:var(--space-sm);
+}
+body:has(#overview.intro-profile) #overview .hero-row {
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--space-flow);
+}
+body:has(#overview.intro-profile) #content > .document-section {
+  padding-block:var(--space-group);
+}
+body:has(#overview.intro-profile) .section-label {
+  flex-wrap:wrap;
+}
+body:has(#overview.intro-profile) .section-label em {
+  margin-left:0;
+}
+body:has(#overview.intro-profile) .home-records > a,
+body:has(#overview.intro-profile) .home-records.project-records > a {
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:var(--space-xs) var(--space-sm);
+}
+body:has(#overview.intro-profile) .home-records .record-main {
+  grid-column:1;
+}
+body:has(#overview.intro-profile) .home-records .record-date,
+body:has(#overview.intro-profile) .home-records .record-kind,
+body:has(#overview.intro-profile) .home-records .record-state {
+  grid-row:1;
+}
+body:has(#overview.intro-profile) #passport {
+  grid-template-columns:minmax(0,1fr);
+  max-height:none;
+  margin-top:var(--space-flow);
+  border:0;
+}
+body:has(#overview.intro-profile) .page-footer {
+  width:calc(100% - 2 * var(--space-flow));
+}
+}
+
+body:has(#overview.intro-profile) #passport > .meta-block > .tag-cloud {
+  gap:var(--space-xs);
+}

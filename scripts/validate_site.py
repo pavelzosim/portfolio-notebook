@@ -52,6 +52,7 @@ def run_browser_checks() -> None:
     origin = f"http://127.0.0.1:{server.server_port}"
     browser_commands = (
         ["node", "scripts/audit_canonical_browser.cjs", origin],
+        ["node", "scripts/technical-plates.browser.cjs", origin, "edge" if sys.platform == "win32" else "chromium", "--production"],
         ["node", "scripts/flow.browser.cjs", origin, "/online-tools/flow-map-generator/"],
         ["node", "scripts/sdf.browser.cjs", origin, "/online-tools/sdf-texture-generator/"],
         ["node", "scripts/pbr-channel.browser.cjs", f"{origin}/online-tools/pbr-channel-packer/"],

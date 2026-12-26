@@ -13,7 +13,7 @@
     return element;
   };
 
-  const postUrl = post => post.localPath || post.sourceUrl;
+  const postUrl = post => window.atlasPostUrl(post);
   const sorted = posts => posts.sort((a, b) => (a.homepage.rank ?? 0) - (b.homepage.rank ?? 0));
   const environmentSorted = posts => posts.sort((a, b) => (a.environmentHome.rank ?? 0) - (b.environmentHome.rank ?? 0));
 
@@ -51,6 +51,7 @@
       }
       window.atlasRenderRecentList(recentTarget, data.records, { limit: 5 });
       window.atlasRenderRecentList(blogRecentTarget, data.records, { limit: 5, filter: post => !post.resource });
+      window.atlasRewriteLocalPostLinks(document, data.records);
       document.dispatchEvent(new Event('homepage:records-ready'));
     })
     .catch(() => { recentTarget.textContent = 'Post registry unavailable.'; });

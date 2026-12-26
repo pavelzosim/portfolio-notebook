@@ -1,0 +1,99 @@
+/* Shared engineering drawing and its three presentation variants. */
+.browser-tool-preview > .technical-plate {
+  aspect-ratio:16 / 10;
+  padding:var(--space-group);
+  background:#00000003;
+}
+[data-online-tools-shelf] .technical-plate { height:96px }
+.tool-catalog-card .technical-plate { color:var(--ink) }
+.technical-plate-sheet {
+  width:min(100% - 32px, 680px);
+  margin:var(--space-group) auto;
+  background:var(--surface);
+  padding:var(--space-group);
+}
+.technical-plate-sheet figure { margin:var(--space-group) 0 }
+.technical-plate-sheet figcaption { border-bottom:1px solid var(--line);padding-bottom:var(--space-sm) }
+
+.technical-plate {
+  display:block;
+  width:100%;
+  color:var(--ink);
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.25;
+  font:11px var(--font);
+}
+.technical-plate text { fill:currentColor;stroke:none }
+.technical-plate .tp-center { text-anchor:middle }
+.technical-plate .tp-guide { stroke:var(--muted);stroke-width:.75;stroke-dasharray:3 3 }
+.technical-plate .tp-neutral { fill:var(--paper) }
+.technical-plate .tp-blue { stroke:var(--blue) }
+.technical-plate .tp-blue-text { fill:var(--blue) }
+.technical-plate .tp-fill-blue { fill:var(--blue);stroke:var(--blue) }
+.technical-plate .tp-paper-text { fill:var(--surface) }
+.technical-plate .tp-tile { stroke:none }
+.technical-plate[data-plate-variant="thumbnail"] { stroke-width:2.5 }
+.technical-plate[data-plate-variant="thumbnail"] .tp-guide { stroke-width:1.5 }
+.technical-plate :is(.tp-transit,.tp-intro) { opacity:0 }
+.technical-plate .tp-orbit { transform-box:view-box }
+.technical-plate .tp-phase-1 { --tp-delay:.45s }
+.technical-plate .tp-phase-2 { --tp-delay:.9s }
+.technical-plate .tp-phase-3 { --tp-delay:1.35s }
+@media (prefers-reduced-motion:no-preference) {
+  .technical-plate[data-plate-started] .tp-transit {
+    animation:technical-plate-travel 3.5s var(--tp-delay,0s) both paused;
+  }
+  .technical-plate[data-plate-started] .tp-scan {
+    animation:technical-plate-scan 4.8s ease-in-out both paused;
+  }
+  .technical-plate[data-plate-started] .tp-active {
+    animation:technical-plate-active 3.5s var(--tp-delay,0s) both paused;
+  }
+  .technical-plate[data-plate-started] .tp-result {
+    animation:technical-plate-result 4.8s both paused;
+  }
+  .technical-plate[data-plate-started] .tp-intro {
+    animation:technical-plate-intro 4.8s both paused;
+  }
+  .technical-plate[data-plate-started] .tp-transformed {
+    animation:technical-plate-transformed 4.8s both paused;
+  }
+  .technical-plate[data-plate-started] .tp-orbit {
+    animation:technical-plate-orbit 4.8s linear both paused;
+  }
+  .technical-plate[data-plate-running] :is(.tp-transit,.tp-scan,.tp-active,.tp-result,.tp-intro,.tp-transformed,.tp-orbit) {
+    animation-play-state:running;
+  }
+}
+@keyframes technical-plate-travel {
+  0%,18% { opacity:0;transform:translate(0,0) }
+  22% { opacity:1;transform:translate(0,0) }
+  53% { opacity:1;transform:translate(var(--tp-dx),var(--tp-dy)) }
+  60%,100% { opacity:0;transform:translate(var(--tp-dx),var(--tp-dy)) }
+}
+@keyframes technical-plate-scan {
+  0%,15% { transform:translateX(0) }
+  57%,87% { transform:translateX(47px) }
+  100% { transform:translateX(0) }
+}
+@keyframes technical-plate-active {
+  0%,15%,75%,100% { opacity:.16 }
+  30%,62% { opacity:1 }
+}
+@keyframes technical-plate-result {
+  0%,34% { opacity:.12 }
+  66%,100% { opacity:1 }
+}
+@keyframes technical-plate-orbit {
+  to { transform:rotate(-360deg) }
+}
+
+@keyframes technical-plate-intro {
+  0%,14% { opacity:1 }
+  29%,100% { opacity:0 }
+}
+@keyframes technical-plate-transformed {
+  0%,14% { opacity:0 }
+  29%,100% { opacity:1 }
+}
