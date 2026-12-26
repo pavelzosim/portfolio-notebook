@@ -15,6 +15,7 @@ async function checkPage(browser,width,height){
  page.on('pageerror',error=>errors.push(error.message));
  try{
   await page.goto(origin+path,{waitUntil:'domcontentloaded'});
+  if(production)await page.locator('body[data-runtime-ready="true"]').waitFor();
   const consent=page.locator('[data-analytics-decline]');
   if(production&&new URL(origin).hostname==='www.pavelzosim.com')await consent.click();
   const section = page.locator('#online-tools');
@@ -24,6 +25,7 @@ async function checkPage(browser,width,height){
   await active.first().waitFor();
   assert.equal(await bar.getByRole('button').count(),2);
   await page.evaluate(()=>document.fonts.ready);
+  await active.waitFor();
   const measure = ()=>section.evaluate(section=>{
    const nav=section.querySelector('.browser-tools-nav');
    const image=section.querySelector('.browser-tool-feature:not([hidden]) .technical-plate');
