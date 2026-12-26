@@ -462,6 +462,14 @@ async function home(){
    const label=image.closest('figure')?.querySelector('figcaption span');
    if(label)label.textContent='4 frames \u2192 2 \u00d7 2 grid';
   }
+  if(publicPage==='home'||(!publicPage&&routeParams.get('clean')==='1'&&routeParams.get('plates')!=='0')){
+   const sheet=document.createElement('link');
+   sheet.rel='stylesheet';
+   sheet.href=new URL('./technical-plate.css?v=review-4',import.meta.url);
+   document.head.append(sheet);
+   const {mountTechnicalPlates}=await import('./technical-plate-home.js?v=review-4');
+   mountTechnicalPlates(main.querySelector('#online-tools'),right.querySelector('[data-online-tools-shelf]'));
+  }
  }
  if(homeDraft){
   const search=overview.querySelector('#siteSearch');
