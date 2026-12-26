@@ -133,7 +133,7 @@ function renderHomeDraftProjects(section, records, {artDirection=false}={}){
    card.href = projectPath(airport);
    const image = card.querySelector('img');
    image.src = airport.image;
-   image.alt = '';
+   image.alt = '3D render of an aircraft taking off';
    card.querySelector('.highlight-kind').textContent = airport.metaType;
    card.querySelector('strong').textContent = airport.title;
    card.querySelector('small').textContent = airport.role;
