@@ -11,3 +11,6 @@
 
 .shell-id.shell-slogan b { color: var(--ink); font-weight: 400; }
 .shell-id.shell-slogan b:first-child { color: var(--muted); }
+
+.home-footer{column-gap:12px}
+.home-footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;column-gap:12px}

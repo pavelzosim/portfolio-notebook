@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "_site"
-SITE_DIRECTORIES = ("blog", "content", "privacy", "projects", "public", "styles", "tools", "online-tools")
+SITE_DIRECTORIES = ("blog", "content", "legal", "privacy", "projects", "public", "styles", "tools", "online-tools")
 SITE_FILES = ("index.html", "404.html", "home.css", "CNAME", "favicon.ico")
 TEXT_SUFFIXES = {".html", ".css", ".js", ".json", ".xml", ".txt"}
 
@@ -243,7 +243,7 @@ def write_discovery_files(records: list[dict], noindex: bool) -> None:
         return
     urls = [
         (domain + "/", ""), (domain + "/blog/", ""), (domain + "/projects/", ""),
-        (domain + "/tools/", ""), (domain + "/online-tools/", ""), (domain + "/privacy/", ""),
+        (domain + "/tools/", ""), (domain + "/online-tools/", ""), (domain + "/privacy/", ""), (domain + "/legal/", ""),
     ]
     tools = json.loads((OUTPUT / "content" / "online-tools" / "index.json").read_text(encoding="utf-8"))["records"]
     urls.extend((tool["publicUrl"], tool.get("dateModified") or tool.get("datePublished") or "") for tool in tools if tool.get("state") == "published" and tool.get("indexable", True))

@@ -7,7 +7,7 @@ const assetVersion=JSON.parse(fs.readFileSync(path.join(output,'ui/atlas/release
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const posts=read('content/posts/index.json').records.filter(r=>r.state==='published'&&r.indexable!==false);
 const projects=read('content/projects/index.json').projects,revisions=read('lab/atlas-ui/article-revisions.json');
-const entries=[['/','home'],['/blog/','blog'],['/projects/','projects'],['/tools/','tools'],['/online-tools/','index'],['/online-tools/sprite-sheet-assembly/','tool'],['/online-tools/image-compressor/','compressor'],['/online-tools/noise-generator/','noise'],['/online-tools/pbr-channel-packer/','packer'],['/online-tools/normal-map-generator/','material'],['/online-tools/sdf-texture-generator/','sdf'],['/online-tools/flow-map-generator/','flow'],['/online-tools/shader-memory-layout/','memory'],['/privacy/','privacy'],['/blog/style-guide/','components'],...posts.map(r=>[new URL(r.publicUrl).pathname,'article',r.slug]),...projects.map(r=>['/projects/'+r.slug+'/','project',r.slug])];
+const entries=[['/','home'],['/blog/','blog'],['/projects/','projects'],['/tools/','tools'],['/online-tools/','index'],['/online-tools/sprite-sheet-assembly/','tool'],['/online-tools/image-compressor/','compressor'],['/online-tools/noise-generator/','noise'],['/online-tools/pbr-channel-packer/','packer'],['/online-tools/normal-map-generator/','material'],['/online-tools/sdf-texture-generator/','sdf'],['/online-tools/flow-map-generator/','flow'],['/online-tools/shader-memory-layout/','memory'],['/privacy/','privacy'],['/legal/','legal'],['/blog/style-guide/','components'],...posts.map(r=>[new URL(r.publicUrl).pathname,'article',r.slug]),...projects.map(r=>['/projects/'+r.slug+'/','project',r.slug])];
 const routes=Object.fromEntries(entries.map(([url,page,slug])=>[page+(slug?':'+slug:''),url]));
 routes.article='/post/procedural-travel-resolution/';routes.project='/projects/nasa-first-woman/';
 for(const r of posts)routes[r.localPath]=new URL(r.publicUrl).pathname;
@@ -32,10 +32,12 @@ for(const [url,page,slug]of entries){
   for(const node of source.head.children){if(node.matches('title,meta,link[rel=canonical],link[rel=icon],link[rel=apple-touch-icon],script[type="application/ld+json"]'))head.append(node.cloneNode(true));}
   if(summary){for(const meta of head.querySelectorAll('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]'))meta.content=summary;for(const script of head.querySelectorAll('script[type="application/ld+json"]')){const data=JSON.parse(script.textContent);if(data.description)data.description=summary;script.textContent=JSON.stringify(data).replaceAll('<','\\u003c');}}
   for(const file of ['tokens','shell','components','fixtures']){const link=document.createElement('link');link.rel='stylesheet';link.href='/ui/atlas/'+file+'.css?v='+assetVersion;head.append(link);}
-  const boot=document.createElement('script');boot.type='module';boot.src='/ui/atlas/preview.js?v='+assetVersion;head.append(boot);
+  const boot=document.createElement('script');boot.type='module';boot.src='/ui/atlas/preview.js?v='+assetVersion;if(page!=='legal')head.append(boot);
   const body=doc.querySelector('body');body.dataset.publicPage=page;if(slug)body.dataset.slug=slug;
   body.querySelectorAll('script,.review-bar,noscript').forEach(e=>e.remove());
-  body.querySelector('.page-footer').innerHTML='<a href="/privacy/">Privacy</a>';
+  const footer=body.querySelector('.page-footer');
+  footer.innerHTML='<a href="/privacy/">Privacy</a> · <a href="/legal/">Legal &amp; Licensing</a> · <span data-copyright></span>';
+  footer.querySelector('[data-copyright]').textContent='© '+new Date().getUTCFullYear()+' Pavel Zosim. All rights reserved.';
   body.querySelector('#content').setAttribute('aria-busy','false');
   for(const el of body.querySelectorAll('[data-ready],[data-carousel-ready],[data-store-populated]')){delete el.dataset.ready;delete el.dataset.carouselReady;delete el.dataset.storePopulated;}
   for(const image of body.querySelectorAll('img[src^="/lab/atlas-ui/"]'))image.setAttribute('src',image.getAttribute('src').replace('/lab/atlas-ui/','/ui/atlas/'));

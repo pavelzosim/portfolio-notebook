@@ -42,7 +42,7 @@ let site;
 async function review(){renderSiteReview({main,left,right,site,heading,section,escape});}
 async function notfound(){location.replace('/404.html');}
 
-const pages={home:'/',index:'/online-tools/',tools:'/tools/',projects:'/projects/',blog:'/blog/',article:'/content/posts/atlas-html/procedural-travel-resolution.html',project:'/projects/nasa-first-woman/',tool:'/online-tools/sprite-sheet-assembly/',compressor:'/online-tools/image-compressor/',noise:'/online-tools/noise-generator/',packer:'/online-tools/pbr-channel-packer/',material:'/online-tools/normal-map-generator/',sdf:'/online-tools/sdf-texture-generator/',flow:'/online-tools/flow-map-generator/',memory:'/online-tools/shader-memory-layout/',components:'/blog/style-guide/',privacy:'/privacy/',notfound:'/404.html',review:'/'};
+const pages={home:'/',index:'/online-tools/',tools:'/tools/',projects:'/projects/',blog:'/blog/',article:'/content/posts/atlas-html/procedural-travel-resolution.html',project:'/projects/nasa-first-woman/',tool:'/online-tools/sprite-sheet-assembly/',compressor:'/online-tools/image-compressor/',noise:'/online-tools/noise-generator/',packer:'/online-tools/pbr-channel-packer/',material:'/online-tools/normal-map-generator/',sdf:'/online-tools/sdf-texture-generator/',flow:'/online-tools/flow-map-generator/',memory:'/online-tools/shader-memory-layout/',components:'/blog/style-guide/',privacy:'/privacy/',legal:'/legal/',notfound:'/404.html',review:'/'};
 const page=publicPage||(Object.hasOwn(pages,routeParams.get('page'))?routeParams.get('page'):'home');
 const main=document.querySelector('#content'),left=document.querySelector('#outline'),right=document.querySelector('#passport');
 const publicFallback=publicPage?main.innerHTML:null;
@@ -152,6 +152,17 @@ async function toolOutline(){const {records}=await json('/content/online-tools/i
 async function material(){const source=await doc(pages.material);main.replaceChildren(...clean(source.querySelector('main')).childNodes);sourceRail(source);setupMaterialPanel(main);await toolOutline();}
 async function packer(){const source=await doc(pages.packer);main.replaceChildren(...clean(source.querySelector('main')).childNodes);sourceRail(source);setupPackerPanel(main);await toolOutline();}
 async function tool(){const source=await doc(pages.tool);main.replaceChildren(...clean(source.querySelector('main')).childNodes);setupSpritePanel(main);await toolOutline();sourceRail(source);await loadScript('/scripts/sprite-sheet-core.js?v=1');await loadScript('/scripts/sprite-sheet-tool.js?v=10');}
+async function legal(){
+ const source=await doc(pages.legal),content=clean(source.querySelector('main'));
+ const header=content.querySelector('header');
+ main.innerHTML=heading(header.querySelector('h1').textContent,header.querySelector('.breadcrumb').textContent,header.lastElementChild.textContent);
+ header.remove();
+ const body=document.createElement('div');body.className='article-body';body.append(...content.childNodes);main.append(body);
+ outline('CONTENTS',[...body.querySelectorAll('section[id]')].map(node=>['#'+node.id,node.querySelector('h2').textContent]),1);
+ left.querySelector('nav').setAttribute('aria-label','Legal sections');
+ right.remove();
+}
+
 async function privacy(){
  const source=await doc(pages.privacy),content=clean(source.querySelector('main'));const title=content.querySelector('h1')?.textContent||'Privacy';content.querySelector('h1')?.remove();main.innerHTML=heading(title,'site / privacy','');const body=document.createElement('div');body.className='article-body';body.append(...content.childNodes);main.append(body);outline('PRIVACY.md',[['?page=home','Home']]);right.replaceChildren();
 }
@@ -241,10 +252,10 @@ try{
  if(page==='article'&&slug){const record=site.records.find(r=>r.slug===slug);if(!record)throw Error('Unknown article: '+slug);pages.article=record.localPath;}
  if(page==='project'&&slug)pages.project='/projects/'+slug+'/';
  document.querySelector('#original')?.setAttribute('href',pages[page]);
- if(page==='article'||page==='project'||page==='components'||page==='privacy'||page==='notfound')document.body.dataset.detail='';
+ if(page==='article'||page==='project'||page==='components'||page==='privacy'||page==='legal'||page==='notfound')document.body.dataset.detail='';
  document.querySelectorAll('.review-bar nav a').forEach(a=>{if(a.search===`?page=${page}`)a.setAttribute('aria-current','page');});
  document.querySelectorAll('[data-section]').forEach(a=>{if(a.dataset.section.split(' ').includes(page))a.setAttribute('aria-current','page');});
- await({home,index,tools,projects,blog,article,project,tool,compressor,noise,packer,material,sdf,flow,memory,components,privacy,review,notfound}[page])();
+ await({home,index,tools,projects,blog,article,project,tool,compressor,noise,packer,material,sdf,flow,memory,components,privacy,legal,review,notfound}[page])();
  if(['tool','compressor','noise','packer','material','sdf','flow','memory'].includes(page))await toolAfterword();
  if(page==='project'){
   const [projectData,postData,layouts]=await Promise.all([json('/content/projects/index.json'),json('/content/posts/index.json'),json('./project-layouts.json')]);
