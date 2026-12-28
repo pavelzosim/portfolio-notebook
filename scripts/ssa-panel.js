@@ -1,4 +1,4 @@
-import { start } from "./sprite-sheet-tool.js?v=rc2";
+import { start } from "./sprite-sheet-tool.js";
 export function mountSpritePanel() {
   const panel = document.getElementById("ssa");
   if (!panel || panel.dataset.initialized) return;
@@ -27,6 +27,19 @@ export function mountSpritePanel() {
     if (ok) setTimeout(() => (msg.textContent = ""), 2400);
   };
 
+  const footer = document.querySelector("body > .page-footer");
+  const commands = document.querySelector("body > .commander");
+  if (footer && commands) {
+    const reserveSpace = () => {
+      const style = document.body.style;
+      style.setProperty("--ssa-commands", commands.offsetHeight + "px");
+      style.setProperty("--ssa-footer", footer.offsetHeight + "px");
+    };
+    const observer = new ResizeObserver(reserveSpace);
+    observer.observe(commands);
+    observer.observe(footer);
+    reserveSpace();
+  }
   start();
   panel.dataset.initialized = "true";
 }
