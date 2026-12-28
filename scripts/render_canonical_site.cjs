@@ -36,6 +36,11 @@ for(const [url,page,slug]of entries){
   styles.push('fixtures');
   if(page==='home'||page==='index')styles.push('technical-plate');
   for(const file of styles){const link=document.createElement('link');link.rel='stylesheet';link.href='/ui/atlas/'+file+'.css?v='+assetVersion;if(file==='technical-plate')link.dataset.technicalPlateStyles='';head.append(link);}
+  if(page==='tool'){
+   const panel=document.createElement('link');panel.rel='stylesheet';
+   panel.href='/online-tools/sprite-sheet-assembly/panel.css?v='+assetVersion;
+   head.append(panel);
+  }
   const boot=document.createElement('script');boot.type='module';boot.src='/ui/atlas/preview.js?v='+assetVersion;if(page!=='legal')head.append(boot);
   const body=doc.querySelector('body');body.dataset.publicPage=page;if(slug)body.dataset.slug=slug;
   body.querySelectorAll('script,.review-bar,noscript').forEach(e=>e.remove());

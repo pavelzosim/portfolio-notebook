@@ -4,6 +4,7 @@
       "id": "TOOL-001",
       "title": "Sprite Sheet Assembly Tool",
       "slug": "sprite-sheet-assembly",
+      "version": "2.0.0-rc.2",
       "kind": "tool",
       "summary": "Assemble ordered PNG and JPEG frames into transparent sprite sheets locally in your browser.",
       "localPath": "/online-tools/sprite-sheet-assembly/index.html",

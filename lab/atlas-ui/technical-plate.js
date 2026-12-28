@@ -22,30 +22,22 @@ const gray=v=>`rgb(${[v,v,v].map(x=>Math.round(x)).join(',')})`;
 const rgb=(...v)=>`rgb(${v.map(x=>Math.round(x)).join(',')})`;
 const active=(content,delay=0)=>group(content,`class="tp-active tp-phase-${delay}"`);
 const result=content=>group(content,'class="tp-result"');
-const icon=(i,x,y,s)=>at(x,y,group([
- path('M5 12h14M12 5v14'),
- path('M4 12h16M12 4v16M6 6l12 12M18 6L6 18'),
- path('M12 2Q13 10 22 12Q13 13 12 22Q11 13 2 12Q11 10 12 2Z','tp-blue'),
- path('M12 3l8 9-8 9-8-9Z')+dot(12,12,2,'tp-blue')
-][i],`transform="scale(${s/24})"`));
 const transiting=(content,dx,dy,phase)=>group(content,
  `class="tp-transit tp-phase-${phase}" style="--tp-dx:${dx}px;--tp-dy:${dy}px"`);
 function sprites(thumb){
- const s=thumb?42:43, pitch=s+(thumb?8:7), x=thumb?68:27, y=thumb?16:53, out=thumb?208:224;
- const cell=(i,a,b)=>rect(a,b,s,s)+icon(i,a+s*.23,b+s*.23,s*.54);
- const input=sequence(4,i=>cell(i,x+i%2*pitch,y+Math.floor(i/2)*pitch));
- const target=sequence(4,i=>rect(out+i%2*s,y+Math.floor(i/2)*s,s,s));
- const packed=sequence(4,i=>icon(i,out+i%2*s+s*.23,y+Math.floor(i/2)*s+s*.23,s*.54));
- const copies=sequence(4,i=>{
-  const a=x+i%2*pitch,b=y+Math.floor(i/2)*pitch;
-  const dx=out+i%2*s-a,dy=y+Math.floor(i/2)*s-b;
-  // The CSS timeline moves a copy from each source cell to its matching atlas cell.
-  return transiting(icon(i,a+s*.23,b+s*.23,s*.54),dx,dy,i);
+ // Match the stacked frames, arrow and expanding rings on the SSA faceplate.
+ const stack=path('M42 18V13H85V56H77 M34 23V18H77V61H69 M26 28V23H69V66H61 M18 34V28H61V71H53')+
+  rect(10,34,43,43)+dot(31.5,55.5,7,'tp-blue');
+ const grid=rect(132,9,66,66)+sequence(3,i=>{
+  const d=(i+1)*16.5;
+  return line(132+d,9,132+d,75)+line(132,9+d,198,9+d);
  });
- return input+target+arrow(x+2*pitch+7,y+s,out-9,y+s,'tp-blue')+
- (thumb?packed:result(packed)+copies+sequence(4,i=>active(rect(x+i%2*pitch,y+Math.floor(i/2)*pitch,s,s,'tp-blue'),i))+
- label(x,33,'SOURCE FRAMES')+label(out,33,'PACKED ATLAS')+dimension(x,y+2*pitch+7,s,'256 px')+
- dimension(out,y+2*pitch+7,2*s,'512 px')+label(x,205,'4 × RGBA  →  2 × 2  /  PNG'));
+ const rings=sequence(16,i=>dot(140.25+i%4*16.5,17.25+Math.floor(i/4)*16.5,3.1+i*.134,'tp-blue'));
+ const motion=thumb?'':sequence(4,i=>transiting(dot(31.5,55.5,3.1+i*.67,'tp-blue'),108.75+i*16.5,-38.25+i*16.5,i));
+ const art=stack+arrow(95,42,125,42,'tp-blue')+grid+(thumb?rings:result(rings))+motion;
+ const scale=thumb?1.36:1.58;
+ const drawing=group(art,'transform="translate('+(180-104*scale)+' '+((thumb?60:110)-43*scale)+') scale('+scale+')" stroke-width="'+(thumb?1.5:.9)+'" stroke-linejoin="round"');
+ return drawing+(thumb?'':label(32,33,'SOURCE FRAMES')+label(224,33,'TEXTURE ATLAS')+label(32,205,'16 FRAMES  →  4 × 4  /  PNG'));
 }
 
 function landscape(x,y,size){
@@ -188,7 +180,7 @@ function memory(thumb){
 }
 
 export const plates=Object.freeze({
- 'sprite-sheet-assembly': [sprites,'Four 256 pixel frames pack into a 512 pixel RGBA atlas.'],
+ 'sprite-sheet-assembly': [sprites,'A stack of frames becomes a four by four atlas of expanding rings.'],
  'image-compressor': [compressor,'Linked inspection regions compare source and encoded images at identical resolution. File sizes are illustrative.'],
  'noise-generator': [noisePlate,'Three deterministic value noise octaves produce a height field and matching normal, albedo and specular maps.'],
  'pbr-channel-packer': [channels,'Ambient occlusion, roughness and metallic masks are assigned to red, green and blue in Unreal ORM order.'],

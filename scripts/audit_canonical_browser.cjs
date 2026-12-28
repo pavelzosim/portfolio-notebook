@@ -23,10 +23,10 @@ const input=name=>({name,mimeType:'image/png',buffer:Buffer.from(png,'base64')})
 const download=async selector=>{const pending=p.waitForEvent('download');await p.locator(selector).click();const file=await pending;if(await file.failure())throw Error('Export failed: '+selector);console.log('EXPORT '+file.suggestedFilename());};
 for(const [route,type]of [['/online-tools/sprite-sheet-assembly/','sprite'],['/online-tools/image-compressor/','compressor'],['/online-tools/noise-generator/','noise'],['/online-tools/pbr-channel-packer/','packer']]){
  await p.goto(origin+route,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>document.body.dataset.runtimeReady==='true');
- if(type==='sprite'){await p.locator('#files').setInputFiles([input('frame-01.png'),input('frame-02.png')]);await p.locator('#download:not([disabled])').waitFor();await download('#download');}
+ if(type==='sprite'){await p.locator('#files').setInputFiles([input('frame-01.png'),input('frame-02.png')]);await p.waitForFunction(()=>Number(document.querySelector('#frameCount').textContent)===2);await download('#savePNG');await download('#saveGIF');}
  if(type==='compressor'){await p.locator('#files').setInputFiles([input('source.png')]);await p.locator('#format').selectOption('image/png');await p.locator('#process').click();await p.locator('#download:not([disabled])').waitFor();await download('#download');}
  if(type==='noise'){await p.locator('#noise-resolution').selectOption('512');await p.locator('#noise-download:not([disabled])').waitFor();await download('#noise-download');}
  if(type==='packer'){await p.locator('#packer-width').selectOption('256');await p.locator('#packer-height').selectOption('256');await p.locator('#packer-generate').click();await p.locator('#packer-export:not([disabled])').waitFor();await download('#packer-export');}
 }
-console.log(JSON.stringify({routes:routes.length,exports:4,failures},null,2));if(failures.length)process.exitCode=1;
+console.log(JSON.stringify({routes:routes.length,exports:5,failures},null,2));if(failures.length)process.exitCode=1;
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
