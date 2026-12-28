@@ -1,17 +1,217 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sprite Sheet Assembly Tool / Pavel Zosim</title><meta name="description" content="Create PNG sprite sheets from PNG and JPG frames in your browser. Reorder frames, preview animation, choose exact or power-of-two grids, and export locally."><link rel="canonical" href="https://www.pavelzosim.com/online-tools/sprite-sheet-assembly/"><meta property="og:type" content="website"><meta property="og:title" content="Sprite Sheet Assembly Tool / Pavel Zosim"><meta property="og:description" content="Create PNG sprite sheets from PNG and JPG frames in your browser. Reorder frames, preview animation, choose exact or power-of-two grids, and export locally."><meta property="og:url" content="https://www.pavelzosim.com/online-tools/sprite-sheet-assembly/"><meta property="og:image" content="https://www.pavelzosim.com/public/media/online-tools/sprite-sheet-assembly.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sprite Sheet Assembly Tool / Pavel Zosim"><meta name="twitter:description" content="Create PNG sprite sheets from PNG and JPG frames in your browser. Reorder frames, preview animation, choose exact or power-of-two grids, and export locally."><meta name="twitter:image" content="https://www.pavelzosim.com/public/media/online-tools/sprite-sheet-assembly.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sprite Sheet Assembly Tool", "description": "Create PNG sprite sheets from PNG and JPG frames in your browser. Reorder frames, preview animation, choose exact or power-of-two grids, and export locally.", "url": "https://www.pavelzosim.com/online-tools/sprite-sheet-assembly/", "image": "https://www.pavelzosim.com/public/media/online-tools/sprite-sheet-assembly.png", "author": {"@type": "Person", "name": "Pavel Zosim", "url": "https://www.pavelzosim.com/"}, "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern browser", "browserRequirements": "Requires JavaScript and HTML Canvas", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><link rel="stylesheet" href="/styles/atlas.css?v=20261020-ux1"><link rel="stylesheet" href="/styles/indexes.css?v=20261020-ux1"><link rel="stylesheet" href="/styles/online-tools.css?v=20261020-ux1"><script src="/scripts/site-navigation.js?v=1" defer></script><script src="/scripts/sprite-sheet-core.js?v=1" defer></script><script src="/scripts/sprite-sheet-tool.js?v=10" defer></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Online tools", "item": "https://www.pavelzosim.com/online-tools/"}, {"@type": "ListItem", "position": 2, "name": "Sprite Sheet Assembly Tool", "item": "https://www.pavelzosim.com/online-tools/sprite-sheet-assembly/"}]}</script></head><body class="online-tools-page"><a class="skip" href="#content">Skip to content</a>
-<header class="shellbar">
-  <a class="shell-id shell-slogan" href="/" aria-label="pavel-zosim: code × art → automate — home"><b>pavel-zosim:</b> <b>code</b> <span class="slogan-symbol" aria-hidden="true"><span>×</span><span>+</span></span> <b>art</b> <span class="slogan-symbol" aria-hidden="true"><span>→</span><span>⇒</span></span> <b>automate</b></a>
-  <nav aria-label="Primary">
-    <a data-nav="projects" href="/projects/">Projects</a><span class="nav-divider" aria-hidden="true">/</span>
-    <a href="/#notes">Notes</a><span class="nav-divider" aria-hidden="true">/</span>
-    <a data-nav="tools" href="/tools/">Tools</a><span class="nav-divider" aria-hidden="true">/</span><a class="active" aria-current="page" href="/online-tools/">Online Tools</a><span class="nav-divider" aria-hidden="true">/</span>
-    <a data-nav="blog" href="/blog/">Blog</a><span class="nav-divider" aria-hidden="true">/</span>
-    <a href="/#about">About</a><span class="nav-divider" aria-hidden="true">/</span>
-    <a href="/#contacts">Contacts</a>
-  </nav>
-  <a class="shell-status" href="mailto:pavel.zosim@protonmail.com"><span></span>SYS.ONLINE / UTC+3</a>
-</header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sprite Sheet Assembly Tool / Pavel Zosim</title><meta name="description" content="Arrange PNG and JPG frames in your browser, preview the animation, and export a transparent PNG atlas or looping GIF."><link rel="canonical" href="https://www.pavelzosim.com/online-tools/sprite-sheet-assembly/"><meta property="og:type" content="website"><meta property="og:title" content="Sprite Sheet Assembly Tool / Pavel Zosim"><meta property="og:description" content="Arrange PNG and JPG frames in your browser, preview the animation, and export a transparent PNG atlas or looping GIF."><meta property="og:url" content="https://www.pavelzosim.com/online-tools/sprite-sheet-assembly/"><meta property="og:image" content="https://www.pavelzosim.com/public/media/online-tools/sprite-sheet-assembly.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sprite Sheet Assembly Tool / Pavel Zosim"><meta name="twitter:description" content="Arrange PNG and JPG frames in your browser, preview the animation, and export a transparent PNG atlas or looping GIF."><meta name="twitter:image" content="https://www.pavelzosim.com/public/media/online-tools/sprite-sheet-assembly.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sprite Sheet Assembly Tool", "description": "Arrange PNG and JPG frames in your browser, preview the animation, and export a transparent PNG atlas or looping GIF.", "url": "https://www.pavelzosim.com/online-tools/sprite-sheet-assembly/", "image": "https://www.pavelzosim.com/public/media/online-tools/sprite-sheet-assembly.png", "author": {"@type": "Person", "name": "Pavel Zosim", "url": "https://www.pavelzosim.com/"}, "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern browser", "browserRequirements": "Requires JavaScript and HTML Canvas", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script src="/scripts/live-clock.js?v=1" defer></script>
+<script type="module">import {setupNavigation} from '/lab/atlas-ui/navigation.js';setupNavigation('tool');</script><link rel="stylesheet" href="/lab/atlas-ui/tokens.css">
+<link rel="stylesheet" href="/lab/atlas-ui/shell.css">
+<link rel="stylesheet" href="/online-tools/sprite-sheet-assembly/panel.css?v=rc2-rail"><script src="/scripts/sprite-sheet-core.js?v=2" defer></script><script type="module" src="/scripts/ssa-panel.js?v=rc2"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Online tools", "item": "https://www.pavelzosim.com/online-tools/"}, {"@type": "ListItem", "position": 2, "name": "Sprite Sheet Assembly Tool", "item": "https://www.pavelzosim.com/online-tools/sprite-sheet-assembly/"}]}</script></head><body class="online-tools-page" data-template="tool" data-public-page="tool">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="shell">
+    <a class="brand" href="/">pavel-zosim: <span>code × art → automate</span></a>
+    <nav aria-label="Primary">
+      <a href="/projects/" data-section="projects project">Projects</a>
+      <a href="/#notes">R&amp;D</a>
+      <a href="/tools/" data-section="tools">Tools</a>
+      <a href="/online-tools/" data-section="index tool" aria-current="page">Online Tools</a>
+      <a href="/blog/?section=articles" data-section="blog article">Articles</a>
+      <a href="/#about">About</a>
+      <a href="/#contacts">Contacts</a>
+    </nav>
+    <span class="system-status">● SYS.ONLINE / UTC+3 <span class="clock" data-clock aria-hidden="true">--:--</span></span>
+  </header>
 
-<div class="workspace"><aside class="rail" aria-label="Online tools navigation"><p class="rail-title">ONLINE_TOOLS.md</p><ol><li><a href="/online-tools/"><span>00</span><b>Index</b></a></li><li><a href="/online-tools/sprite-sheet-assembly/" class="active" aria-current="page"><span>01</span><b>Sprite Sheet Assembly</b></a></li><li><a href="/online-tools/image-compressor/"><span>02</span><b>Image Compressor</b></a></li><li><a href="/online-tools/noise-generator/"><span>03</span><b>Noise Generator</b></a></li></ol></aside><main id="content" class="atlas-container"><header class="content-index-head"><p class="breadcrumb"><a href="/online-tools/">online tools</a> / sprite sheet assembly</p><div class="tool-titlebar"><span>TOOL / 001</span><span>PNG · JPG → SPRITE SHEET</span><span class="tool-local">● LOCAL PROCESSING</span></div><div class="tool-heading"><div><h1>Sprite Sheet Assembly Tool</h1><p>Turn an image sequence into a game-ready texture. Arrange frames, check the motion, and export — all in your browser.</p></div><svg class="tool-diagram" viewBox="0 0 180 150" role="img" aria-label="Individual frames packed into a three by three texture"><g fill="none" stroke="currentColor"><path d="M8 18h34v34H8zM16 26h34v34H16zM24 34h34v34H24zM65 52h20m-6-5 6 5-6 5M94 18h72v108H94zM118 18v108M142 18v108M94 54h72M94 90h72"/></g><g fill="currentColor"><rect x="103" y="31" width="6" height="10"/><rect x="126" y="29" width="8" height="14"/><rect x="148" y="27" width="12" height="18"/><rect x="101" y="65" width="10" height="14"/><rect x="128" y="67" width="5" height="10"/><rect x="151" y="70" width="4" height="4"/></g><text x="94" y="144" font-family="monospace" font-size="8" fill="currentColor">ORDER → GRID → PNG</text></svg></div></header><noscript><p class="tool-section">Enable JavaScript to assemble images. The instructions below remain available.</p></noscript><section id="source" class="tool-section"><header class="section-label"><span>§ 01</span><h2>Source frames</h2><em>LOCAL FILES</em></header><div id="dropzone" class="tool-dropzone"><div class="drop-intro"><span class="drop-symbol" aria-hidden="true">＋</span><div><strong>Drop your image sequence</strong><p>PNG / JPG · Max 512 frames · 256 MiB · Stays on device</p></div></div><div class="tool-actions"><label class="file-control">Add files<input id="files" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple></label><label class="file-control">Add folder<input id="folder" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" webkitdirectory multiple></label></div></div><div class="tool-actions"><button id="sort" class="atlas-btn atlas-btn--quiet" type="button" disabled>sort filenames</button><button id="clear" class="atlas-btn atlas-btn--quiet" type="button" disabled>clear frames</button><output id="count">0 frames</output></div><p id="status" role="status" aria-live="polite">Ready. Add files or a folder to begin.</p><ol id="frames" class="frame-list" aria-label="Ordered source frames"></ol></section><section id="layout" class="tool-section"><header class="section-label"><span>§ 02</span><h2>Layout and preview</h2></header><div class="tool-settings"><label>Columns<input id="columns" type="number" min="1" max="512" value="1"></label><label>Canvas mode<select id="mode"><option value="exact">Exact grid (original pixels)</option><option value="rescale">POT rescale (nearest neighbour)</option></select></label><label>Frame delay (ms)<input id="delay" type="number" min="40" max="2000" value="100" step="10"></label></div><p>Cells use the largest frame dimensions; smaller frames are centered. Order runs left-to-right, then top-to-bottom. Empty cells stay transparent.</p><div id="presets" class="tool-actions" aria-label="Grid recommendations"></div><p id="dimensions">No frames loaded.</p><p id="warning" class="tool-warning" role="status"></p><div class="tool-previews"><figure><p class="preview-label"><span>TEXTURE ATLAS</span><span>01 / OUTPUT</span></p><div class="checker"><canvas id="sheet" width="1" height="1" aria-label="Sprite sheet preview"></canvas></div><figcaption id="sheet-caption">Sheet / transparent background</figcaption></figure><figure><p class="preview-label"><span>MOTION CHECK</span><span>02 / LOOP</span></p><div class="checker animation-preview"><canvas id="animation" width="1" height="1" aria-label="Animation preview"></canvas></div><figcaption id="animation-caption">Animation / paused</figcaption><button id="play" class="atlas-btn atlas-btn--quiet" type="button" disabled>play animation</button></figure></div></section><section id="export" class="tool-section tool-export"><header class="section-label"><span>§ 03</span><h2>Export</h2></header><div class="tool-export-row"><p id="filename">Add frames to generate a filename.</p><div class="tool-actions"><span class="atlas-btn-shadow"><button id="download" class="atlas-btn" type="button" disabled>download PNG</button></span></div></div><p>Exact grid preserves source dimensions and alpha. POT rescale changes pixel dimensions and may distort artwork; review the X/Y scales before exporting.</p></section></main><aside class="meta-rail" aria-label="Tool information"><div class="meta-block tool-instructions"><p>[HOW TO USE]</p><ol><li>Add images or a folder. Files use natural filename order.</li><li>Drag frames or use up/down controls to set the order. Empty frames are retained.</li><li>Play the animation and adjust the delay.</li><li>Set columns or choose a grid recommendation. Rows are calculated automatically; Nearest square reserves square rows.</li><li>Choose Exact grid for unchanged pixels, then download the PNG.</li></ol></div><div class="meta-block"><p>[LIMITS]</p><ul><li>512 frames max</li><li>256 MiB source</li><li>8192 px side</li></ul></div><div class="meta-block"><p>[SOURCE]</p><ul><li><a class="tool-text-action" href="https://github.com/pavelzosim/sprite-sheet-assembly-tool">Desktop version →</a></li><li><a class="tool-text-action" href="/online-tools/sprite-sheet-assembly/LICENSE.txt">MIT license</a></li></ul></div><div class="meta-block"><p>[SUPPORT]</p><div class="tool-support-note">Free local tool. Support development if it saves you time.</div><a class="atlas-btn tool-support-button" href="https://www.buymeacoffee.com/pavel.zosim" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Buy me a coffee</a></div></aside></div><footer><span data-footer-label>pavelzosim / online tools</span><span>CC BY-NC-ND 4.0</span><a href="#content">return 0; ↑</a></footer>
-<nav class="function-bar" aria-label="Keyboard commands"><a class="vc-button" href="/"><kbd>F2</kbd><span>Home</span></a><a class="vc-button" href="/projects/"><kbd>F3</kbd><span>Projects</span></a><a class="vc-button" href="/#notes"><kbd>F4</kbd><span>Notes</span></a><a class="vc-button" href="/tools/"><kbd>F5</kbd><span>Tools</span></a><a class="vc-button" href="/online-tools/" aria-current="location"><kbd>F9</kbd><span>Online Tools</span></a><a class="vc-button" href="/blog/"><kbd>F6</kbd><span>Blog</span></a><a class="vc-button" href="/#about"><kbd>F7</kbd><span>About</span></a><a class="vc-button" href="/#contacts"><kbd>F8</kbd><span>Contacts</span></a><a class="vc-button" href="#content"><kbd>F10</kbd><span>Top</span></a></nav>
+  <div class="workspace">
+    <aside class="rail" id="outline" aria-label="Document contents"><p class="rail-title">ONLINE_TOOLS.md</p><nav><a href="/online-tools/">00 Index</a><a href="/online-tools/sprite-sheet-assembly/" aria-current="page">01 Sprite Sheet Assembly Tool</a><a href="/online-tools/image-compressor/">02 Image Compressor for Technical Artists</a><a href="/online-tools/noise-generator/">03 Noise Generator</a><a href="/online-tools/pbr-channel-packer/">04 PBR Channel Packer</a><a href="/online-tools/flow-map-generator/">05 Flow Map Generator</a><a href="/online-tools/sdf-texture-generator/">06 SDF Texture Generator</a><a href="/online-tools/normal-map-generator/">07 Normal Map Generator</a><a href="/online-tools/shader-memory-layout/">08 Shader Memory Layout</a></nav></aside>
+    <main id="content" tabindex="-1"><div id="ssa"><div class="ssa-body"><header class="ssa-plate" lang="en" aria-label="Instrument identification">
+  <div class="plate-grid">
+    <div class="np-designation"><div class="face118 v6"><div class="type118"><span class="top118"><svg aria-hidden="true" viewBox="0 0 12 9"><path fill="#373932" d="M0 9 4 0H6L2 9ZM3 9 7 0H9L5 9Z"/><path fill="#bd351c" d="M6 9 10 0H12L8 9Z"/></svg>ATLAS / ONLINE INSTRUMENTS</span><h1 class="name118">SPRITE SHEET ASSEMBLY</h1><span class="sub118">IMAGE SEQUENCE → TEXTURE ATLAS</span></div></div></div><div class="drawing" aria-hidden="true">
+<svg viewBox="6 4 196 78" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round">
+<path d="M42 18V13H85V56H77 M34 23V18H77V61H69 M26 28V23H69V66H61 M18 34V28H61V71H53 M10 34H53V77H10Z" fill="none"/>
+<circle cx="31.5" cy="55.5" r="7"/><path d="M95 42H125L114 36M125 42L114 48"/>
+<path d="M132 9H198V75H132Z M148.5 9V75M165 9V75M181.5 9V75M132 25.5H198M132 42H198M132 58.5H198" />
+      <circle cx="140.25" cy="17.25" r="3.1"/>
+      <circle cx="156.75" cy="17.25" r="3.234"/>
+      <circle cx="173.25" cy="17.25" r="3.3680000000000003"/>
+      <circle cx="189.75" cy="17.25" r="3.5020000000000002"/>
+      <circle cx="140.25" cy="33.75" r="3.636"/>
+      <circle cx="156.75" cy="33.75" r="3.77"/>
+      <circle cx="173.25" cy="33.75" r="3.904"/>
+      <circle cx="189.75" cy="33.75" r="4.038"/>
+      <circle cx="140.25" cy="50.25" r="4.172000000000001"/>
+      <circle cx="156.75" cy="50.25" r="4.306"/>
+      <circle cx="173.25" cy="50.25" r="4.44"/>
+      <circle cx="189.75" cy="50.25" r="4.574"/>
+      <circle cx="140.25" cy="66.75" r="4.708"/>
+      <circle cx="156.75" cy="66.75" r="4.8420000000000005"/>
+      <circle cx="173.25" cy="66.75" r="4.976"/>
+      <circle cx="189.75" cy="66.75" r="5.11"/></svg></div>
+    <div class="spec-table">
+    <div class="np-model"><span class="np-label">MODEL NO.</span><strong>SSA–01</strong></div>
+    <div class="np-version"><span class="np-label">VERSION</span><strong>2.0.0-rc.2</strong></div>
+    <div class="np-format"><span class="np-label">INPUT</span><span>PNG / JPG</span></div>
+    <div class="np-local"><span class="np-label">OUTPUT</span><span>PNG / GIF</span></div>
+      <div class="credit"><span class="np-label">DEVELOPER</span>PAVEL ZOSIM</div>
+    </div>
+  </div>
+</header>
+<section class="intake" id="source114">
+
+  <fieldset class="module inputs">
+    <legend class="tag105"><b>01</b>SOURCE FRAMES</legend>
+    <div class="source-controls">
+      <input type="file" id="files" accept=".png,.jpg,.jpeg" multiple hidden>
+      <input type="file" id="folder" webkitdirectory multiple hidden>
+      <button id="openFiles" class="physical-button">+ FILES</button>
+      <button id="openFolder" class="physical-button">+ FOLDER</button>
+      <div class="test-source" hidden>
+        <button id="loadDemo" class="physical-button">LOAD DEMO</button>
+        <input id="sampleCount" type="number" min="1" max="512" value="60" aria-label="Demo frame count"> FR
+      </div>
+      <div class="import-info source-lcd"><div class="lcd-details"><span class="lcd-limits">PNG / JPG · 256 MiB MAX</span><span id="sourceNote" role="status"></span></div>
+<div class="load-count"><span>FRAMES LOADED</span><div><i id="sourceLed" class="led off" aria-hidden="true"></i><strong id="frameCount">00</strong> / 512</div></div></div>
+      <button id="clear" class="physical-button">CLEAR</button>
+    </div>
+    <div class="source-workspace">
+    <div class="sequence-bank"><div class="sequence-label">FRAME SEQUENCE</div>
+    <div class="strip-bank"><div id="filmstrip" class="filmstrip"></div></div>
+    <div class="frame-edit"><div class="sequence-actions" role="group" aria-label="Frame editing controls">
+      <div class="edit-bank"><span class="edit-label">MOVE FRAME</span><div class="edit-pair"><button class="edit-key" id="moveFrameLeft" title="Move the selected frame one position left" aria-label="Move frame left">&#9664;</button><button class="edit-key" id="moveFrameRight" title="Move the selected frame one position right" aria-label="Move frame right">&#9654;</button></div></div>
+      <div class="edit-bank"><span class="edit-label">SORT BY NAME</span><div class="edit-pair"><button class="edit-key sort-key" id="sortNameAsc" title="Sort all frames by filename, A to Z">A–Z</button><button class="edit-key sort-key" id="sortNameDesc" title="Sort all frames by filename, Z to A">Z–A</button></div></div>
+      <div class="edit-bank remove-bank"><span class="edit-label">EDIT FRAME</span><div class="edit-pair">
+<button id="addBlank" class="edit-key" title="Insert blank before selection" aria-label="Insert blank frame before selection"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 2v12"/></svg></button>
+<button id="dupFrame" class="edit-key" title="Duplicate after selection" aria-label="Duplicate selected frame"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11H2V2h9v2M6 6h8v8H6z"/></svg></button><button class="edit-key remove-key" id="removeFrame" title="Remove the selected frame" aria-label="Remove selected frame"><span aria-hidden="true">×</span></button></div></div>
+      </div><div class="sequence-pages"><div class="counter-bank">
+<div class="counter-unit"><span class="edit-label" id="frameCaption">SELECTED FRAME</span><div class="counts" id="selectedFrameInfo" role="img"></div></div>
+<div class="counter-unit" id="pageInfo"><span class="edit-label">PAGE</span><div class="counts" id="pageValue" role="img"></div></div>
+<nav class="page-nav" aria-label="Frame pages"><div id="pageWheel" tabindex="0" role="slider" aria-label="Page" aria-valuemin="1" aria-orientation="horizontal" title="Scroll or drag horizontally · Click either edge · Arrow keys"><i aria-hidden="true"></i></div></nav></div></div></div>
+    </div>
+
+  <aside class="crt-panel" aria-label="Selected frame channel monitor">
+    <div class="scope-heading">FRAME MONITOR</div>
+    <div class="crt-socket"><div class="tube">
+      <canvas width="290" height="290" id="scopePreview" aria-label="Green phosphor channel monitor"></canvas>
+    </div></div>
+    <div class="channels" role="group" aria-label="Channel selection"><button id="rgba" aria-label="Show all channels" title="Restore RGBA preview"><span>RGBA</span></button>
+    <button type="button" aria-label="Red channel" aria-pressed="false" class="filter" title="Red · press again for RGBA" data-channel="R">R</button><button type="button" aria-label="Green channel" aria-pressed="false" class="filter" title="Green · press again for RGBA" data-channel="G">G</button><button type="button" aria-label="Blue channel" aria-pressed="false" class="filter" title="Blue · press again for RGBA" data-channel="B">B</button><button type="button" aria-label="Alpha channel" aria-pressed="false" class="filter" title="Alpha · press again for RGBA" data-channel="A">A</button></div>
+
+  </aside>
+    </div>
+  </fieldset>
+  </section><fieldset class="module planner" id="atlasPlanner">
+    <legend class="tag105"><b>02</b>ATLAS ASSEMBLY</legend>
+    <div class="instrument-grid"><div class="assembly">
+      <div class="selector">
+        <div class="engraved">GRID LAYOUT / PRESETS</div>
+        <div id="layouts" role="group" aria-label="Grid layouts"></div>
+      </div>
+      <div class="manual">
+        <label for="custom" class="engraved">COLUMNS / MANUAL</label>
+        <div class="column-controls"><div class="column-scale" id="columnScale" data-disabled="true">
+          <div class="scale-aperture">
+            <div id="columnTrack" aria-hidden="true"></div>
+            <input id="custom" aria-label="Columns" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" value="04" disabled>
+          </div>
+        </div><div class="column-keys"><button type="button" class="edit-key" id="colUp" aria-label="Increase columns">+</button><button type="button" class="edit-key" id="colDown" aria-label="Decrease columns">−</button></div></div>
+      </div>
+      <div class="canvas-mode">
+        <div class="engraved">CANVAS MODE</div>
+        <div id="modeKeys" role="group" aria-label="Canvas mode">
+          <button type="button" class="layout-key active" data-mode="exact" title="Exact size" aria-label="EXACT" aria-pressed="true">
+            <span class="layout-cap"><span class="layout-title">EXACT</span></span>
+          </button>
+          <button type="button" class="layout-key" data-mode="pot" title="Power of two" aria-label="Power of two" aria-pressed="false">
+            <span class="layout-cap"><span class="layout-title">POT</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="diagnostics-row">
+    <div class="monitor" role="status" aria-atomic="true" aria-label="Atlas diagnostics">
+      <div class="monitor-glass">
+        <div class="readout metrics"><div class="readout-copy"><span class="dial-label">ATLAS SIZE</span><output id="px">—</output></div></div><div class="readout metrics"><div class="readout-copy"><span class="dial-label">GRID</span><output id="dims">—</output></div></div><div class="readout metrics"><div class="readout-copy"><span class="dial-label">CELL SIZE</span><output id="cellSize">—</output></div></div><div id="transformInfo">
+          <div class="readout diagnosis">
+            <span class="scope" aria-hidden="true"><i id="shape"></i></span>
+            <div class="readout-copy">
+              <span class="dial-label" id="signalLabel">ASPECT RATIO</span>
+              <span id="signalText">STANDBY</span>
+            </div>
+          </div><div class="readout axis">
+            <div class="readout-copy">
+              <span class="dial-label">X SCALE</span>
+              <div class="reading"><span id="scaleX">—</span><small>%</small></div>
+            </div>
+            <span class="gain" aria-hidden="true" title="Additional scale above 100% · each division = 5 percentage points"><i id="gainX"></i></span>
+          </div>
+          <div class="readout axis">
+            <div class="readout-copy">
+              <span class="dial-label">Y SCALE</span>
+              <div class="reading"><span id="scaleY">—</span><small>%</small></div>
+            </div>
+            <span class="gain" aria-hidden="true" title="Additional scale above 100% · each division = 5 percentage points"><i id="gainY"></i></span>
+          </div>
+
+        </div><div id="squareInfo" class="readout">
+          <canvas id="targetGrid" width="112" height="112" aria-hidden="true"></canvas>
+          <div class="readout-copy">
+            <span class="dial-label">FULL SQUARE</span>
+            <div class="reading"><span id="sqTarget">—</span> <small>FR</small> <span class="flag" id="sqDelta">—</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+      <div class="meter" role="status">
+        <div class="capacity-body"><div class="meter-face">
+          <svg class="precision-scale" aria-hidden="true" fill="#3f3829" font-family="monospace" font-size="9" style="overflow:visible"><g font-weight="bold"><text x="0" y="10">GRID FILL</text><text x="100%" y="10" text-anchor="end">EFFICIENCY [%]</text></g><text x="0%" y="20" text-anchor="middle">0</text><text x="25%" y="20" text-anchor="middle">25</text><text x="50%" y="20" text-anchor="middle">50</text><text x="75%" y="20" text-anchor="middle">75</text><text x="100%" y="20" text-anchor="middle">100</text><svg viewBox="12 0 256 42" preserveAspectRatio="none" overflow="visible"><path d="M12.0 30V22" stroke="#534934" stroke-width=".8"/><path d="M18.4 30V26" stroke="#534934" stroke-width=".8"/><path d="M24.8 30V24" stroke="#534934" stroke-width=".8"/><path d="M31.200000000000003 30V26" stroke="#534934" stroke-width=".8"/><path d="M37.6 30V24" stroke="#534934" stroke-width=".8"/><path d="M44.0 30V26" stroke="#534934" stroke-width=".8"/><path d="M50.400000000000006 30V24" stroke="#534934" stroke-width=".8"/><path d="M56.800000000000004 30V26" stroke="#534934" stroke-width=".8"/><path d="M63.2 30V24" stroke="#534934" stroke-width=".8"/><path d="M69.6 30V26" stroke="#534934" stroke-width=".8"/><path d="M76.0 30V22" stroke="#534934" stroke-width=".8"/><path d="M82.4 30V26" stroke="#534934" stroke-width=".8"/><path d="M88.80000000000001 30V24" stroke="#534934" stroke-width=".8"/><path d="M95.2 30V26" stroke="#534934" stroke-width=".8"/><path d="M101.60000000000001 30V24" stroke="#534934" stroke-width=".8"/><path d="M108.0 30V26" stroke="#534934" stroke-width=".8"/><path d="M114.4 30V24" stroke="#534934" stroke-width=".8"/><path d="M120.80000000000001 30V26" stroke="#534934" stroke-width=".8"/><path d="M127.2 30V24" stroke="#534934" stroke-width=".8"/><path d="M133.60000000000002 30V26" stroke="#534934" stroke-width=".8"/><path d="M140.0 30V22" stroke="#534934" stroke-width=".8"/><path d="M146.4 30V26" stroke="#534934" stroke-width=".8"/><path d="M152.8 30V24" stroke="#534934" stroke-width=".8"/><path d="M159.20000000000002 30V26" stroke="#534934" stroke-width=".8"/><path d="M165.60000000000002 30V24" stroke="#534934" stroke-width=".8"/><path d="M172.0 30V26" stroke="#534934" stroke-width=".8"/><path d="M178.4 30V24" stroke="#534934" stroke-width=".8"/><path d="M184.8 30V26" stroke="#534934" stroke-width=".8"/><path d="M191.20000000000002 30V24" stroke="#534934" stroke-width=".8"/><path d="M197.60000000000002 30V26" stroke="#534934" stroke-width=".8"/><path d="M204.0 30V22" stroke="#534934" stroke-width=".8"/><path d="M210.4 30V26" stroke="#534934" stroke-width=".8"/><path d="M216.8 30V24" stroke="#534934" stroke-width=".8"/><path d="M223.20000000000002 30V26" stroke="#534934" stroke-width=".8"/><path d="M229.60000000000002 30V24" stroke="#534934" stroke-width=".8"/><path d="M236.0 30V26" stroke="#534934" stroke-width=".8"/><path d="M242.4 30V24" stroke="#534934" stroke-width=".8"/><path d="M248.8 30V26" stroke="#534934" stroke-width=".8"/><path d="M255.20000000000002 30V24" stroke="#534934" stroke-width=".8"/><path d="M261.6 30V26" stroke="#534934" stroke-width=".8"/><path d="M268.0 30V22" stroke="#534934" stroke-width=".8"/><rect class="zone" x="12.0" y="31" width="127.4" height="4" fill="#b54934"/><rect class="zone" x="140.0" y="31" width="76.2" height="4" fill="#d89312"/><rect class="zone" x="216.8" y="31" width="37.8" height="4" fill="#84952c"/><rect class="zone" x="255.20000000000002" y="31" width="12.200000000000001" height="4" fill="#288449"/><g id="meterNeedle"><path d="M12 22V36" stroke="#302e29" stroke-width="2"/><path d="M8 41L12 35L16 41Z"/></g></svg></svg>
+          </div><div class="capacity-readouts"><div class="precision-footer"><strong id="vacant"></strong><b id="fillRate">—</b><span><b id="used">—</b> / <b id="capacity">—</b> FR</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div></fieldset><div class="inspection">
+<fieldset id="atlas114"><legend class="tag105"><b>A</b>TEXTURE ATLAS</legend>
+<div class="bench108"><div class="read108"><header class="title109">SELECTED FRAME</header>
+<div>INDEX <output id="cellNo"></output></div>
+<div>COLUMN <output id="col107"></output></div>
+<div>ROW <output id="row107"></output></div>
+
+<div title="Left edge in pixels">X / PX <output id="cx103"></output></div><div title="Top edge in pixels">Y / PX <output id="cy103"></output></div></div>
+<div class="board"><canvas id="atlasView" aria-label="Texture atlas in pixels"></canvas></div>
+<div class="keys108"><header class="title109">OVERLAYS</header><div><label title="Cell grid"><input type="checkbox" aria-label="Cell grid" id="mesh" checked><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4H28V28H4ZM12 4V28M20 4V28M4 12H28M4 20H28"/></svg></span></label><label title="Crosshair"><input type="checkbox" aria-label="Crosshair" id="cross105" checked><span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M16 1V12M16 20V31M1 16H12M20 16H31"/><circle cx="16" cy="16" r="1.5" fill="#be4120" stroke="none"/></svg></span></label><label title="Frame index"><input type="checkbox" aria-label="Frame index" id="index105" ><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10V5H8M24 5H30V10M2 22V27H8M24 27H30V22"/><text x="16" y="22" fill="currentColor" stroke="none" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="17">01</text></svg></span></label></div></div></div></fieldset>
+<fieldset class="deck" id="motion114"><legend class="tag105"><b>B</b>MOTION CHECK</legend>
+<div class="atlas-case">
+<div class="viewBank"><div class="recess"><div class="well sheet"><canvas id="motionView" width="480" height="480" aria-label="Animation preview"></canvas></div></div>
+<div class="transport"><button id="prevKey" aria-label="Previous frame" title="Previous frame"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h2v12H2z M14 2L5 8l9 6z"/></svg></button><button id="playKey" aria-label="Play" title="Play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg></button><button id="nextKey" aria-label="Next frame" title="Next frame"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 2h2v12h-2zM2 2l9 6-9 6z"/></svg></button></div></div>
+<div class="meterBank"><div class="timeLCD"><div class="frame110">FRAME <output id="pos"></output></div><div class="rates110"><span><b id="ms"></b> ms</span><span><b id="fps"></b> FPS</span></div></div>
+<div class="rate"><label for="delay">FRAME DELAY</label><input id="delay" type="range" min="10" max="500" step="5" value="100"></div>
+<div class="manualDeck"><div class="jog"><input type="range" id="seek" min="0" value="0" aria-label="Jog frame" title="Drag around the dial or scroll to step through frames"><i></i></div>
+<div class="switches"><label for="seek">− JOG +</label><label class="grid-key"><input id="repeat" type="checkbox" checked><span aria-hidden="true"><i></i></span>LOOP</label></div></div></div></div></fieldset></div>
+<fieldset class="exports" id="out114"><legend class="tag105"><b>03</b>OUTPUT</legend><div class="outputs">
+<section><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 4H44V44H4ZM4 14H44M4 24H44M4 34H44M14 4V44M24 4V44M34 4V44"/><path fill="#db8227" stroke="none" d="M5 5h8v8H5z"/></svg><div><strong>A / TEXTURE ATLAS</strong><output id="pngDetails"></output><small id="pngName"></small></div><button id="savePNG" class="physical-button" disabled><i aria-hidden="true"></i>PNG</button></section>
+<section><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 15H34V44H5ZM10 12V10H39V39H36M15 7V5H44V34H41"/><path fill="#db8227" stroke="none" d="M15 22L27 29.5 15 37Z"/></svg><div><strong>B / ANIMATED GIF</strong><output id="gifDetails"></output><small id="gifName"></small></div><button id="saveGIF" class="physical-button" disabled><i aria-hidden="true"></i>GIF</button></section>
+</div><div id="saveStatus" role="status"></div></fieldset>
+<fieldset class="exports tips113" aria-label="Technical art tips"><legend class="tag105"><b>04</b>TIPS</legend>
+<div class="tiprow"><div aria-live="polite" aria-atomic="true"><strong id="tipTitle"></strong><p id="tipText"></p></div>
+<nav aria-label="Tip navigation"><button id="tipPrev" aria-label="Previous tip">Prev</button><output id="tipNum"></output><button id="tipNext" aria-label="Next tip">Next</button></nav></div>
+</fieldset><footer class="service116"><a href="mailto:pavel.zosim@protonmail.com?subject=Sprite%20Sheet%20Assembly%20-%20Bug%20report"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12a6 6 0 0 1 12 0v3a6 6 0 0 1-12 0zM9 6V4L7 2m8 4V4l2-2M6 11L3 8m3 6H2m5 4-4 2m15-9 3-3m-3 6h4m-5 4 4 2M12 14v4"/></svg>Report a bug</a><a href="mailto:pavel.zosim@protonmail.com?subject=Sprite%20Sheet%20Assembly%20-%20Feature%20suggestion"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM9 20h6m-5 2h4"/></svg>Suggest a feature</a></footer></div></div></main><aside class="meta-rail rail meta" id="passport" aria-label="Page information"><div id="ssa-guide"><aside class="guide114"><details><summary>HOW TO USE</summary><nav aria-label="User guide">
+<a href="#source114"><b>01</b> SOURCE FRAMES</a>
+<p>Choose <strong>+ Files</strong> or <strong>+ Folder</strong> to replace the demo. Sort by name or use <strong>Move Frame</strong> to reorder the selection.</p>
+<p><strong>Edit Frame</strong> · Use <strong>+</strong> to insert a blank before the selection, the overlapping squares to duplicate it after the original, or <strong>×</strong> to remove it. Select frame 01 before pressing + to reserve index 0.</p>
+<a href="#atlasPlanner"><b>02</b> ATLAS ASSEMBLY</a><p>Pick a preset or set <strong>Columns</strong>. Rows update automatically. Use <strong>Exact</strong> to preserve proportions. With <strong>POT</strong>, check X and Y scale for distortion.</p>
+<a href="#atlas114"><b>A</b> TEXTURE ATLAS</a><p>Select a cell to read its position. The grid, crosshair and frame numbers only appear in the preview.</p>
+<a href="#motion114"><b>B</b> MOTION CHECK</a><p>Press <strong>Play</strong> to preview. Lower the delay for faster playback. Turn <strong>Jog</strong> to step through frames. Set <strong>Loop</strong> for the GIF.</p>
+<a href="#out114"><b>03</b> OUTPUT</a><p>Check the dimensions and filename. A green light means you can export the PNG atlas or animated GIF.</p>
+</nav></details>
+<section class="input-limits"><h3>INPUT LIMITS</h3>
+<dl><dt>PNG / JPG</dt><dd>512 frames</dd><dt>Total file size</dt><dd>256 MiB</dd><dt>Longest side</dt><dd>8192 px</dd><dt>Decoded pixels</dt><dd>33,554,432</dd></dl>
+<p>Files stay in your browser.</p></section>
+<section class="share116"><h3>SHARE INSTRUMENT</h3>
+<div><button type="button" id="copy116"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"/></svg></i><span class="share-label">Copy link</span></button>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pavelzosim.com%2Fonline-tools%2Fsprite-sheet-assembly%2F" target="_blank" rel="noopener noreferrer"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h3v12H3zM3 4.5a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0M10 21V9h3v2c3-4 8-2 8 3v7h-3v-6c0-4-5-4-5 0v6z"/></svg></i><span class="share-label">LinkedIn</span></a>
+<a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.pavelzosim.com%2Fonline-tools%2Fsprite-sheet-assembly%2F&amp;text=Sprite%20Sheet%20Assembly" target="_blank" rel="noopener noreferrer" aria-label="Share on X (Twitter)"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h5l13 18h-5L3 3ZM20 3l-7 8M11 13l-7 8"/></svg></i><span class="share-label">X</span></a>
+<a href="mailto:?subject=Sprite%20Sheet%20Assembly&amp;body=https%3A%2F%2Fwww.pavelzosim.com%2Fonline-tools%2Fsprite-sheet-assembly%2F"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM3 6l9 7 9-7"/></svg></i><span class="share-label">Email</span></a></div>
+<input id="url116" readonly hidden aria-label="Link to copy" value="https://www.pavelzosim.com/online-tools/sprite-sheet-assembly/"><small role="status" id="copyStatus"></small></section>
+<section class="support116"><h3>SUPPORT DEVELOPMENT</h3>
+<p>Free and independently developed tools for artists and engineers.</p>
+<a href="https://www.buymeacoffee.com/pavel.zosim" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h14v7q0 6-6 6H9q-6 0-6-6ZM17 9h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></svg>Buy me a coffee<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18L18 6M7 6h11v11"/></svg></a>
+<p>Every contribution helps improve these tools.</p></section></aside></div></aside></div><footer class="page-footer"><a href="/privacy/">Privacy</a> · <a href="/legal/">Legal &amp; Licensing</a> · <span>© 2026 Pavel Zosim. All rights reserved.</span></footer>
+  <nav class="commander" aria-label="Keyboard commands">
+    <a href="/"><kbd>F<span class="command-number">2</span></kbd> Home</a><a href="/projects/"><kbd>F<span class="command-number">3</span></kbd> Projects</a><a href="/#notes"><kbd>F<span class="command-number">4</span></kbd> R&amp;D</a><a href="/tools/"><kbd>F<span class="command-number">5</span></kbd> Tools</a><a href="/online-tools/" aria-current="page"><kbd>F<span class="command-number">9</span></kbd> Online Tools</a><a href="/blog/"><kbd>F<span class="command-number">6</span></kbd> Technical Articles</a><a href="/#about"><kbd>F<span class="command-number">7</span></kbd> About</a><a href="/#contacts"><kbd>F<span class="command-number">8</span></kbd> Contacts</a><a href="#content"><kbd>F<span class="command-number">10</span></kbd> Top</a>
+  </nav>
 </body></html>

@@ -33,7 +33,6 @@ import {renderProjectCards} from './project-card.js?v=review-114';
 import {createShareSection} from './share-controls.js?v=review-119';
 import {createToolFeedback} from './tool-feedback.js?v=review-128';
 import {setupArticleNavigation,createDraftSeriesNavigation,createSeriesNavigation} from './article-navigation.js?v=review-313';
-import {setupSpritePanel} from './sprite-panel.js?v=review-122';
 import {renderArticlePassport} from './article-passport.js?v=review-166';
 import {completeStyleGuide} from './style-guide.js?v=review-299';
 import {createSiteRoutes} from './site-routes.js?v=review-198';
@@ -466,9 +465,9 @@ async function home(){
   const art=new URL('./sprite-sheet-assembly-study.svg?v=2',import.meta.url).href;
   for(const image of document.querySelectorAll('#online-tools img[src="'+mark+'"],#passport [data-online-tools-shelf] img[src="'+mark+'"]')){
    image.src=art;
-   image.alt='Four animation frames arranged in a 2 by 2 sprite sheet, with frame 3 highlighted.';
+   image.alt='A stack of frames becomes a four by four atlas of expanding rings.';
    const label=image.closest('figure')?.querySelector('figcaption span');
-   if(label)label.textContent='4 frames \u2192 2 \u00d7 2 grid';
+   if(label)label.textContent='16 frames \u2192 4 \u00d7 4 grid';
   }
   if(publicPage==='home'||(!publicPage&&routeParams.get('clean')==='1'&&routeParams.get('plates')!=='0')){
    loadTechnicalPlateStyles();
@@ -576,7 +575,19 @@ right.innerHTML=`<div class="meta-block article-related"><p>[RELATED / ${escape(
 async function toolOutline(){const {records}=await json('/content/online-tools/index.json');outline('ONLINE_TOOLS.md',[['?page=index','Index'],...records.filter(r=>r.state==='published'&&r.indexable!==false).map(r=>['?page='+toolRoutes[r.slug],r.title])]);}
 async function material(){const source=await doc(pages.material);main.replaceChildren(...clean(source.querySelector('main')).childNodes);sourceRail(source);setupMaterialPanel(main);await toolOutline();}
 async function packer(){const source=await doc(pages.packer);main.replaceChildren(...clean(source.querySelector('main')).childNodes);sourceRail(source);setupPackerPanel(main);await toolOutline();}
-async function tool(){const source=await doc(pages.tool);main.replaceChildren(...clean(source.querySelector('main')).childNodes);setupSpritePanel(main);await toolOutline();sourceRail(source);await loadScript('/scripts/sprite-sheet-core.js?v=1');await loadScript('/scripts/sprite-sheet-tool.js?v=10');}
+async function tool(){
+ const source=await doc(pages.tool);
+ const selector='link[href*="sprite-sheet-assembly/panel.css"]';
+ if(!document.head.querySelector(selector))document.head.append(source.querySelector(selector).cloneNode(true));
+ main.replaceChildren(source.querySelector('#ssa'));
+ right.classList.add('meta-rail');
+ right.replaceChildren(source.querySelector('#ssa-guide'));
+ document.body.classList.add('online-tools-page');
+ await toolOutline();
+ await loadScript('/scripts/sprite-sheet-core.js?v=2');
+ const {mountSpritePanel}=await import('/scripts/ssa-panel.js?v=rc2');
+ mountSpritePanel();
+}
 async function legal(){
  const source=await doc(pages.legal),content=clean(source.querySelector('main'));
  const header=content.querySelector('header');
@@ -724,7 +735,7 @@ try{
  document.querySelectorAll('.review-bar nav a').forEach(a=>{if(a.search===`?page=${page}`)a.setAttribute('aria-current','page');});
  document.querySelectorAll('[data-section]').forEach(a=>{if(a.dataset.section.split(' ').includes(page))a.setAttribute('aria-current','page');});
  await({home,index,tools,projects,blog,article,project,tool,compressor,noise,packer,material,sdf,flow,memory,components,privacy,legal,review,notfound}[page])();
- if(['tool','compressor','noise','packer','material','sdf','flow','memory'].includes(page))await toolAfterword();
+ if(['compressor','noise','packer','material','sdf','flow','memory'].includes(page))await toolAfterword();
  if(page==='project'){
   const [projectData,postData,layouts]=await Promise.all([json('/content/projects/index.json'),json('/content/posts/index.json'),json('./project-layouts.json')]);
   const selectedSlug=routeSlug||'nasa-first-woman';const selected=projectData.projects.find(r=>r.slug===selectedSlug);if(!selected)throw Error('Unknown project: '+selectedSlug);

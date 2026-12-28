@@ -1,0 +1,2002 @@
+/* The instrument owns its frame. Keep the shell grid and focus target. */
+#content:has(> #ssa){background:transparent;border:0}
+:is(#ssa,#ssa-guide){container:ssa / inline-size; min-width:0;color:#2d302c;font:16px/normal Arial;text-transform:none;letter-spacing:normal}:is(#ssa,#ssa-guide) :where(*:not(svg,svg *)){all:revert;box-sizing:border-box}:is(#ssa,#ssa-guide) .ssa-body{max-width:1080px;margin:auto}:is(#ssa,#ssa-guide){--muted:#62645b;
+ --font:"IBM Plex Mono",Consolas,"Liberation Mono",monospace;
+ --sans:"Helvetica Neue",Arial,sans-serif;
+ --cut:inset 0 1px #fff9,0 1px 0 #fff9;
+ --rim:linear-gradient(#bcbcb2,#dadad1 50%,#e3e2d9);
+ --face:linear-gradient(174deg,#faf9f2,#f2f0e7 60%,#e7e4d9)}
+:is(#ssa,#ssa-guide) *{box-sizing:border-box}
+:is(#ssa,#ssa-guide) button,:is(#ssa,#ssa-guide) input{color:inherit;font:inherit;margin:0}
+:is(#ssa,#ssa-guide) button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:is(#ssa,#ssa-guide) button:disabled{cursor:default}
+:is(#ssa,#ssa-guide) [hidden]{display:none}
+:is(#ssa,#ssa-guide) :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:is(#ssa,#ssa-guide) fieldset,:is(#ssa,#ssa-guide) legend{min-width:0;padding:0;margin:0;border:0}
+:is(#ssa,#ssa-guide) legend,:is(#ssa,#ssa-guide) .engraved,:is(#ssa,#ssa-guide) .port-info h2{font:700 11px/14px var(--sans);letter-spacing:.085em;color:#40413a}
+:is(#ssa,#ssa-guide) legend{display:flex;width:100%;align-items:center;margin-bottom:15px;color:var(--ink)}
+:is(#ssa,#ssa-guide) legend::after{content:"";flex:1;height:1px;background:var(--line);box-shadow:0 1px #fff6}
+:is(#ssa,#ssa-guide) .source-controls,:is(#ssa,#ssa-guide) .test-source,:is(#ssa,#ssa-guide) .status{display:flex;gap:9px;align-items:center}
+:is(#ssa,#ssa-guide) .test-source{margin-left:5px;border-left:1px solid var(--line);color:var(--muted)}
+:is(#ssa,#ssa-guide) .led{display:inline-block;width:8px;height:8px;border-radius:50%}
+:is(#ssa,#ssa-guide) .physical-button,:is(#ssa,#ssa-guide) .layout-cap{
+ position:relative;display:grid;place-items:center;background:var(--face);box-shadow:var(--edge);
+ font:700 11px/1.1 var(--sans);letter-spacing:.05em;color:var(--ink);
+ border-radius:5px;transition:transform .08s,box-shadow .08s
+}
+:is(#ssa,#ssa-guide) .physical-button{height:32px;padding:0 16px;min-width:82px;border:1px solid #a09f93}
+:is(#ssa,#ssa-guide) #sampleCount{padding-left:8px;color:#33392b;font:bold 15px var(--font);border:1px solid #929486;background:#c1c7b0;box-shadow:inset 1px 2px 3px #30372847,0 1px #fff;border-radius:3px}
+:is(#ssa,#ssa-guide) .filmstrip{display:flex;align-items:center;overflow:auto}
+:is(#ssa,#ssa-guide) .thumbnail{flex:none;display:grid;justify-items:center;gap:2px}
+:is(#ssa,#ssa-guide) .empty{margin:auto;letter-spacing:.08em}
+:is(#ssa,#ssa-guide) #sourceNote,:is(#ssa,#ssa-guide) .empty{color:var(--muted);letter-spacing:.04em}
+:is(#ssa,#ssa-guide) #sourceNote.error{color:#99290b}
+:is(#ssa,#ssa-guide) button:enabled:hover:is(.physical-button,.thumbnail){filter:brightness(1.035)}
+:is(#ssa,#ssa-guide) .physical-button:active{transform:translateY(2px);box-shadow:inset 0 1px 3px #37372c47,0 1px #a9a592}
+:is(#ssa,#ssa-guide) .monitor-glass,:is(#ssa,#ssa-guide) #sampleCount{background:linear-gradient(139deg,#ffffff1c,transparent 55%),#bcc2ac;color:#32392a}
+@container ssa (max-width:830px){:is(#ssa,#ssa-guide) .source-controls{flex-wrap:wrap}}
+@container ssa (max-width:730px){:is(#ssa,#ssa-guide) .physical-button{min-width:0;padding:0 11px}
+:is(#ssa,#ssa-guide) .test-source{margin:0;padding:0;border:none}}
+@container ssa (max-width:620px){:is(#ssa,#ssa-guide) .source-controls{gap:10px}
+:is(#ssa,#ssa-guide) .test-source{order:5;flex-basis:100%}
+:is(#ssa,#ssa-guide) .test-source{font-size:10px}}
+@container ssa (max-width:480px){
+:is(#ssa,#ssa-guide) .test-source{flex:auto;order:4}
+:is(#ssa,#ssa-guide) .source-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 7px}
+:is(#ssa,#ssa-guide) .test-source{grid-column:1/3}
+:is(#ssa,#ssa-guide) .physical-button{padding:0 7px}
+:is(#ssa,#ssa-guide) .filmstrip{margin:13px 0 6px}}
+@media (prefers-reduced-motion:reduce){:is(#ssa,#ssa-guide) *{transition:none}}
+:is(#ssa,#ssa-guide){--well:linear-gradient(180deg,#393933,#6a695e);--edge:inset 0 1px 1px #fff,inset 1px 0 1px #fff9,inset -1px -1px 2px #8f846a3d,0 1px #ccc8bb,0 2px #afac9e,0 3px 4px #292a233b}
+:is(#ssa,#ssa-guide) .physical-button{border-radius:4px;background:var(--face);box-shadow:var(--edge)}
+:is(#ssa,#ssa-guide) #sourceNote,:is(#ssa,#ssa-guide) .empty{font-size:11px}
+@container ssa (max-width:480px){:is(#ssa,#ssa-guide) .empty,:is(#ssa,#ssa-guide) #sourceNote{font-size:10px}
+:is(#ssa,#ssa-guide) .filmstrip{min-height:72px}}
+:is(#ssa,#ssa-guide) .tube{position:relative;overflow:hidden}
+:is(#ssa,#ssa-guide) .tube:before,:is(#ssa,#ssa-guide) .tube:after{content:"";position:absolute;inset:0}
+:is(#ssa,#ssa-guide) #scopePreview{position:absolute;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 2px #b8ffab) drop-shadow(0 0 5px #48f65b)}
+:is(#ssa,#ssa-guide){--ink:#272a25;--line:#b0b0a5;--frame:#949589;--accent:#a94b12;--machined:linear-gradient(130deg,#fffef5,#bbb9ac 37%,#f6f5ee 64%,#908f85);--gap:21px}
+:is(#ssa,#ssa-guide) legend{font-size:12px;letter-spacing:.09em;gap:12px}
+:is(#ssa,#ssa-guide) .intake{grid-template-columns:minmax(0,1fr) 245px;gap:25px;margin-top:22px;align-items:center}
+:is(#ssa,#ssa-guide) .inputs{margin:0}
+:is(#ssa,#ssa-guide) .source-controls{gap:10px;flex-wrap:wrap}
+:is(#ssa,#ssa-guide) .source-controls .physical-button{min-width:73px;padding-inline:13px}
+:is(#ssa,#ssa-guide) #sampleCount{height:32px;width:56px;text-align:center;padding:0;appearance:textfield}
+:is(#ssa,#ssa-guide) #sampleCount::-webkit-inner-spin-button{appearance:none}
+:is(#ssa,#ssa-guide) .test-source{margin:0;padding-left:10px}
+:is(#ssa,#ssa-guide) .strip-bank{display:grid;grid-template-columns:23px minmax(0,1fr) 23px;align-items:stretch;margin:15px 0 8px;background:#d9d9cf;border:1px solid #aaa99d;box-shadow:inset 0 2px 4px #54544428,0 1px 1px #fffe;border-radius:4px}
+:is(#ssa,#ssa-guide) .strip-bank>button{display:grid;place-items:center}
+:is(#ssa,#ssa-guide) .strip-bank>button:before{content:"";width:7px;height:7px;border:solid var(--ink);border-width:0 0 1.5px 1.5px;transform:rotate(45deg);margin-left:4px}
+
+:is(#ssa,#ssa-guide) .strip-bank>button:disabled{opacity:.28}
+:is(#ssa,#ssa-guide) .filmstrip{margin:0;min-width:0;border:none;box-shadow:none;scrollbar-width:none;overflow-y:hidden;border-radius:0}
+:is(#ssa,#ssa-guide) .filmstrip::-webkit-scrollbar{display:none}
+:is(#ssa,#ssa-guide) .thumbnail{grid-template-columns:minmax(0,1fr);width:clamp(37px,calc((100% + 2px)/var(--frames,14) - 2px),73px);align-items:center;font-size:10px}
+:is(#ssa,#ssa-guide) .thumbnail canvas{height:auto;object-fit:contain}
+:is(#ssa,#ssa-guide) .led{background:radial-gradient(ellipse at 40% 32%,#efffb8,#91c455 44%,#638e33 85%);box-shadow:0 0 0 1px #58623c,0 1px 1px 1px #fff9,0 0 6px #a9d65678}
+:is(#ssa,#ssa-guide) .led.off{background:#babcb0;box-shadow:inset 0 1px 2px #5557,0 1px #fffa}
+:is(#ssa,#ssa-guide) .crt-panel{display:grid;padding-left:19px;border-left:1px solid var(--line)}
+:is(#ssa,#ssa-guide) .crt-socket{background:linear-gradient(145deg,#939486,var(--surface) 27%,#bcbdb4 62%,#e4e3d9);padding:7px;border:1px solid #7c7c70;border-radius:17px;box-shadow:inset 0 1px 1px white,0 1px 1px #fff,0 2px 3px #665a4133}
+:is(#ssa,#ssa-guide) .tube{aspect-ratio:1.16;border-radius:12px;background:radial-gradient(ellipse,#213e30,#0c231a 81%);box-shadow:0 0 0 2px #46483c,0 1px 0 3px #fff9}
+:is(#ssa,#ssa-guide) .tube:after{box-shadow:inset 0 2px 13px #000c;background:linear-gradient(140deg,#fff1,transparent 50%),repeating-linear-gradient(transparent 0 2px,#0001 2px 3px)}
+:is(#ssa,#ssa-guide) .channels{display:grid;text-align:center}
+:is(#ssa,#ssa-guide) #rgba{font:bold 10px var(--font);letter-spacing:.075em;padding:2px 0;color:#43453e}
+:is(#ssa,#ssa-guide) .filter{height:25px;border:1px solid #969589;border-radius:4px;font:700 12px var(--font);background:var(--face);box-shadow:inset 0 1px #fff,0 1px #a4a394,0 2px 2px #23231530;display:flex;align-items:center;justify-content:center;gap:6px}
+:is(#ssa,#ssa-guide) .filter:before{content:"";width:6px;height:6px;background:var(--channel);border-radius:50%;box-shadow:inset 0 1px 1px #0004,0 1px #fff7}
+:is(#ssa,#ssa-guide) .filter[data-channel=R]{--channel:#bf4e34}
+:is(#ssa,#ssa-guide) .filter[data-channel=G]{--channel:#599046}
+:is(#ssa,#ssa-guide) .filter[data-channel=B]{--channel:#3a70ad}
+:is(#ssa,#ssa-guide) .filter[data-channel=A]{--channel:#85847d}
+:is(#ssa,#ssa-guide) .filter[aria-pressed=true]{background:#fff0c5;border-color:#a26128;box-shadow:inset 0 2px 3px #4d390f4d,0 1px #fffe;transform:translateY(1px)}
+:is(#ssa,#ssa-guide) .filter[aria-pressed=true]:before{box-shadow:0 0 5px var(--channel)}
+@container ssa (max-width:1010px){:is(#ssa,#ssa-guide) .intake{grid-template-columns:minmax(0,1fr) 215px;gap:16px}
+:is(#ssa,#ssa-guide) .crt-panel{padding-left:12px;gap:10px;grid-template-columns:minmax(0,1fr) 43px}
+:is(#ssa,#ssa-guide) .channels{gap:5px}
+:is(#ssa,#ssa-guide) .filter{height:23px}
+:is(#ssa,#ssa-guide) .source-controls{gap:8px}
+:is(#ssa,#ssa-guide) .source-controls .physical-button{padding-inline:9px;min-width:60px}}
+@container ssa (max-width:875px){:is(#ssa,#ssa-guide) .source-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+:is(#ssa,#ssa-guide) .source-controls .test-source{grid-column:1/3;grid-row:2;padding:0;border:none}
+:is(#ssa,#ssa-guide) .source-controls #clear{grid-row:1;grid-column:3}
+:is(#ssa,#ssa-guide) .intake{grid-template-columns:minmax(0,1fr) 232px}
+:is(#ssa,#ssa-guide) .crt-panel{padding-left:12px;gap:10px}
+:is(#ssa,#ssa-guide) .channels{gap:7px}
+:is(#ssa,#ssa-guide) .filter{height:26px}}
+@container ssa (max-width:800px){:is(#ssa,#ssa-guide) .intake{grid-template-columns:minmax(0,1fr) 214px}}
+@container ssa (max-width:675px){:is(#ssa,#ssa-guide) .intake{grid-template-columns:minmax(0,1fr);gap:12px}
+:is(#ssa,#ssa-guide) .crt-panel{border:0;padding:0}
+:is(#ssa,#ssa-guide) .channels{gap:9px}
+:is(#ssa,#ssa-guide) .filter{height:32px}
+:is(#ssa,#ssa-guide) #rgba{grid-column:1/-1;padding:5px 0}
+:is(#ssa,#ssa-guide) .source-controls{display:flex;gap:7px}
+:is(#ssa,#ssa-guide) .source-controls .test-source{order:0}}
+@container ssa (max-width:585px){:is(#ssa,#ssa-guide) .source-controls{display:grid}
+:is(#ssa,#ssa-guide) .source-controls .test-source{gap:8px;order:0}
+:is(#ssa,#ssa-guide) .source-controls #sampleCount{width:48px}
+:is(#ssa,#ssa-guide) .crt-panel{grid-template-columns:1.5fr 1fr;gap:17px}
+:is(#ssa,#ssa-guide) .filmstrip{min-height:70px}}
+@container ssa (max-width:490px){:is(#ssa,#ssa-guide) .crt-socket{max-width:205px}
+:is(#ssa,#ssa-guide) .source-controls .physical-button{padding-inline:6px}}
+@container ssa (max-width:360px){:is(#ssa,#ssa-guide) .source-controls .physical-button{font-size:10px}}
+:is(#ssa,#ssa-guide) .tube:before{background:linear-gradient(#83df8c43 1px,transparent 1px) 0 0/100% 12.5%,linear-gradient(90deg,#83df8c43 1px,transparent 1px) 0 0/10% 100%,linear-gradient(#bbffa184,#bbffa184) 50% 50%/90% 1px no-repeat,linear-gradient(#bbffa184,#bbffa184) 50% 50%/1px 92% no-repeat}
+@container ssa (min-width:586px) and (max-width:675px){:is(#ssa,#ssa-guide) .source-controls{display:grid}}:is(#ssa,#ssa-guide) .tube canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}:is(#ssa,#ssa-guide) .tube:after,:is(#ssa,#ssa-guide) .tube:before{pointer-events:none}:is(#ssa,#ssa-guide) .tube:after{z-index:2}:is(#ssa,#ssa-guide) .source-controls button:disabled{opacity:.5}:is(#ssa,#ssa-guide) .intake{color:var(--ink);font:11px/1.4 var(--font)}
+:is(#ssa,#ssa-guide) .sequence-bank{margin:15px 0 9px;padding:8px;background:#e4e3da;border:1px solid #aaa99d;border-radius:4px;box-shadow:inset 0 1px #fff9}
+:is(#ssa,#ssa-guide) .sequence-label{font:700 9px/1.2 var(--sans);letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+:is(#ssa,#ssa-guide) .frame-edit{display:flex;flex-wrap:wrap;border-top:1px solid #aaa99d;box-shadow:inset 0 1px #fff9}
+:is(#ssa,#ssa-guide) .edit-bank{display:grid;gap:4px}:is(#ssa,#ssa-guide) .edit-label{font:700 9px/1.2 var(--sans);letter-spacing:.08em;color:var(--muted)}
+:is(#ssa,#ssa-guide) .edit-bank > .edit-label,:is(#ssa,#ssa-guide) .sequence-pages .counter-bank #frameCaption,:is(#ssa,#ssa-guide) .sequence-pages .counter-bank #pageInfo .edit-label{font:500 8px/1.2 var(--sans);letter-spacing:.04em}
+:is(#ssa,#ssa-guide) .edit-pair{display:flex;width:max-content}
+:is(#ssa,#ssa-guide) .edit-key{display:flex;align-items:center;justify-content:center;min-width:36px;padding:0 9px;font:700 11px var(--sans);color:var(--ink);cursor:pointer}
+:is(#ssa,#ssa-guide) .edit-key:hover{filter:brightness(1.04)}:is(#ssa,#ssa-guide) .edit-key:active,:is(#ssa,#ssa-guide) .edit-key[aria-pressed=true]{background:linear-gradient(#aaa99e,#deddd3);box-shadow:inset 0 2px 3px #292a2340}:is(#ssa,#ssa-guide) .remove-key span{line-height:1}:is(#ssa,#ssa-guide) .remove-key{padding:0}:is(#ssa,#ssa-guide) .edit-key:focus-visible{outline:2px solid #b57530;outline-offset:2px}
+@container ssa (max-width:420px){:is(#ssa,#ssa-guide) .sequence-bank{padding:5px}}:is(#ssa,#ssa-guide) .edit-pair{border-radius:2px}:is(#ssa,#ssa-guide) .edit-key{position:relative;isolation:isolate;height:29px;border:0;border-radius:1px;background:#c5c4b6;box-shadow:none;font-weight:600}:is(#ssa,#ssa-guide) .edit-key::before{content:"";position:absolute;inset:2px;z-index:-1;border-radius:7px 7px 6px 6px;background:linear-gradient(135deg,#fffef3,#eeede1 48%,#d5d3c5);box-shadow:inset 1px 1px 2px #fff9,inset -1px -1px 2px #77756845,0 1px 2px #55554955}:is(#ssa,#ssa-guide) .edit-key:active{background:#aaa99d;box-shadow:none}:is(#ssa,#ssa-guide) .edit-key:active::before{inset:3px 2px 1px;box-shadow:inset 1px 2px 3px #55554955}:is(#ssa,#ssa-guide) .remove-key{background:#b46b3c}:is(#ssa,#ssa-guide) .remove-key::before{background:linear-gradient(135deg,#eeb37a,#d98b4e 55%,#bf7139)}:is(#ssa,#ssa-guide) .remove-key span{font-weight:500}
+:is(#ssa,#ssa-guide) .source-controls .physical-button{position:relative;isolation:isolate;height:34px;border:1px solid #292b25;border-radius:3px;background:#ceccbe;box-shadow:0 0 0 1px #85867b;transform:none;color:#34362f}
+:is(#ssa,#ssa-guide) .source-controls .physical-button::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:7px;background:linear-gradient(135deg,#fffdf2,#eae8da 55%,#cbc9ba);box-shadow:inset 1px 1px 2px #fff9,inset -1px -1px 2px #77756855,0 1px 2px #55554966}
+:is(#ssa,#ssa-guide) .source-controls .physical-button:active::before{inset:4px 3px 2px;box-shadow:inset 1px 2px 3px #38382e66}
+:is(#ssa,#ssa-guide) .edit-bank+.edit-bank{border-left:1px solid #b5b5aa;padding-left:10px}
+:is(#ssa,#ssa-guide) .edit-pair{gap:3px;padding:0;background:none;box-shadow:none}
+:is(#ssa,#ssa-guide) .edit-key,:is(#ssa,#ssa-guide) .edit-key:active,:is(#ssa,#ssa-guide) .edit-key[aria-pressed=true]{height:25px;min-width:32px;padding:0 7px;border:1px solid #85877d;border-radius:3px;background:#292b26;color:#f5f5eb;font-weight:600}
+:is(#ssa,#ssa-guide) .edit-key::before,:is(#ssa,#ssa-guide) .remove-key::before{background:linear-gradient(#92958e,#777b74 18%,#62665f 85%,#494d46);box-shadow:inset 0 1px #c2c4bb99,inset 0 -1px #34372f}
+:is(#ssa,#ssa-guide) .edit-key:active::before,:is(#ssa,#ssa-guide) .edit-key[aria-pressed=true]::before{background:linear-gradient(#51554e,#777b74);box-shadow:inset 0 2px 3px #25272099}
+:is(#ssa,#ssa-guide) .sort-key{min-width:38px}:is(#ssa,#ssa-guide) .remove-key{min-width:32px}:is(#ssa,#ssa-guide) .remove-key span{color:#f5f5eb;font-size:18px}
+@container ssa (max-width:420px){:is(#ssa,#ssa-guide) .edit-bank+.edit-bank{padding-left:6px}}
+:is(#ssa,#ssa-guide) .source-controls .physical-button,:is(#ssa,#ssa-guide) .edit-key,:is(#ssa,#ssa-guide) .edit-key:active,:is(#ssa,#ssa-guide) .edit-key[aria-pressed=true]{--key-clearance:1px}
+:is(#ssa,#ssa-guide) .edit-key,:is(#ssa,#ssa-guide) .edit-key:active,:is(#ssa,#ssa-guide) .edit-key[aria-pressed=true]{border-color:#292b25;box-shadow:0 0 0 1px #85867b}
+:is(#ssa,#ssa-guide) .edit-key::before,:is(#ssa,#ssa-guide) .remove-key::before{inset:var(--key-clearance);border-radius:2px}
+:is(#ssa,#ssa-guide) .edit-key:active::before,:is(#ssa,#ssa-guide) .edit-key[aria-pressed=true]::before{inset:2px var(--key-clearance) 0}
+:is(#ssa,#ssa-guide) .source-lcd{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;min-height:40px;padding:5px 8px;border:1px solid #484b40;border-radius:2px;background:linear-gradient(150deg,#ffffff24,transparent 55%),#b8c1a5;box-shadow:0 0 0 1px #999b8c,inset 0 2px 4px #30392b45,0 1px #fff9;color:#303b29;box-sizing:border-box}
+:is(#ssa,#ssa-guide) .lcd-details{flex:1 1 150px;min-width:0;display:grid;gap:3px;border-left:1px solid #52604855;padding-left:8px;font:700 9px/1.3 var(--font);overflow-wrap:anywhere}
+:is(#ssa,#ssa-guide) .source-lcd #sourceNote{font:400 9px/1.3 var(--font);color:#45513c;letter-spacing:0;margin:0}
+@container ssa (max-width:420px){:is(#ssa,#ssa-guide) .lcd-details{flex-basis:120px}}
+:is(#ssa,#ssa-guide) .strip-bank>button{color:#62695d}
+:is(#ssa,#ssa-guide) .strip-bank>button:before{border-color:#62695d}
+:is(#ssa,#ssa-guide) .strip-bank>button:hover:enabled{background:#ffffff70}
+:is(#ssa,#ssa-guide) .filmstrip{min-height:78px}
+:is(#ssa,#ssa-guide) .thumbnail{height:72px;grid-template-rows:minmax(0,1fr) 15px;padding:3px 2px 2px;background:#e8eae2;border:1px solid #a4ab9e;border-radius:1px;color:#50594d;box-shadow:none;font-variant-numeric:tabular-nums}
+:is(#ssa,#ssa-guide) .thumbnail canvas{width:min(100%,48px);max-height:48px;background:linear-gradient(90deg,transparent calc(50% - .5px),#667c6933 calc(50% - .5px),#667c6933 calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(0deg,transparent calc(50% - .5px),#667c6933 calc(50% - .5px),#667c6933 calc(50% + .5px),transparent calc(50% + .5px)),repeating-conic-gradient(#e7e9e2 0% 25%,#cdd3c9 0% 50%) 0 0/8px 8px;outline:1px solid #a5ada0}
+:is(#ssa,#ssa-guide) .thumbnail.selected{background:#f2e7ce;border-color:#b98a48;color:#775324;box-shadow:inset 0 -2px #b98a48}
+:is(#ssa,#ssa-guide) .thumbnail:hover{border-color:#778575}
+:is(#ssa,#ssa-guide) .thumbnail.selected:hover{border-color:#a46b29}
+:is(#ssa,#ssa-guide) .thumbnail:focus-visible{outline:2px solid #b98a48;outline-offset:-2px}
+:is(#ssa,#ssa-guide) .filmstrip .empty{color:#50594d}
+:is(#ssa,#ssa-guide) .sequence-bank .strip-bank{position:relative;isolation:isolate;padding:0;box-shadow:0 1px #fff9;overflow:hidden}
+:is(#ssa,#ssa-guide) .filmstrip{padding:9px 2px;gap:3px;background:linear-gradient(to bottom,#b8bdb0 0%,#d0d4c9 12%,#e1e3da 48%,#d9ddd2 83%,#bfc5b8 100%)}
+:is(#ssa,#ssa-guide) .sequence-bank .strip-bank::after{content:"";position:absolute;inset:0 23px;pointer-events:none;z-index:2;box-shadow:inset 0 9px 9px -7px #48534470,inset 0 -9px 9px -7px #48534470,inset 12px 0 12px -10px #48534465,inset -12px 0 12px -10px #48534465;border-top:1px solid #a4aa9d;border-bottom:1px solid #a4aa9d}
+:is(#ssa,#ssa-guide) .strip-bank>button{position:relative;z-index:3;background:linear-gradient(#e7e8df,#d3d7cc)}
+
+:is(#ssa,#ssa-guide) .ssa-plate {
+  --rule:#aeafa4;
+  --ink:#282b26;
+  --muted:#5e6158;
+  --accent:#d9781e;
+  --mono:"IBM Plex Mono",Consolas,"Liberation Mono",monospace;
+  container:plate / inline-size;
+  margin-inline:auto;
+  color:var(--ink);
+  font:12px/1.2 var(--mono);
+}
+:is(#ssa,#ssa-guide) .ssa-plate * { box-sizing:border-box }
+:is(#ssa,#ssa-guide) .ssa-plate .plate-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 19% 28%;
+  border:1px solid var(--strong);
+  border-radius:3px;
+  background:var(--surface);
+  box-shadow:inset 0 1px #fff6;
+}
+:is(#ssa,#ssa-guide) .ssa-plate .np-designation {
+  display:grid;align-content:center;padding:15px 18px;gap:8px;
+}
+:is(#ssa,#ssa-guide) .ssa-plate .np-label { font-size:9px;letter-spacing:.065em;color:var(--muted);font-weight:400 }
+:is(#ssa,#ssa-guide) .ssa-plate .np-designation>.np-label {
+  font-size:10px;font-weight:700;letter-spacing:.105em;color:var(--ink)
+}
+:is(#ssa,#ssa-guide) .ssa-plate .np-designation>.np-label::before {
+  display:inline-block;content:"";width:17px;height:7px;margin-right:9px;background:var(--accent)
+}
+:is(#ssa,#ssa-guide) .ssa-plate h1 {
+  margin:0;
+  font:700 clamp(21px,3.2cqw,35px)/1.02 "Helvetica Neue",Arial,sans-serif;
+  letter-spacing:-.045em;color:inherit
+}
+:is(#ssa,#ssa-guide) .ssa-plate .drawing { display:grid;place-items:center;padding:12px 14%;color:#505449 }
+:is(#ssa,#ssa-guide) .ssa-plate svg { width:100%;max-width:158px;display:block }
+:is(#ssa,#ssa-guide) .ssa-plate .spec-table {
+  display:grid;grid-template-columns:1fr 1fr;border-left:1px solid var(--rule)
+}
+:is(#ssa,#ssa-guide) .ssa-plate .spec-table>div { display:grid;align-content:center;gap:2px;padding:6px 13px;white-space:nowrap }
+:is(#ssa,#ssa-guide) .ssa-plate .spec-table>div:nth-child(even) { border-left:1px solid var(--rule) }
+:is(#ssa,#ssa-guide) .ssa-plate .spec-table>div:nth-child(n+3) { border-top:1px solid var(--rule) }
+:is(#ssa,#ssa-guide) .ssa-plate strong { font-size:16px;line-height:1.1 }
+:is(#ssa,#ssa-guide) .ssa-plate .spec-table .credit {
+  grid-column:1/-1;display:flex;align-items:center;gap:12px;padding-block:5px;
+  letter-spacing:.04em;font-size:11px;font-weight:600
+}
+@container plate (max-width:795px) {
+  :is(#ssa,#ssa-guide) .ssa-plate .plate-grid { grid-template-columns:minmax(0,1fr) 16% 220px }
+  :is(#ssa,#ssa-guide) .ssa-plate .drawing { padding-inline:8% 16% }
+  :is(#ssa,#ssa-guide) .ssa-plate .np-designation { padding:12px;gap:7px }
+  :is(#ssa,#ssa-guide) .ssa-plate .spec-table>div { padding:6px 10px }
+}
+@container plate (max-width:650px) {
+  :is(#ssa,#ssa-guide) .ssa-plate .plate-grid { grid-template-columns:1fr 210px }
+  :is(#ssa,#ssa-guide) .ssa-plate .drawing { display:none }
+  :is(#ssa,#ssa-guide) .ssa-plate h1 { font-size:clamp(19px,3.6cqw,23px) }
+}
+@container plate (max-width:515px) {
+  :is(#ssa,#ssa-guide) .ssa-plate .plate-grid { grid-template-columns:minmax(0,1fr) 28% }
+  :is(#ssa,#ssa-guide) .ssa-plate .drawing { display:grid;padding:0 12px 0 0 }
+  :is(#ssa,#ssa-guide) .ssa-plate .np-designation { padding:14px 12px }
+  :is(#ssa,#ssa-guide) .ssa-plate h1 { font-size:clamp(22px,6.6cqw,30px);max-width:8em }
+  :is(#ssa,#ssa-guide) .ssa-plate .np-designation>.np-label { letter-spacing:.03em;font-size:9px }
+  :is(#ssa,#ssa-guide) .ssa-plate .spec-table { grid-column:1/-1;border-left:0;border-top:1px solid var(--rule);grid-template-columns:repeat(4,minmax(0,1fr)) }
+  :is(#ssa,#ssa-guide) .ssa-plate .spec-table>div:nth-child(n) { padding:7px 6px;border-top:none }
+  :is(#ssa,#ssa-guide) .ssa-plate .spec-table>div:nth-child(3) { border-left:1px solid var(--rule) }
+  :is(#ssa,#ssa-guide) .ssa-plate .spec-table,:is(#ssa,#ssa-guide) .ssa-plate strong { font-size:clamp(10px,3cqw,12px) }
+  :is(#ssa,#ssa-guide) .ssa-plate .np-label { font-size:8px }
+  :is(#ssa,#ssa-guide) .ssa-plate .spec-table .credit:nth-child(n) { border-top:1px solid var(--rule);padding:6px 10px;font-size:10px }
+}
+@container plate (max-width:308px) {
+  :is(#ssa,#ssa-guide) .ssa-plate .spec-table { grid-template-columns:1fr 1fr }
+  :is(#ssa,#ssa-guide) .ssa-plate .spec-table>div:nth-child(3) {border-left:0}
+  :is(#ssa,#ssa-guide) .ssa-plate .spec-table>div:nth-child(n+3) {border-top:1px solid var(--rule)}
+  :is(#ssa,#ssa-guide) .ssa-plate .drawing { display:none }
+  :is(#ssa,#ssa-guide) .ssa-plate .plate-grid {grid-template-columns:1fr}
+  :is(#ssa,#ssa-guide) .ssa-plate h1 {max-width:none}
+}
+
+:is(#ssa,#ssa-guide) .ssa-plate{max-width:none}
+:is(#ssa,#ssa-guide) .crt-panel{row-gap:8px}
+:is(#ssa,#ssa-guide) .scope-heading{grid-column:1/-1;font:700 11px/14px var(--sans);letter-spacing:.085em;color:#40413a;border-bottom:1px solid #b5b5aa;padding-bottom:4px}
+:is(#ssa,#ssa-guide) .channels{align-content:center}
+:is(#ssa,#ssa-guide) .channels .filter,:is(#ssa,#ssa-guide) .channels #rgba{--cap-top:#92958e;--cap-mid:#777b74;--cap-bottom:#555951;position:relative;isolation:isolate;display:grid;place-items:center;height:25px;padding:0;border:1px solid #292b25;border-radius:3px;background:#292b26;box-shadow:0 0 0 1px #85867b;color:#fff;font:600 11px/1 var(--font);transform:none;gap:0}
+:is(#ssa,#ssa-guide) .channels .filter::before,:is(#ssa,#ssa-guide) .channels #rgba::before{content:"";position:absolute;inset:1px;width:auto;height:auto;z-index:-1;border-radius:2px;background:linear-gradient(var(--cap-top),var(--cap-mid) 25%,var(--cap-bottom));box-shadow:inset 0 1px #ffffff66,inset 0 -1px #34372f66}
+:is(#ssa,#ssa-guide) .channels .filter[data-channel=R]{--cap-top:#d78a80;--cap-mid:#b85c50;--cap-bottom:#98453d}
+:is(#ssa,#ssa-guide) .channels .filter[data-channel=G]{--cap-top:#8eae7c;--cap-mid:#648c53;--cap-bottom:#496d3c}
+:is(#ssa,#ssa-guide) .channels .filter[data-channel=B]{--cap-top:#86a8cf;--cap-mid:#527eae;--cap-bottom:#3d608d}
+:is(#ssa,#ssa-guide) .channels .filter[data-channel=A]{--cap-top:#a6a69e;--cap-mid:#85857d;--cap-bottom:#66675f}
+:is(#ssa,#ssa-guide) .channels .filter[aria-pressed=true]::before,:is(#ssa,#ssa-guide) .channels .filter:active::before,:is(#ssa,#ssa-guide) .channels #rgba:active::before,:is(#ssa,#ssa-guide) .channels:not(:has(.filter[aria-pressed=true])) #rgba::before{inset:2px 1px 0;background:linear-gradient(var(--cap-bottom),var(--cap-mid));box-shadow:inset 0 2px 3px #25272088}
+:is(#ssa,#ssa-guide) .channels .filter[aria-pressed=true],:is(#ssa,#ssa-guide) .channels:not(:has(.filter[aria-pressed=true])) #rgba{outline:1px solid #a97b40;outline-offset:2px}
+:is(#ssa,#ssa-guide) .channels button:focus-visible{outline:2px solid #95682e;outline-offset:2px}
+@container ssa (max-width:675px){:is(#ssa,#ssa-guide) .channels .filter,:is(#ssa,#ssa-guide) .channels #rgba{height:25px}}
+:is(#ssa,#ssa-guide){--panel-pad:12px;--panel-gap:12px;--panel-face:#e4e3da;--panel-rule:#aaa99d}
+:is(#ssa,#ssa-guide) .ssa-plate{margin-bottom:24px}
+:is(#ssa,#ssa-guide) .intake{display:block;margin:0}
+:is(#ssa,#ssa-guide) .inputs{width:100%;min-width:0}
+:is(#ssa,#ssa-guide) .inputs legend{margin-bottom:14px}
+:is(#ssa,#ssa-guide) .source-controls{margin-bottom:14px;min-height:34px}
+:is(#ssa,#ssa-guide) .source-workspace{display:grid;grid-template-columns:minmax(0,1fr) 238px;align-items:stretch}
+:is(#ssa,#ssa-guide) .sequence-bank,:is(#ssa,#ssa-guide) .crt-panel{min-width:0;margin:0;padding:var(--panel-pad);background:var(--panel-face);border:1px solid var(--panel-rule);border-radius:4px;box-shadow:inset 0 1px #fff9}
+:is(#ssa,#ssa-guide) .sequence-bank{display:flex;flex-direction:column;justify-content:flex-start}
+:is(#ssa,#ssa-guide) .sequence-label,:is(#ssa,#ssa-guide) .scope-heading{font:700 10px/14px var(--sans);letter-spacing:.08em;color:#40413a;padding:0 0 6px;border-bottom:1px solid #b5b5aa}
+:is(#ssa,#ssa-guide) .sequence-bank .strip-bank{margin:0 0 10px;flex:1;min-height:88px}
+:is(#ssa,#ssa-guide) .frame-edit{padding:10px 0 0;gap:10px;align-items:flex-end}
+:is(#ssa,#ssa-guide) .crt-panel{grid-template-columns:minmax(0,1fr) 43px;gap:0 10px;align-content:start}
+:is(#ssa,#ssa-guide) .crt-panel .scope-heading{grid-column:1/-1}
+:is(#ssa,#ssa-guide) .crt-socket{width:100%;max-width:none}
+:is(#ssa,#ssa-guide) .channels{gap:5px}
+@container ssa (min-width:595px){:is(#ssa,#ssa-guide) .source-controls{display:flex;flex-wrap:wrap}:is(#ssa,#ssa-guide) .source-controls .test-source{padding-left:10px}}
+@container ssa (max-width:900px){:is(#ssa,#ssa-guide) .source-workspace{grid-template-columns:minmax(0,1fr) 215px}}
+@container ssa (max-width:575px){:is(#ssa,#ssa-guide) .source-workspace{grid-template-columns:minmax(0,1fr)}:is(#ssa,#ssa-guide) .crt-panel{grid-template-columns:minmax(0,188px) minmax(0,1fr);gap:0 16px}:is(#ssa,#ssa-guide) .channels{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#ssa,#ssa-guide) .channels #rgba{grid-column:1/-1}}
+@container ssa (max-width:420px){:is(#ssa,#ssa-guide){--panel-pad:9px;--panel-gap:10px}:is(#ssa,#ssa-guide) .frame-edit{gap:8px}:is(#ssa,#ssa-guide) .crt-panel{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+:is(#ssa,#ssa-guide) .crt-panel{align-items:start;grid-template-rows:auto auto auto}
+:is(#ssa,#ssa-guide) .crt-panel .channels{align-self:start;align-content:start}
+:is(#ssa,#ssa-guide) .crt-panel .crt-socket{align-self:start}
+:is(#ssa,#ssa-guide) .source-workspace .sequence-bank,:is(#ssa,#ssa-guide) .source-workspace .crt-panel{padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+:is(#ssa,#ssa-guide) .source-workspace .crt-panel{border-left:1px solid #b5b5aa;padding-left:var(--panel-gap);grid-template-rows:auto auto;align-content:start}
+:is(#ssa,#ssa-guide) .source-controls .import-info{flex:1 1 200px;min-width:0;min-height:34px;padding:3px 8px}
+:is(#ssa,#ssa-guide) .import-info .lcd-details{border:0;padding:0;gap:1px}
+@container ssa (max-width:594px){:is(#ssa,#ssa-guide) .source-controls .import-info{order:5}}
+@container ssa (max-width:575px){:is(#ssa,#ssa-guide) .source-workspace .crt-panel{border-left:0;padding-left:0;border-top:1px solid #b5b5aa;padding-top:var(--panel-gap)}}
+:is(#ssa,#ssa-guide) .source-controls .test-source[hidden]{display:none}
+:is(#ssa,#ssa-guide) #atlasPlanner{
+ --cut:inset 0 1px #fff9,0 1px 0 #fff9;
+ --rim:linear-gradient(#bcbcb2,#dadad1 50%,#e3e2d9);
+ --face:linear-gradient(174deg,#faf9f2,#f2f0e7 60%,#e7e4d9)}
+:is(#ssa,#ssa-guide) #atlasPlanner *{box-sizing:border-box}
+:is(#ssa,#ssa-guide) #atlasPlanner body{margin:0;font:11px/1.4 var(--font);-webkit-font-smoothing:antialiased}
+:is(#ssa,#ssa-guide) #atlasPlanner button,:is(#ssa,#ssa-guide) #atlasPlanner input{color:inherit;font:inherit;margin:0}
+:is(#ssa,#ssa-guide) #atlasPlanner button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:is(#ssa,#ssa-guide) #atlasPlanner button:disabled{cursor:default}
+:is(#ssa,#ssa-guide) #atlasPlanner [hidden]{display:none}
+:is(#ssa,#ssa-guide) #atlasPlanner :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument{margin:auto}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-designation{grid-area:designation}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-model{grid-area:model}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-version{grid-area:version}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-format{grid-area:format}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-local{grid-area:local}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-label{color:var(--muted);font-size:10px;letter-spacing:.055em}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-designation .np-label{font-weight:bold;color:var(--ink)}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-designation .np-label:before{content:"";width:17px;height:7px;background:#dd791e;margin-right:8px}
+:is(#ssa,#ssa-guide) #atlasPlanner fieldset,:is(#ssa,#ssa-guide) #atlasPlanner legend{min-width:0;padding:0;margin:0;border:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .module{margin-top:var(--gap)}
+:is(#ssa,#ssa-guide) #atlasPlanner legend,:is(#ssa,#ssa-guide) #atlasPlanner .engraved,:is(#ssa,#ssa-guide) #atlasPlanner .port-info h2{font:700 11px/14px var(--sans);letter-spacing:.085em;color:#40413a}
+:is(#ssa,#ssa-guide) #atlasPlanner legend{color:var(--ink)}
+:is(#ssa,#ssa-guide) #atlasPlanner legend::after{content:"";flex:1;height:1px;background:var(--line);box-shadow:0 1px #fff6}
+:is(#ssa,#ssa-guide) #atlasPlanner .source-controls,:is(#ssa,#ssa-guide) #atlasPlanner .test-source,:is(#ssa,#ssa-guide) #atlasPlanner .status{display:flex;gap:9px;align-items:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source{margin-left:5px;padding-left:14px;border-left:1px solid var(--line);color:var(--muted)}
+:is(#ssa,#ssa-guide) #atlasPlanner .led{display:inline-block;border-radius:50%}
+:is(#ssa,#ssa-guide) #atlasPlanner .led.off{background:#bcbdb2;box-shadow:inset 0 1px 2px #38392f99,0 1px #fff}
+:is(#ssa,#ssa-guide) #atlasPlanner .physical-button,:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{
+ position:relative;display:grid;place-items:center;transition:transform .08s,box-shadow .08s
+}
+:is(#ssa,#ssa-guide) #atlasPlanner .physical-button{border:1px solid #a09f93}
+:is(#ssa,#ssa-guide) #atlasPlanner #sampleCount{padding-left:8px}
+:is(#ssa,#ssa-guide) #atlasPlanner .filmstrip{display:flex;align-items:center;overflow:auto;border:1px solid #b2b2a7}
+:is(#ssa,#ssa-guide) #atlasPlanner .thumbnail{flex:none;display:grid;justify-items:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .thumbnail.selected{border-color:var(--accent)}
+:is(#ssa,#ssa-guide) #atlasPlanner .thumbnail:hover{border-color:#57584e}
+:is(#ssa,#ssa-guide) #atlasPlanner .empty{margin:auto;letter-spacing:.08em}
+:is(#ssa,#ssa-guide) #atlasPlanner #sourceNote,:is(#ssa,#ssa-guide) #atlasPlanner .empty{color:var(--muted);letter-spacing:.04em}
+:is(#ssa,#ssa-guide) #atlasPlanner #sourceNote.error{color:#99290b}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly{display:grid}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector,:is(#ssa,#ssa-guide) #atlasPlanner .manual,:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{justify-items:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .engraved{text-align:center}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys{display:flex}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-key{min-width:0;position:relative}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{max-width:100%;gap:2px}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-title{font:bold 13px/14px var(--font)}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-key:disabled .layout-title{font-size:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-key:disabled>* >*{opacity:.6}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-key[aria-pressed=true] .layout-cap{color:#492d11
+}
+:is(#ssa,#ssa-guide) #atlasPlanner button:enabled:hover:is(.physical-button,.thumbnail){filter:brightness(1.035)}
+:is(#ssa,#ssa-guide) #atlasPlanner .physical-button:active{transform:translateY(2px);box-shadow:inset 0 1px 3px #37372c47,0 1px #a9a592}
+:is(#ssa,#ssa-guide) #atlasPlanner input[type="range"]{
+  appearance: none;
+  -webkit-appearance: none;
+
+  display: block;
+
+  width: 100%;
+  height: 16px;
+  margin: 10px 0 4px;
+
+  background: transparent;
+  cursor: pointer;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner input[type="range"]:disabled{
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner #delay{
+  height: 30px;
+  margin: 10px 0 2px;
+  cursor: ew-resize;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner #delay::-webkit-slider-runnable-track{
+  height: 5px;
+  border-radius: 2px;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner #delay::-webkit-slider-thumb{
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 15px;
+  height: 27px;
+  margin-top: -12px;
+  border: 1px solid #77786d;
+  border-radius: 1px;
+  background: repeating-linear-gradient(0deg, #aaa99e 0px, #d9d6ca 2px, #eeece2 3px, #a4a398 4px);
+}
+:is(#ssa,#ssa-guide) #atlasPlanner #delay::-moz-range-track{
+  height: 3px;
+  border-radius: 2px;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner #delay::-moz-range-thumb{
+  box-sizing: border-box;
+  width: 15px;
+  height: 27px;
+  border: 1px solid #77786d;
+  border-radius: 1px;
+  background: repeating-linear-gradient(0deg, #aaa99e 0px, #d9d6ca 2px, #eeece2 3px, #a4a398 4px);
+}
+:is(#ssa,#ssa-guide) #atlasPlanner #delay:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+:is(#ssa,#ssa-guide) #atlasPlanner #custom{-moz-appearance:textfield;appearance:textfield}
+:is(#ssa,#ssa-guide) #atlasPlanner #custom::-webkit-inner-spin-button{appearance:none}
+:is(#ssa,#ssa-guide) #atlasPlanner #atlas{min-width:0;min-height:0}
+:is(#ssa,#ssa-guide) #atlasPlanner #delay::-webkit-slider-runnable-track{background:#99988d;border:1px solid #a4a295;box-shadow:inset 0 1px 2px #6c685b99,0 1px #fff8}
+:is(#ssa,#ssa-guide) #atlasPlanner #delay::-moz-range-track{background:#99988d;border:1px solid #a4a295;box-shadow:inset 0 1px 2px #6c685b99,0 1px #fff8}
+:is(#ssa,#ssa-guide) #atlasPlanner #delay::-webkit-slider-thumb{border-color:#908d80;box-shadow:1px 2px 3px #56483540}
+:is(#ssa,#ssa-guide) #atlasPlanner #delay::-moz-range-thumb{border-color:#908d80;box-shadow:1px 2px 3px #56483540}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor{
+  container-type:inline-size;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor-glass{
+  font:12px/1.1 Consolas,monospace; font-variant-numeric:tabular-nums;
+  display:grid; grid-template-columns:29% 1fr;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner #transformInfo{display:grid;grid-template-columns:1fr 1fr 1.21fr}
+:is(#ssa,#ssa-guide) #atlasPlanner .readout{
+  display:flex;align-items:center;justify-content:flex-start;
+  gap:clamp(10px,1.6cqw,20px);padding:1px clamp(12px,2.1cqw,22px);
+}
+:is(#ssa,#ssa-guide) #atlasPlanner #transformInfo .readout{border-left:1px solid #393f2a4a}
+:is(#ssa,#ssa-guide) #atlasPlanner .readout-copy{display:grid;white-space:nowrap}
+:is(#ssa,#ssa-guide) #atlasPlanner .dial-label{font-size:10px;line-height:12px;letter-spacing:.06em}
+:is(#ssa,#ssa-guide) #atlasPlanner .reading{display:flex;align-items:baseline;gap:5px;letter-spacing:-.04em}
+:is(#ssa,#ssa-guide) #atlasPlanner .reading small{font-size:12px;letter-spacing:.01em}
+:is(#ssa,#ssa-guide) #atlasPlanner #targetGrid,:is(#ssa,#ssa-guide) #atlasPlanner .scope{width:36px;height:36px;flex:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .flag,:is(#ssa,#ssa-guide) #atlasPlanner #signalText{
+  font:bold 11px/17px var(--font);letter-spacing:.04em;white-space:nowrap;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner .flag{margin-left:10px;align-self:center; padding:0 6px}
+:is(#ssa,#ssa-guide) #atlasPlanner #signalText{display:block;width:fit-content;align-self:center;letter-spacing:.02em}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnosis .readout-copy{grid-template-rows:12px 23px}
+:is(#ssa,#ssa-guide) #atlasPlanner .axis{justify-content:space-between;gap:6px}
+:is(#ssa,#ssa-guide) #atlasPlanner .axis .reading{gap:2px}
+:is(#ssa,#ssa-guide) #atlasPlanner .gain{width:clamp(30px,6.5cqw,76px);height:20px;position:relative;background:var(--ghost);
+  mask-image:repeating-linear-gradient(90deg,black 0 calc(5% - 1px),transparent calc(5% - 1px) 5%);
+  clip-path:polygon(0 78%,100% 0,100% 100%,0 100%)}
+:is(#ssa,#ssa-guide) #atlasPlanner .gain i{display:block;background:currentColor;height:100%}
+:is(#ssa,#ssa-guide) #atlasPlanner .scope{display:grid;place-items:center;position:relative;
+  background:linear-gradient(#41482f48,#41482f48) center / 1px 100% no-repeat,
+             linear-gradient(#41482f48,#41482f48) center / 100% 1px no-repeat;}
+:is(#ssa,#ssa-guide) #atlasPlanner .scope::before{content:"";position:absolute;inset:12%;border-radius:50%;border:1px dashed #41482f77}
+:is(#ssa,#ssa-guide) #atlasPlanner .scope i{border:2px solid currentColor;border-radius:50%}
+:is(#ssa,#ssa-guide) #atlasPlanner .output{container-type:inline-size}
+:is(#ssa,#ssa-guide) #atlasPlanner .ports{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .port{display:grid;align-items:center;padding-right:23px}
+:is(#ssa,#ssa-guide) #atlasPlanner .port+.port{border-left:1px solid var(--line);padding:0 0 0 23px}
+:is(#ssa,#ssa-guide) #atlasPlanner .port-info{display:grid;min-width:0;gap:6px}
+:is(#ssa,#ssa-guide) #atlasPlanner .port-info h2{margin:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter .meter-face{position:relative;display:flex;flex-direction:column;gap:0;padding:0;font-family:var(--font)}
+:is(#ssa,#ssa-guide) #atlasPlanner .precision-footer{position:relative;z-index:1}
+:is(#ssa,#ssa-guide) #atlasPlanner .precision-scale{display:block;width:100%;height:90px;flex:1;overflow:hidden}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale{
+  position:relative; border:1px solid var(--frame); border-radius:2px; box-shadow:inset 0 1px #fff9,0 1px #fff7;
+  user-select:none; touch-action:pan-y pinch-zoom; cursor:grab;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner .scale-aperture{ height:100%; isolation:isolate;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner .scale-aperture::after{
+  content:"";position:absolute;inset:0;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale::before,:is(#ssa,#ssa-guide) #atlasPlanner .column-scale::after{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;z-index:2;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale::before{top:0;width:5px;height:9px;background:#d79332;clip-path:polygon(0 0,100% 0,100% 61%,50% 100%,0 61%)}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale::after{bottom:0;width:1px;height:6px;background:#706b5f}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack{pointer-events:none}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack span{
+  position:absolute;top:0;height:100%;display:grid;place-items:center;
+  line-height:1;font-family:var(--font);font-variant-numeric:tabular-nums;letter-spacing:-.055em;text-shadow:0 1px #fff7;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack span::before{
+  content:"";position:absolute;top:0;left:50%;width:1px;height:4px;background:#908d80;
+  box-shadow:0 31px #989385;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack span::after{
+  content:"";position:absolute;top:0;right:0;width:1px;height:2px;background:#9c988d;
+  box-shadow:0 33px #a8a496;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale #custom{
+  position:absolute;inset:0;width:100%;height:100%;border:0;box-shadow:none;margin:0;padding:0;outline:none;
+}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale[data-edit] #custom{opacity:1;pointer-events:auto;user-select:text;z-index:1}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale[data-edit] #columnTrack{visibility:hidden}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale[data-disabled=true]{cursor:default}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale[data-disabled=true] #columnTrack{opacity:.68}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale[data-drag]{cursor:grabbing}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter,:is(#ssa,#ssa-guide) #atlasPlanner .monitor,:is(#ssa,#ssa-guide) #atlasPlanner .column-scale{
+ padding:4px;background:var(--rim);border:1px solid var(--frame);border-radius:3px;box-shadow:0 1px 0 #fff,inset 0 1px 2px #4a4a3b33
+}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale{width:min(100%,125px);height:49px;margin:0;padding:5px 4px}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor-glass,:is(#ssa,#ssa-guide) #atlasPlanner #sampleCount{background:linear-gradient(139deg,#ffffff1c,transparent 55%),#bcc2ac;color:#32392a}
+:is(#ssa,#ssa-guide) #atlasPlanner input[type=range]{width:100%;appearance:none;display:block;background:transparent;cursor:pointer;margin:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .transport{display:flex;border-radius:6px;margin-top:28px}
+@container ssa (max-width:950px){:is(#ssa,#ssa-guide) #atlasPlanner .assembly{gap:9px;grid-template-columns:1.46fr .9fr 1fr 1.37fr}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{width:58px}}
+@container ssa (max-width:830px){:is(#ssa,#ssa-guide) #atlasPlanner .assembly{grid-template-columns:1.4fr 1fr;gap:20px}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{width:76px}
+:is(#ssa,#ssa-guide) #atlasPlanner .source-controls{flex-wrap:wrap}}
+@container ssa (max-width:730px){:is(#ssa,#ssa-guide) #atlasPlanner body{padding:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-label{font-size:9px}
+:is(#ssa,#ssa-guide) #atlasPlanner .physical-button{min-width:0;padding:0 11px}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source{margin:0;padding:0;border:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{width:66px}}
+@container ssa (max-width:620px){
+:is(#ssa,#ssa-guide) #atlasPlanner .np-model strong,:is(#ssa,#ssa-guide) #atlasPlanner .np-version strong{font-size:13px}
+:is(#ssa,#ssa-guide) #atlasPlanner .source-controls{gap:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source{order:5;flex-basis:100%}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument{padding:13px}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly{gap:17px 7px;grid-template-columns:1.27fr 1fr}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{width:clamp(50px,11.7vw,68px)}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter{grid-column:2;grid-row:2}
+:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{grid-column:1;grid-row:2}
+:is(#ssa,#ssa-guide) #atlasPlanner .engraved{font-size:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source{font-size:10px}}
+@container ssa (max-width:480px){:is(#ssa,#ssa-guide) #atlasPlanner body{padding:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument{border:0;border-radius:0;box-shadow:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly{grid-template-columns:1fr 1fr}
+:is(#ssa,#ssa-guide) #atlasPlanner .manual,:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{grid-row:2;grid-column:auto}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter{grid-row:3;width:min(100%,300px);justify-self:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{width:clamp(58px,18vw,76px)}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source{flex:auto;order:4}
+:is(#ssa,#ssa-guide) #atlasPlanner .source-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 7px}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source{grid-column:1/3}
+:is(#ssa,#ssa-guide) #atlasPlanner .physical-button{padding:0 7px}
+:is(#ssa,#ssa-guide) #atlasPlanner .filmstrip{margin:13px 0 6px}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-designation .np-label{letter-spacing:.05em}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-label{letter-spacing:.02em}}
+@container ssa (max-width:375px){:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{width:54px}}
+@media(prefers-reduced-motion:reduce){:is(#ssa,#ssa-guide) #atlasPlanner *{transition:none}}
+:is(#ssa,#ssa-guide) #atlasPlanner{--well:linear-gradient(180deg,#393933,#6a695e);--edge:inset 0 1px 1px #fff,inset 1px 0 1px #fff9,inset -1px -1px 2px #8f846a3d,0 1px #ccc8bb,0 2px #afac9e,0 3px 4px #292a233b}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys,:is(#ssa,#ssa-guide) #atlasPlanner .transport{border-radius:6px}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{border-radius:4px}
+:is(#ssa,#ssa-guide) #atlasPlanner .physical-button{border-radius:4px;background:var(--face);box-shadow:var(--edge)}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-key[aria-pressed=true] .layout-cap{
+ transform:translateY(1.5px);background:radial-gradient(ellipse at 50% 90%,#fff4c2 0%,transparent 73%),linear-gradient(170deg,#e6912a,#ffc55b 35%,#ffbe52 72%,#d07518);
+ box-shadow:inset 0 1px 2px #81390766,inset 0 0 0 1px #ffe19f8f,0 1px #aa651b,0 0 5px #fba02f77
+}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-key:focus-visible{z-index:1;outline-offset:2px}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-key[aria-pressed=true]:active .layout-cap{transform:translateY(2px)}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale{background:var(--rim)}
+:is(#ssa,#ssa-guide) #atlasPlanner .readout-copy{gap:4px}
+:is(#ssa,#ssa-guide) #atlasPlanner .port-info h2{letter-spacing:.08em}
+:is(#ssa,#ssa-guide) #atlasPlanner #sourceNote,:is(#ssa,#ssa-guide) #atlasPlanner .empty{font-size:11px}
+@container ssa (max-width:480px){
+:is(#ssa,#ssa-guide) #atlasPlanner .empty,:is(#ssa,#ssa-guide) #atlasPlanner #sourceNote{font-size:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .filmstrip{min-height:72px}}
+:is(#ssa,#ssa-guide) #atlasPlanner{--frame:#5d4d3a;
+ --sans:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
+ --font:"Liberation Mono",Consolas,monospace;
+ --machined:linear-gradient(139deg,#63523f,#fff6d9 16%,#ac967a 32%,#584835 57%,#d5bea0 73%,#fff7d9 83%,#85735a);
+ --grain:var(--alloy,linear-gradient(transparent,transparent));
+ --metal:var(--grain),linear-gradient(113deg,#fff9ed40,transparent 33%,#764b2d0a 67%,#fff7ed33),#e3d6c4;
+ --relief:inset 0 1px 1px 1px #fffbea,inset 1px 0 2px #fffbec,inset 0 -2px 3px #694c3377,0 1px 0 #715942,0 2px 2px #49321c4d,0 4px 4px -2px #46362059;
+ --seat:inset 0 2px 4px #2c1c0e7d,0 1px 1px #fffbed,0 0 0 1px #77634d,0 0 0 2px #fdf4d9;
+ --paint:#31281f;--gap:11px
+}
+:is(#ssa,#ssa-guide) #atlasPlanner body{padding:18px;background:radial-gradient(ellipse at 45% 26%,#bcb6aa,#77736c);color:var(--ink)}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument{position:relative;isolation:isolate;max-width:1200px;padding:10px 24px 14px;background:var(--metal);border:2px solid #705b46;border-radius:29px;box-shadow:inset 1px 2px 1px #fffeec,inset 0 -3px 3px #846d53,0 2px #6e5842,0 4px #433726,1px 16px 33px #22170773}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument:before{content:"";position:absolute;inset:5px;pointer-events:none;border:1px solid #876e56;box-shadow:inset 1px 1px 2px #49301a6b,1px 1px 1px #fffce5;border-radius:23px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument>*{min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner #power,:is(#ssa,#ssa-guide) #atlasPlanner .filter,:is(#ssa,#ssa-guide) #atlasPlanner .column-scale,:is(#ssa,#ssa-guide) #atlasPlanner #layouts,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys,:is(#ssa,#ssa-guide) #atlasPlanner .meter,:is(#ssa,#ssa-guide) #atlasPlanner .crt-socket,:is(#ssa,#ssa-guide) #atlasPlanner .monitor{
+ background:var(--machined);border:1px solid #503b29;box-shadow:inset 1px 1px #fffddd,inset -1px -1px #6c4e34,0 1px 0 #fffad9,0 2px 3px #301c0a88,0 0 0 2px #6c58493d,0 0 0 3px #fff9ea96;border-radius:6px}
+:is(#ssa,#ssa-guide) #atlasPlanner #power{width:32px;height:46px;padding:3px;background:#2d2115}
+:is(#ssa,#ssa-guide) #atlasPlanner #power i{display:block;border-radius:3px;height:100%;background:linear-gradient(#74624b,#fff6d7 8%,#c0a888 25%,#fffade 33%,#aa9576 39%,#514031 44%,#30271e 88%,#1f170f);box-shadow:inset 1px 0 2px #fff7,1px 2px 3px #000}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-designation .np-label:before{display:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-designation .np-label{font:700 13px/1.15 var(--sans);letter-spacing:.04em}
+:is(#ssa,#ssa-guide) #atlasPlanner .credit{display:grid;gap:2px;border-top:1px solid #6d5744;padding-top:6px;box-shadow:inset 0 1px #fff9;font:bold 15px/1 var(--font)}
+:is(#ssa,#ssa-guide) #atlasPlanner .drawing svg{display:block;width:100%;max-width:219px;filter:drop-shadow(0 1px 0 #fff6)}
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div{grid-area:auto;display:grid;align-content:center;gap:1px;min-height:39px;padding:4px 8px 4px 16px;font:700 14px/1 var(--font)}
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div:nth-child(even){border-left:1px solid #725e47}
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div:nth-child(n/**/+3){border-top:1px solid #725e47}
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table strong{font-size:16px}
+:is(#ssa,#ssa-guide) #atlasPlanner .intake{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:14px}
+:is(#ssa,#ssa-guide) #atlasPlanner .module{margin:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .inputs{padding:14px 22px 13px 35px;position:relative;border:1px solid #796651;border-radius:11px;box-shadow:0 1px #fff9,inset 1px 1px #fff6;margin:9px 0 7px 8px}
+:is(#ssa,#ssa-guide) #atlasPlanner legend,:is(#ssa,#ssa-guide) #atlasPlanner .engraved,:is(#ssa,#ssa-guide) #atlasPlanner .port-info h2,:is(#ssa,#ssa-guide) #atlasPlanner .channels{font:700 15px/1 var(--sans);letter-spacing:.015em;color:#2b241d;text-shadow:0 1px #fff7}
+:is(#ssa,#ssa-guide) #atlasPlanner legend{margin:0;padding:0 10px;font-size:17px;letter-spacing:.03em}
+:is(#ssa,#ssa-guide) #atlasPlanner legend:after{display:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .inputs legend{margin-left:-10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .source-controls{gap:14px}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source{border:none;gap:12px;margin:0;padding:0}
+:is(#ssa,#ssa-guide) #atlasPlanner #sampleCount{height:38px;width:65px;color:#fff9d2;background:repeating-linear-gradient(90deg,transparent 0 49%,#040400 49% 51%,transparent 51% 100%),linear-gradient(#13110e,#4d4838 47%,#27261b);padding:2px 0 0 6px;border:3px solid #2d2016;box-shadow:inset 0 3px 7px #000,0 1px 1px #fff,0 0 0 1px #846d50,0 0 0 3px #f2e5ca;font:700 25px/1 var(--font);text-align:center;appearance:textfield;letter-spacing:.18em;border-radius:4px;text-shadow:0 0 5px #ffed946e}
+:is(#ssa,#ssa-guide) #atlasPlanner #sampleCount::-webkit-inner-spin-button{appearance:none}
+:is(#ssa,#ssa-guide) #atlasPlanner #sampleCount:has(+*){min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner #sampleCount:focus{letter-spacing:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .led{width:12px;height:12px;background:radial-gradient(circle at 43% 36%,#fff 5%,#faff8d 22%,#b9fc1c 48%,#679600 72%,#224202);box-shadow:0 0 0 1px #494127,0 1px 0 2px #fff8,0 0 5px 2px #b3ea34,0 0 14px #a3ed0c}
+:is(#ssa,#ssa-guide) #atlasPlanner .strip-bank{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;margin:14px -21px 7px}
+:is(#ssa,#ssa-guide) #atlasPlanner .strip-bank>button{display:grid;place-items:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .strip-bank>button:before{content:"";width:11px;height:11px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
+:is(#ssa,#ssa-guide) #atlasPlanner .strip-bank>button:disabled{opacity:.3}
+:is(#ssa,#ssa-guide) #atlasPlanner .filmstrip{gap:1px;padding:6px;min-height:85px;border-radius:6px;border-color:#58442e;background:#6e5e4c;box-shadow:var(--seat);margin:0;scrollbar-width:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .filmstrip::-webkit-scrollbar{display:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .thumbnail{height:71px;width:max(39px,calc((100% + 1px)/var(--frames,14) - 1px));max-width:78px;grid-template-rows:1fr 13px;align-items:center;gap:1px;padding:2px 0 5px;border:0;border-radius:2px;color:var(--ink);font-size:11px;font-weight:bold;background:linear-gradient(95deg,#ffffff21,transparent 10% 88%,#65391520),var(--metal);box-shadow:inset 1px 1px #fff7,inset 0 -1px #fff8}
+:is(#ssa,#ssa-guide) #atlasPlanner .thumbnail canvas{width:min(95%,45px);height:auto;aspect-ratio:1}
+:is(#ssa,#ssa-guide) #atlasPlanner .thumbnail.selected{background:linear-gradient(135deg,#c6d3de,#e6e0d2);box-shadow:inset 0 0 0 2px #215899,inset 0 0 8px #608ed299;color:#132b49;border-radius:4px}
+:is(#ssa,#ssa-guide) #atlasPlanner .thumbnail:hover{background-color:#fff4dc;filter:brightness(1.06)}
+:is(#ssa,#ssa-guide) #atlasPlanner .empty{color:#fff2d9}
+:is(#ssa,#ssa-guide) #atlasPlanner #sourceNote{color:#33271b;font-weight:bold}
+:is(#ssa,#ssa-guide) #atlasPlanner .crt-panel{display:grid;grid-template-columns:1fr 63px;align-items:center;gap:14px;padding:13px 22px;position:relative}
+:is(#ssa,#ssa-guide) #atlasPlanner .crt-panel,:is(#ssa,#ssa-guide) #atlasPlanner .planner,:is(#ssa,#ssa-guide) #atlasPlanner .output{background:var(--metal);border:1px solid #7d674f;border-radius:16px;box-shadow:var(--relief)}
+:is(#ssa,#ssa-guide) #atlasPlanner .crt-panel{margin:-7px -9px 0 0;box-shadow:var(--relief),-3px 4px 6px #39220e61}
+:is(#ssa,#ssa-guide) #atlasPlanner .crt-socket{padding:12px;border-radius:34px;background:linear-gradient(145deg,#fff6da,#927556 24%,#eee2c9 39%,#b09980 61%,#fff6df 90%);box-shadow:inset 2px 2px 3px #fff7df,0 1px 1px #442c17,0 3px 6px #281604bf,0 0 0 2px #3b291d,0 0 0 4px #efdfbe}
+:is(#ssa,#ssa-guide) #atlasPlanner .tube{position:relative;background:radial-gradient(ellipse at center,#224427 0%,#0b2419 65%,#02100b 88%);border-radius:16% / 18%;overflow:hidden;aspect-ratio:1.17;box-shadow:0 0 0 2px #382a1d,0 0 0 3px #a59279,0 -3px 7px 5px #1c130bd9,0 2px 0 3px #fff5}
+:is(#ssa,#ssa-guide) #atlasPlanner .tube:before,:is(#ssa,#ssa-guide) #atlasPlanner .tube:after{content:"";position:absolute;inset:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .tube:before{background:linear-gradient(#83df8c4d 1px,transparent 1px) 50% 50%/100% 11.11%,linear-gradient(90deg,#83df8c4d 1px,transparent 1px) 50% 50%/11.11% 100%,linear-gradient(#baff9e9c,#baff9e9c) center / 87% 1px no-repeat,linear-gradient(#baff9e9c,#baff9e9c) center / 1px 95% no-repeat}
+:is(#ssa,#ssa-guide) #atlasPlanner .tube:after{box-shadow:inset 0 5px 16px 6px #000c,inset 0 0 25px #000c;background:linear-gradient(130deg,#fff2,transparent 33%),repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 3px)}
+:is(#ssa,#ssa-guide) #atlasPlanner #scopePreview{position:absolute;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 2px #b8ffab) drop-shadow(0 0 5px #48f65b)}
+:is(#ssa,#ssa-guide) #atlasPlanner .channels{display:grid;gap:9px;font-size:13px;text-align:center}
+:is(#ssa,#ssa-guide) #atlasPlanner #rgba{line-height:1.1;margin-bottom:2px}
+:is(#ssa,#ssa-guide) #atlasPlanner .filter{width:46px;height:27px;color:var(--lens);background:linear-gradient(170deg,#fff4,transparent 35%,#08030042),var(--glass);font:bold 15px var(--font);text-shadow:0 0 4px currentColor;box-shadow:inset 0 0 0 2px #34251a,inset 0 0 5px 3px #0f0801,0 2px 2px #311e10b3,0 0 0 1px #e1c9ad,0 0 0 2px #846f59,0 0 0 3px #fdefcd}
+:is(#ssa,#ssa-guide) #atlasPlanner .filter[data-channel=R]{--glass:#77220e;--lens:#ffb68b}
+:is(#ssa,#ssa-guide) #atlasPlanner .filter[data-channel=G]{--glass:#264125;--lens:#cdfb93}
+:is(#ssa,#ssa-guide) #atlasPlanner .filter[data-channel=B]{--glass:#123d51;--lens:#adf1ff}
+:is(#ssa,#ssa-guide) #atlasPlanner .filter[data-channel=A]{--glass:#cbb99c;--lens:#fff}
+:is(#ssa,#ssa-guide) #atlasPlanner .filter[aria-pressed=true]{background:radial-gradient(#fff,var(--lens) 43%,var(--glass));color:#20150d;box-shadow:0 0 0 2px #36281c,0 0 12px 2px var(--lens)}
+:is(#ssa,#ssa-guide) #atlasPlanner{
+ --ivory:linear-gradient(95deg,#fff5,transparent 9% 90%,#64421920),var(--grain),linear-gradient(173deg,#f6ece0,#efe2cf 55%,#d5c1a7);
+ --key-shadow:inset 0 2px 1px #fffdee,inset 0 0 0 1px #fff7, inset -1px -2px 3px #70380845,0 2px 0 #a89172,0 3px 0 #63513c,0 4px 4px #24150199;
+ --burn:radial-gradient(ellipse at 50% 90%,#ffbe55 0,#ff6f14 30%,transparent 77%),linear-gradient(#a9280d,#e53e0c 28%,#f53705 73%,#ff7e0e);
+ --bulb:inset 0 0 1px 1px #fff598,inset 0 2px 3px 2px #a3190f,inset 0 0 6px 2px #d53a05,0 1px #a63300,0 0 6px #ff6312
+}
+:is(#ssa,#ssa-guide) #atlasPlanner .physical-button,:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{background:var(--ivory);box-shadow:var(--key-shadow);border:1px solid #715b44;border-radius:5px;color:#2b2219;font:700 14px/1 var(--sans);letter-spacing:.02em;text-shadow:0 1px #fff7}
+:is(#ssa,#ssa-guide) #atlasPlanner .physical-button{min-width:82px;height:34px;padding:0 13px}
+:is(#ssa,#ssa-guide) #atlasPlanner #loadDemo{background:linear-gradient(#e6e3df,#b8b8bd 78%,#a5a3a1);color:#212c3f}
+:is(#ssa,#ssa-guide) #atlasPlanner #clear{color:#692c1b}
+:is(#ssa,#ssa-guide) #atlasPlanner button:enabled:active:is(.physical-button){box-shadow:inset 0 2px 3px #331c0f59,0 1px #654e39;transform:translateY(2px)}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys,:is(#ssa,#ssa-guide) #atlasPlanner .transport{position:relative;gap:3px;padding:4px 4px 7px;border:1px solid #2d2419;background:linear-gradient(#231b12,#594331);box-shadow:inset 1px 1px 4px #100a05,0 0 0 2px #c4b093,0 0 0 3px #775e45,0 0 0 4px #fff6dc,0 3px 3px 2px #47301b73}
+:is(#ssa,#ssa-guide) #atlasPlanner .planner,:is(#ssa,#ssa-guide) #atlasPlanner .output{position:relative;min-inline-size:0;margin-top:8px;border-radius:17px;padding:16px 24px 17px}
+:is(#ssa,#ssa-guide) #atlasPlanner .planner{margin:12px 8px 0 8px;padding:8px 23px 22px}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector,:is(#ssa,#ssa-guide) #atlasPlanner .manual,:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{position:relative;width:100%}
+:is(#ssa,#ssa-guide) #atlasPlanner .manual,:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{border-left:1px solid #695740;box-shadow:inset 1px 0 #fff8}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector:after{content:"";position:absolute;left:-6px;top:36px;width:29px;height:70px;background:repeating-linear-gradient(#624d3a 0px,#423425 2px,#baa688 3px,#fff7df 4px,transparent 5px 11px);border-radius:4px}
+:is(#ssa,#ssa-guide) #atlasPlanner .engraved{display:flex;align-items:center;gap:10px;width:90%;justify-content:center;white-space:nowrap}
+:is(#ssa,#ssa-guide) #atlasPlanner .engraved:before,:is(#ssa,#ssa-guide) #atlasPlanner .engraved:after{content:"";flex:1;transform:translateY(5px);height:8px;border:1px solid #77634d;border-bottom:0;border-radius:8px 0 0 0;border-right:0;filter:drop-shadow(0 1px #fff8)}
+:is(#ssa,#ssa-guide) #atlasPlanner .engraved:after{transform:translateY(5px) scaleX(-1)}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{width:clamp(57px,6.4vw,80px);height:51px}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap canvas{width:47px;height:32px}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-title{left:0;right:0}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-title{transform:translateY(-2px)}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-key[aria-pressed=true] canvas{filter:brightness(0) invert(93%) sepia(70%) saturate(455%) drop-shadow(0 0 3px #ffec7c)}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack span{background:linear-gradient(90deg,#0003,transparent 9% 84%,#51371d45);border-right:1px solid #75553f;color:#211810}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack span::before,:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack span::after{display:none}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnScale:before{top:-2px;width:7px;height:11px;clip-path:none;border-radius:3px;background:linear-gradient(90deg,#a14c15,#fff998 48%,#ffc100 62%,#b4480b);box-shadow:0 1px 2px #291d11}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnScale:after{height:5px;width:4px;background:#ffdf57}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter{position:relative;margin-left:6px}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor-glass{border-color:#382d1e}
+:is(#ssa,#ssa-guide) #atlasPlanner .flag{font-weight:bold}
+:is(#ssa,#ssa-guide) #atlasPlanner .output>legend{margin-left:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner #repeat{appearance:none;display:block;cursor:pointer;width:34px;height:12px;background:linear-gradient(#241609,#493726);border:1px solid #4b3824;border-radius:10px;box-shadow:0 0 0 2px #f3e2c6,0 0 0 3px #806c54,0 2px 4px 2px #35200c66}
+:is(#ssa,#ssa-guide) #atlasPlanner #repeat:before{display:block;content:"";width:16px;height:16px;background:radial-gradient(circle at 28% 24%,#fffbe1 0%,#ad8d64 30%,#6a4a2c 61%,#b9a485 73%);border:1px solid #392311;border-radius:100%;margin-top:-4px;box-shadow:1px 2px 3px #2c1b0dbc}
+:is(#ssa,#ssa-guide) #atlasPlanner #repeat:checked:before{transform:translateX(17px)}
+:is(#ssa,#ssa-guide) #atlasPlanner .transport{padding:0;background:none;box-shadow:none;gap:14px;margin:0 3px 14px}
+:is(#ssa,#ssa-guide) #atlasPlanner .output{margin:11px 7px 0;padding:10px 31px 16px}
+:is(#ssa,#ssa-guide) #atlasPlanner .port{grid-template-columns:minmax(0,1fr) 29% 23%;gap:12px}
+:is(#ssa,#ssa-guide) #atlasPlanner .port-info h2{font:bold 16px/1 var(--sans)}
+:is(#ssa,#ssa-guide) #atlasPlanner .slots{width:206px;height:26px;background:repeating-linear-gradient(#604e38 0px,#302313 2px,#fdedd0 3px,transparent 4px 7px);mask:linear-gradient(90deg,#000 47%,transparent 47% 53%,#000 53%);border-radius:4px}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector,:is(#ssa,#ssa-guide) #atlasPlanner .manual,:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{padding-bottom:23px}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key:disabled .layout-title{font-size:12px}
+:is(#ssa,#ssa-guide) #atlasPlanner .manual,:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{align-content:start}
+:is(#ssa,#ssa-guide) #atlasPlanner .engraved{font-size:16px}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnScale{margin-block:0}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack span{width:20%}
+:is(#ssa,#ssa-guide) #atlasPlanner #filmstrip .thumbnail{flex-shrink:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .source-controls{flex-wrap:wrap}
+:is(#ssa,#ssa-guide) #atlasPlanner #sampleCount{min-width:51px}
+:is(#ssa,#ssa-guide) #atlasPlanner #sampleCount:invalid,:is(#ssa,#ssa-guide) #atlasPlanner #sampleCount:focus{letter-spacing:0}
+:is(#ssa,#ssa-guide) #atlasPlanner #sampleCount:placeholder-shown{letter-spacing:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .drawing svg path:first-child{fill:transparent}
+@container ssa (max-width:1150px){:is(#ssa,#ssa-guide) #atlasPlanner .source-controls{gap:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .physical-button{padding-inline:10px;min-width:64px}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source{gap:7px}
+:is(#ssa,#ssa-guide) #atlasPlanner .intake{grid-template-columns:minmax(0,1fr) 300px}
+:is(#ssa,#ssa-guide) #atlasPlanner .channels{gap:8px}
+:is(#ssa,#ssa-guide) #atlasPlanner .crt-panel{padding:13px 21px;gap:9px;grid-template-columns:minmax(0,1fr) 51px}
+:is(#ssa,#ssa-guide) #atlasPlanner .crt-socket{padding:10px;border-radius:28px}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector{padding-left:22px}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector:after{width:18px}
+:is(#ssa,#ssa-guide) #atlasPlanner .planner{padding-inline:21px}
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div{padding:4px 7px}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{width:6.2vw}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap canvas{width:41px;height:28px}}
+@container ssa (max-width:1020px){
+:is(#ssa,#ssa-guide) #atlasPlanner .intake{grid-template-columns:minmax(0,1fr) 258px}
+:is(#ssa,#ssa-guide) #atlasPlanner .inputs{padding:10px 12px 10px 18px;margin-left:2px}
+:is(#ssa,#ssa-guide) #atlasPlanner .strip-bank{margin-inline:-14px}
+:is(#ssa,#ssa-guide) #atlasPlanner .source-controls{gap:9px}
+:is(#ssa,#ssa-guide) #atlasPlanner .source-controls .physical-button{min-width:54px;font-size:12px;padding:0 9px}
+:is(#ssa,#ssa-guide) #atlasPlanner .source-controls #sampleCount{width:52px}
+:is(#ssa,#ssa-guide) #atlasPlanner .crt-panel{grid-template-columns:1fr 45px;gap:12px}
+:is(#ssa,#ssa-guide) #atlasPlanner .channels{gap:7px}
+:is(#ssa,#ssa-guide) #atlasPlanner .filter{width:39px;height:24px}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly{grid-template-columns:1.26fr 1fr 1fr 1.14fr}
+:is(#ssa,#ssa-guide) #atlasPlanner .manual,:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode,:is(#ssa,#ssa-guide) #atlasPlanner .selector{padding-inline:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector:after{display:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{width:6.44vw;height:43px}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap canvas{width:38px;height:26px}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter{padding:7px}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor .dial-label{font-size:11px}
+:is(#ssa,#ssa-guide) #atlasPlanner .transport{gap:9px}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved{font-size:14px}}
+@container ssa (max-width:920px){:is(#ssa,#ssa-guide) #atlasPlanner body{padding:8px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument{padding:10px 17px 14px}
+:is(#ssa,#ssa-guide) #atlasPlanner .intake{grid-template-columns:minmax(0,1fr) 223px;gap:9px}
+:is(#ssa,#ssa-guide) #atlasPlanner .crt-panel{padding:14px 15px;grid-template-columns:minmax(0,1fr) 40px;gap:9px;margin-right:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .channels{font-size:11px}
+:is(#ssa,#ssa-guide) #atlasPlanner .filter{width:35px;height:22px}
+:is(#ssa,#ssa-guide) #atlasPlanner .inputs{padding:8px 14px 9px;margin-inline:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .source-controls{display:grid;grid-template-columns:1fr 1fr auto}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source{grid-column:1/3;grid-row:2}
+:is(#ssa,#ssa-guide) #atlasPlanner .strip-bank{margin-top:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .filmstrip{min-height:60px;padding:4px}
+:is(#ssa,#ssa-guide) #atlasPlanner .thumbnail{height:54px}
+:is(#ssa,#ssa-guide) #atlasPlanner .planner{margin-inline:0;padding:8px 13px 14px}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter-face .precision-scale{width:100%;height:75px}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector,:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode,:is(#ssa,#ssa-guide) #atlasPlanner .manual{padding-inline:6px}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{width:6.7vw;height:43px}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly .meter{min-width:0;margin-left:1px}
+:is(#ssa,#ssa-guide) #atlasPlanner .output{margin-inline:0}}
+@container ssa (max-width:799px){
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div{font-size:12px}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly{grid-template-columns:1.22fr 1fr;row-gap:14px}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector,:is(#ssa,#ssa-guide) #atlasPlanner .manual,:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{padding-bottom:16px;gap:11px}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector{padding-bottom:24px}
+:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{border-left:none;box-shadow:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .manual{padding-left:15px}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter{justify-self:center;width:min(97%,296px)}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{width:clamp(57px,10vw,76px);height:46px}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector:after{display:block;left:6px;width:17px;height:60px}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector{padding-left:24px}
+:is(#ssa,#ssa-guide) #atlasPlanner .output{padding-inline:24px}}
+@container ssa (max-width:690px){
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div{padding:5px;min-height:38px}
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table strong{font-size:13px}
+:is(#ssa,#ssa-guide) #atlasPlanner .intake{grid-template-columns:1fr}
+:is(#ssa,#ssa-guide) #atlasPlanner .inputs{margin-bottom:1px}
+:is(#ssa,#ssa-guide) #atlasPlanner .crt-panel{margin:0 0 2px;grid-template-columns:minmax(0,190px) 1fr;justify-content:center;gap:17px;padding:14px 30px}
+:is(#ssa,#ssa-guide) #atlasPlanner .tube{aspect-ratio:1.4}
+:is(#ssa,#ssa-guide) #atlasPlanner .channels{display:grid;grid-template-columns:1fr 1fr;gap:15px 9px;font-size:13px}
+:is(#ssa,#ssa-guide) #atlasPlanner .channels #rgba{grid-column:1/-1}
+:is(#ssa,#ssa-guide) #atlasPlanner .filter{width:min(100%,64px);height:30px}
+:is(#ssa,#ssa-guide) #atlasPlanner .planner{margin-top:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector:after{display:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector{padding-left:5px}
+:is(#ssa,#ssa-guide) #atlasPlanner .slots{width:90px}}
+@container ssa (max-width:545px){:is(#ssa,#ssa-guide) #atlasPlanner body{padding:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument{padding:9px 12px 13px;border-radius:14px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument:before{border-radius:11px}
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div:nth-child(n){display:flex;align-items:flex-start;flex-direction:column;border:0;padding:4px 6px;font-size:11px;gap:2px;min-height:32px}
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div:nth-child(n/**/+4){border-top:1px solid var(--line)}
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div:not(:nth-child(3n/**/+1)){border-left:1px solid var(--line)}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-designation .credit{font-size:12px}
+:is(#ssa,#ssa-guide) #atlasPlanner .source-controls{display:grid}
+:is(#ssa,#ssa-guide) #atlasPlanner .strip-bank{margin-inline:-10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .inputs .source-controls .physical-button{padding-inline:4px;min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source{gap:6px}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source #sampleCount{font-size:20px;min-width:44px}
+:is(#ssa,#ssa-guide) #atlasPlanner .crt-panel{grid-template-columns:1.9fr 1fr;gap:13px;padding:17px 20px}
+:is(#ssa,#ssa-guide) #atlasPlanner .tube{aspect-ratio:1.15}
+:is(#ssa,#ssa-guide) #atlasPlanner .crt-socket{padding:8px;border-radius:20px}
+:is(#ssa,#ssa-guide) #atlasPlanner .channels{gap:10px 6px;font-size:12px}
+:is(#ssa,#ssa-guide) #atlasPlanner .filter{width:min(100%,52px);height:30px}
+:is(#ssa,#ssa-guide) #atlasPlanner .inputs legend{font-size:14px;margin:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .planner,:is(#ssa,#ssa-guide) #atlasPlanner .output{padding:10px 12px 12px;min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly{grid-template-columns:1fr 1fr;gap:11px 4px}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector,:is(#ssa,#ssa-guide) #atlasPlanner .meter{grid-column:1/-1}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector{padding:0 5px 23px}
+:is(#ssa,#ssa-guide) #atlasPlanner .manual,:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{grid-row:2;grid-column:auto;padding:0 4px 0;gap:7px}
+:is(#ssa,#ssa-guide) #atlasPlanner .manual{border:0;box-shadow:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{border-left:1px solid #766044}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{height:45px;width:clamp(49px,14.8vw,73px)}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap canvas{width:40px}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved{font-size:13px}
+:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-title{font-size:14px}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-title{font-size:12px}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnScale{padding:5px;height:51px}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter{grid-row:3}
+:is(#ssa,#ssa-guide) #atlasPlanner .port-info h2{font-size:14px}
+:is(#ssa,#ssa-guide) #atlasPlanner .port,:is(#ssa,#ssa-guide) #atlasPlanner .port+.port{grid-template-columns:minmax(0,1fr) 78px}
+:is(#ssa,#ssa-guide) #atlasPlanner .slots{width:50px;height:18px}
+:is(#ssa,#ssa-guide) #atlasPlanner .status{gap:6px}
+:is(#ssa,#ssa-guide) #atlasPlanner .status .led{width:9px;height:9px}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor{margin-top:12px}}
+@container ssa (max-width:370px){
+:is(#ssa,#ssa-guide) #atlasPlanner .slots{display:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{width:52px}}
+:is(#ssa,#ssa-guide) #atlasPlanner .filmstrip{container-type:normal;min-width:0;contain:none;overflow-x:auto;overflow-y:hidden}
+:is(#ssa,#ssa-guide) #atlasPlanner .thumbnail{position:relative}
+:is(#ssa,#ssa-guide) #atlasPlanner .thumbnail canvas{max-height:100%}
+:is(#ssa,#ssa-guide) #atlasPlanner #delay{pointer-events:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .drawing svg path:first-child{stroke:currentColor}
+:is(#ssa,#ssa-guide) #atlasPlanner .channels{justify-self:stretch;justify-items:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .channels #rgba{font-size:12px}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source #sampleCount{padding-left:0;text-align:center;font-size:23px;letter-spacing:.07em}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source #sampleCount:focus{letter-spacing:0;background:#232215}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source #sampleCount[data-long=true]{font-size:19px;letter-spacing:0;background:#232215}
+:is(#ssa,#ssa-guide) #atlasPlanner .drawing{grid-area:drawing}
+@container ssa (max-width:920px){:is(#ssa,#ssa-guide) #atlasPlanner .channels #rgba{font-size:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .crt-panel{padding-inline:18px}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source #sampleCount{width:51px;font-size:21px}}
+@container ssa (max-width:799px){
+:is(#ssa,#ssa-guide) #atlasPlanner #columnScale{width:min(100%,166px)}}
+@container ssa (max-width:690px){:is(#ssa,#ssa-guide) #atlasPlanner .channels #rgba{font-size:13px}}
+@container ssa (max-width:620px){
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div:nth-child(n){font-size:11px;flex-direction:column;align-items:start;gap:1px;border-left:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div:nth-child(even){border-left:1px solid #725e47}
+:is(#ssa,#ssa-guide) #atlasPlanner .np-designation .credit{font-size:12px}}
+@container ssa (max-width:545px){
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div:nth-child(-n/**/+3){border-top:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .channels #rgba{font-size:12px}
+:is(#ssa,#ssa-guide) #atlasPlanner .thumbnail canvas{width:30px;height:30px}}
+@container ssa (max-width:365px){
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor .dial-label{font-size:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .test-source #sampleCount{min-width:0;width:45px}}
+:is(#ssa,#ssa-guide) #atlasPlanner .channels #rgba{letter-spacing:-.025em}
+@container ssa (min-width:691px) and (max-width:1150px){:is(#ssa,#ssa-guide) #atlasPlanner .channels #rgba{font-size:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .crt-panel .channels{min-width:0;justify-items:center;grid-template-columns:minmax(0,1fr)}}
+@container ssa (max-width:545px){
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div:nth-child(3){border-left:1px solid #725e47}
+:is(#ssa,#ssa-guide) #atlasPlanner .spec-table>div:nth-child(4){border-left:none}}
+:is(#ssa,#ssa-guide) #atlasPlanner{min-width:0;border:0;padding:0;color:var(--ink);font:11px/1.4 var(--font)}:is(#ssa,#ssa-guide) #atlasPlanner legend{width:100%;display:flex;align-items:center;gap:14px;font:700 12px/14px var(--sans);margin-bottom:15px}:is(#ssa,#ssa-guide) #atlasPlanner legend:after{content:"";flex:1;height:1px;background:var(--line)}:is(#ssa,#ssa-guide) #atlasPlanner .assembly{border-radius:4px}:is(#ssa,#ssa-guide) #atlasPlanner .engraved{font:700 10px/14px var(--sans);letter-spacing:.06em}:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{display:grid;justify-items:center;align-content:center}:is(#ssa,#ssa-guide) #atlasPlanner #custom{opacity:1;pointer-events:auto;background:transparent;text-align:center}
+:is(#ssa,#ssa-guide) #atlasPlanner{--ink:#272a25;--muted:#62645b;--line:#b0b0a5;--accent:#a94b12;margin-top:24px}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector,:is(#ssa,#ssa-guide) #atlasPlanner .manual,:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{min-width:0;min-height:0;display:grid;grid-template-rows:20px 1fr;align-content:start;align-items:start;gap:10px;padding:0 0 0 12px;border-left:1px solid #b5b5aa;box-shadow:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector{padding-left:0;border:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector:after,:is(#ssa,#ssa-guide) #atlasPlanner .engraved:before,:is(#ssa,#ssa-guide) #atlasPlanner .engraved:after{display:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved{font:700 10px/14px var(--sans);letter-spacing:.08em;color:#40413a;border-bottom:1px solid #b5b5aa}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys{max-width:100%;width:max-content}
+:is(#ssa,#ssa-guide) #atlasPlanner .layout-cap{border-color:#8d8e83;background:linear-gradient(#faf9f2,#e7e4d9);color:#30332c}
+:is(#ssa,#ssa-guide) #atlasPlanner .selector{padding-bottom:24px}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnScale{border-radius:4px}
+:is(#ssa,#ssa-guide) #atlasPlanner .scale-aperture{border:1px solid #41443b;box-shadow:inset 0 2px 4px #343d2c55}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnScale:before,:is(#ssa,#ssa-guide) #atlasPlanner #columnScale:after{background:#737e68;box-shadow:none;width:3px;height:5px;border-radius:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter{margin:0;min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor{padding:4px;background:var(--panel-face);border:1px solid var(--panel-rule);border-radius:4px;box-shadow:inset 0 1px #fff9}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor-glass{--phosphor:#343d2d;--ghost:#40462c23;background:linear-gradient(139deg,#ffffff1c,transparent 55%),#bcc2ac;color:var(--phosphor);border:1px solid #858d7b;border-radius:3px;box-shadow:inset 0 2px 4px #343d2c40;padding:8px 0}
+:is(#ssa,#ssa-guide) #atlasPlanner .reading{font-size:18px;line-height:21px;font-weight:700}
+:is(#ssa,#ssa-guide) #atlasPlanner .flag{background:#a5af97;color:#343d2d;border-radius:2px;font-size:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner #signalText{font-size:12px}
+@container ssa (max-width:850px){:is(#ssa,#ssa-guide) #atlasPlanner .selector,:is(#ssa,#ssa-guide) #atlasPlanner .meter{grid-column:auto}:is(#ssa,#ssa-guide) #atlasPlanner .manual,:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{grid-row:auto;grid-column:auto}:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{border-left:0;padding-left:0}}
+@container ssa (max-width:480px){:is(#ssa,#ssa-guide) #atlasPlanner .selector,:is(#ssa,#ssa-guide) #atlasPlanner .meter{grid-column:1/-1}:is(#ssa,#ssa-guide) #atlasPlanner .manual{padding-left:0;border-left:0}:is(#ssa,#ssa-guide) #atlasPlanner .canvas-mode{padding-left:10px;border-left:1px solid #b5b5aa}}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap{background:linear-gradient(95deg,#fff5,transparent 9% 90%,#55554a20),linear-gradient(173deg,#faf9f2,#efede3 55%,#c8c7ba);box-shadow:inset 0 2px 1px #fffdee,inset 0 0 0 1px #fff7,inset -1px -2px 3px #55554a45,0 2px 0 #a4a397,0 3px 0 #65665c,0 4px 4px #24251f77}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-title{text-shadow:0 1px #fff7}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-cap{transform:translateY(2px)}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter .meter-face{border-color:#63462e}
+:is(#ssa,#ssa-guide) #atlasPlanner .precision-footer{border-color:#45403340}
+@container ssa (max-width:850px){:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap{height:46px}:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap canvas{width:38px;height:26px}:is(#ssa,#ssa-guide) #atlasPlanner .meter{padding:7px}}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved{display:flex;align-items:center;justify-content:center;width:100%;white-space:nowrap;text-align:center;padding:0 0 6px;border:0;box-sizing:border-box}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved::before,:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved::after{display:block;content:"";flex:1;min-width:4px;height:8px;transform:translateY(5px);border:1px solid #969589;border-bottom:0;border-right:0;border-radius:8px 0 0 0;filter:drop-shadow(0 1px #fff8)}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved::after{transform:translateY(5px) scaleX(-1)}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-cap{width:clamp(44px,5vw,58px);height:39px;border-radius:4px}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-title{top:calc(100% + 10px)}
+:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-title{font-size:11px}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-cap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:linear-gradient(180deg,#f5f5ed,#d4d5ce 45%,#e5e5dc);}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-title,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-title{position:static;transform:none;line-height:10px;font-size:10px;color:#30322c;text-shadow:none;letter-spacing:.02em;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-cap,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-key[aria-pressed=true] .layout-cap{background:repeating-linear-gradient(90deg,#fff2 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,#fffce1 0%,#ffedb0 55%,#e7a653 100%);border-color:#b47a39;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-title,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-key[aria-pressed=true] .layout-title{color:#772d17;transform:none;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts{padding-bottom:4px;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap{box-sizing:border-box;width:100%;height:39px;flex-direction:row}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-title{flex-shrink:0}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-title,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-title,:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key:disabled .layout-title{font:700 11px/1.1 var(--sans);letter-spacing:.05em}
+@container ssa (max-width:360px){:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-title,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-title,:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key:disabled .layout-title{font-size:10px}}
+:is(#ssa,#ssa-guide) #atlasPlanner>legend::after{display:block;content:"";flex:1;height:1px;background:#b0b0a5;box-shadow:0 1px #fff6;border:0;}
+:is(#ssa,#ssa-guide) #atlasPlanner>legend{--sans:"Helvetica Neue",Arial,sans-serif;--line:#b0b0a5;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys{padding:1px;gap:1px;border:0;border-radius:4px;background:#33352f;box-shadow:0 0 0 1px #33352f;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-cap{border:1px solid #929389;box-shadow:inset 0 1px #fff9,inset 0 -1px 2px #77796e44;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-cap,:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-key[aria-pressed=true] .layout-cap{border:1px solid #b47a39;box-shadow:inset 0 0 4px #d48b36,0 0 3px #e8a34b66;transform:none;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap{gap:5px;padding:3px 4px;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap canvas{image-rendering:auto;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] canvas{filter:none;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts{border:0;overflow:visible;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key{cursor:pointer;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key .layout-cap,:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-cap{transform:none;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap canvas{flex:0 0 38px;}
+:is(#ssa,#ssa-guide) #atlasPlanner .rotary-mark{fill:none;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts{box-sizing:border-box;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-title{justify-self:start;}
+:is(#ssa,#ssa-guide) #atlasPlanner .rotary-mark{stroke:#77796f;stroke-width:.85;}
+:is(#ssa,#ssa-guide) #atlasPlanner .rotary-mark.active{stroke:#b8792e;stroke-width:1.2;}
+:is(#ssa,#ssa-guide){--section-rule:var(--strong);--section-pad:12px;--section-radius:6px}
+:is(#ssa,#ssa-guide) .exports,:is(#ssa,#ssa-guide) .inspection fieldset,:is(#ssa,#ssa-guide) .intake > fieldset.inputs,:is(#ssa,#ssa-guide) fieldset#atlasPlanner{box-sizing:border-box;width:100%;min-width:0;padding:var(--section-pad);border:1px solid var(--section-rule);border-radius:var(--section-radius);background:transparent;box-shadow:none}
+:is(#ssa,#ssa-guide) .intake > fieldset.inputs{margin:0}
+:is(#ssa,#ssa-guide) fieldset#atlasPlanner{margin:20px 0 0}
+:is(#ssa,#ssa-guide) .exports legend,:is(#ssa,#ssa-guide) .inspection legend,:is(#ssa,#ssa-guide) .intake > .inputs > legend,#ssa #atlasPlanner>legend.tag105{display:table;width:auto;max-width:100%;padding:0 8px;margin:0 0 0 0;background:transparent;border:0;border-radius:0;box-shadow:none;text-shadow:none;color:#272a25;font:700 12px/16px "Helvetica Neue",Arial,sans-serif;letter-spacing:.09em;white-space:normal}
+:is(#ssa,#ssa-guide) .exports legend::before,:is(#ssa,#ssa-guide) .inspection legend::before,:is(#ssa,#ssa-guide) .intake > .inputs > legend::before,:is(#ssa,#ssa-guide) #atlasPlanner>legend::before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;background:#a82c20;vertical-align:1px}
+:is(#ssa,#ssa-guide) .intake > .inputs > legend::after,:is(#ssa,#ssa-guide) #atlasPlanner>legend::after{display:none;content:none}
+:is(#ssa,#ssa-guide) .source-workspace{border-radius:4px}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .selector,:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .manual,:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .canvas-mode{box-sizing:border-box;min-width:0}
+@container ssa (max-width:480px){:is(#ssa,#ssa-guide){--section-pad:9px}:is(#ssa,#ssa-guide) #atlasPlanner .assembly{gap:9px}:is(#ssa,#ssa-guide) .exports legend,:is(#ssa,#ssa-guide) .inspection legend,:is(#ssa,#ssa-guide) .intake > .inputs > legend,#ssa #atlasPlanner>legend.tag105{font-size:11px}}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved{align-self:start}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnScale{align-self:center;max-width:150px}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale #custom{z-index:1;text-align:center;font:600 30px/1 var(--font);border-radius:2px}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale #custom:focus-visible{outline:2px solid #c58b39;outline-offset:-3px}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale #custom::-webkit-inner-spin-button{appearance:auto;opacity:1}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale #custom{appearance:auto}
+:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys{align-self:center;justify-self:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter{box-sizing:border-box;display:flex}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter .meter-face{width:100%;flex:1}
+:is(#ssa,#ssa-guide) #atlasPlanner .precision-footer{border-top:1px solid #676c58;font:600 11px/14px var(--font)}
+:is(#ssa,#ssa-guide) #atlasPlanner .precision-footer b{font-weight:600}
+@container ssa (max-width:480px){:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .selector,:is(#ssa,#ssa-guide) #atlasPlanner .meter{grid-column:1/-1}}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key{min-height:36px;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap canvas{opacity:1;}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-title{font-weight:700;}
+:is(#ssa,#ssa-guide) #atlasPlanner .rotary-mark,:is(#ssa,#ssa-guide) #atlasPlanner .rotary-mark.active{stroke-linejoin:round;}
+:is(#ssa,#ssa-guide) #atlasPlanner .rotary-lamp.active{opacity:1;}
+@container ssa (min-width:851px){:is(#ssa,#ssa-guide) #atlasPlanner .assembly{gap:10px}}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .selector{padding-bottom:5px}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter{width:100%;max-width:260px;justify-self:center;align-self:stretch}
+:is(#ssa,#ssa-guide) #atlasPlanner .precision-footer{padding:3px 8px;line-height:12px}
+@container ssa (max-width:480px){:is(#ssa,#ssa-guide) #atlasPlanner .meter{max-width:100%}}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-controls{display:flex;align-items:center;justify-content:center;min-width:0;align-self:center}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnScale{margin:0;border-color:#30322b}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnScale::before,:is(#ssa,#ssa-guide) #atlasPlanner #columnScale::after{display:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale #custom{font-size:30px;letter-spacing:.12em;padding-left:.12em;box-sizing:border-box}
+:is(#ssa,#ssa-guide) #atlasPlanner .scale-aperture::after{z-index:2}
+:is(#ssa,#ssa-guide) :is(#atlasPlanner,.page-nav) .column-keys{display:flex;flex-direction:column;flex:none}
+:is(#ssa,#ssa-guide) :is(#atlasPlanner,.page-nav) .column-keys .edit-key:disabled{opacity:.45;cursor:default}
+:is(#ssa,#ssa-guide) #atlasPlanner .scale-aperture{position:relative;overflow:hidden;background:#e8e6dc;border-radius:2px}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:absolute;inset:0;transform:none;width:100%;height:100%;visibility:visible}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack .drum{position:relative;overflow:hidden;display:grid;place-items:center;text-shadow:none;width:auto;height:auto;min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack .drum::before,:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack .drum::after{content:attr(data-prev);position:absolute;left:0;right:0;width:auto;height:auto;background:none;box-shadow:none;text-align:center}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack .drum::after{content:attr(data-next)}
+:is(#ssa,#ssa-guide) #atlasPlanner .scale-aperture::after{background:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale #custom{opacity:0;cursor:text;color:transparent;background:transparent;pointer-events:auto}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-scale #custom:focus{opacity:1;color:#292b25;background:#eeece2;letter-spacing:.12em}
+:is(#ssa,#ssa-guide) :is(#atlasPlanner,.page-nav) .column-keys{gap:1px;padding:1px;background:#292b25;border-radius:4px;box-shadow:0 1px 2px #0003}
+:is(#ssa,#ssa-guide) :is(#atlasPlanner,.page-nav) .column-keys .edit-key:active{background:linear-gradient(#c7c5b8,#eeece2);box-shadow:inset 0 2px 3px #0003}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack .drum.rolling{animation:ssaDrumRoll .16s ease-out}
+@keyframes ssaDrumRoll{from{filter:blur(1px);background-position:0 -7px}to{filter:none;background-position:0 0}}
+@media(prefers-reduced-motion:reduce){:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack .drum.rolling{animation:none}}
+:is(#ssa,#ssa-guide) #atlasPlanner .rotary-lamp{opacity:1;fill:url(#lampOff43);stroke:#77796f;stroke-width:.8}
+:is(#ssa,#ssa-guide) #atlasPlanner .rotary-lamp.active{fill:url(#lamp38);stroke:#a82c20;filter:drop-shadow(0 0 2px #f05b32)}
+:is(#ssa,#ssa-guide) #atlasPlanner .precision-footer{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#34392e,#242a21);color:#d6e6a5;font-size:12px;min-height:18px}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter .precision-scale{color:#35362e}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .selector,:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .manual,:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .canvas-mode{align-items:center;justify-items:stretch}
+:is(#ssa,#ssa-guide) :is(#atlasPlanner,.page-nav) .column-keys .edit-key{box-sizing:border-box;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:4px;isolation:isolate;position:relative;background:linear-gradient(135deg,#faf7e9 0%,#e8e2cd 42%,#b5ae96 100%);box-shadow:inset 0 1px 1px #fff,inset 0 -2px 2px #827b66,0 1px 1px #0005;color:#30312a;font:600 17px/1 Arial,sans-serif;transition:transform 70ms,box-shadow 70ms}
+:is(#ssa,#ssa-guide) :is(#atlasPlanner,.page-nav) .column-keys .edit-key::before{display:block;content:"";position:absolute;inset:3px 4px 5px;border-radius:3px;z-index:-1;background:linear-gradient(145deg,#ded9c4,#f6f2e3 65%,#eae5d3);box-shadow:inset 1px 1px 2px #8d856633,inset -1px -1px 1px #fff9;pointer-events:none}
+:is(#ssa,#ssa-guide) :is(#atlasPlanner,.page-nav) .column-keys .edit-key:active:not(:disabled){transform:translateY(1px);background:linear-gradient(135deg,#e7e1ce,#b5ae96);box-shadow:inset 0 1px 3px #0004}
+:is(#ssa,#ssa-guide) :is(#atlasPlanner,.page-nav) .column-keys .edit-key:focus-visible{outline:2px solid #527d9e;outline-offset:2px}
+:is(#ssa,#ssa-guide) :is(.source-controls :is(#openFiles,#openFolder,#clear),.outputs .physical-button){isolation:isolate;position:relative;border:1px solid #292b25;border-radius:4px;background:linear-gradient(135deg,#faf7e9 0%,#e8e2cd 42%,#b5ae96 100%);box-shadow:inset 0 1px 1px #fff,inset 0 -2px 2px #827b66,0 1px 1px #0005;color:#30312a;transition:transform 70ms,box-shadow 70ms}
+:is(#ssa,#ssa-guide) :is(.source-controls :is(#openFiles,#openFolder,#clear),.outputs .physical-button)::before{display:block;content:"";position:absolute;inset:3px 4px 5px;border-radius:3px;z-index:-1;background:linear-gradient(145deg,#ded9c4,#f6f2e3 65%,#eae5d3);box-shadow:inset 1px 1px 2px #8d856633,inset -1px -1px 1px #fff9;pointer-events:none}
+:is(#ssa,#ssa-guide) .source-controls #clear{background:linear-gradient(135deg,#f1bd85,#ce8548 42%,#925023);color:#fff9ed;box-shadow:inset 0 1px 1px #ffe2bc,inset 0 -2px 2px #75401f,0 1px 1px #0005}
+:is(#ssa,#ssa-guide) .source-controls #clear::before{background:linear-gradient(145deg,#b96d34,#e5a15d 65%,#cf8848);box-shadow:inset 1px 1px 2px #75401f55,inset -1px -1px 1px #ffdaac88}
+:is(#ssa,#ssa-guide) :is(.source-controls :is(#openFiles,#openFolder,#clear),.outputs .physical-button):active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 1px 3px #0004}
+:is(#ssa,#ssa-guide) :is(.source-controls :is(#openFiles,#openFolder,#clear),.outputs .physical-button):active::before{inset:3px 4px 5px;box-shadow:inset 1px 1px 3px #0003}
+:is(#ssa,#ssa-guide) :is(.source-controls :is(#openFiles,#openFolder,#clear),.outputs .physical-button):focus-visible{outline:2px solid #527d9e;outline-offset:2px}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnScale{background:linear-gradient(145deg,#b8b9b0,#77796f 45%,#e4e3da);border:1px solid #77796f;padding:3px;box-shadow:inset 0 1px 1px #fff9,0 1px 2px #0002}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack{gap:2px;background:#45473f}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack .drum{border:0;border-radius:1px;font:700 32px/1 Arial,sans-serif;color:#242620;background:linear-gradient(to bottom,#77796e 0%,#b8b9ae 13%,#e5e4da 29%,#faf9f0 48%,#eeede4 60%,#c5c6bb 81%,#77796e 100%);box-shadow:inset 2px 0 3px #0002,inset -2px 0 3px #0002; font-variant-numeric:tabular-nums}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack .drum::before,:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack .drum::after{display:block;font:600 19px/1 Arial,sans-serif;opacity:.65;transform:scaleY(.55);top:-7px;color:#34362e}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack .drum::after{top:auto;bottom:-7px}
+:is(#ssa,#ssa-guide) #atlasPlanner .scale-aperture::after{box-shadow:inset 0 3px 5px #0005,inset 0 -3px 5px #0005;pointer-events:none}
+:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-cap{position:relative;isolation:isolate;overflow:hidden;border:1px solid #292b25;border-radius:4px;transition:transform 70ms,box-shadow 70ms}
+:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-cap::before{display:block;content:"";position:absolute;inset:3px 4px 5px;border-radius:3px;z-index:-1;pointer-events:none}
+:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-key[aria-pressed=true] .layout-cap{transform:none}
+:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-key:active .layout-cap{transform:translateY(1px);box-shadow:inset 0 1px 3px #0004}
+:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-key:focus-visible{outline:2px solid #527d9e;outline-offset:2px}
+:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-cap{background:linear-gradient(145deg,#f8f5e8,#c8c5b7 48%,#9b998b);border-color:#55564b;box-shadow:inset 0 1px 1px #fff,inset 0 -2px 2px #777466,0 1px 2px #0004}
+:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-cap::before{background:linear-gradient(180deg,#ffffff99 0%,#ffffff22 25%,transparent 40%,#8e8a7533 100%),radial-gradient(circle at 1px 1px,#fff8 .45px,transparent .8px) 0 0/3px 3px,linear-gradient(145deg,#c3c0b1,#e9e6d9 50%,#b5b1a0);box-shadow:inset 0 0 4px #59574766,inset 0 1px 1px #fff9}
+:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-key[aria-pressed=true] .layout-cap{background:linear-gradient(145deg,#ffe8a9,#e8a43c 48%,#a96219);border-color:#9b652b;box-shadow:inset 0 1px 1px #fff4c9,inset 0 -2px 3px #a45b17,0 0 5px #e9a33d55}
+:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-key[aria-pressed=true] .layout-cap::before{background:linear-gradient(180deg,#fff9dfaa 0%,#fff4c522 24%,transparent 40%,#b7681733 100%),radial-gradient(circle at 1px 1px,#fff4c9aa .45px,transparent .85px) 0 0/3px 3px,radial-gradient(ellipse at 50% 55%,#fffbe3 0%,#ffedaa 26%,#ffd16a 54%,#e99b32 80%,#b96a20 100%);box-shadow:inset 0 0 5px #b36b2777,inset 0 1px 1px #fff9df,0 0 3px #ffcf6a88}
+:is(#ssa,#ssa-guide) #atlasPlanner #modeKeys .layout-key[aria-pressed=true] .layout-title{color:#593519;text-shadow:0 1px 0 #fff4c788}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter{padding:7px;border:1px solid #77796f;border-radius:7px;background:linear-gradient(145deg,#a4a59b,#e9e8df 24%,#b4b5aa 65%,#d8d8ce);box-shadow:inset 0 1px 1px #fff,0 2px 3px #34352c33}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter .meter-face{background:radial-gradient(ellipse at 50% 58%,#fff6da 12%,#f6e5bf 62%,#c8a879 100%);overflow:hidden;color:#332e24}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter-face .precision-scale{display:block;color:#332e24}
+:is(#ssa,#ssa-guide) #atlasPlanner #meterNeedle line{stroke:#b72d21;stroke-width:2.4;filter:drop-shadow(1px 1px 1px #65351d55)}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter .precision-footer{background:linear-gradient(#30372a,#20271d);color:#dce9a5;border-top:1px solid #625c43;box-shadow:inset 0 2px 4px #10150e99;text-shadow:0 0 3px #a8c46b44}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly{padding:0;border:0;background:none;box-shadow:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .selector,:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .manual,:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .canvas-mode{border:0;border-radius:0;padding:0 10px;row-gap:0;background:none;box-shadow:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .selector{padding-left:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .meter{padding:0;margin:0 0 0 10px;border:0;border-radius:0;background:none;box-shadow:none;width:calc(100% - 10px);max-width:224px;align-self:center;justify-self:end;min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter .meter-face{min-height:0;border:1px solid #8c806b;border-radius:6px;box-shadow:inset 0 2px 5px #49341d50;justify-content:flex-start}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter .precision-footer{min-height:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor{margin-top:8px}
+@container ssa (max-width:850px){:is(#ssa,#ssa-guide) #atlasPlanner .assembly{gap:10px 0}:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .canvas-mode{border-left:0}:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .meter{justify-self:center}}
+@container ssa (max-width:480px){:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .meter{margin:0;width:100%;max-width:224px}:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .manual{border-left:0}:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .canvas-mode{border-left:1px solid var(--section-rule)}}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .manual,:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .canvas-mode{border-left:0}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts{justify-content:center}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-title{line-height:1}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key:hover .layout-title{text-decoration:underline;text-underline-offset:3px}
+:is(#ssa,#ssa-guide) #atlasPlanner .rotary-mark,:is(#ssa,#ssa-guide) #atlasPlanner .rotary-mark.active{stroke-width:1;stroke:#77796f}
+:is(#ssa,#ssa-guide) .source-workspace{border:0;background:none;box-shadow:none;padding:0;gap:16px}
+:is(#ssa,#ssa-guide) .source-workspace .crt-panel{border:0;padding:0}
+:is(#ssa,#ssa-guide) .sequence-label,:is(#ssa,#ssa-guide) .scope-heading,:is(#ssa,#ssa-guide) .title109,:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved{--sans:"Helvetica Neue",Arial,sans-serif;text-shadow:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;white-space:nowrap;font:700 10px/14px var(--sans);letter-spacing:.08em;color:#40413a;border:0;padding:0 0 4px;text-align:center}
+:is(#ssa,#ssa-guide) .sequence-label,:is(#ssa,#ssa-guide) .scope-heading{margin:0 0 8px}
+:is(#ssa,#ssa-guide) .sequence-label::before,:is(#ssa,#ssa-guide) .sequence-label::after,:is(#ssa,#ssa-guide) .scope-heading::before,:is(#ssa,#ssa-guide) .scope-heading::after,:is(#ssa,#ssa-guide) .title109::before,:is(#ssa,#ssa-guide) .title109::after,:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved::before,:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved::after{display:block;content:"";flex:1;min-width:4px;height:7px;border:1px solid #969589;border-bottom:0;border-right:0;border-radius:7px 0 0 0;transform:translateY(4px)}
+:is(#ssa,#ssa-guide) .sequence-label::after,:is(#ssa,#ssa-guide) .scope-heading::after,:is(#ssa,#ssa-guide) .title109::after,:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved::after{transform:translateY(4px) scaleX(-1)}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly{align-items:stretch}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .selector,:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .manual,:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .canvas-mode,:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .meter{display:grid;grid-template-rows:18px minmax(88px,auto);align-items:center;min-width:0;padding:0;margin:0;border:0;width:100%;max-width:none;justify-self:stretch;align-self:stretch;box-shadow:none;background:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .meter .meter-face{width:100%;box-sizing:border-box}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnScale{width:63px;flex:0 0 63px;height:44px}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack .drum{font-size:25px}
+:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack .drum::before,:is(#ssa,#ssa-guide) #atlasPlanner #columnTrack .drum::after{font-size:15px}
+:is(#ssa,#ssa-guide) :is(#atlasPlanner,.page-nav) .column-keys .edit-key{width:22px;min-width:22px;max-width:22px;height:22px;min-height:22px;max-height:22px;font-size:15px}
+:is(#ssa,#ssa-guide) #atlasPlanner .column-controls{gap:5px}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts{padding-left:98px;align-self:center;justify-self:center}
+@container ssa (min-width:851px){:is(#ssa,#ssa-guide) #atlasPlanner .assembly{grid-template-columns:minmax(0,25fr) minmax(0,18fr) minmax(0,22fr) minmax(0,35fr)}}
+@container ssa (max-width:850px){:is(#ssa,#ssa-guide) #atlasPlanner .assembly{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container ssa (max-width:480px){:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .selector,:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .meter{grid-column:1/-1}:is(#ssa,#ssa-guide) .source-workspace{gap:12px}}
+:is(#ssa,#ssa-guide) #atlasPlanner .capacity-body{grid-template-columns:minmax(0,65fr) minmax(0,35fr);align-items:stretch;width:100%;min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .meter .meter-face{height:82px;align-self:stretch;display:flex;justify-content:center;border:1px solid #817661;border-radius:5px;overflow:hidden}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter-face .precision-scale{width:100%;height:100%;flex:1;min-height:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .capacity-readouts{grid-template-rows:minmax(0,1fr) 17px;gap:4px;min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter .precision-footer{display:flex;border:1px solid #77796b;min-width:0;white-space:nowrap;font-size:9px;line-height:12px}
+:is(#ssa,#ssa-guide) #atlasPlanner #fillRate{font:600 clamp(13px,1.8vw,21px)/1.1 monospace}
+:is(#ssa,#ssa-guide) #atlasPlanner .precision-footer span{border-top:1px solid #83926380;padding-top:3px;text-align:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .selector,:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .manual,:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .canvas-mode{grid-template-rows:18px 58px;grid-column:auto;min-height:0}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts{display:flex;position:static;flex-direction:row;width:100%;min-height:0;height:auto;background:#33352f;border-radius:4px;box-shadow:none;align-items:stretch}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key{flex:1;min-width:0;width:auto;padding:0;background:none;border:0;box-shadow:none}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key .layout-cap,:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-cap{flex-direction:column;position:relative;isolation:isolate;overflow:hidden}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap::before{content:"";display:block;position:absolute;z-index:-1}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-title{font-size:13px;color:#34362e}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .preset-label{color:#55564b}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key:active .layout-cap{transform:translateY(1px)}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row{display:grid;gap:10px;margin-top:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .monitor{margin:0;min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .monitor-glass{box-sizing:border-box}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .meter{display:flex;flex-direction:column;min-width:0;margin:0;max-width:none;width:100%}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .meter .engraved{text-align:center;font-size:9px;line-height:12px;margin:0 0 3px}
+:is(#ssa,#ssa-guide) #atlasPlanner .capacity-body{display:flex;flex-direction:column;gap:0;height:auto;flex:1}
+:is(#ssa,#ssa-guide) #atlasPlanner .capacity-readouts{display:block}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter .precision-footer{flex-direction:row;align-items:center;justify-content:space-between;gap:4px;padding:3px 5px}
+:is(#ssa,#ssa-guide) #atlasPlanner #fillRate{font-size:12px;letter-spacing:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .precision-footer span{border:0;padding:0;width:auto;font-size:9px}
+@container ssa (max-width:650px){:is(#ssa,#ssa-guide) #atlasPlanner .assembly{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#ssa,#ssa-guide) #atlasPlanner .assembly > .selector{grid-column:1/-1}:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row{grid-template-columns:1fr}:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .meter{max-width:240px;justify-self:end}}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .meter-face{height:auto;min-height:0;flex:1;justify-content:center;padding:3px 5px;box-sizing:border-box}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .precision-scale{height:34px;flex:0 0 34px;width:100%;min-height:0}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap::before{inset:2px;border-radius:1px;background:radial-gradient(ellipse at 48% 43%,#fffdf3 15%,#f2eddd 65%,#c9c2af 100%);box-shadow:inset 0 0 5px #756c5140}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .meter{box-sizing:border-box;padding:5px;border:1px solid #7c7c70;border-radius:10px;background:linear-gradient(145deg,#939486,var(--surface) 27%,#bcbdb4 62%,#e4e3d9);box-shadow:inset 0 1px 1px white,0 1px 1px #fff,0 2px 3px #665a4133}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .capacity-body{min-height:0;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px #46483c,0 1px 0 2px #fff9}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .meter-face{border-radius:4px 4px 0 0}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts{max-width:360px;gap:2px;padding:2px}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key .layout-cap,:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-cap{display:grid;align-items:center;justify-content:stretch;height:44px;box-sizing:border-box}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-cap canvas{display:block;position:static;transform:none;width:100%;height:30px;min-width:0;max-width:32px;object-fit:contain;filter:none;justify-self:center}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .preset-copy{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-width:0;border-left:1px solid #82775c65;padding-left:3px;height:28px}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-title{position:static;transform:none;font:700 clamp(10px,1.1vw,13px)/1 var(--sans);letter-spacing:0;white-space:nowrap;text-align:center}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .preset-label{font:600 8px/1 var(--sans);letter-spacing:.02em;white-space:nowrap}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-title{color:#503416}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .preset-copy{border-color:#98682e80}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key:focus-visible{outline:2px solid #98682e;outline-offset:2px}
+:is(#ssa,#ssa-guide){--lcd-face:linear-gradient(150deg,#ffffff24,transparent 55%),#b8c1a5;--lcd-border:#484b40;--lcd-radius:2px;--lcd-shadow:0 0 0 1px #999b8c,inset 0 2px 4px #30392b45,0 1px #fff9;--lcd-ink:#303b29}
+:is(#ssa,#ssa-guide) .source-lcd,:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .monitor-glass,:is(#ssa,#ssa-guide) #atlasPlanner .meter .precision-footer{background:var(--lcd-face);border:1px solid var(--lcd-border);border-radius:var(--lcd-radius);box-shadow:var(--lcd-shadow);color:var(--lcd-ink);text-shadow:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .monitor{padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .monitor-glass{--phosphor:var(--lcd-ink);--ghost:#40462c23}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor .dial-label{font:700 8px/1.1 var(--font);color:#45513c;letter-spacing:.04em}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor .reading{font:700 16px/18px 'Courier New',monospace;letter-spacing:.07em}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor #signalText{font:700 11px/18px 'Courier New',monospace}
+:is(#ssa,#ssa-guide) #atlasPlanner .meter .precision-footer{border-radius:0 0 var(--lcd-radius) var(--lcd-radius);font-family:'Courier New',monospace}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .monitor-glass .readout{padding:0 8px;min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .monitor-glass #squareInfo{padding-left:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .monitor-glass .diagnosis{padding-right:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .meter .precision-footer{padding:3px 8px}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .precision-footer #fillRate{font-size:14px}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .precision-footer span{text-align:left}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row{align-items:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .monitor{align-self:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .monitor-glass{height:auto;min-height:0;padding:8px;align-items:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row #transformInfo{align-items:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .readout-copy{grid-template-rows:auto auto;gap:4px}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .meter{align-self:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .capacity-body{height:auto;flex:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .meter .precision-footer{display:flex;flex-direction:row;justify-content:space-between;align-items:center}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .precision-footer #fillRate{order:1;margin-left:auto;text-align:right}
+
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row{
+ grid-template-columns:minmax(0,1fr) clamp(250px,30%,320px);
+ :is(#ssa,#ssa-guide) .precision-footer span{display:none}
+}
+@container ssa (max-width:850px){:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row{grid-template-columns:minmax(0,1fr)}}
+@container ssa (max-width:850px){:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .meter{width:100%;max-width:none}}
+@container ssa (max-width:540px){:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .monitor-glass{display:grid;grid-template-columns:1fr 1fr;row-gap:10px;height:auto}:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row #transformInfo{display:contents}:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .readout:nth-child(2){border:0}}
+:is(#ssa,#ssa-guide) .inspection{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;margin-top:14px;font:700 10px/1.2 Arial,sans-serif;letter-spacing:.06em;color:#383932}
+:is(#ssa,#ssa-guide) .inspection fieldset{margin:0;display:grid;grid-template-rows:24px 178px 24px;gap:6px}
+:is(#ssa,#ssa-guide) .inspection .bar,:is(#ssa,#ssa-guide) .inspection label,:is(#ssa,#ssa-guide) .motion,:is(#ssa,#ssa-guide) .keys{display:flex;align-items:center;justify-content:space-between;gap:9px}
+:is(#ssa,#ssa-guide) .inspection input{accent-color:#a53021;cursor:pointer;margin:0;min-width:0}
+:is(#ssa,#ssa-guide) .inspection input[type=range]{width:100%;height:16px}
+:is(#ssa,#ssa-guide) .inspection output{font:700 11px monospace}
+:is(#ssa,#ssa-guide) .inspection .well{height:100%;display:grid;place-items:center;background:repeating-conic-gradient(#cfcec4 0 25%,#e1e0d8 0 50%) 0 0/16px 16px;border:4px solid #cccbbf;box-shadow:0 0 0 1px #89897d,0 1px 0 2px #fff9,inset 0 1px 5px #27251555;border-radius:6px;position:relative;overflow:hidden}
+:is(#ssa,#ssa-guide) .inspection canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+:is(#ssa,#ssa-guide) #atlasView{cursor:crosshair}
+:is(#ssa,#ssa-guide) .motion{display:grid;grid-template-columns:1.24fr 1fr;gap:14px}
+:is(#ssa,#ssa-guide) .timeLCD{background:var(--lcd-face);border:1px solid var(--lcd-border);border-radius:var(--lcd-radius);box-shadow:inset 0 1px 4px #30321a44,0 1px white;color:var(--lcd-ink);padding:8px;text-align:center;font:700 12px monospace}
+:is(#ssa,#ssa-guide) .timeLCD b{font-size:20px}
+:is(#ssa,#ssa-guide) .timeLCD small{display:block;margin-top:3px}
+:is(#ssa,#ssa-guide) .keys{gap:5px}
+:is(#ssa,#ssa-guide) .keys button{flex:1;height:34px;padding:0;cursor:pointer;border:1px solid #726f63;border-radius:5px;color:#343328;background:linear-gradient(#faf9f3,#d5d3c9);box-shadow:inset 0 1px white,0 2px 0 #898679,0 3px 3px #45382740;font:bold 12px Arial}
+:is(#ssa,#ssa-guide) .keys #playKey{flex:1.35;background:radial-gradient(ellipse at 50% 70%,#fff6bc,#ffbf41 68%,#dc8b30);border-color:#8b6228}
+:is(#ssa,#ssa-guide) .keys #playKey.on{background:#ff993d;box-shadow:inset 0 0 8px #cc5015,0 0 7px #ffac37}
+:is(#ssa,#ssa-guide) .keys button:active{transform:translateY(1px)}
+@container ssa (max-width:715px){:is(#ssa,#ssa-guide) .inspection{grid-template-columns:1fr}}
+:is(#ssa,#ssa-guide) .keys button{font-size:0;display:flex;align-items:center;justify-content:center;gap:1px}
+:is(#ssa,#ssa-guide) .keys button:before{content:"";border:6px solid transparent;border-right:none;border-left:9px solid currentColor}
+:is(#ssa,#ssa-guide) .keys button:not(#playKey):after{content:"";width:2px;height:12px;background:currentColor}
+:is(#ssa,#ssa-guide) #prevKey:before,:is(#ssa,#ssa-guide) #prevKey:after{transform:rotate(180deg)}
+:is(#ssa,#ssa-guide) #prevKey{flex-direction:row-reverse}
+:is(#ssa,#ssa-guide) #playKey.on:before{border:solid currentColor;border-width:0 3px;width:4px;height:12px}
+:is(#ssa,#ssa-guide) .inspection input[type=range]{appearance:none;background:transparent}
+:is(#ssa,#ssa-guide) .inspection input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:#88887c;box-shadow:inset 0 2px 3px #49483f,0 1px white}
+:is(#ssa,#ssa-guide) .inspection input[type=range]::-webkit-slider-thumb{appearance:none;margin-top:-6px;height:18px;width:14px;border:1px solid #68675b;border-radius:3px;background:linear-gradient(90deg,#bab9ad,#fffef4 39%,#a63021 40% 60%,#eae9dd 61%,#aaa99c);box-shadow:0 1px 3px #39382966}
+
+:is(#ssa,#ssa-guide) .sequence-bank .strip-bank{background:#d9d6d0;border-color:#a49f96}
+:is(#ssa,#ssa-guide) .sequence-bank .strip-bank>button{background:linear-gradient(#efede7,#d8d5ce)}
+:is(#ssa,#ssa-guide) .sequence-bank .strip-bank:after{box-shadow:inset 0 2px 3px #392e2226,inset 0 -2px 3px #392e2226,inset 13px 0 12px -10px #392e2270,inset -13px 0 12px -10px #392e2270}
+:is(#ssa,#ssa-guide) #filmstrip{
+ --holes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='5'%3E%3Crect x='4' y='.5' width='6' height='4' rx='1' fill='%23f7f6f1' stroke='%23999186' stroke-width='.65'/%3E%3C/svg%3E")
+}
+:is(#ssa,#ssa-guide) #filmstrip .thumbnail:not(.selected){background:#f3f1eb;color:#494642;border-color:#aaa69e}
+:is(#ssa,#ssa-guide) #filmstrip .thumbnail:not(.selected):hover{border-color:#766f65}
+
+:is(#ssa,#ssa-guide) #filmstrip .thumbnail:is(.selected,:not(.selected)){position:relative;overflow:visible;isolation:isolate;padding:2px 2px 17px;grid-template-rows:1fr;border:0;background:transparent;box-shadow:none}
+:is(#ssa,#ssa-guide) #filmstrip .thumbnail:hover canvas{outline-color:#746556}
+:is(#ssa,#ssa-guide) #filmstrip .thumbnail.selected canvas{outline:2px solid #c58634;background-color:#fff3d4}
+:is(#ssa,#ssa-guide) #filmstrip .edgePrint{position:absolute;inset:auto -1px 0;height:16px;display:flex;align-items:center;justify-content:center;gap:5px;background:#514940;color:#ffbf73;font:700 12px/16px 'Courier New',monospace;letter-spacing:1px;pointer-events:none}
+:is(#ssa,#ssa-guide) #filmstrip .edgePrint:after{content:"";width:10px;height:6px;background:linear-gradient(90deg,currentColor 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 7px,currentColor 7px);opacity:.75}
+:is(#ssa,#ssa-guide) #filmstrip .selected .edgePrint{background:#854517;color:#fff2be}
+:is(#ssa,#ssa-guide) #filmstrip .selected .edgePrint:after{background:currentColor;clip-path:polygon(0 34%,55% 34%,55% 0,100% 50%,55% 100%,55% 66%,0 66%);opacity:1}
+
+:is(#ssa,#ssa-guide) .sequence-bank .strip-bank{grid-template-columns:minmax(0,1fr)}
+:is(#ssa,#ssa-guide) .sequence-bank .strip-bank:after{inset:0}
+
+@container ssa (min-width:676px){
+:is(#ssa,#ssa-guide) .source-workspace .crt-panel{grid-template-rows:auto minmax(0,1fr);align-self:stretch}
+:is(#ssa,#ssa-guide) .crt-panel .crt-socket{align-self:stretch;position:relative;min-height:0}
+:is(#ssa,#ssa-guide) .crt-panel .tube{position:absolute;inset:7px;aspect-ratio:auto}
+:is(#ssa,#ssa-guide) .crt-panel .channels{align-self:stretch;align-content:space-between;padding:3px 0;grid-template-columns:1fr}
+:is(#ssa,#ssa-guide) .crt-panel .channels button{height:28px}
+}
+
+:is(#ssa,#ssa-guide) .frame-edit .edit-bank{justify-items:center;align-items:center;width:auto;min-width:max-content}
+:is(#ssa,#ssa-guide) .frame-edit .edit-label{white-space:nowrap;text-align:center}
+:is(#ssa,#ssa-guide) .frame-edit .edit-pair{justify-self:center;align-self:center}
+:is(#ssa,#ssa-guide) .frame-edit :is([id^=moveFrame],.page-nav button){font-size:0}
+:is(#ssa,#ssa-guide) .frame-edit :is([id^=moveFrame],.page-nav button)::after{content:"";position:absolute;inset:0;margin:auto;width:9px;height:10px;background:#fffdf4;clip-path:polygon(0 0,100% 50%,0 100%)}
+:is(#ssa,#ssa-guide) .frame-edit #moveFrameLeft::after{transform:rotate(180deg)}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly{grid-template-columns:minmax(0,360px) 152px 146px;gap:16px;justify-content:start}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly>div{display:grid;grid-template-rows:18px 48px;align-items:center;justify-items:center;gap:7px;min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved{margin:0;gap:6px}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly #modeKeys,:is(#ssa,#ssa-guide) #atlasPlanner .assembly #layouts{width:100%;max-width:none;box-sizing:border-box;grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly #layouts{grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly #modeKeys .layout-key{width:100%;height:44px}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly .column-controls{width:fit-content;min-width:0}
+@container ssa (max-width:680px){
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly{grid-template-columns:minmax(0,172px) minmax(0,172px);gap:10px 16px}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly>.selector{grid-column:1/-1}
+}
+@container ssa (max-width:360px){
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly{grid-template-columns:141px minmax(0,1fr);gap:10px 8px}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly .engraved{gap:3px}
+}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly #modeKeys .layout-cap{width:100%;max-width:none;height:100%}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly .manual .column-controls{justify-self:center;margin-inline:auto}
+:is(#ssa,#ssa-guide) #atlasPlanner .assembly #modeKeys{display:grid;gap:2px}
+
+:is(#ssa,#ssa-guide){--lcd-type:"IBM Plex Mono",Consolas,"Liberation Mono",monospace}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .monitor-glass :is(.dial-label,.reading,.reading span,small,#sqDelta,#signalText),:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .precision-footer #fillRate{font-family:var(--lcd-type)}
+:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .monitor-glass :is(#sqTarget,#scaleX,#scaleY),:is(#ssa,#ssa-guide) #atlasPlanner .diagnostics-row .precision-footer #fillRate{
+ font:700 14px/16px var(--lcd-type);font-variant-numeric:tabular-nums;letter-spacing:.07em}
+
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid{display:grid;gap:10px 16px;grid-template-columns:minmax(0,690px) minmax(254px,1fr)}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .diagnostics-row{display:contents}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .assembly{margin:0;grid-column:1}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor{min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter{align-self:stretch;width:100%;max-width:none;margin:0;position:relative}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .capacity-body{position:absolute;inset:5px;width:auto;height:auto;grid-template-columns:100%;grid-template-rows:1fr 24px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter-face{padding:0;border-radius:4px 4px 0 0;position:relative;overflow:hidden}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .precision-scale{position:absolute;inset:0;width:100%;height:100%;color:#423a2d}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .capacity-readouts{width:100%;display:block}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .precision-footer{width:100%;justify-content:space-between}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .precision-footer{border-radius:0 0 4px 4px;justify-content:space-between;padding:0 10px;font:700 11px var(--lcd-type)}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .precision-footer span{display:block;order:-1}
+@container ssa (max-width:729px){
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid{grid-template-columns:100%}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter{height:140px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .assembly{grid-template-columns:minmax(0,1fr) 152px 146px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid #layouts{max-width:none}
+}
+@container ssa (max-width:680px){:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .assembly{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container ssa (max-width:360px){:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .assembly{grid-template-columns:141px minmax(0,1fr)}}
+
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .capacity-readouts{container-type:inline-size}
+@container(max-width:260px){:is(#ssa,#ssa-guide) #atlasPlanner .precision-footer i{display:none}}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .capacity-body{
+ background:radial-gradient(ellipse at 50% 56%,#fff6da 12%,#f6e5bf 62%,#c8a879 100%);
+ box-shadow:inset 0 3px 10px #49341d70,0 0 0 1px #46483c,0 1px 0 2px #fff9}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .meter-face,:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .precision-footer{
+ background:none;border:0;box-shadow:none;border-radius:0;color:#392e21}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .precision-footer{
+ position:relative;padding:0 13px 2px;font-variant-numeric:tabular-nums}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .precision-footer:before{
+ content:'';position:absolute;top:0;left:12px;right:12px;height:1px;background:#71532c77}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .precision-footer i{
+ position:absolute;left:50%;transform:translateX(-50%);font:700 8px var(--lcd-type);letter-spacing:.12em;color:#685331}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .precision-footer #fillRate{
+ font:700 15px Arial,sans-serif;letter-spacing:.01em;color:#943917;text-shadow:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .precision-footer span{color:#413422;font:700 11px var(--lcd-type)}
+
+:is(#ssa,#ssa-guide) #atlasPlanner .meter #meterNeedle line{stroke:#302e29;filter:none}
+:is(#ssa,#ssa-guide) #atlasPlanner #meterNeedle{filter:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .zone{opacity:.44}
+:is(#ssa,#ssa-guide) #atlasPlanner .zone.lit{opacity:1;filter:drop-shadow(0 0 2px currentColor)}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .precision-footer{display:grid;grid-template-columns:1fr auto 1fr;gap:4px}
+:is(#ssa,#ssa-guide) #atlasPlanner #vacant{font:700 10px var(--lcd-type);letter-spacing:.03em;color:#53422b}
+:is(#ssa,#ssa-guide) #atlasPlanner #fillRate{justify-self:end}
+@container(max-width:265px){
+ :is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .precision-footer{padding-inline:6px}
+ :is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .precision-footer span,:is(#ssa,#ssa-guide) #atlasPlanner #vacant{font-size:9px}
+}
+
+:is(#ssa,#ssa-guide) #filmstrip{background:var(--holes) left 0 top 3px repeat-x local,var(--holes) left 0 bottom 3px repeat-x local,#42423f}
+:is(#ssa,#ssa-guide) #filmstrip .thumbnail canvas{outline:none;background:#f5f4ef}
+:is(#ssa,#ssa-guide) #filmstrip .thumbnail .edgePrint{background:transparent;color:#f0efe9;font:600 11px/16px var(--lcd-type);letter-spacing:.05em}
+:is(#ssa,#ssa-guide) #filmstrip .thumbnail .edgePrint:after{display:none}
+:is(#ssa,#ssa-guide) #filmstrip .thumbnail.selected canvas,:is(#ssa,#ssa-guide) #filmstrip .thumbnail.selected:hover canvas{filter:none;background:#ffedc4;outline:2px solid #d7a051}
+:is(#ssa,#ssa-guide) #filmstrip .thumbnail.selected .edgePrint{background:#996121;color:#fff8e7}
+:is(#ssa,#ssa-guide) #filmstrip .thumbnail:not(.selected):hover canvas{background:white;outline:1px solid #cac9c4}
+:is(#ssa,#ssa-guide) #filmstrip .empty{color:#f0efe9}
+
+:is(#ssa,#ssa-guide) .sequence-bank .strip-bank{margin-bottom:10px}
+:is(#ssa,#ssa-guide) #filmstrip{overflow:hidden;display:grid;grid-template-columns:repeat(var(--slots,14),minmax(0,1fr));gap:2px}
+:is(#ssa,#ssa-guide) #filmstrip .thumbnail{width:100%;min-width:0;max-width:none}
+:is(#ssa,#ssa-guide) #filmstrip .empty{grid-column:1/-1;text-align:center}
+:is(#ssa,#ssa-guide) #pageInfo{text-align:center;font:700 11px/14px var(--lcd-type);color:#34352e}
+:is(#ssa,#ssa-guide) #pageInfo small{font:600 9px/11px var(--lcd-type);letter-spacing:.04em;color:#5a5a50}
+
+
+
+:is(#ssa,#ssa-guide) #pageInfo:not([hidden]){display:grid;gap:1px;place-items:center}
+
+:is(#ssa,#ssa-guide) #pageInfo #pageValue{font:700 14px/16px var(--lcd-type);letter-spacing:.07em;color:var(--lcd-ink);white-space:nowrap}
+:is(#ssa,#ssa-guide) #pageInfo{border-left:1px solid #747b65;padding-left:8px;min-width:80px}
+
+:is(#ssa,#ssa-guide) .frame-edit .page-nav:not([hidden]){display:grid;justify-items:center;gap:4px;align-self:flex-end}
+:is(#ssa,#ssa-guide) .page-nav>.edit-label{font:500 8px/1.2 var(--sans);letter-spacing:.04em}
+:is(#ssa,#ssa-guide) .page-nav button:disabled::after{opacity:.32}
+:is(#ssa,#ssa-guide) .page-nav button:disabled{cursor:default}
+@container ssa (max-width:900px){
+:is(#ssa,#ssa-guide) .frame-edit{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+:is(#ssa,#ssa-guide) .frame-edit .remove-bank{margin-right:0}
+}
+@container ssa (max-width:610px){:is(#ssa,#ssa-guide) .frame-edit .remove-bank{margin-right:calc(100% - 275px)}}
+
+:is(#ssa,#ssa-guide) .sequence-bank .frame-edit{justify-content:space-between;align-items:center;gap:10px 8px;padding-inline:0}
+:is(#ssa,#ssa-guide) .sequence-actions,:is(#ssa,#ssa-guide) .sequence-pages{display:flex;align-items:center;gap:10px}
+:is(#ssa,#ssa-guide) .sequence-actions .remove-bank{margin:0}
+:is(#ssa,#ssa-guide) .sequence-pages{margin-left:auto;gap:7px}
+:is(#ssa,#ssa-guide) .frame-edit .sequence-pages .page-nav:not([hidden]){align-self:center}
+:is(#ssa,#ssa-guide) .frame-edit .page-nav button.edit-key::after{background:#36352b;width:7px;height:9px;margin:auto;bottom:2px}
+:is(#ssa,#ssa-guide) .frame-edit .page-nav button:disabled{opacity:1}
+@container ssa (max-width:520px){:is(#ssa,#ssa-guide) .sequence-actions{width:100%;justify-content:space-between}:is(#ssa,#ssa-guide) .sequence-pages .source-lcd{margin-right:auto}}
+
+:is(#ssa,#ssa-guide) .frame-edit #removeFrame{background:#442e20}
+:is(#ssa,#ssa-guide) .frame-edit #removeFrame::before{background:linear-gradient(#ff9f4b,#f47a20 24%,#e6610e 84%,#b84808);box-shadow:inset 0 1px #ffd3a1,inset 0 -1px #a73e06}
+:is(#ssa,#ssa-guide) .frame-edit #removeFrame span{color:white;font-weight:700;text-shadow:0 1px 1px #9a3806}
+:is(#ssa,#ssa-guide) .frame-edit #removeFrame:active::before{background:#d6590a;box-shadow:inset 0 2px 3px #853603}
+:is(#ssa,#ssa-guide) .frame-edit .page-nav .column-keys button.edit-key:disabled{
+ background:linear-gradient(135deg,#faf7e9,#e8e2cd 42%,#b5ae96);box-shadow:inset 0 2px 2px #51452f99,inset 0 -1px #fff9;filter:none;opacity:1}
+:is(#ssa,#ssa-guide) .frame-edit .page-nav .column-keys button.edit-key:disabled::before{
+ inset:4px 3px 1px;background:linear-gradient(145deg,#ded9c4,#f6f2e3 65%,#eae5d3);box-shadow:inset 0 1px 1px #8d856644}
+:is(#ssa,#ssa-guide) .frame-edit .page-nav .column-keys button.edit-key:disabled::after{bottom:-2px;opacity:1}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid #vacant{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;border-inline:1px solid #74552e5c;white-space:nowrap;color:#4a3723}
+:is(#ssa,#ssa-guide) #atlasPlanner #vacant b{font:700 17px/19px var(--lcd-type);letter-spacing:-.04em;color:#322419}
+@container(max-width:270px){:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid #vacant{padding:0 5px;gap:3px}}
+
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor{grid-column:1/-1;grid-row:2}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter{grid-row:1;grid-column:2;height:76px;min-height:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .capacity-body{grid-template-rows:1fr 22px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .meter-face{min-height:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .precision-footer{padding-bottom:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter #vacant b{font-size:14px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass{grid-template-columns:1.18fr 1.05fr 1.14fr 1.24fr .9fr .9fr 1.1fr;row-gap:12px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid #transformInfo{display:contents}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .readout{border:0;border-left:1px solid #50583b66;padding:0 8px;min-width:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .readout:first-child{border:0;padding-left:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .metrics{display:grid;justify-content:start;grid-template-columns:auto}
+:is(#ssa,#ssa-guide) #atlasPlanner .metrics output{font:700 13px/18px var(--lcd-type);white-space:nowrap;letter-spacing:0;color:var(--lcd-ink)}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor-glass .scope{display:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor-glass .diagnosis{display:flex;justify-content:start}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor-glass .gain{flex:1;min-width:0;max-width:30px}
+@container ssa (max-width:680px){
+ :is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass{grid-template-columns:repeat(4,minmax(0,1fr))}
+ :is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .axis:first-child{border:0;padding-left:0}
+ :is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .diagnosis{grid-column:span 2}
+}
+@container ssa (max-width:729px){
+ :is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter{grid-column:1;grid-row:2}
+ :is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor{grid-row:3}
+}
+@container ssa (max-width:680px){
+ :is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass{grid-template-columns:1fr 1fr}
+ :is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .metrics:nth-child(3){border:0;padding-left:0}
+}
+@container ssa (max-width:380px){:is(#ssa,#ssa-guide) #atlasPlanner .metrics output{font-size:11px}}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass #squareInfo{border-left:1px solid #50583b66;padding-left:8px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .readout.axis:first-child{padding-left:8px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .scope{display:grid;place-items:center;width:28px;height:28px;flex:none}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .diagnosis{gap:6px}
+
+@container ssa (max-width:680px){:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .readout.axis:first-child{border:0;padding-left:0}}
+
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter .precision-scale{left:13px;width:calc(100% - 26px)}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter #vacant{padding-inline:7px;gap:5px}
+:is(#ssa,#ssa-guide) #vacant em{font:700 9px/10px var(--lcd-type);letter-spacing:0}
+@container(max-width:305px){:is(#ssa,#ssa-guide) #vacant em{white-space:normal;max-width:56px;font-size:8px;line-height:9px}}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass #px{font-size:14px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass #squareInfo{opacity:.84}
+
+@container ssa (max-width:680px){
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .diagnosis{grid-column:auto}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass #squareInfo{grid-column:span 2;border:0;gap:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass #px{font-size:12px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .axis:first-of-type{border:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .readout.axis:nth-child(2){border:0;padding-left:0}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .readout.axis:nth-child(3){border-left:1px solid #50583b66;padding-left:8px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .diagnosis .scope{display:none}
+}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key .layout-cap{
+ position:relative;isolation:isolate;border-radius:4px;border:1px solid #696b61;
+ background:linear-gradient(146deg,#fffffd,#a5ada6 42%,#e7e8dc 65%,#848880);
+ box-shadow:inset 1px 1px 1px #fff, inset -1px -2px 2px #48453666}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key .layout-cap::before{
+ inset:2px;border-radius:2px;background:
+ linear-gradient(116deg,#ffffff28 12%,#fff8 25%,transparent 26% 73%,#ffffff50 74%,transparent 87%),
+ linear-gradient(#e5e9e4eb,#fafaf4ef 58%,#d1d8cfde);
+ box-shadow:inset 0 0 4px #65695e66,0 0 0 1px #ffffff9c}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-cap::before{
+ background:linear-gradient(116deg,transparent 12%,#fff7 24%,transparent 25% 76%,#fff3 77%,transparent 87%),
+ radial-gradient(ellipse at 50% 76%,#fffbd2 0%,#ffdf65 42%,#ffad18 73%,#ff7900 100%);
+ box-shadow:inset 0 0 5px #e86700,0 0 0 1px #fff8c799}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key .layout-cap::after{
+ content:"";display:block;position:absolute;inset:1px 5px auto;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff5,#fffe 12%,#fff4 70%,#fffc);pointer-events:none}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-cap::after{
+ top:auto;bottom:1px;background:linear-gradient(90deg,transparent,#fffac4 26% 74%,transparent);box-shadow:0 0 5px #ffed78}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor-glass .diagnosis.distorted{--phosphor:#701a12;color:#701a12}
+:is(#ssa,#ssa-guide) #atlasPlanner .monitor-glass .distorted :is(#signalLabel,#signalText,.scope){color:#701a12}
+:is(#ssa,#ssa-guide) .counter-bank .counter-unit,:is(#ssa,#ssa-guide) .counter-bank #pageInfo:not([hidden]){display:grid;place-items:center;gap:3px;min-width:0}
+:is(#ssa,#ssa-guide) .counter-bank #pageInfo:not([hidden]){margin-left:9px;border-left:1px solid #a6a69a}
+
+:is(#ssa,#ssa-guide) .counts{display:flex;align-items:center;gap:5px;white-space:pre}
+:is(#ssa,#ssa-guide) .counter-bank .wheels{display:flex;gap:1px;overflow:hidden;border:2px solid #47483e;border-radius:3px;background:#68685d;box-shadow:0 1px #fff9,inset 0 1px 2px #282921}
+:is(#ssa,#ssa-guide) .counter-bank .wheels b{width:14px;text-align:center;font:700 16px/20px Arial,sans-serif;color:#242620;background:linear-gradient(#858679,#dad9cd 23%,#fbfaf2 50%,#e3e1d5 72%,#898a7e);box-shadow:inset 1px 0 2px #0002,inset -1px 0 2px #0002}
+:is(#ssa,#ssa-guide) .counter-bank .limit{font:700 11px/1 var(--lcd-type);color:#525347}
+@container ssa (max-width:370px){:is(#ssa,#ssa-guide) .counter-bank .wheels b{width:12px}:is(#ssa,#ssa-guide) .sequence-pages .counter-bank{padding-inline:5px}:is(#ssa,#ssa-guide) .counts{gap:2px}}
+
+:is(#ssa,#ssa-guide) .sequence-pages{max-width:100%;container-name:pageplate}
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank{display:flex;align-items:center;padding:6px 9px 6px 13px;min-width:0}
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank .counter-unit,:is(#ssa,#ssa-guide) .sequence-pages .counter-bank #pageInfo:not([hidden]){display:flex;align-items:center;gap:10px;margin:0}
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank #pageInfo:not([hidden]){padding-left:14px}
+
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank .limit{font-size:12px}
+:is(#ssa,#ssa-guide) .frame-edit .sequence-pages .counter-bank .page-nav:not([hidden]){align-self:center}
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank .counts{gap:1px}
+@container ssa (max-width:470px){
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank{padding:6px}
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank .counter-unit,:is(#ssa,#ssa-guide) .sequence-pages .counter-bank #pageInfo:not([hidden]){gap:5px}
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank #pageInfo:not([hidden]){padding-left:7px}
+
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank .limit{font-size:10px}
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank .wheels b{width:11px;font-size:14px}
+}
+@container ssa (max-width:380px){
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank #frameCaption{white-space:nowrap;max-width:none;text-align:left}
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank{gap:5px;padding:5px}
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank #pageInfo:not([hidden]){padding-left:5px}
+}
+
+
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank #pageValue{gap:1px;letter-spacing:0}
+
+@container ssa (max-width:380px){:is(#ssa,#ssa-guide) .sequence-pages .counter-bank .wheels b{width:10px}:is(#ssa,#ssa-guide) .sequence-pages .counter-bank .limit{white-space:nowrap}:is(#ssa,#ssa-guide) .sequence-pages .counter-bank .counts{gap:2px}}
+ :is(#ssa,#ssa-guide) .sequence-pages .counter-bank #pageValue,:is(#ssa,#ssa-guide) .sequence-pages .counter-bank .counts{gap:6px} @container ssa (max-width:380px){:is(#ssa,#ssa-guide) .sequence-pages .counter-bank #pageValue,:is(#ssa,#ssa-guide) .sequence-pages .counter-bank .counts{gap:2px}:is(#ssa,#ssa-guide) .sequence-pages .counter-bank .limit{font-size:8px}}
+
+
+
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank .edit-label{color:#46483e}
+
+
+
+
+
+
+
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank{background:var(--surface);border:1px solid #99998d;border-radius:3px;box-shadow:inset 0 1px 2px #38382c22,0 1px white}
+:is(#ssa,#ssa-guide) .sequence-pages .wheels{background:#171815;border-color:#23241e;box-shadow:0 1px white,0 -1px #76766b}
+:is(#ssa,#ssa-guide) .sequence-pages .wheels b{background:linear-gradient(#1c1e1b,#484943 40%,#363731 70%,#181915);color:#fff7df;text-shadow:0 1px 1px black}
+:is(#ssa,#ssa-guide) .counter-bank #pageInfo:not([hidden]){border-color:#afaFA3;padding-left:8px}
+:is(#ssa,#ssa-guide) .sequence-pages .counter-bank{gap:9px}
+@container ssa (max-width:470px){:is(#ssa,#ssa-guide) .sequence-pages .counter-bank{gap:5px}}
+
+:is(#ssa,#ssa-guide) #pageWheel{position:relative;width:78px;height:26px;cursor:ew-resize;touch-action:none;user-select:none;
+ background:linear-gradient(#686a62,#bdbdb2 17%,#e5e4d9 87%,#f8f8f2);
+ border:1px solid #86877f;border-radius:4px;box-shadow:inset 0 2px 4px #33352b77,0 1px #fff}
+:is(#ssa,#ssa-guide) #pageWheel:before{content:"";position:absolute;inset:3px 4px;background:#191b19;border-radius:3px;box-shadow:0 1px 1px #fff9}
+:is(#ssa,#ssa-guide) #pageWheel i{position:absolute;inset:1px 8px 2px;border-radius:45% / 14%;pointer-events:none;
+ background:linear-gradient(90deg,#0d0e0fe8,transparent 25% 75%,#0d0e0fec),
+ linear-gradient(#ffffff52,transparent 18%,#0002 60%,#0009),
+ repeating-linear-gradient(90deg,#181918 0 1px,#737573 1px 2px,#424544 2px 4px,#252827 4px 5px);
+ background-position:0 0,0 0,var(--phase) 0;box-shadow:inset 0 1px #aaa9,0 2px 3px #0009;transition:background-position .13s ease-out}
+:is(#ssa,#ssa-guide) #pageWheel:active i{transition:none}
+:is(#ssa,#ssa-guide) #pageWheel:focus-visible{outline:2px solid #456b91;outline-offset:2px}
+@container ssa (max-width:470px){:is(#ssa,#ssa-guide) #pageWheel{width:54px}:is(#ssa,#ssa-guide) #pageWheel i{inset-inline:6px}}
+@media(prefers-reduced-motion:reduce){:is(#ssa,#ssa-guide) #pageWheel i{transition:none}}
+
+:is(#ssa,#ssa-guide) .source-controls .import-info .lcd-details{min-width:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr)}
+:is(#ssa,#ssa-guide) .source-controls .import-info #sourceNote{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none;font-size:10px}
+@container ssa (min-width:595px){:is(#ssa,#ssa-guide) .source-controls .import-info{flex:0 1 340px;width:340px;min-width:235px}}
+@container ssa (max-width:594px){:is(#ssa,#ssa-guide) .source-controls .import-info{grid-column:1/3;grid-row:2}}
+@container ssa (max-width:430px){:is(#ssa,#ssa-guide) .source-controls .import-info{grid-column:1/-1;grid-row:2}}
+
+:is(#ssa,#ssa-guide) .source-controls .import-info.source-lcd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}
+:is(#ssa,#ssa-guide) .load-count{display:grid;gap:1px;padding-left:10px;border-left:1px solid #70796099;font:700 8px/10px var(--lcd-type);letter-spacing:.04em;text-align:center;color:var(--lcd-ink)}
+:is(#ssa,#ssa-guide) .load-count div{display:flex;align-items:center;justify-content:center;gap:5px;font:700 11px/15px var(--lcd-type);white-space:pre}
+:is(#ssa,#ssa-guide) #frameCount{font-size:14px}
+:is(#ssa,#ssa-guide) .load-count #sourceLed{width:7px;height:7px;margin:0 2px 0 0}
+@container ssa (min-width:595px){:is(#ssa,#ssa-guide) .source-controls #clear{margin-left:auto}}
+@container ssa (max-width:594px){:is(#ssa,#ssa-guide) .source-controls .import-info.source-lcd{grid-column:1/-1;grid-row:2;width:100%}}
+@container ssa (max-width:380px){:is(#ssa,#ssa-guide) .load-count{padding-left:6px}:is(#ssa,#ssa-guide) .source-controls .import-info.source-lcd{gap:5px}}
+
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key .layout-cap,:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-cap{grid-template-columns:38% minmax(0,1fr);justify-items:stretch}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key .preset-copy{width:100%;justify-self:stretch}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .preset-icon{display:grid;justify-self:center;gap:2px;max-width:24px}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key:first-child:not(:nth-last-child(2)) .preset-icon{max-width:16px}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .preset-icon i{background:currentColor;border-radius:1px;box-shadow:0 1px #fff6}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key .layout-cap,:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-cap{
+ border-radius:5px;gap:4px;padding:0 6px;color:#31332d;
+ background:linear-gradient(#fffef6,#ddd9cb 80%,#938d7e);border:1px solid #706c60;
+ box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px #70624477}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key .layout-cap:before{
+ inset:2px;border-radius:4px;background:radial-gradient(ellipse at 50% 102%,#fffef6,#f2f0e6 57%,#e4e1d6);
+ box-shadow:inset 0 1px 2px #8c836c40}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-cap{
+ background:linear-gradient(#ffca71,#ef891f 80%,#ad540b);border-color:#914208;color:#582400;
+ box-shadow:inset 0 1px 2px #fff9,0 1px 6px #ff990075}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-cap:before{
+ background:radial-gradient(ellipse at 50% 110%,#fffef1 4%,#fff2b2 29%,#ffc04d 64%,#f68c26);
+ box-shadow:inset 0 2px 4px #bc4b1544,inset 0 -1px 3px #ffea8b}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key .layout-cap:after{display:none}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .layout-cap:after{display:block;inset:auto 15% 1px;height:2px;background:linear-gradient(90deg,transparent,#fffde3,transparent);box-shadow:0 1px 5px #ffda54}
+:is(#ssa,#ssa-guide) #atlasPlanner #layouts .layout-key[aria-pressed=true] .preset-copy{color:#512500}
+
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .readout.diagnosis{position:relative;isolation:isolate;gap:9px;justify-content:center;padding-inline:8px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass #squareInfo{padding-inline:10px 2px;justify-content:space-evenly;gap:8px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .readout.axis{gap:7px;padding-inline:10px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .readout.axis .gain{min-width:0;flex:1}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .diagnosis::after,:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter #vacant::after{
+ content:"";position:absolute;inset:-6px 0 -11px;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse 53% 96% at 50% 103%,#ffbd96 0%,#ff5845c7 19%,#fa4f3c77 43%,#e530201f 74%,transparent 95%);
+ opacity:0;transition:opacity .18s ease}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter #vacant{position:relative;isolation:isolate}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter #vacant::after{inset:-3px 0 -4px;background:radial-gradient(ellipse 55% 100% at 50% 103%,#fffbd2,#ffbc2af5 24%,#ff980078 55%,transparent 95%)}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .meter #vacant.has-space::after,:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .diagnosis.distorted::after{opacity:1}
+/* All seven readouts share a baseline when the instrument has room. */
+@container ssa (min-width:681px){
+ #ssa #atlasPlanner .instrument-grid .monitor-glass{
+  grid-template-columns:1.22fr 1.18fr 1.22fr 1.2fr .78fr .78fr 1.27fr;
+  column-gap:0;
+ }
+ #ssa #atlasPlanner .monitor-glass .readout {padding-inline:5px}
+ #ssa #atlasPlanner .monitor-glass .readout:first-child {padding-left:0}
+ #ssa #atlasPlanner .monitor-glass .readout.axis {gap:3px;padding-inline:5px}
+ #ssa #atlasPlanner .monitor-glass .readout.diagnosis {gap:4px;padding-inline:4px}
+ #ssa #atlasPlanner .monitor-glass #squareInfo {padding-inline:5px 0;gap:4px}
+ #ssa #atlasPlanner .monitor-glass #targetGrid {width:26px;height:26px;flex:none}
+ #ssa #atlasPlanner .instrument-grid .monitor-glass .metrics :is(#px,#dims,#cellSize) {font-size:clamp(10px,1.4cqw,13px)}
+}
+@container ssa (min-width:681px) and (max-width:890px){
+ #ssa #atlasPlanner .instrument-grid .monitor-glass .readout.diagnosis {gap:2px;padding-inline:1px}
+ #ssa #atlasPlanner .instrument-grid .monitor-glass .diagnosis .scope {width:17px;height:17px}
+ #ssa #atlasPlanner .monitor-glass #signalText {font-size:9px}
+ #ssa #atlasPlanner .monitor-glass .reading {font-size:11px;gap:2px}
+ #ssa #atlasPlanner .monitor-glass #targetGrid {width:19px;height:19px}
+ #ssa #atlasPlanner .instrument-grid .monitor-glass :is(#sqTarget,#scaleX,#scaleY) {font-size:11px;letter-spacing:0}
+ #ssa #atlasPlanner .instrument-grid .monitor-glass #sqDelta {margin-left:1px;padding-inline:3px;font-size:9px}
+ #ssa #atlasPlanner .instrument-grid .monitor-glass .dial-label {font-size:8px;letter-spacing:0}
+}
+@container ssa (max-width:680px){
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .readout.diagnosis{justify-content:flex-start;padding-left:9px}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass #squareInfo{justify-content:start;padding-left:0;display:flex}
+:is(#ssa,#ssa-guide) #atlasPlanner .instrument-grid .monitor-glass .diagnosis::after{bottom:-6px;mask-image:linear-gradient(black 60%,transparent)}
+}
+
+:is(#ssa,#ssa-guide) #selectedFrameInfo .wheels{background:#833500;border-color:#57321b}
+:is(#ssa,#ssa-guide) #selectedFrameInfo .wheels b{background:linear-gradient(#883200,#eb6808 21%,#e66b08 46%,#db5705 65%,#a53800);color:white;text-shadow:0 1px 1px #782900,0 0 2px #9b3600}
+
+:is(#ssa,#ssa-guide) .inspection label.grid-key{position:relative;cursor:pointer;min-height:32px;user-select:none}
+:is(#ssa,#ssa-guide) .grid-key :is(#mesh,#repeat){position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+
+:is(#ssa,#ssa-guide) .grid-key span{pointer-events:none;position:relative;padding:3px;border:1px solid #242320;border-radius:4px;background:linear-gradient(#534f49,#353331 46%,#282725);box-shadow:inset 0 1px #ffffff50,0 1px 1px #fff,0 2px 3px #251b123b}
+:is(#ssa,#ssa-guide) .grid-key :is(#mesh,#repeat):focus-visible+span{outline:2px solid #315f99;outline-offset:2px}
+:is(#ssa,#ssa-guide) .grid-key span:before{content:"";position:absolute;inset:2px;border-radius:2px;background:#180d0b}
+:is(#ssa,#ssa-guide) .grid-key i{display:block;position:relative;width:48px;height:22px;border-radius:2px;overflow:hidden;
+ background:linear-gradient(#380804,#c04433 13%,#84150a 80%,#320301);box-shadow:inset 0 0 2px #000}
+:is(#ssa,#ssa-guide) .grid-key i:before{content:"";position:absolute;inset:0 6px 0 0;border-radius:1px;
+ background:linear-gradient(#19000099,#ffeade49 9%,transparent 35%,#22000050 86%,#ffa58240),
+ linear-gradient(90deg,#360403,#7c100e 70%,#a82117);
+ box-shadow:inset -1px 0 #ffada689,inset 0 0 3px #370000,1px 0 #39000085}
+:is(#ssa,#ssa-guide) .grid-key i:after{content:"";position:absolute;inset:0 6px 0 0;
+ background:radial-gradient(circle at 26% 50%,transparent 3px,currentColor 3.5px 4.6px,transparent 5px),linear-gradient(currentColor,currentColor) 75% 50%/2px 10px no-repeat;color:#ffe6dc;filter:drop-shadow(0 1px 1px #510000)}
+:is(#ssa,#ssa-guide) .grid-key :is(#mesh,#repeat):checked+span i{background:linear-gradient(#540700,#ff5a16 13%,#ab0d00 54%,#ff3811 87%,#640600);box-shadow:0 0 5px #ff390469,inset 0 0 2px #350000}
+:is(#ssa,#ssa-guide) .grid-key :is(#mesh,#repeat):checked+span i:before{transform:translateX(6px);
+ background:linear-gradient(#49000099,#fff8 8%,transparent 18% 83%,#ffad7377 93%,#680000aa),
+ radial-gradient(circle,#fff7 0.4px,transparent 1px) 0 0/3px 3px,
+ radial-gradient(circle,#53000070 .45px,transparent 1px) 1.5px 1.5px/3px 3px,
+ radial-gradient(ellipse 67% 90% at 44% 57%,#ffdc68,#ff6812 32%,#ed2907 59%,#850700 90%);
+ box-shadow:inset 1px 0 #ffcca6,inset 0 0 3px #630000,-1px 0 #850900}
+:is(#ssa,#ssa-guide) .grid-key :is(#mesh,#repeat):checked+span i:after{transform:translateX(6px);color:white}
+@media(prefers-reduced-motion:no-preference){:is(#ssa,#ssa-guide) .grid-key i:before,:is(#ssa,#ssa-guide) .grid-key i:after{transition:transform 110ms ease-out}}
+
+:is(#ssa,#ssa-guide) .inspection fieldset:first-child{grid-template-rows:minmax(244px,1fr)}
+:is(#ssa,#ssa-guide) .atlas-case{display:grid;grid-template-rows:1fr 39px;padding:7px 7px 0;border:1px solid #98988c;border-radius:8px;background:linear-gradient(var(--surface),var(--paper) 88%,var(--line));box-shadow:inset 0 2px 1px #ffffffe0,inset 0 -2px 1px #0002,0 1px 2px #39372838}
+:is(#ssa,#ssa-guide) .atlas-case .recess{padding:7px 9px;border-radius:7px;background:linear-gradient(#242620,#474940 78%,#737368);box-shadow:0 1px 1px white,inset 0 2px 4px #10120f}
+:is(#ssa,#ssa-guide) .inspection .atlas-case .sheet{border:0;border-radius:6% / 12%;background:radial-gradient(ellipse,#818885,#535d5b 74%,#394341);box-shadow:0 0 0 2px #212522,0 2px 1px #fff5}
+:is(#ssa,#ssa-guide) .atlas-case .sheet:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 2px 7px #11181490,inset 0 0 18px #11181455;background:radial-gradient(ellipse 55% 76% at 17% -22%,#fff4,transparent 91%),radial-gradient(ellipse 40% 4% at 68% 1%,#fff6,transparent)}
+:is(#ssa,#ssa-guide) .inspection .atlas-case #atlasView{inset:7px;width:calc(100% - 14px);height:calc(100% - 14px)}
+:is(#ssa,#ssa-guide) .inspection .atlas-case .bar{padding:0 5px;gap:16px}
+:is(#ssa,#ssa-guide) .atlas-case .bar:before{content:"";width:min(28%,116px);height:14px;background:repeating-linear-gradient(#78796e,#616257 1px,#efeee4 2px,transparent 3px 4px)}
+:is(#ssa,#ssa-guide) .atlas-case .grid-key{flex-direction:row-reverse;text-shadow:0 1px #fff9}
+
+:is(#ssa,#ssa-guide) .inspection fieldset.deck{grid-template-rows:minmax(244px,1fr)}
+:is(#ssa,#ssa-guide) .deck .atlas-case{padding-bottom:8px}
+:is(#ssa,#ssa-guide) .deck .motion{align-items:stretch;grid-template-columns:minmax(0,1.6fr) minmax(100px,1fr);gap:11px;padding-right:4px}
+:is(#ssa,#ssa-guide) .deck #pos{padding-bottom:7px;border-bottom:1px solid #aaa99d}
+:is(#ssa,#ssa-guide) .deck .atlas-case .bar{gap:9px;padding:0 2px}
+:is(#ssa,#ssa-guide) .deck .bar:before{display:none}
+:is(#ssa,#ssa-guide) .deck #motionView{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
+:is(#ssa,#ssa-guide) .deck .transport{display:grid;gap:2px;padding:2px;border-radius:6px;background:#272621;box-shadow:0 1px #fff,0 2px 4px #30291455,inset 0 1px 2px #171613}
+:is(#ssa,#ssa-guide) .transport button{display:grid;place-items:center;padding:0;border:1px solid #78776d;border-radius:4px;background:linear-gradient(#fdfdf6,#d3d2c8 16%,#ecebe2 82%,#b3b2a7 90%,#85847a);box-shadow:inset 2px 1px 2px #fff9,inset -2px 0 2px #0002,0 2px 2px #0009;color:#30302a;cursor:pointer}
+:is(#ssa,#ssa-guide) .transport svg{width:15px;height:15px;fill:currentColor;filter:drop-shadow(0 1px #fffc)}
+:is(#ssa,#ssa-guide) .transport button:hover{filter:brightness(1.05)}
+:is(#ssa,#ssa-guide) .transport button.down,:is(#ssa,#ssa-guide) .transport button:active{background:linear-gradient(#86857b,#bfbeb3 30%,#e2e1d7);box-shadow:inset 0 3px 6px #25231899;border-color:#514f47;transform:translateY(1px)}
+:is(#ssa,#ssa-guide) .transport button:disabled{opacity:.55}
+
+:is(#ssa,#ssa-guide) .deck .atlas-case{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);grid-template-rows:auto;gap:12px;padding:9px;align-items:center;container-type:inline-size}
+:is(#ssa,#ssa-guide) .viewBank,:is(#ssa,#ssa-guide) .meterBank{display:grid;gap:10px;min-width:0}
+:is(#ssa,#ssa-guide) .viewBank .recess{padding:7px;aspect-ratio:1;width:100%;box-sizing:border-box}
+:is(#ssa,#ssa-guide) .inspection .deck .viewBank .sheet{border-radius:10%}
+:is(#ssa,#ssa-guide) .deck .transport{height:36px;grid-template-columns:1fr 1.14fr 1fr}
+:is(#ssa,#ssa-guide) .deck .timeLCD{display:grid;gap:6px;padding:8px}
+:is(#ssa,#ssa-guide) .deck #pos{font-size:14px;border-color:#737765;box-shadow:0 1px #ffffff50}
+:is(#ssa,#ssa-guide) .deck .timeLCD div{display:flex;align-items:baseline;justify-content:space-around;gap:3px;font-size:11px}
+:is(#ssa,#ssa-guide) .deck .timeLCD b{font-size:15px}
+:is(#ssa,#ssa-guide) .rate,:is(#ssa,#ssa-guide) .manualDeck{border:1px solid #aaa99e;border-radius:5px;box-shadow:0 1px #fff9,inset 0 1px #fff8;padding:6px 8px}
+:is(#ssa,#ssa-guide) .rate label{margin-bottom:3px}
+:is(#ssa,#ssa-guide) .manualDeck{display:flex;align-items:center;justify-content:space-around;gap:5px;padding:6px 3px}
+:is(#ssa,#ssa-guide) .switches{display:grid;gap:7px;justify-items:center}
+:is(#ssa,#ssa-guide) .deck .switches label{flex-direction:column;gap:4px}
+:is(#ssa,#ssa-guide) .jog{width:min(22cqw,82px);aspect-ratio:1;position:relative;border-radius:50%;background:repeating-conic-gradient(#534f44 0deg 1.6deg,transparent 1.6deg 15deg);box-shadow:0 0 0 1px #0001}
+:is(#ssa,#ssa-guide) .deck #seek{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:none;cursor:grab;z-index:1}
+:is(#ssa,#ssa-guide) .jog:focus-within{outline:2px solid #617c96}
+:is(#ssa,#ssa-guide) .deck #seek:active{cursor:grabbing}
+:is(#ssa,#ssa-guide) .jog i{position:absolute;inset:6px;border-radius:50%;background:linear-gradient(140deg,#898b83,#454742 65%,#30312f);border:3px solid #3c3c36;box-shadow:0 0 0 2px #262720,0 3px 4px #0008,inset 1px 1px 2px #fff8}
+:is(#ssa,#ssa-guide) .jog i:after{content:"";position:absolute;inset:0;border-radius:50%;transform:rotate(var(--angle));background:linear-gradient(#ffad47,#ffad47) center 3px/3px 14% no-repeat,radial-gradient(circle at 68% 70%,#45463f 8%,#30312c 16%,#999b92 18%,transparent 20%)}
+@container(max-width:248px){:is(#ssa,#ssa-guide) .deck .manualDeck{flex-direction:column}:is(#ssa,#ssa-guide) .deck .switches{display:flex;font-size:8px}:is(#ssa,#ssa-guide) .deck .timeLCD div{flex-wrap:wrap;font-size:10px}:is(#ssa,#ssa-guide) .deck #pos{font-size:11px}:is(#ssa,#ssa-guide) .deck .atlas-case .timeLCD{padding:4px}:is(#ssa,#ssa-guide) .deck .switches label.grid-key{font-size:9px}}
+
+:is(#ssa,#ssa-guide) .bench{display:grid;min-height:244px}
+:is(#ssa,#ssa-guide) .board{position:relative;background:linear-gradient(115deg,var(--surface),var(--paper));box-shadow:inset 0 0 0 2px #ffffff90,0 1px 3px #48433255;border:1px solid #97958a;border-radius:5px;overflow:hidden}
+
+
+@container ssa (max-width:570px){:is(#ssa,#ssa-guide) .bench{grid-template-columns:1fr;gap:6px}:is(#ssa,#ssa-guide) .board{grid-row:1;height:250px}}
+:is(#ssa,#ssa-guide) .exports{margin-top:14px}
+:is(#ssa,#ssa-guide) .outputs{display:grid;font:700 12px Arial;color:#393a32;letter-spacing:.05em}
+:is(#ssa,#ssa-guide) .outputs section{display:grid;grid-template-columns:44px 1fr 100px;gap:14px;align-items:center;padding:3px 8px}
+:is(#ssa,#ssa-guide) .outputs section+section{border-left:1px solid #a5a497}
+:is(#ssa,#ssa-guide) .outputs svg{fill:none;stroke:currentColor;stroke-width:1.4}
+:is(#ssa,#ssa-guide) .outputs output,:is(#ssa,#ssa-guide) .outputs small,:is(#ssa,#ssa-guide) #saveStatus{display:block;font:700 11px/1.5 monospace;letter-spacing:0;margin-top:4px}
+:is(#ssa,#ssa-guide) .outputs small{font-weight:400;color:#5c5c54;margin:0;overflow-wrap:normal;word-break:normal}
+:is(#ssa,#ssa-guide) .outputs button{border-radius:6px;border:1px solid #716c5c;background:linear-gradient(#fffef6,#e9e6db 32%,#d6d2c6 85%,#ada99a);box-shadow:0 0 0 2px #39382f,0 3px 4px #211d1770,inset 0 2px 2px white,inset 0 -3px 2px #0002;cursor:pointer;color:#302f28;font:bold 16px monospace}
+:is(#ssa,#ssa-guide) .outputs button:before{content:"";display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-2px;background:currentColor;clip-path:polygon(41% 0,59% 0,59% 44%,85% 44%,50% 79%,15% 44%,41% 44%,41% 0,0 0,0 100%,100% 100%,100% 88%,0 88%,0 0)}
+:is(#ssa,#ssa-guide) .outputs button:hover:enabled{filter:brightness(1.06)}
+:is(#ssa,#ssa-guide) .outputs button:active:enabled{transform:translateY(2px);filter:brightness(.93)}
+:is(#ssa,#ssa-guide) .outputs button:disabled{opacity:.5;cursor:default}
+:is(#ssa,#ssa-guide) #saveStatus:empty{display:none}
+@container ssa (max-width:715px){:is(#ssa,#ssa-guide) .outputs{grid-template-columns:1fr;gap:10px}:is(#ssa,#ssa-guide) .outputs section+section{border:0;border-top:1px solid #aaa99d;padding:12px 8px 4px}}
+@container ssa (max-width:500px){:is(#ssa,#ssa-guide) .outputs svg{display:none}:is(#ssa,#ssa-guide) .outputs section{grid-template-columns:1fr 68px;gap:8px}:is(#ssa,#ssa-guide) .outputs button{font-size:14px}:is(#ssa,#ssa-guide) .outputs button:before{margin-right:3px;width:12px}}
+
+:is(#ssa,#ssa-guide) .ssa-body fieldset legend.tag105:before,:is(#ssa,#ssa-guide) .ssa-body #atlasPlanner legend.tag105:before{display:none}
+:is(#ssa,#ssa-guide) .tag105 b{display:inline-block;min-width:29px;padding:2px 5px;background:#a93123;border-radius:2px;color:white;text-align:center;font:700 13px/16px monospace;margin-right:9px;letter-spacing:0}
+:is(#ssa,#ssa-guide) .deck .tag105 b{background:#376491}
+@container ssa (min-width:595px){
+:is(#ssa,#ssa-guide) .source-controls .source-lcd .lcd-details{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}
+:is(#ssa,#ssa-guide) .source-controls .source-lcd #sourceNote{border-left:1px solid #70796099;padding-left:14px;font-size:11px}
+}
+:is(#ssa,#ssa-guide) .bench{grid-template-columns:126px minmax(0,1fr) 119px;gap:10px}
+:is(#ssa,#ssa-guide) .outputs{grid-template-columns:1.55fr 1fr;gap:12px}
+:is(#ssa,#ssa-guide) .outputs section,:is(#ssa,#ssa-guide) .outputs section+section{grid-template-columns:1fr 94px;gap:10px;padding:1px 4px}
+:is(#ssa,#ssa-guide) .outputs section+section{padding-left:16px}
+:is(#ssa,#ssa-guide) .outputs svg,:is(#ssa,#ssa-guide) .outputs small{display:none}
+:is(#ssa,#ssa-guide) .outputs button{height:36px;font-size:14px}
+:is(#ssa,#ssa-guide) .outputs output{margin-top:2px}
+@container ssa (max-width:1000px){
+:is(#ssa,#ssa-guide) .bench{grid-template-columns:1fr 1fr;gap:9px}
+:is(#ssa,#ssa-guide) .board{grid-column:1/-1;grid-row:1;height:240px}
+}
+
+:is(#ssa,#ssa-guide) .outputs button.physical-button{display:flex;align-items:center;justify-content:center;gap:9px;height:34px;font:700 11px Arial;letter-spacing:.04em;padding:0 7px;cursor:pointer}
+:is(#ssa,#ssa-guide) .outputs button.physical-button:before{width:auto;height:auto;clip-path:none;margin:0}
+:is(#ssa,#ssa-guide) .outputs button.physical-button:disabled{opacity:1;color:#777569;cursor:default}
+:is(#ssa,#ssa-guide) .inspection fieldset:first-child{container-type:inline-size}
+
+@container ssa (min-width:595px){
+:is(#ssa,#ssa-guide) .ssa-body .source-controls .import-info.source-lcd{flex:0 1 auto;width:max-content;min-width:300px;max-width:min(58%,540px)}
+:is(#ssa,#ssa-guide) .ssa-body .source-controls .source-lcd .lcd-details{grid-template-columns:minmax(0,1fr);gap:2px;width:auto}
+:is(#ssa,#ssa-guide) .ssa-body .source-controls .source-lcd #sourceNote{border:none;padding:0;font-size:10px}
+}
+
+:is(#ssa,#ssa-guide) .bench108{display:grid;grid-template-columns:170px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:14px;min-height:244px;font:700 10px/14px "Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;color:#40413a}
+:is(#ssa,#ssa-guide) .bench108 .board{grid-area:1/2/3/3;height:auto;min-height:244px;align-self:stretch;background:var(--surface);box-shadow:inset 0 1px 3px #423e3026,0 1px white}
+:is(#ssa,#ssa-guide) .bench108 .title109{gap:6px;margin:0 0 5px}
+:is(#ssa,#ssa-guide) .read108{align-self:end}
+:is(#ssa,#ssa-guide) .read108 div{display:flex;align-items:center;justify-content:space-between;height:26px;border-bottom:1px solid #c9c9be}
+:is(#ssa,#ssa-guide) #cellNo{color:#a4400d}
+:is(#ssa,#ssa-guide) .keys108{align-self:start}
+:is(#ssa,#ssa-guide) .keys108>div{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;border-radius:5px;box-shadow:0 1px 1px white}
+:is(#ssa,#ssa-guide) .inspection .keys108 label{position:relative;display:grid;grid-template-columns:1fr;cursor:pointer;isolation:isolate}
+:is(#ssa,#ssa-guide) .keys108 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+:is(#ssa,#ssa-guide) .keys108 span{pointer-events:none;display:grid;justify-items:center;align-content:center;gap:4px;height:100%;font:700 9px Arial;letter-spacing:.04em;border-radius:4px}
+:is(#ssa,#ssa-guide) .keys108 svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.6}
+:is(#ssa,#ssa-guide) .keys108 input:checked+span{color:#4b3219}
+:is(#ssa,#ssa-guide) .keys108 input:focus-visible+span{outline:2px solid #3759a3;outline-offset:-5px}
+:is(#ssa,#ssa-guide) .keys108 label:active span{transform:translateY(1px);filter:brightness(.94)}
+@container ssa (max-width:390px){
+:is(#ssa,#ssa-guide) .bench108{grid-template-columns:1fr;grid-template-rows:auto;gap:10px}
+:is(#ssa,#ssa-guide) .bench108 .board{grid-area:1/1}
+:is(#ssa,#ssa-guide) .read108{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px}
+:is(#ssa,#ssa-guide) .read108 header{grid-column:1/-1}
+:is(#ssa,#ssa-guide) .read108 div{padding:0 2px}
+:is(#ssa,#ssa-guide) .keys108{width:190px;justify-self:center}
+}
+
+:is(#ssa,#ssa-guide) .deck .meterBank .timeLCD{padding:5px 6px;gap:0;grid-template-rows:26px 26px;font:700 10px/14px var(--lcd-type);letter-spacing:0;color:var(--lcd-ink);container-type:inline-size}
+:is(#ssa,#ssa-guide) .deck .timeLCD .frame110,:is(#ssa,#ssa-guide) .deck .timeLCD .rates110{display:flex;align-items:center;justify-content:center;gap:7px;font:inherit;white-space:nowrap}
+:is(#ssa,#ssa-guide) .deck .timeLCD .frame110{border-bottom:1px solid #747b6499;box-shadow:0 1px #fff4}
+:is(#ssa,#ssa-guide) .deck .timeLCD #pos,:is(#ssa,#ssa-guide) .deck .timeLCD b{padding:0;border:none;box-shadow:none;font:700 16px/18px var(--lcd-type);letter-spacing:0}
+:is(#ssa,#ssa-guide) .deck .timeLCD .rates110{display:grid;grid-template-columns:1fr 1fr;gap:0}
+:is(#ssa,#ssa-guide) .rates110 span{text-align:center}
+:is(#ssa,#ssa-guide) .rates110 span+span{border-left:1px solid #72796099}
+@container(max-width:145px){:is(#ssa,#ssa-guide) .deck .timeLCD #pos,:is(#ssa,#ssa-guide) .deck .timeLCD b{font-size:12px}:is(#ssa,#ssa-guide) .deck .timeLCD .rates110{font-size:9px}}
+@container(max-width:119px){:is(#ssa,#ssa-guide) .deck .timeLCD .rates110 span{display:grid}:is(#ssa,#ssa-guide) .deck .meterBank .timeLCD .rates110{line-height:10px}:is(#ssa,#ssa-guide) .deck .timeLCD b{line-height:13px}}
+:is(#ssa,#ssa-guide) .read108 div{padding:0 7px;font:700 10px/14px "Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;border-bottom-color:#bdbeb3}
+:is(#ssa,#ssa-guide) .read108 output{font:700 12px/14px var(--lcd-type);letter-spacing:0;text-align:right;font-variant-numeric:tabular-nums}
+:is(#ssa,#ssa-guide) .read108 div:first-of-type{background:#e1dfd3;border-radius:3px 3px 0 0}
+:is(#ssa,#ssa-guide) .read108 div:nth-of-type(3){border-bottom-color:#999b90}
+:is(#ssa,#ssa-guide) .keys108>div{background:#3f3e36;grid-auto-rows:34px}
+:is(#ssa,#ssa-guide) .keys108 span{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(150deg,#fffc,transparent 45%),linear-gradient(#dedacc,#faf8ed 72%,#ccc5b3);box-shadow:inset 0 1px 1px white,inset 0 -4px 2px #65573b66,inset 0 0 0 3px #fff6,inset 0 0 0 4px #9d906a52}
+:is(#ssa,#ssa-guide) .keys108 span:after{content:"";position:absolute;inset:1px;border-radius:3px;background:linear-gradient(160deg,#fff7,transparent 43%),linear-gradient(90deg,#fff7,transparent 9% 92%,#fff5);box-shadow:inset 0 1px #fffc;pointer-events:none}
+:is(#ssa,#ssa-guide) .keys108 svg{filter:drop-shadow(0 1.4px .85px #6d50275c);color:#333329}
+:is(#ssa,#ssa-guide) .keys108 input:checked+span{transform:translateY(1px);height:calc(100% - 2px);background:radial-gradient(ellipse 51% 75% at 50% 53%,#ffffef 3%,#fff5b6 20%,#ffca58 48%,#f6b555a1 76%,transparent),#e6cf9e;box-shadow:inset 0 2px 4px #67401280,inset 0 0 0 2px #fff6,inset 0 0 0 3px #9c713980,0 0 3px #ffb94b66}
+:is(#ssa,#ssa-guide) .keys108 label:active input+span{transform:translateY(3px) scale(.95);height:calc(100% - 4px);box-shadow:inset 0 4px 6px #42290699,inset 0 0 0 2px #856c4266;filter:brightness(.94)}
+@media(prefers-reduced-motion:no-preference){:is(#ssa,#ssa-guide) .keys108 span{transition:transform 75ms,box-shadow 75ms,height 75ms}}
+
+:is(#ssa,#ssa-guide) .outputs .physical-button i{position:absolute;left:10px;top:8px;width:4px;height:15px;border-radius:1px;background:#636758;box-shadow:inset 0 1px 2px #23241e,0 1px 1px white}
+:is(#ssa,#ssa-guide) .outputs .physical-button:enabled i{background:linear-gradient(90deg,#83dc28,#eeffad 48%,#94ea33);box-shadow:0 0 0 1px #4c6d21,0 0 4px 1px #a1ee36,0 0 9px 2px #8bdc2677}
+:is(#ssa,#ssa-guide) .deck .rate{padding:5px 8px}
+:is(#ssa,#ssa-guide) .deck .rate label{margin:0}
+:is(#ssa,#ssa-guide) .deck #delay{display:block;height:24px;cursor:grab;--grip:radial-gradient(circle at 1.7px 1.4px,#ffc199 .4px,#ec6a33 1px,#a93b12 1.35px,transparent 1.65px) center/4px 4px content-box,linear-gradient(#ff9563,#f57440 46%,#eb5c26);--lift:inset 0 1px 1px #ffcb9c,inset 0 -1px 1px #ac410e,0 2px 3px #28150077}
+:is(#ssa,#ssa-guide) .deck #delay:active{cursor:grabbing;--lift:inset 0 1px 2px #ad3c10,0 1px 2px #20130070}
+:is(#ssa,#ssa-guide) .deck #delay::-webkit-slider-runnable-track{height:6px;border:none;border-radius:5px;background:#292820;box-shadow:inset 0 2px 3px #000,0 1px #fff}
+:is(#ssa,#ssa-guide) .deck #delay::-webkit-slider-thumb{appearance:none;box-sizing:border-box;width:40px;height:18px;padding:3px 4px;border:none;border-radius:9px;background:var(--grip);box-shadow:var(--lift);margin-top:-6px;}
+:is(#ssa,#ssa-guide) .deck #delay::-moz-range-track{height:6px;border:none;border-radius:5px;background:#292820;box-shadow:inset 0 2px 3px #000,0 1px #fff}
+:is(#ssa,#ssa-guide) .deck #delay::-moz-range-thumb{appearance:none;box-sizing:border-box;width:40px;height:18px;padding:3px 4px;border:none;border-radius:9px;background:var(--grip);box-shadow:var(--lift);}
+
+:is(#ssa,#ssa-guide) .exports .outputs{grid-template-columns:1fr 1fr;gap:16px}
+:is(#ssa,#ssa-guide) .exports .outputs section{grid-template-columns:44px minmax(0,1fr) 94px;padding:4px 8px;gap:14px}
+:is(#ssa,#ssa-guide) .exports .outputs section+section{padding-left:24px}
+:is(#ssa,#ssa-guide) .exports .outputs svg{display:block;width:100%}
+:is(#ssa,#ssa-guide) .exports .outputs small{display:block}
+:is(#ssa,#ssa-guide) .exports .outputs output{margin-top:5px}
+@container ssa (max-width:715px){:is(#ssa,#ssa-guide) .exports .outputs{grid-template-columns:1fr;gap:8px}:is(#ssa,#ssa-guide) .exports .outputs section+section{padding:12px 8px 4px}}
+@container ssa (max-width:500px){:is(#ssa,#ssa-guide) .exports .outputs section,:is(#ssa,#ssa-guide) .exports .outputs section+section{grid-template-columns:28px minmax(0,1fr) 68px;gap:7px;padding-inline:0}}
+ :is(#ssa,#ssa-guide) .tiprow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:3px 8px;color:#37382f;font:700 12px/16px Arial;letter-spacing:.05em}
+:is(#ssa,#ssa-guide) .tiprow p{font:400 12px/17px Arial;letter-spacing:.01em;max-width:96ch;margin:4px 0 0;min-height:34px}
+:is(#ssa,#ssa-guide) .tiprow a{display:inline-block;color:#555849;font:700 10px/14px var(--lcd-type);margin-left:12px;text-underline-offset:3px}
+:is(#ssa,#ssa-guide) .tiprow nav{display:flex;align-items:center;gap:2px;background:#373731;border-radius:5px;padding:2px;box-shadow:0 1px white}
+:is(#ssa,#ssa-guide) .tiprow button{border:0;border-radius:3px;width:34px;height:30px;color:#39382f;background:linear-gradient(#fffef7,#e0ded2 88%,#a6a393);box-shadow:inset 0 1px white;cursor:pointer}
+:is(#ssa,#ssa-guide) .tiprow button:active{box-shadow:inset 0 2px 5px #26221388;transform:translateY(1px)}
+:is(#ssa,#ssa-guide) .tiprow output{padding:0 9px;color:#faf5df;font:700 12px var(--lcd-type)}
+@container ssa (max-width:459px){:is(#ssa,#ssa-guide) .tiprow{grid-template-columns:1fr;gap:9px;padding:2px}:is(#ssa,#ssa-guide) .tiprow p{min-height:85px}:is(#ssa,#ssa-guide) .tiprow nav{justify-self:center}}
+:is(#ssa,#ssa-guide) .guide114{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto;padding:0 4px 0 19px;border-left:1px solid #b0afa4;color:#30312c;font:13px/1.46 Arial,sans-serif}
+:is(#ssa,#ssa-guide) .guide114 summary,:is(#ssa,#ssa-guide) .guide114 h3{display:flex;justify-content:space-between;align-items:center;list-style:none;font:700 12px/18px var(--font);letter-spacing:.06em;margin:0;padding:7px 0;border-bottom:1px solid #aaa99e}
+:is(#ssa,#ssa-guide) .guide114 summary{cursor:pointer}
+:is(#ssa,#ssa-guide) .guide114 summary:after{content:"+";font-size:17px}
+:is(#ssa,#ssa-guide) .guide114 details[open] summary:after{content:"−"}
+:is(#ssa,#ssa-guide) .guide114 a{display:flex;gap:8px;align-items:center;color:inherit;text-decoration:none;font:700 11px/16px Arial;letter-spacing:.055em;border-top:1px solid #cccbc0;padding-top:12px}
+:is(#ssa,#ssa-guide) .guide114 a:after{content:"›";font-size:16px;margin-left:auto}
+:is(#ssa,#ssa-guide) .guide114 a:hover{color:#a93123}
+:is(#ssa,#ssa-guide) .guide114 b{background:#a93123;color:white;border-radius:2px;width:24px;text-align:center;font:700 11px/17px var(--font)}
+:is(#ssa,#ssa-guide) .guide114 a[href="#motion114"] b{background:#376491}
+:is(#ssa,#ssa-guide) .guide114 p{margin:6px 0 12px;color:#4a4b43}
+:is(#ssa,#ssa-guide) .guide114 dl{display:grid;grid-template-columns:1fr auto;gap:6px;font:11px/16px var(--font)}
+:is(#ssa,#ssa-guide) .guide114 dd{margin:0;font-weight:bold;text-align:right}
+:is(#ssa,#ssa-guide) #filmstrip .thumbnail.blank114 canvas{background:repeating-conic-gradient(#d4d1c6 0 25%,#fbfaf2 0 50%) 0 0/12px 12px}
+:is(#ssa,#ssa-guide) #addBlank:disabled{opacity:.55;cursor:default}
+@container ssa (max-width:1279px){:is(#ssa,#ssa-guide) .guide114{position:static;max-height:none;border:1px solid #aaa99e;border-radius:5px}:is(#ssa,#ssa-guide) .guide114 summary{border:0}:is(#ssa,#ssa-guide) .guide114 dl{max-width:340px}}
+@container ssa (max-width:594px){:is(#ssa,#ssa-guide) .ssa-body .source-controls #clear{grid-area:1/3}:is(#ssa,#ssa-guide) .ssa-body .source-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}:is(#ssa,#ssa-guide) .ssa-body .source-controls .import-info.source-lcd{grid-column:1/-1;grid-row:2}:is(#ssa,#ssa-guide) .ssa-body .source-controls button.physical-button{grid-area:auto;margin:0;min-width:0;width:100%;padding:0;font-size:10px}}
+ :is(#ssa,#ssa-guide) .remove-bank svg{width:14px;height:14px;stroke:white;stroke-width:1.8;fill:none;position:relative;pointer-events:none}
+:is(#ssa,#ssa-guide) .remove-bank button:disabled{opacity:.55;cursor:default}
+@container ssa (max-width:410px){:is(#ssa,#ssa-guide) .frame-edit .sequence-actions{gap:4px}:is(#ssa,#ssa-guide) .sequence-actions .edit-bank+.edit-bank{padding-left:4px}:is(#ssa,#ssa-guide) .sequence-actions .edit-key{padding:0 3px;min-width:27px}:is(#ssa,#ssa-guide) .sequence-actions .edit-label{white-space:nowrap}}
+
+:is(#ssa,#ssa-guide) .guide114 section{margin-top:16px}
+:is(#ssa,#ssa-guide) .share116 div{display:grid}
+:is(#ssa,#ssa-guide) .guide114 .share116 a,:is(#ssa,#ssa-guide) .share116 button,:is(#ssa,#ssa-guide) .guide114 .support116 a{display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font:600 12px Arial;color:#34362f;letter-spacing:0;padding:8px 3px;border:1px solid #b3b2a6;border-radius:4px;background:linear-gradient(#faf9f2,#e6e4db);box-shadow:0 1px 1px #0001}
+:is(#ssa,#ssa-guide) .guide114 section a:after{display:none}
+:is(#ssa,#ssa-guide) .guide114 .support116 a{border-color:#919084}
+:is(#ssa,#ssa-guide) .support116 a:before{content:"";width:6px;height:6px;border-radius:50%;background:#91d84c;box-shadow:0 0 0 1px #57733a,0 0 4px #a4cf6f}
+:is(#ssa,#ssa-guide) .guide114 .support116 p:last-child{font-size:12px;color:#595b52}
+:is(#ssa,#ssa-guide) .guide114 section a:hover,:is(#ssa,#ssa-guide) .share116 button:hover{border-color:#77786c;filter:brightness(1.04)}
+:is(#ssa,#ssa-guide) #url116{width:100%}
+:is(#ssa,#ssa-guide) .service116{display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid #aaa99e;margin-top:18px;font:12px Arial;color:#505249}
+:is(#ssa,#ssa-guide) .service116 strong{letter-spacing:.05em}
+:is(#ssa,#ssa-guide) .service116 span{margin-right:auto}
+:is(#ssa,#ssa-guide) .service116 a{text-underline-offset:3px}
+@container ssa (max-width:1279px){:is(#ssa,#ssa-guide) .guide114{grid-row:auto}:is(#ssa,#ssa-guide) .guide114{padding:10px 14px}:is(#ssa,#ssa-guide) .guide114 section{margin-top:10px}:is(#ssa,#ssa-guide) .guide114 details{margin-bottom:8px}}
+@container ssa (min-width:660px) and (max-width:1279px){:is(#ssa,#ssa-guide) .guide114{display:grid;grid-template-columns:1fr 1fr;gap:14px}:is(#ssa,#ssa-guide) .guide114 details{grid-column:1/-1}}
+:is(#ssa,#ssa-guide) .guide114 section svg,:is(#ssa,#ssa-guide) .service116 svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:is(#ssa,#ssa-guide) .guide114 section h3{font:600 12px/18px Arial,sans-serif;letter-spacing:.02em;border:none;padding:0}
+:is(#ssa,#ssa-guide) .guide114 .share116 h3{gap:9px}
+:is(#ssa,#ssa-guide) .share116 h3:before,:is(#ssa,#ssa-guide) .share116 h3:after{content:"";flex:1;height:1px;background:#afafa3}
+:is(#ssa,#ssa-guide) .guide114 .share116{margin-top:20px;padding-bottom:20px;border-bottom:1px solid #aaa99e}
+:is(#ssa,#ssa-guide) .share116 div{grid-template-columns:repeat(4,1fr);gap:2px;margin-top:13px}
+:is(#ssa,#ssa-guide) .guide114 .share116 :is(a,button){flex-direction:column;gap:6px;background:none;border:none;padding:0;color:#595950;font:12px Arial;box-shadow:none}
+:is(#ssa,#ssa-guide) .share116 i{width:44px;height:44px;display:grid;place-items:center;color:#42453b;border:1px solid #aaa99c;border-radius:7px;background:var(--surface)}
+:is(#ssa,#ssa-guide) .share116 :is(a,button):hover i{border-color:#64665c}
+:is(#ssa,#ssa-guide) .share116 :is(a,button):active i{box-shadow:inset 0 1px 4px #0003}
+:is(#ssa,#ssa-guide) .guide114 .share116 svg{width:19px;height:19px}
+:is(#ssa,#ssa-guide) .guide114 .support116{margin-top:20px}
+:is(#ssa,#ssa-guide) .guide114 .support116 p{font-size:13px;color:#626359;margin:12px 0}
+:is(#ssa,#ssa-guide) .guide114 .support116 a{justify-content:flex-start;gap:10px;padding:11px 9px;background:var(--surface);border-radius:6px;box-shadow:none;font-size:13px}
+:is(#ssa,#ssa-guide) .guide114 .support116 a:before{height:19px;width:5px;border-radius:2px;background:var(--blue);box-shadow:none}
+:is(#ssa,#ssa-guide) .support116 svg:last-child{margin-left:auto;width:14px}
+:is(#ssa,#ssa-guide) .service116{justify-content:flex-end;gap:0;padding:16px 0 4px}
+:is(#ssa,#ssa-guide) .service116 div{display:grid;gap:4px;margin-right:auto}
+:is(#ssa,#ssa-guide) .service116 strong{font:600 12px Arial}
+:is(#ssa,#ssa-guide) .service116 span{font-size:13px;color:#68695e}
+:is(#ssa,#ssa-guide) .service116 a{display:flex;align-items:center;gap:5px;text-decoration:none;color:#30322a;padding:3px 10px}
+:is(#ssa,#ssa-guide) .service116 a+a{border-left:1px solid #aaa99e;padding-right:0}
+:is(#ssa,#ssa-guide) .service116 a:is(:hover,:focus-visible){background:var(--hover);text-decoration:none}
+:is(#ssa,#ssa-guide) .service116 svg{width:15px;height:15px}
+@container ssa (min-width:660px) and (max-width:1279px){:is(#ssa,#ssa-guide) .guide114 .share116{border:0;border-right:1px solid #aaa99e;padding-right:14px}}
+@container ssa (max-width:469px){:is(#ssa,#ssa-guide) .service116 div{width:100%;margin-bottom:10px}:is(#ssa,#ssa-guide) .service116 a:first-of-type{padding-left:0}}
+
+:is(#ssa,#ssa-guide) .ssa-plate .np-designation:has(.face118){display:block;align-self:center;padding:0;container-type:inline-size}
+:is(#ssa,#ssa-guide) .face118{display:flex;align-items:center;gap:3cqw;color:#282b26;min-height:106px;padding:2.6cqw 3.4cqw;font:700 clamp(8px,1.85cqw,11px)/1.2 var(--font);letter-spacing:.07em}
+:is(#ssa,#ssa-guide) .face118 .type118{display:grid;gap:1.25cqw;flex:1;min-width:0}
+:is(#ssa,#ssa-guide) .face118 .name118{max-width:none;width:auto;font:700 5.78cqw/1 var(--sans);letter-spacing:-.052em;white-space:nowrap;margin:0;padding:0;color:inherit}
+:is(#ssa,#ssa-guide) .face118 .sub118{font-weight:400;letter-spacing:.045em;color:#56594f}
+ :is(#ssa,#ssa-guide) .v6 .name118{font-size:6.12cqw}
+:is(#ssa,#ssa-guide) .v6 .top118{display:flex;align-items:center;gap:4px}
+:is(#ssa,#ssa-guide) .ssa-plate .v6 .top118 svg{width:12px;height:9px;flex:none}
+@container(max-width:430px){:is(#ssa,#ssa-guide) .face118{min-height:86px}}
+:is(#ssa,#ssa-guide) .ssa-plate .np-version strong{font-size:clamp(10px,1.5cqw,15px);letter-spacing:-.04em}@container plate (max-width:420px){:is(#ssa,#ssa-guide) .ssa-plate .spec-table .np-version{padding-inline:3px}}
+#ssa .ssa-body{width:100%;min-width:0}#ssa-guide .guide114{display:block;position:static;max-height:none;width:100%;min-width:0}#ssa-guide{overflow-wrap:anywhere}
+
+:is(#ssa,#ssa-guide) [hidden][hidden]{display:none}
+
+/* The centre column is narrower than the viewport when both rails are present. */
+@container ssa (min-width:595px) {
+ #ssa .ssa-body .source-controls {display:flex;align-items:center;flex-wrap:nowrap}
+ #ssa .ssa-body .source-controls .source-lcd {min-width:0;flex-shrink:1}
+ #ssa .ssa-body .source-controls button.physical-button {width:auto;flex:none}
+}
+@container ssa (min-width:681px) and (max-width:955px) {
+ #ssa .inspection {grid-template-columns:minmax(0,1.35fr) minmax(304px,1fr)}
+ #ssa .bench108 {grid-template-columns:clamp(130px,17cqw,160px) minmax(0,1fr);gap:9px}
+ #ssa .deck .atlas-case {gap:7px;padding:6px}
+ #ssa .deck .manualDeck {gap:3px;padding-inline:0}
+ #ssa .deck .jog {width:clamp(46px,19cqw,66px)}
+ #ssa .deck .switches {gap:3px}
+ #ssa .deck .timeLCD {padding:5px}
+}
+@container ssa (min-width:730px) and (max-width:910px) {
+ #ssa #atlasPlanner .instrument-grid {grid-template-columns:minmax(0,1fr) 236px;column-gap:10px}
+ #ssa #atlasPlanner .instrument-grid .assembly {grid-template-columns:minmax(0,1fr) 136px 126px;gap:9px}
+ #ssa #atlasPlanner .instrument-grid .precision-footer {font-size:10px;padding-inline:5px}
+ #ssa #atlasPlanner .assembly .engraved {gap:3px}
+}
+@container ssa (min-width:716px) and (max-width:940px) {
+ #ssa .exports .outputs {gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+ #ssa .exports .outputs section {grid-template-columns:32px minmax(0,1fr) 84px;gap:8px;padding-inline:3px}
+ #ssa .exports .outputs section+section {padding-left:12px}
+ #ssa .outputs output,#ssa .outputs small {font-size:10px}
+ #ssa #gifDetails {word-spacing:-1px}
+}
+@container ssa (min-width:595px) and (max-width:954px) {
+ #ssa .sequence-bank .frame-edit {column-gap:5px}
+ #ssa .sequence-actions {gap:5px}
+ #ssa .sequence-actions .edit-bank+.edit-bank {padding-left:5px}
+ #ssa .sequence-pages .counter-bank {gap:5px;padding-inline:6px}
+ #ssa .sequence-pages .counter-unit,#ssa .sequence-pages #pageInfo:not([hidden]) {gap:5px}
+ #ssa .sequence-pages #pageInfo:not([hidden]) {padding-left:6px}
+ #ssa .sequence-pages #frameCaption {max-width:none;white-space:nowrap}
+ #ssa .sequence-pages #pageWheel {width:56px}
+}
+@container ssa (max-width:230px) {
+ #ssa-guide .guide114 {padding-inline:14px}
+ #ssa-guide .guide114 .share116 :is(a,button) {font-size:11px;white-space:nowrap;letter-spacing:0}
+ #ssa-guide .guide114 .share116 div {margin-inline:-7px;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+ #ssa-guide .share116 i {width:39px;height:39px}
+ #ssa-guide .guide114 .support116 a {gap:6px;padding-inline:6px;font-size:12px}
+}
+
+@container ssa (min-width:837px) and (max-width:900px) {
+ #ssa .source-workspace {grid-template-columns:minmax(0,1fr) 190px;gap:10px}
+}
+@container ssa (min-width:680px) and (max-width:836px) {
+ #ssa .source-workspace {grid-template-columns:minmax(0,1fr) 170px;gap:8px}
+ #ssa .sequence-actions .edit-key {min-width:27px;padding-inline:6px}
+ #ssa .sequence-actions .edit-label {font-size:8px;letter-spacing:.02em}
+ #ssa .sequence-pages .counter-bank .wheels b {width:11px;font-size:14px}
+ #ssa .sequence-pages .counter-bank .limit {font-size:10px}
+ #ssa .sequence-pages .counter-bank .counts,#ssa .sequence-pages .counter-bank #pageValue {gap:2px}
+ #ssa .sequence-pages .counter-bank #pageInfo:not([hidden]),#ssa .sequence-pages .counter-bank .counter-unit {gap:4px}
+ #ssa .sequence-pages #pageWheel {width:46px}
+ #ssa .sequence-pages .counter-bank {padding-inline:4px;gap:3px}
+}
+@container ssa (min-width:730px) and (max-width:819px) {
+ #ssa #atlasPlanner .instrument-grid {grid-template-columns:minmax(0,1fr) 222px}
+ #ssa #atlasPlanner .instrument-grid .assembly {grid-template-columns:minmax(0,1fr) 122px 114px;gap:6px}
+ #ssa #atlasPlanner .assembly .engraved {font-size:9px}
+ #ssa #atlasPlanner .assembly .layout-cap {gap:3px;padding-inline:2px}
+ #ssa #atlasPlanner .instrument-grid .precision-footer {padding-inline:3px}
+}
+@container ssa (min-width:595px) and (max-width:680px){
+ #ssa #atlasPlanner .instrument-grid .assembly {grid-template-columns:1fr 140px 126px;gap:8px}
+ #ssa #atlasPlanner .instrument-grid .assembly>.selector {grid-column:auto}
+}
+@container ssa (min-width:345px) and (max-width:500px) {
+ #ssa .outputs output {font-size:10px}
+}
+
+@container ssa (max-width:343px) {
+ #ssa .deck .atlas-case {grid-template-columns:minmax(0,1fr) minmax(116px,1fr);gap:6px;padding:6px}
+ #ssa .deck .timeLCD {padding-inline:4px}
+ #ssa .deck .manualDeck {padding-inline:0}
+}
+
+/* Adapt the direct portfolio route to the same instrument width as Atlas. */
+.online-tools-page #content:has(> #ssa) {min-width:0;max-width:none;width:100%;padding:0;margin:2px 0 0;box-shadow:none}
+.online-tools-page .meta-rail:has(> #ssa-guide) {display:block;min-width:0;border:0;background:transparent;padding:0}
+#ssa #filmstrip button[draggable=true]{-webkit-user-drag:element;user-select:none}
+#ssa #filmstrip button[draggable=true] > *{pointer-events:none}
+
+
+/* Keep the monitor beside the strip until both need the full width. */
+@container ssa (min-width:576px) and (max-width:679px) {
+ #ssa .source-workspace {grid-template-columns:minmax(0,1fr) 174px;gap:10px}
+ #ssa .source-workspace .crt-panel {grid-template-columns:minmax(0,1fr) 40px;gap:0 8px}
+ #ssa .source-workspace .channels {grid-template-columns:1fr}
+}
+
+@container ssa (min-width:460px) and (max-width:660px) {
+ #ssa .tiprow {gap:10px;padding-inline:0}
+}
+@container ssa (min-width:470px) and (max-width:550px) {
+ #ssa .service116 a {padding-inline:6px}
+ #ssa .service116 a:last-child {padding-right:0}
+}
+/* Give long filenames the whole row below the file details on small screens. */
+@container ssa (max-width:405px) {
+ #ssa .exports .outputs section > div {display:contents}
+ #ssa .exports .outputs section {row-gap:3px}
+ #ssa .outputs section svg {grid-area:1/1/3/2}
+ #ssa .outputs section button {grid-area:1/3/3/4}
+ #ssa .outputs section strong {grid-area:1/2}
+ #ssa .outputs section output {grid-area:2/2;margin:0;text-wrap:balance}
+ #ssa .outputs section small {grid-area:3/1/4/-1;font-size:10px;margin-top:2px}
+}
+
+/* Reserve the extra digit only when the mechanical counter actually needs it. */
+@container ssa (min-width:735px) and (max-width:760px){
+ #ssa .sequence-pages:has(.wheels b:nth-child(3)) #frameCaption {letter-spacing:0}
+ #ssa .sequence-pages:has(.wheels b:nth-child(3)) .counter-bank {padding-inline:2px;gap:2px}
+ #ssa .sequence-pages:has(.wheels b:nth-child(3)) #pageWheel {width:42px}
+}
+@container ssa (min-width:837px) and (max-width:980px){
+ #ssa .sequence-pages:has(.wheels b:nth-child(3)) .counter-bank .wheels b {width:12px}
+ #ssa .sequence-pages:has(.wheels b:nth-child(3)) .counter-bank .limit {font-size:10px}
+ #ssa .sequence-pages:has(.wheels b:nth-child(3)) .counter-bank :is(.counts,#pageValue,.counter-unit,#pageInfo:not([hidden])) {gap:3px}
+}
+
+/* SSA identification and sidebar */
+#ssa .ssa-plate .plate-grid {background:transparent;box-shadow:none}
+#ssa-guide .guide114 {display:flex;flex-direction:column;gap:32px;padding:16px 0;border:0;line-height:1.55}
+#ssa-guide .guide114 summary {padding:0;min-height:20px;border:0}
+#ssa-guide .guide114 nav a {padding-top:18px;font-size:12px;letter-spacing:.025em}
+#ssa-guide .guide114 nav p {margin:8px 0 16px}
+#ssa-guide .guide114 nav p:has(+ p) {margin-bottom:12px}
+#ssa-guide .guide114 dl {margin:12px 0 8px;row-gap:6px}
+#ssa-guide .guide114 section h3 {font:700 12px/18px var(--font);letter-spacing:.04em}
+
+#ssa-guide .share116 div {margin-top:12px;gap:3px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#ssa-guide .guide114 .share116 :is(a,button) {gap:8px;line-height:16px}
+
+#ssa-guide .guide114 .support116 p {margin:12px 0 16px;line-height:1.55}
+#ssa-guide .guide114 .support116 p:last-child {margin:8px 0 0;font-size:12px}
+#ssa-guide .guide114 > :is(details,.input-limits,.share116,.support116) {
+ margin:0;padding:0 15px;border:0;border-radius:0;
+}
+#ssa-guide .guide114 details[open] summary {margin-bottom:14px}
+#ssa-guide .guide114 .share116 h3::before {content:none}
+#ssa-guide .guide114 :is(summary,section h3) {
+ display:flex;align-items:center;justify-content:flex-start;gap:8px;
+ font:600 11px/18px var(--sans);letter-spacing:.035em;white-space:nowrap;
+}
+#ssa-guide .guide114 summary::before,
+#ssa-guide .guide114 h3::after {
+ content:"";display:block;flex:1;min-width:5px;height:7px;background:none;
+ border:solid #969589;border-width:1px 1px 0 0;border-radius:0 7px 0 0;
+ transform:translateY(4px);
+}
+#ssa-guide .guide114 summary::before {order:2}
+#ssa-guide .guide114 summary::after {order:1}
+#ssa-guide .guide114 .input-limits p {margin:0}
+
+/* Keep the panel wide enough for its full controls before adding each rail. */
+@media (min-width:761px) and (max-width:1259px) {
+ .online-tools-page .workspace:has(> #content > #ssa) {grid-template-columns:var(--left) minmax(0,1fr);gap:18px}
+ .online-tools-page .meta-rail:has(> #ssa-guide) {position:static;max-height:none;grid-column:2}
+}
+@media (min-width:761px) and (max-width:1023px) {
+ .online-tools-page .workspace:has(> #content > #ssa) {display:block;width:calc(100% - 20px)}
+ .online-tools-page .workspace:has(> #content > #ssa) > #outline {position:static;max-height:none;margin-bottom:16px}
+ .online-tools-page .workspace:has(> #content > #ssa) > #outline nav {display:flex;flex-wrap:wrap;gap:4px}
+}
+/* Three dimensions above four scale and capacity readings. */
+@container ssa (min-width:480px) and (max-width:680px) {
+ #ssa #atlasPlanner .instrument-grid .monitor-glass {grid-template-columns:repeat(12,minmax(0,1fr));row-gap:10px}
+ #ssa #atlasPlanner .instrument-grid .monitor-glass .readout.metrics {grid-column:span 4;padding-inline:6px}
+ #ssa #atlasPlanner .instrument-grid .monitor-glass .metrics:nth-child(3) {border-left:1px solid #50583b66}
+ #ssa #atlasPlanner .instrument-grid .monitor-glass .readout.diagnosis {grid-column:span 4;border:0;padding-left:6px;gap:4px}
+ #ssa #atlasPlanner .instrument-grid .monitor-glass .readout.axis {grid-column:span 2;padding-inline:4px;gap:2px}
+ #ssa #atlasPlanner .instrument-grid .monitor-glass #squareInfo {grid-column:span 4;border-left:1px solid #50583b66;padding-inline:6px;gap:4px}
+}
+@container ssa (max-width:405px) {
+ #ssa .sequence-pages .counter-bank {padding-inline:4px;gap:3px}
+ #ssa .sequence-pages #pageWheel {width:42px}
+ #ssa .sequence-pages .counter-bank :is(.counts,#pageValue,.counter-unit,#pageInfo:not([hidden])) {gap:3px}
+ #ssa .sequence-pages .counter-bank .wheels b {width:11px}
+ #ssa .outputs section output {font-size:10px;word-spacing:-1px}
+}
+@container ssa (max-width:365px) {
+ #ssa .exports .outputs section :is(svg,button) {grid-row:1}
+ #ssa .exports .outputs section output {grid-column:1/-1}
+}
+@container ssa (min-width:680px) and (max-width:734px) {
+ #ssa .source-workspace {grid-template-columns:minmax(0,1fr) 158px}
+ #ssa .sequence-pages #pageWheel {width:38px}
+ #ssa .sequence-actions .edit-key {padding-inline:3px;min-width:24px}
+ #ssa .sequence-actions {gap:3px}
+ #ssa .sequence-actions .edit-bank+.edit-bank {padding-left:3px}
+ #ssa .sequence-pages .counter-bank #pageInfo:not([hidden]) {padding-left:3px;margin-left:0}
+ #ssa .sequence-pages .counter-bank {padding-inline:2px}
+ #ssa .sequence-bank .frame-edit {column-gap:3px}
+ #ssa .sequence-pages .counter-bank :is(#pageInfo:not([hidden]),.counter-unit) {gap:2px}
+ #ssa .sequence-pages #frameCaption {letter-spacing:0}
+}
+@container ssa (min-width:716px) and (max-width:754px) {
+ #ssa .exports .outputs section+section {grid-template-columns:28px minmax(0,1fr) 80px;gap:5px;padding-left:8px}
+}
+
+/* Instrument actions and sidebar */
+#ssa .deck .meterBank .timeLCD .frame110 {justify-content:flex-start;padding-left:4px}
+#ssa :is(#addBlank,#dupFrame)::before {
+ background:linear-gradient(#4e86b4,#376491 52%,#24496e);
+ color:white;
+}
+#ssa :is(#addBlank,#dupFrame):active::before {background:linear-gradient(#24496e,#376491)}
+#ssa .tiprow nav {background:none;box-shadow:none;padding:0;gap:4px}
+#ssa .tiprow nav button {
+ width:auto;padding:0 5px;border:0;border-radius:0;box-shadow:none;background:none;
+ color:var(--blue);font:600 12px/1 var(--font);cursor:pointer
+}
+#ssa .tiprow nav output {color:inherit;padding:0 3px;white-space:nowrap}
+#ssa .tiprow a {text-decoration:none}
+#ssa .tiprow :is(a,button):is(:hover,:focus-visible) {background:var(--hover);text-decoration:none}
+#ssa-guide .guide114 .support116 p {font:12px/1.55 var(--font);color:inherit}
+#ssa-guide .guide114 .input-limits p {
+ margin-top:12px;padding:5px 8px;border-left:2px solid var(--blue);
+ background:var(--hover);font:12px/1.45 var(--font)
+}
+#ssa-guide .guide114 .support116 a::before {background:var(--blue)}
+@media (hover:hover) and (pointer:fine) {
+ #ssa-guide .guide114 .share116 :is(a,button) {position:relative}
+ #ssa-guide .share116 .share-label {position:absolute;top:calc(100% + 5px);opacity:0;pointer-events:none;white-space:nowrap}
+ #ssa-guide .share116 :is(a,button):is(:hover,:focus-visible) .share-label {opacity:1}
+ #ssa-guide .guide114 .share116 {padding-bottom:12px}
+}
+
+#ssa .sequence-pages .counts.empty .limit::after {content:"/00";visibility:hidden}
+#ssa .sequence-pages #selectedFrameInfo.empty,
+#ssa .sequence-pages #pageInfo.inactive,
+#ssa .sequence-pages #pageWheel[aria-disabled="true"] {opacity:.55}
+#ssa .sequence-pages #pageWheel[aria-disabled="true"] {cursor:default;touch-action:auto}
+
+@media (hover:hover) {
+ #ssa-guide .guide114 .support116 a:hover {background-color:#ffdd00;filter:none}
+ #ssa-guide .guide114 .support116 a:hover::before {background:currentColor}
+}
+
+/* Align each action with the final line of its own description. */
+#ssa .exports .outputs section button {align-self:end}
+#ssa .tips113 .tiprow nav {place-self:end end}
+#ssa .tips113 .tiprow p {min-height:0}
+#ssa .tips113 .tiprow nav button {height:18px}
+#ssa .tips113 .tiprow #tipNext {padding-right:0}
+@container ssa (max-width:405px) {
+ #ssa .exports .outputs section button {grid-area:1/3/4/4}
+ #ssa .exports .outputs section :is(output,small) {grid-column:1/3;overflow-wrap:anywhere}
+ #ssa .exports .outputs section svg {grid-row:1}
+}
