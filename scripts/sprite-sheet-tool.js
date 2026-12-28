@@ -99,6 +99,8 @@ export function start() {
     let exportBusy = false,
       outputInfo,
       tipIndex = 0;
+    let lastTips;
+    const tipContainer = $("tipText").closest("[aria-live]");
     function renderTip() {
       const { n, r, W, H, w, h } = outputInfo || {},
         unused = columns * r - n;
@@ -160,23 +162,38 @@ export function start() {
           "This GIF exporter treats alpha below 128 as transparent and the rest as opaque. Use the RGBA PNG atlas for soft smoke, glows and other partially transparent pixels.",
         ],
       ];
-      const [title, body, source] = tips[tipIndex];
-      if (
-        $("tipText").textContent === body &&
-        $("tipTitle").firstChild?.textContent === title
-      )
+      // Overlay the seven descriptions so the tallest sets the row height.
+      const container = tipContainer;
+      const key = JSON.stringify(tips);
+      if (key !== lastTips) {
+        lastTips = key;
+        container.replaceChildren(...tips.map(([title, body, source]) => {
+          const item = document.createElement("div");
+          const heading = document.createElement("strong");
+          const description = document.createElement("p");
+          heading.textContent = title;
+          description.textContent = body;
+          if (source) {
+            const link = document.createElement("a");
+            link.href = "https://docs.unity3d.com/6000.0/Documentation/" + source + ".html";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "UNITY DOCS ↗";
+            heading.append(link);
+          }
+          item.append(heading, description);
+          return item;
+        }));
+      } else if (container.children[tipIndex].hasAttribute("data-active")) {
         return;
-      $("tipTitle").textContent = title;
-      $("tipText").textContent = body;
-      if (source) {
-        const link = document.createElement("a");
-        link.href =
-          "https://docs.unity3d.com/6000.0/Documentation/" + source + ".html";
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "UNITY DOCS ↗";
-        $("tipTitle").append(link);
       }
+      Array.from(container.children).forEach((item, index) => {
+        const current = index === tipIndex;
+        item.toggleAttribute("data-active", current);
+        item.inert = !current;
+        item.firstElementChild.id = current ? "tipTitle" : "";
+        item.lastElementChild.id = current ? "tipText" : "";
+      });
       $("tipNum").textContent =
         String(tipIndex + 1).padStart(2, "0") +
         " / " +

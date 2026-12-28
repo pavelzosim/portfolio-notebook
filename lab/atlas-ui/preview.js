@@ -585,7 +585,7 @@ async function tool(){
  document.body.classList.add('online-tools-page');
  await toolOutline();
  await loadScript('/scripts/sprite-sheet-core.js?v=2');
- const {mountSpritePanel}=await import('/scripts/ssa-panel.js?v=rc2');
+ const {mountSpritePanel}=await import('/scripts/ssa-panel.js?v=review-203');
  mountSpritePanel();
 }
 async function legal(){
