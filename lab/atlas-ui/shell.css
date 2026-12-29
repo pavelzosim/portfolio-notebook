@@ -53,3 +53,71 @@ body:has(>.atlas-consent)>.commander[data-compact]:has(.commander-more[aria-expa
 @media(max-width:1100px){.workspace{grid-template-columns:var(--left) minmax(0,1fr);gap:18px}.meta{position:static;grid-column:2;max-height:none;border:var(--border-width) solid var(--border-color);padding:18px;background:var(--surface)}}
 @media(max-width:760px){:root{--inset:18px}.workspace{display:block;width:calc(100% - 20px)}.rail{position:static;max-height:none;margin-bottom:16px}.rail nav{display:flex;flex-wrap:wrap;gap:4px}.rail nav a{padding:4px 6px}.rail-links{margin-top:12px}.meta{margin-top:16px}.shell{padding-inline:10px;gap:8px}.shell nav{gap:2px}.shell nav a{padding:4px 6px}.system-status{display:none}.brand{font-size:11px}.review-bar{margin-inline:10px}.commander a{flex:0 0 auto}.page-footer{margin-inline:10px}}
 @media(prefers-reduced-motion:reduce){.commander a::after{transition:none}}
+
+/* Homepage navigation shared with Sprite Sheet Assembly. */
+body:has(#overview.intro-profile),
+body.online-tools-page:has(#ssa) > .shell {
+  --space-xs:4px;
+  --space-sm:8px;
+  --space-md:12px;
+  --space-group:24px;
+  --home-outer-paper:#E6DCD2;
+  --graphite:#303236;
+  --ink:#17243A;
+  --muted:#626469;
+  --bar-height:56px;
+  --label:12px;
+  --micro:10px;
+}
+
+body:is(:has(#overview.intro-profile), .online-tools-page:has(#ssa)) > .shell {
+  color:var(--graphite);
+  min-height:var(--bar-height);
+  padding:var(--space-sm) var(--space-group);
+  background:var(--home-outer-paper);
+  font-weight:400;
+  font-size:var(--label);
+  line-height:1.6;
+}
+
+body:is(:has(#overview.intro-profile), .online-tools-page:has(#ssa)) > .shell nav a {
+  padding:var(--space-sm);
+  line-height:1.4;
+}
+
+@media (width > 1250px) {
+body:is(:has(#overview.intro-profile), .online-tools-page:has(#ssa)) > .shell {
+  min-height:40px;
+  padding-block:var(--space-xs);
+}
+
+body:is(:has(#overview.intro-profile), .online-tools-page:has(#ssa)) > .shell nav a {
+  padding:3px 6px;
+}
+}
+
+body:is(:has(#overview.intro-profile), .online-tools-page:has(#ssa)) > .shell .system-status {
+  font-size:var(--micro);
+  line-height:1.6;
+}
+
+body:is(:has(#overview.intro-profile), .online-tools-page:has(#ssa)) > .shell .brand:is(:hover,:focus-visible) {
+  background:var(--hover);
+  text-decoration:none;
+}
+
+@media (max-width:760px) {
+body:is(:has(#overview.intro-profile), .online-tools-page:has(#ssa)) > .shell {
+  padding:var(--space-sm) var(--space-md);
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--space-xs);
+}
+body:is(:has(#overview.intro-profile), .online-tools-page:has(#ssa)) > .shell nav {
+  grid-column:1;
+  gap:0;
+}
+body:is(:has(#overview.intro-profile), .online-tools-page:has(#ssa)) > .shell nav a {
+  padding:var(--space-xs) var(--space-sm);
+  font-size:var(--label);
+}
+}
