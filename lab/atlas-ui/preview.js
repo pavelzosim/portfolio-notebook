@@ -739,7 +739,11 @@ try{
  if(page==='project'){
   const [projectData,postData,layouts]=await Promise.all([json('/content/projects/index.json'),json('/content/posts/index.json'),json('./project-layouts.json')]);
   const selectedSlug=routeSlug||'nasa-first-woman';const selected=projectData.projects.find(r=>r.slug===selectedSlug);if(!selected)throw Error('Unknown project: '+selectedSlug);
-  renderProject({record:selected,layout:layouts[selectedSlug]||{},projects:projectData.projects,posts:postData.records,main,left,right,escape,heading,section,facts});
+  const layout=layouts[selectedSlug];
+  if(layout?.study==='nasa-first-woman' && selected.slug===layout.study){
+   const {renderStudy}=await import('./first-woman.js');
+   await renderStudy({record:selected,main,left,right,json,publicPage,previewStatic:routeParams.has('static')&&!publicPage});
+  }else renderProject({record:selected,layout:layouts[selectedSlug]||{},projects:projectData.projects,posts:postData.records,main,left,right,escape,heading,section,facts});
  }
  if(page==='article')await restoreArticleElements();
  const current=left.querySelector(`a[href="?page=${page}"]`);if(current)current.setAttribute('aria-current','page');
@@ -759,5 +763,5 @@ main.querySelectorAll('#other-tools .tool-related-card .eyebrow,a.tool-catalog-c
  main.setAttribute('aria-busy','false');if(!publicPage)document.title=(main.querySelector('h1')?.textContent||'Atlas')+' — branch review';
  setupNavigation(page);
  if(publicPage)document.body.dataset.runtimeReady='true';
- if(location.hash)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+ if(location.hash&&!main.hasAttribute('data-study'))document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 }catch(error){if(publicPage){document.body.dataset.runtimeReady='error';main.innerHTML=publicFallback;main.prepend(Object.assign(document.createElement('p'),{className:'notice',textContent:'Interactive controls are unavailable. Reload this page to try again.'}));}else main.replaceChildren(Object.assign(document.createElement('p'),{className:'notice',textContent:`Preview could not load: ${error.message}`}));main.setAttribute('aria-busy','false');console.error(error);}
