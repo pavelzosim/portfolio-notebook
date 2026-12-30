@@ -2008,7 +2008,17 @@ body.online-tools-page:has(#ssa) {
 body.online-tools-page:has(#ssa) > .page-footer {
  position:fixed;inset:auto 0 var(--ssa-commands,42px);z-index:5;
  box-sizing:border-box;background:var(--paper);margin:0;max-width:none;
- padding:10px max(10px, (100% - var(--shell-width)) / 2);
+ display:block;padding:10px;text-align:right;
+}
+@media (min-width:1024px) {
+ body.online-tools-page:has(#ssa) > .page-footer {
+  padding-inline:max(24px, (100% - var(--shell-width)) / 2);
+ }
+}
+@media (min-width:1260px) {
+ body.online-tools-page:has(#ssa) > .page-footer {
+  padding-right:calc(max(24px, (100% - var(--shell-width)) / 2) + var(--right) + var(--gutter));
+ }
 }
 html:has(body.online-tools-page #ssa) {scroll-padding-bottom:calc(1rem + 100px)}
 @media (min-width:1024px) {
