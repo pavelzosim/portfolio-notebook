@@ -1,0 +1,206 @@
+{
+  "titleBlock": "<header class=\"document-head article-passport article-passport--publication\">\n  <div class=\"publication-band\">\n   <strong>PZ / PRJ-001</strong><span>Technical Art</span>\n   <span>XR · 2021</span>\n  </div>\n  <div class=\"plate\"><div class=\"name\"><h1 class=\"passport-heading\">NASA<br>First Woman<small>XR Educational Platform</small></h1><div class=\"author34\"><strong>Pavel Zosim</strong><span>Art Director / UI–UX / Technical Artist</span></div></div><div class=\"project-opening\"><figure class=\"media-frame\"><video aria-describedby=\"opening-video-description\" controls=\"\" playsinline=\"\" preload=\"none\" aria-label=\"NASA First Woman — XR project footage\" poster=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/exploration_comicenv.jpg\" src=\"https://media.pavelzosim.com/projects/nasa-first-woman/video-nasa-first-woman-project.mp4\" muted=\"\">Your browser cannot play this video. <a href=\"https://media.pavelzosim.com/projects/nasa-first-woman/video-nasa-first-woman-project.mp4\">Open video</a>.</video><figcaption id=\"opening-video-description\" hidden>NASA First Woman — selected XR project footage.</figcaption></figure></div></div>\n  <div class=\"brief34\"><div><strong>Abstract</strong><p>NASA’s First Woman is an interactive graphic novel about fictional astronaut Callie Rodriguez and her robot companion, RT. Their journey to the Moon introduces readers to the technology behind lunar exploration. A companion app uses augmented reality to let readers explore the lunar surface at life size and examine a 3D model of NASA’s Orion spacecraft.</p>\n  </div><div class=\"spec40\"><dl><dt>Platform</dt><dd>iOS / Android / XR</dd><dt>Technology</dt><dd>Unity / Shader Graph / After Effects</dd><dt>Format</dt><dd>Graphic novel / Web / Mobile AR</dd></dl><div class=\"orion40\" role=\"img\" aria-label=\"Orion crew module, window side. Diameter 5.0 m.\"><svg viewbox=\"-275 -95 550 660\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M-265 -55v-30h30M235 -85h30v30M-265 415v30h30M235 445h30v-30\" stroke-width=\"3\"></path>\n<g stroke-linejoin=\"round\">\n<path stroke-width=\"3\" d=\"M-250 296L-106 57Q-98 43-73 40L-56 9Q0-2 56 9L73 40Q98 43 106 57L250 296Q249 315 190 324Q0 348-190 324Q-249 315-250 296Z\"></path>\n<g stroke-width=\"1.8\">\n<path d=\"M-73 40Q0 30 73 40M-106 57Q0 47 106 57M-125 89Q0 80 125 89M-165 155Q0 151 165 155M-202 217Q0 225 202 217M-239 278Q0 297 239 278M-250 296Q0 321 250 296M-245 306Q0 334 245 306\"></path>\n<path d=\"M-65 55L-151 304M65 55L151 304M-21 54L-44 220M21 54L44 220M-95 57L-219 298M95 57L219 298\"></path>\n<path stroke-width=\"2.8\" d=\"M-68 108L-41 107L-47 139H-76ZM68 108L41 107L47 139H76ZM-14 171H14L16 202H-16ZM-12 238H12V263H-12Z\"></path>\n</g></g>\n<path d=\"M0-95V460\" stroke-dasharray=\"18 6 3 6\" opacity=\".7\" stroke-width=\"1.6\"></path>\n<path d=\"M-250 480v42M250 480v42M-250 500H250\" stroke-width=\"1.6\"></path>\n<path d=\"M-249 500l19-5v10zM249 500l-19-5v10z\" fill=\"currentColor\"></path>\n<text x=\"0\" y=\"555\" text-anchor=\"middle\" stroke=\"none\" fill=\"currentColor\" font-size=\"37\" font-family=\"monospace\">Ø 5.0 m</text></svg></div></div></div>\n </header>",
+  "passport": "<div class=\"meta-block\"><p>[RECOGNITION]</p><a href=\"https://winners.webbyawards.com/2022/apps-software-immersive/app-features/integrated-mobile-experience/218744/first-woman-nasas-promise-for-humanity\" target=\"_blank\" rel=\"noopener noreferrer\">2022 · Webby Winner ↗</a><a href=\"https://winners.webbyawards.com/2022/apps-software-immersive/app-features/integrated-mobile-experience/218744/first-woman-nasas-promise-for-humanity\" target=\"_blank\" rel=\"noopener noreferrer\">2022 · People’s Voice Winner ↗</a></div><div class=\"meta-block\"><p>[IMPACT]</p><div class=\"publication-pair\"><span>Web page views</span><span>1.5M</span></div><div class=\"publication-pair\"><span>App downloads</span><span>325K+</span></div><div class=\"publication-pair\"><span>Graphic novels</span><span>350K+</span></div></div><div class=\"meta-block\"><p>[EXPERTISE]</p><div class=\"publication-skill\">Art direction<span>Mobile app · Environments</span></div><div class=\"publication-skill\">UI/UX design<span>Mobile app · Website</span></div><div class=\"publication-skill\">Toon shading<span>Unity · Shader Graph</span></div><div class=\"publication-skill\">Motion graphics<span>After Effects · Expressions</span></div></div>",
+  "uiViewer": "<dialog id=\"view52\" aria-label=\"UI artwork\"><img alt=\"UI artwork\"><div><span></span><a target=\"_blank\" rel=\"noopener\">Original ↗</a><button aria-label=\"Previous\">←</button><button aria-label=\"Next\">→</button><button aria-label=\"Close\">×</button></div></dialog>",
+  "palettes": [
+    [
+      "#0C0E19",
+      "#6B7588",
+      "#8EA3AD",
+      "#FCFDEF",
+      "#3E556A"
+    ],
+    [
+      "#131728",
+      "#586170",
+      "#D3DAD6",
+      "#FBF9EC",
+      "#889FAF"
+    ],
+    [
+      "#0B0E19",
+      "#574635",
+      "#99ADBD",
+      "#D4E1E0",
+      "#738C9B"
+    ],
+    [
+      "#0C0D18",
+      "#6A8794",
+      "#A3B6C3",
+      "#FAFADD",
+      "#416178"
+    ],
+    [
+      "#0E101B",
+      "#77848A",
+      "#ADC7DC",
+      "#FFFFFF",
+      "#FFFFC3"
+    ],
+    [
+      "#0F111C",
+      "#655E60",
+      "#7D869B",
+      "#FCFBEE",
+      "#79C2CA"
+    ],
+    [
+      "#303642",
+      "#5C5459",
+      "#B9C3BB",
+      "#FFFFFE",
+      "#4B80C6"
+    ],
+    [
+      "#1A274D",
+      "#45546E",
+      "#C0C5C1",
+      "#FFFFFF",
+      "#4881E1"
+    ],
+    [
+      "#212A30",
+      "#7197AB",
+      "#B8B2A5",
+      "#FEFEFE",
+      "#3F6DAE"
+    ],
+    [
+      "#20263D",
+      "#747572",
+      "#989995",
+      "#FFFEFD",
+      "#D0BE98"
+    ],
+    [
+      "#1C1D1E",
+      "#504E4A",
+      "#CABCA2",
+      "#FFFFFF",
+      "#D3653D"
+    ]
+  ],
+  "bar": "<nav class=\"step67\" aria-label=\"Article sections\"><button aria-label=\"Previous section\">←</button><output>COVER / 08</output><button aria-label=\"Next section\">→</button></nav>",
+  "coverAnchor": "cover",
+  "sections": [
+    {
+      "id": "overview",
+      "body": [
+        "<h2 class=\"index31\"><b>01</b><span>Project overview</span></h2><h3 id=\"context\"><span class=\"article-section-mark\">01.01</span> Production context</h3><p>The project spanned a printed graphic novel, a website and a mobile AR app. A reader could move from an illustrated page to a life-size view of the same lunar setting.</p><h3 id=\"roleDetails\"><span class=\"article-section-mark\">01.02</span> My contribution</h3><p>I led visual direction for the app and designed its entire interface. I was also responsible for the website’s UI and UX, created motion graphics and prepared shots for the marketing campaign.</p>"
+      ],
+      "after": "<div class=\"article-section-divider\" aria-hidden=\"true\"><span>// 01</span></div>"
+    },
+    {
+      "id": "artwork",
+      "body": [
+        "<h2 class=\"index31\"><b>02</b><span>Art direction</span></h2><h3 id=\"exterior\"><span class=\"article-section-mark\">02.01</span> Lunar Surface</h3><p>The lunar surface spans two scenes, Lunar Base and Lunar Crater. I worked on the sky above the base, where the lunar horizon frames the habitat, rover and surface equipment.</p><div class=\"layout49\"><div class=\"journal-figure\"><div class=\"project-slider\" role=\"region\" aria-roledescription=\"carousel\" aria-label=\"Project images\" tabindex=\"0\"><div class=\"project-slider-viewport\"><div class=\"project-slider-track\"><figure class=\"project-media\" data-caption=\"Lunar base — rover, habitat and robot assistant\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"1 / 6\" aria-hidden=\"false\"><a href=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-12.webp\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Lunar base — rover, habitat and robot assistant — open full size\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-12.webp\" alt=\"Lunar base — rover, habitat and robot assistant\" loading=\"eager\"></a></figure><figure class=\"project-media\" data-caption=\"Lunar habitat exterior and exploration vehicles\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"2 / 6\" inert=\"\" aria-hidden=\"true\"><a href=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-07.webp\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Lunar habitat exterior and exploration vehicles — open full size\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-07.webp\" alt=\"Lunar habitat exterior and exploration vehicles\" loading=\"lazy\"></a></figure><figure class=\"project-media\" data-caption=\"Lunar surface — advanced power systems\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"3 / 6\" inert=\"\" aria-hidden=\"true\"><a href=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-06.webp\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Lunar surface — advanced power systems — open full size\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-06.webp\" alt=\"Lunar surface — advanced power systems\" loading=\"lazy\"></a></figure><figure class=\"project-media\" data-caption=\"Lunar exploration — rover and resource-utilization equipment\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"4 / 6\" inert=\"\" aria-hidden=\"true\"><a href=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-13.webp\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Lunar exploration — rover and resource-utilization equipment — open full size\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-13.webp\" alt=\"Lunar exploration — rover and resource-utilization equipment\" loading=\"lazy\"></a></figure><figure class=\"project-media\" data-caption=\"Astronaut and lunar drilling equipment\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"5 / 6\" inert=\"\" aria-hidden=\"true\"><a href=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-14.webp\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Astronaut and lunar drilling equipment — open full size\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-14.webp\" alt=\"Astronaut and lunar drilling equipment\" loading=\"lazy\"></a></figure><figure class=\"project-media\" data-caption=\"Robot assistant at the lunar base\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"6 / 6\" inert=\"\" aria-hidden=\"true\"><a href=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-12b.webp\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Robot assistant at the lunar base — open full size\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-12b.webp\" alt=\"Robot assistant at the lunar base\" loading=\"lazy\"></a></figure></div>",
+        "</div>",
+        "<div class=\"project-slider-nav\"><button type=\"button\" class=\"button button--quiet\" data-prev=\"\" aria-label=\"Previous image\">← Prev</button><div class=\"project-slider-meta\"><strong class=\"project-slider-caption\">Lunar base — rover, habitat and robot assistant</strong><output aria-live=\"polite\" aria-atomic=\"true\">1 / 6</output></div>",
+        "<button type=\"button\" class=\"button button--quiet\" data-next=\"\" aria-label=\"Next image\">Next →</button></div>",
+        "</div>",
+        "<p class=\"eyebrow\">Fig. 02 — Lunar Base / Lunar Crater</p></div>",
+        "<aside class=\"key49\"><strong>Frame palette</strong><div class=\"colors49\"></div>",
+        "<svg class=\"line59\" viewbox=\"0 0 160 104\" fill=\"none\" stroke=\"#343637\" stroke-width=\".63\" aria-hidden=\"true\"><path stroke-width=\".9\" d=\"M4 14V4h10M146 4h10v10M4 90v10h10M146 100h10V90\"></path><path d=\"M16 84V65a64 49 0 0 1 128 0v19ZM16 65H144M25 42H135M42 84V65Q42 28 80 16Q118 28 118 65V84M62 84V61l7-7h22l7 7v23M28 70h8v7h-8zM124 70h8v7h-8zM10 85H150\"></path><path d=\"M80 8v88\" stroke-dasharray=\"5 3\"></path></svg><small>Lunar habitat / Study</small></aside></div>",
+        "<h3 id=\"interior\"><span class=\"article-section-mark\">02.02</span> Space station interiors</h3><p>Inside the space station, I directed the choice, placement and colour of decals. In the crew areas, these markings share a limited amount of wall space with controls and illuminated displays.</p><div class=\"layout49\"><div class=\"journal-figure\"><div class=\"project-slider\" role=\"region\" aria-roledescription=\"carousel\" aria-label=\"Project images\" tabindex=\"0\"><div class=\"project-slider-viewport\"><div class=\"project-slider-track\"><figure class=\"project-media\" data-caption=\"Interior — vegetation laboratory and crew facilities\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"1 / 5\" aria-hidden=\"false\"><a href=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-02.webp\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Interior — vegetation laboratory and crew facilities — open full size\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-02.webp\" alt=\"Interior — vegetation laboratory and crew facilities\" loading=\"eager\"></a></figure><figure class=\"project-media\" data-caption=\"Interior — floating astronaut illustrations\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"2 / 5\" inert=\"\" aria-hidden=\"true\"><a href=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-03.webp\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Interior — floating astronaut illustrations — open full size\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-03.webp\" alt=\"Interior — floating astronaut illustrations\" loading=\"lazy\"></a></figure><figure class=\"project-media\" data-caption=\"Robot assistant and interior control panels\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"3 / 5\" inert=\"\" aria-hidden=\"true\"><a href=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-01.webp\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Robot assistant and interior control panels — open full size\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-01.webp\" alt=\"Robot assistant and interior control panels\" loading=\"lazy\"></a></figure><figure class=\"project-media\" data-caption=\"Interior — overhead hatch and display panels\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"4 / 5\" inert=\"\" aria-hidden=\"true\"><a href=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-16.webp\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Interior — overhead hatch and display panels — open full size\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-16.webp\" alt=\"Interior — overhead hatch and display panels\" loading=\"lazy\"></a></figure><figure class=\"project-media\" data-caption=\"Crew seats and communications area\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"5 / 5\" inert=\"\" aria-hidden=\"true\"><a href=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-15.webp\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Crew seats and communications area — open full size\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/locations/nasa-first-woman-location-15.webp\" alt=\"Crew seats and communications area\" loading=\"lazy\"></a></figure></div>",
+        "</div>",
+        "<div class=\"project-slider-nav\"><button type=\"button\" class=\"button button--quiet\" data-prev=\"\" aria-label=\"Previous image\">← Prev</button><div class=\"project-slider-meta\"><strong class=\"project-slider-caption\">Interior — vegetation laboratory and crew facilities</strong><output aria-live=\"polite\" aria-atomic=\"true\">1 / 5</output></div>",
+        "<button type=\"button\" class=\"button button--quiet\" data-next=\"\" aria-label=\"Next image\">Next →</button></div>",
+        "</div>",
+        "<p class=\"eyebrow\">Fig. 03 — Habitat interiors and control panels</p></div>",
+        "<aside class=\"key49\"><strong>Frame palette</strong><div class=\"colors49\"></div>",
+        "<svg class=\"line59\" viewbox=\"0 0 160 104\" fill=\"none\" stroke=\"#343637\" stroke-width=\".63\" aria-hidden=\"true\"><path stroke-width=\".9\" d=\"M4 14V4h10M146 4h10v10M4 90v10h10M146 100h10V90\"></path><circle cx=\"80\" cy=\"52\" r=\"42\"></circle><circle cx=\"80\" cy=\"52\" r=\"34\"></circle><circle cx=\"80\" cy=\"52\" r=\"15\"></circle><path d=\"M74 10v11h12V10M74 94V83h12v11M38 46h11v12H38M122 46h-11v12h11\"></path><path d=\"M80 4v96M24 52h112\" stroke-dasharray=\"5 3\"></path></svg><small>Station hatch / Study</small></aside></div>"
+      ],
+      "after": "<div class=\"article-section-divider\" aria-hidden=\"true\"><span>// 02</span></div>"
+    },
+    {
+      "id": "interfaces",
+      "body": [
+        "<h2 class=\"index31\"><b>03</b><span>UI &amp; UX design</span></h2><h3 id=\"spaces\"><span id=\"tab-interface\" aria-hidden=\"true\" class=\"legacy-fragment\"></span><span id=\"interface\" aria-hidden=\"true\" class=\"legacy-fragment\"></span><span class=\"article-section-mark\">03.01</span> Screen space and world space</h3><p>I designed the mobile controls, the interfaces inside the spacecraft and the website’s user experience. On the phone, I had to account for two different ways of reading a screen.</p><div class=\"pair52\"><div><h4>Screen space</h4><p>The app controls stay in the same place on the phone as you move through the scene. I could set their size and spacing against a fixed screen.</p></div>",
+        "<div><h4>World space</h4><p>A display mounted on a wall gets smaller as you step back. Look down the corridor and the same panel becomes a narrow strip of colour and light.</p></div>",
+        "</div>",
+        "<a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/exploration_comicenv.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/exploration_comicenv.jpg\" alt=\"Exploration view\" loading=\"lazy\"><span><b>01</b> Exploration view</span></a><h3 id=\"shaders\"><span class=\"article-section-mark\">03.02</span> From NASA references to Orion</h3><p>I used data from a real NASA module as a starting point for the displays. For the XR experience, I simplified the information and adapted the layout to each panel.</p><p>Compare the three Orion screens below. The command list uses rows of text, the power display traces connections between components, and the flight display gives the attitude indicator the most space.</p><div class=\"grid52\"><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/T_ui_Orion_ScreenGraph_01.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/T_ui_Orion_ScreenGraph_01.png\" alt=\"Orion / Commands\" loading=\"lazy\"><span><b>02</b> Orion / Commands</span></a><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/T_ui_Orion_ScreenGraph_02.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/T_ui_Orion_ScreenGraph_02.png\" alt=\"Orion / Power distribution\" loading=\"lazy\"><span><b>03</b> Orion / Power distribution</span></a><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/T_ui_Orion_ScreenGraph_03.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/T_ui_Orion_ScreenGraph_03.png\" alt=\"Orion / Flight data\" loading=\"lazy\"><span><b>04</b> Orion / Flight data</span></a></div>",
+        "<h4>Fig. 05 / Cupola and side displays</h4><p>On the wider panels, I could place a lunar image beside its readouts. On the side display, the Moon fills the viewer’s field of view without a surrounding instrument panel.</p><div class=\"grid52\"><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_camAssemble_Cupola02.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_camAssemble_Cupola02.png\" alt=\"Cupola view\" loading=\"lazy\"><span><b>05</b> Cupola view</span></a><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_camAssemble_Display_04.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_camAssemble_Display_04.png\" alt=\"File browser\" loading=\"lazy\"><span><b>06</b> File browser</span></a><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_camAssemble_Display_05.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_camAssemble_Display_05.png\" alt=\"Lunar imaging\" loading=\"lazy\"><span><b>07</b> Lunar imaging</span></a><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_camAssemble_Display_10.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_camAssemble_Display_10.png\" alt=\"Camera schematic\" loading=\"lazy\"><span><b>08</b> Camera schematic</span></a><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_camAssemble_Display_11.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_camAssemble_Display_11.png\" alt=\"Lunar close-up\" loading=\"lazy\"><span><b>09</b> Lunar close-up</span></a><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_camAssemble_sideDisplay_03.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_camAssemble_sideDisplay_03.png\" alt=\"Side display\" loading=\"lazy\"><span><b>10</b> Side display</span></a></div>",
+        "<h3 id=\"panels\"><span class=\"article-section-mark\">03.03</span> Space weather and crew displays</h3><p>What would astronauts on the Moon want to know about the Sun? I used the central display to bring space weather into the scene. I simplified the readings for the experience so visitors could recognise the subject at a glance.</p><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_cc_centralDisplay.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_cc_centralDisplay.png\" alt=\"Solar Dynamics Observatory\" loading=\"lazy\"><span><b>11</b> Solar Dynamics Observatory</span></a><div class=\"pair52\"><div><h4>Solar observations</h4><p>Eight views of the Sun sit on either side of the weekly forecast. Their colour makes this strip stand out against the blue display.</p></div>",
+        "<div><h4>Lunar terrain</h4><p>Below the forecast, a dashed route crosses the terrain. A distance marker and a small map give the viewer a sense of scale.</p></div>",
+        "</div>",
+        "<h4>Fig. 06 / Control centre and crew areas</h4><p>Each station has its own visual cue. The rover screen pairs a vehicle diagram with status bars, the circular laboratory display centres on a plant, and the sleep display groups readings by day of the week.</p><div class=\"grid52\"><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_cc_ctrlDisplay_01.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_cc_ctrlDisplay_01.png\" alt=\"Station environment\" loading=\"lazy\"><span><b>12</b> Station environment</span></a><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_cc_ctrlDisplay_02.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_cc_ctrlDisplay_02.png\" alt=\"Rover status\" loading=\"lazy\"><span><b>13</b> Rover status</span></a><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_cc_ctrlDisplay_03.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_cc_ctrlDisplay_03.png\" alt=\"Vehicle tracking\" loading=\"lazy\"><span><b>14</b> Vehicle tracking</span></a><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_vegLab_Display_03.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_19dec2020_vegLab_Display_03.png\" alt=\"Plant growth\" loading=\"lazy\"><span><b>15</b> Plant growth</span></a><a class=\"frame52\" href=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_SleepingArea01.png\" target=\"_blank\" rel=\"noopener\"><img src=\"https://media.pavelzosim.com/projects/nasa-first-woman/ui/UI_ScreenGraph_SleepingArea01.png\" alt=\"Sleep quality\" loading=\"lazy\"><span><b>16</b> Sleep quality</span></a></div>"
+      ],
+      "after": "<div class=\"article-section-divider\" aria-hidden=\"true\"><span>// 03</span></div>"
+    },
+    {
+      "id": "solutions",
+      "body": [
+        "<h2 class=\"index31\"><b>04</b><span>Technical art</span></h2><h3 id=\"toon-shading\"><span class=\"article-section-mark\">04.01</span> Reusable toon shading in Unity</h3><figure class=\"lab53\" id=\"labA\"><div class=\"controls53\"><p>I built a reusable toon shader in Unity Shader Graph for the space station’s display panels and other surfaces.</p><label for=\"light53\"><span><strong>Light angle</strong> · <output for=\"light53\"></output></span><span class=\"range-scale\"><input id=\"light53\" type=\"range\" min=\"-90\" max=\"90\" value=\"-42\"></span></label><div class=\"bands63\" role=\"group\" aria-label=\"Tonal bands\"><span>Tonal bands</span><input id=\"bands53\" type=\"hidden\" value=\"4\"><output hidden for=\"bands53\"></output><button type=\"button\" data-band=\"2\">2</button><button type=\"button\" data-band=\"3\">3</button><button type=\"button\" data-band=\"4\">4</button><button type=\"button\" data-band=\"5\">5</button><button type=\"button\" data-band=\"6\">6</button><button type=\"button\" data-band=\"7\">7</button></div>",
+        "</div>",
+        "<div class=\"study65\"><canvas width=\"1440\" height=\"464\" role=\"img\" aria-label=\"Two spheres lit from the same direction with smooth and stepped shading.\"></canvas><div class=\"graph65\"><svg preserveaspectratio=\"none\" viewbox=\"0 0 210 84\" role=\"img\" aria-label=\"Continuous and stepped light response\"><path d=\"M4 4V79H206M4 79L206 4\" fill=\"none\" stroke=\"#99948e\" stroke-dasharray=\"3 3\"></path><path id=\"steps63\" stroke=\"#ad392b\" stroke-width=\"1.6\" fill=\"none\"></path></svg>N · L</div>",
+        "</div>",
+        "<figcaption>FIG. 04 — Diffuse light response and tonal quantization.<button type=\"button\">Reset</button></figcaption></figure><div class=\"article-section-divider\" aria-hidden=\"true\"><span>// 04.01</span></div>",
+        "<h3 id=\"markers\"><span class=\"article-section-mark\">04.02</span> Camera-facing information markers</h3><figure class=\"lab53\" id=\"labB\"><div class=\"head53\"><b>Marker orientation</b><button type=\"button\">Reset</button></div>",
+        "<canvas width=\"1440\" height=\"464\" role=\"img\" aria-label=\"Top view of a camera orbiting a fixed marker and a comparison of fixed and camera-facing labels.\"></canvas><div class=\"controls53\"><p>I anchored each marker to a point of interest on the lunar base. Its face turns towards the camera as the viewer moves.</p><label for=\"angle53\"><span><strong>Camera orbit</strong> · <output for=\"angle53\"></output></span><span class=\"range-scale\"><input id=\"angle53\" type=\"range\" min=\"0\" max=\"360\" value=\"58\"></span></label><div class=\"ends63\">0°<span>360°</span></div>",
+        "</div>",
+        "<figcaption>Study B / At 90°, the fixed sign turns edge-on. The billboard stays readable.</figcaption></figure>"
+      ],
+      "after": "<div class=\"article-section-divider\" aria-hidden=\"true\"><span>// 04</span></div>"
+    },
+    {
+      "id": "motion",
+      "body": [
+        "<h2 class=\"index31\"><b>05</b><span>Motion graphics &amp; animation</span></h2><h3 id=\"robot\"><span id=\"tab-robot\" aria-hidden=\"true\" class=\"legacy-fragment\"></span><span class=\"article-section-mark\">05.01</span> Rigging RT’s eyes in After Effects</h3><p>I rigged RT’s eyes with shape layers in After Effects. Expressions controlled the pupils, so I could change the direction of RT’s gaze without rebuilding the rig for each emotion. I rendered the five animations below in advance for playback in the app.</p><figure class=\"loops62\"><div><div><video loop muted playsinline preload=\"none\" aria-label=\"RT / 1\" src=\"/public/projects/nasa-first-woman/motion/loop-01.webm\"></video><span>01 / Expression</span></div>",
+        "<div><video loop muted playsinline preload=\"none\" aria-label=\"RT / 2\" src=\"/public/projects/nasa-first-woman/motion/loop-02.webm\"></video><span>02 / Expression</span></div>",
+        "<div><video loop muted playsinline preload=\"none\" aria-label=\"RT / 3\" src=\"/public/projects/nasa-first-woman/motion/loop-03.webm\"></video><span>03 / Expression</span></div>",
+        "<div><video loop muted playsinline preload=\"none\" aria-label=\"RT / 4\" src=\"/public/projects/nasa-first-woman/motion/loop-04.webm\"></video><span>04 / Expression</span></div>",
+        "<div><video loop muted playsinline preload=\"none\" aria-label=\"RT / 5\" src=\"/public/projects/nasa-first-woman/motion/loop-05.webm\"></video><span>05 / Expression</span></div>",
+        "</div>",
+        "<figcaption>Fig. 07 — Five expressions created with the same eye rig</figcaption></figure><h3 id=\"badges\"><span id=\"tab-badges\" aria-hidden=\"true\" class=\"legacy-fragment\"></span><span class=\"article-section-mark\">05.02</span> Mission badges</h3><p>Readers earn badges by completing challenges. I used After Effects for motion graphics, including achievement sequences and video introductions.</p><figure class=\"loops62\"><div><div><video loop muted playsinline preload=\"none\" aria-label=\"Earth\" src=\"/public/projects/nasa-first-woman/motion/loop-06.webm\"></video><span>01 / Earth</span></div>",
+        "<div><video loop muted playsinline preload=\"none\" aria-label=\"Orbit\" src=\"/public/projects/nasa-first-woman/motion/loop-07.webm\"></video><span>02 / Orbit</span></div>",
+        "<div><video loop muted playsinline preload=\"none\" aria-label=\"Launch\" src=\"/public/projects/nasa-first-woman/motion/loop-08.webm\"></video><span>03 / Launch</span></div>",
+        "</div>",
+        "<figcaption>Fig. 08 — Mission Specialist badge animations</figcaption></figure>"
+      ],
+      "after": "<div class=\"article-section-divider\" aria-hidden=\"true\"><span>// 05</span></div>"
+    },
+    {
+      "id": "recognition",
+      "body": [
+        "<h2 class=\"index31\"><b>06</b><span>Results and recognition</span></h2><div class=\"results56\">",
+        "<h3><span>06.01</span> Project reach</h3>",
+        "<dl><div><dt><svg aria-hidden=\"true\" viewbox=\"0 0 36 36\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"><path d=\"M2 18Q18-3 34 18Q18 39 2 18ZM24 18a6 6 0 1 1-12 0a6 6 0 1 1 12 0\"></path></svg>Website page views</dt><dd>1.5M</dd></div>",
+        "<div><dt><svg aria-hidden=\"true\" viewbox=\"0 0 36 36\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"><path d=\"M18 3V24M10 16l8 8 8-8M5 23v8h26v-8\"></path></svg>App downloads</dt><dd>325K+</dd></div>",
+        "<div><dt><svg aria-hidden=\"true\" viewbox=\"0 0 36 36\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"><path d=\"M18 2L32 10V26L18 34L4 26V10ZM4 10L18 18L32 10M18 18V34\"></path></svg>Copies distributed worldwide</dt><dd>350K+</dd></div>",
+        "</dl>",
+        "<small>Figures for <i>First Woman</i> reported by <a href=\"https://bullyentertainment.com/project/nasas-first-woman-expanding-our-universe/\" target=\"_blank\" rel=\"noopener\">bully! entertainment ↗</a></small>",
+        "<div class=\"awards56\"><div><h3><span>06.02</span> The Webby Awards</h3><p>In 2022, <i>First Woman: NASA’s Promise for Humanity</i> won both awards in the Integrated Mobile Experience category.</p>",
+        "<a href=\"https://winners.webbyawards.com/2022/apps-software-immersive/app-features/integrated-mobile-experience/218744/first-woman-nasas-promise-for-humanity\" target=\"_blank\" rel=\"noopener\">Project and team credits ↗</a></div>",
+        "<svg class=\"spring57\" viewbox=\"0 0 120 138\" aria-hidden=\"true\" stroke=\"#343637\" fill=\"none\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><path d=\"M27 38 C27 27 93 31 93 20 C93 9 27 12 27 22M27 56 C27 45 93 49 93 38 C93 27 27 30 27 40M27 74 C27 63 93 67 93 56 C93 45 27 48 27 58M27 92 C27 81 93 85 93 74 C93 63 27 66 27 76M27 110 C27 99 93 103 93 92 C93 81 27 84 27 94\" stroke-width=\"2.4\"></path><path d=\"M26 108v18q34 6 68 0v-18\"></path><ellipse cx=\"60\" cy=\"108\" rx=\"34\" ry=\"3\"></ellipse></svg><ul><li><svg aria-hidden=\"true\" viewbox=\"-22 0 44 40\"><g transform=\"scale(1 1)\" fill=\"#41423f\"><path d=\"M1 36Q24 30 14 8\" stroke=\"currentColor\" fill=\"none\"></path><path transform=\"translate(7 34) rotate(54)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(12 30) rotate(38)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(15 25) rotate(20)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(16 19) rotate(0)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(15 13) rotate(-18)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path></g><g transform=\"scale(-1 1)\" fill=\"#41423f\"><path d=\"M1 36Q24 30 14 8\" stroke=\"currentColor\" fill=\"none\"></path><path transform=\"translate(7 34) rotate(54)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(12 30) rotate(38)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(15 25) rotate(20)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(16 19) rotate(0)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(15 13) rotate(-18)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path></g></svg><div>Webby Winner<small>Integrated Mobile Experience</small></div>",
+        "</li><li><svg aria-hidden=\"true\" viewbox=\"-22 0 44 40\"><g transform=\"scale(1 1)\" fill=\"#41423f\"><path d=\"M1 36Q24 30 14 8\" stroke=\"currentColor\" fill=\"none\"></path><path transform=\"translate(7 34) rotate(54)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(12 30) rotate(38)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(15 25) rotate(20)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(16 19) rotate(0)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(15 13) rotate(-18)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path></g><g transform=\"scale(-1 1)\" fill=\"#41423f\"><path d=\"M1 36Q24 30 14 8\" stroke=\"currentColor\" fill=\"none\"></path><path transform=\"translate(7 34) rotate(54)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(12 30) rotate(38)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(15 25) rotate(20)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(16 19) rotate(0)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path><path transform=\"translate(15 13) rotate(-18)\" d=\"M0 0Q-5-1-5-6Q0-4 0 0M0 0Q5 0 6-5Q1-4 0 0\"></path></g></svg><div>People’s Voice Winner<small>Integrated Mobile Experience</small></div>",
+        "</li></ul></div>",
+        "<div class=\"orbit56\"><div><h3 id=\"iss\"><span>06.03</span> First Woman aboard the ISS</h3>",
+        "<p>NASA astronaut <a href=\"https://www.instagram.com/astro_frankrubio/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Frank Rubio on Instagram\" style=\"font-size:inherit\">Frank Rubio ↗</a> showed students the <i>First Woman</i> graphic novel and answered their questions from the International Space Station.</p></div>",
+        "<figure><div class=\"iss57\"><video controls=\"\" playsinline=\"\" preload=\"none\" aria-label=\"Frank Rubio explores First Woman aboard the ISS\" aria-describedby=\"recognition-video-description\" poster=\"https://media.pavelzosim.com/projects/nasa-first-woman/frank-rubio-first-woman-iss-poster.jpg\" src=\"https://media.pavelzosim.com/projects/nasa-first-woman/frank-rubio-first-woman-iss-en.mp4\">Your browser cannot play this video. <a href=\"https://media.pavelzosim.com/projects/nasa-first-woman/frank-rubio-first-woman-iss-en.mp4\">Open video</a>.</video></div>",
+        "<figcaption id=\"recognition-video-description\">Fig. 09　/　Frank Rubio aboard the ISS · NASA</figcaption></figure></div>",
+        "</div>"
+      ],
+      "after": "<div class=\"article-section-divider\" aria-hidden=\"true\"><span>// 06</span></div>"
+    },
+    {
+      "id": "credits",
+      "body": [
+        "<h2 class=\"index31\"><b>07</b><span>Credits</span></h2><div class=\"team57\"><div><a href=\"https://www.nasa.gov/news-release/nasa-releases-interactive-graphic-novel-first-woman/\" target=\"_blank\" rel=\"noopener noreferrer\">NASA ↗</a><small>National Aeronautics and Space Administration</small></div>",
+        "<div><a href=\"https://bullyentertainment.com/project/nasa/\" target=\"_blank\" rel=\"noopener noreferrer\">bully! entertainment ↗</a><small>Creative production</small></div>",
+        "<div><a href=\"https://winners.webbyawards.com/winner/pavel-zosim\" target=\"_blank\" rel=\"noopener noreferrer\">Pavel Zosim ↗</a><small>Art Director / UI–UX / Technical Artist</small></div>",
+        "</div>",
+        "<div class=\"nia57\">Project partner · National Institute of Aerospace</div>"
+      ],
+      "after": "<div class=\"atlas-eof-divider\"><span class=\"atlas-eof-divider__line\"></span><span class=\"atlas-eof-divider__meta\">// END OF ARTICLE // EOF</span><span class=\"atlas-eof-divider__line\"></span></div>"
+    },
+    {
+      "id": "related-records",
+      "body": [
+        "<header class=\"section-label\"><h2>Related projects</h2></header><div class=\"tool-related-grid\"><a class=\"tool-related-card\" data-tool-version=\"\" href=\"/projects/deloitte-virtual-factory/\" aria-labelledby=\"project-related-0\"><span class=\"tool-related-preview\"><img src=\"https://media.pavelzosim.com/projects/deloitte-virtual-factory/promo/DF_promo1.png\" alt=\"Deloitte Virtual Factory — AR Digital Twin\" loading=\"eager\"></span><div><span class=\"eyebrow\">PRJ-004</span><h3 id=\"project-related-0\">Deloitte Virtual Factory — AR Digital Twin</h3><p>AR-based digital-twin and multiplayer racing experience translating complex IoT concepts into a multi-zone public installation.</p><span class=\"record-arrow\" aria-hidden=\"true\">open →</span></div>",
+        "</a><a class=\"tool-related-card\" data-tool-version=\"\" href=\"/projects/meta-blumhouse-xr-experience/\" aria-labelledby=\"project-related-1\"><span class=\"tool-related-preview\"><img src=\"https://media.pavelzosim.com/projects/meta-blumhouse-xr-experience/Blumhouse-Enhanced-Cinema-1.webp\" alt=\"Meta × Blumhouse — Enhanced Cinema\" loading=\"eager\"></span><div><span class=\"eyebrow\">PRJ-002</span><h3 id=\"project-related-1\">Meta × Blumhouse — Enhanced Cinema</h3><p>XR cinematic experience combining streamed 4K content, spatial audio, and synchronized real-time VFX on standalone Meta Quest hardware.</p><span class=\"record-arrow\" aria-hidden=\"true\">open →</span></div>",
+        "</a></div>"
+      ]
+    }
+  ]
+}

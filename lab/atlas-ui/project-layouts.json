@@ -1,5 +1,6 @@
 {
   "nasa-first-woman": {
+    "study": "nasa-first-woman",
     "roleGroups": [
       {"title":"Interface & realtime","items":["Screen-space and world-space UI design","UI shaders and partial environment rendering"]},
       {"title":"Art direction & delivery","items":["Visual design and art direction: color, composition, and spatial consistency","UX and UI design for the website and mobile application","Marketing renders, print design, lighting, and selected interior-space detailing","Ownership of visual and technical decisions, initiated and approved collaboratively"]},

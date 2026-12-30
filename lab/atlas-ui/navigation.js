@@ -71,7 +71,7 @@ export function setupNavigation(page){
   setupCompactCommander(commander);
  }
  const shell=document.querySelector('.shell');
- const readOutline=()=>[...document.querySelectorAll('#outline nav a[href^="#"]')]
+ const readOutline=()=>document.querySelector('#content[data-study]')?[]:[...document.querySelectorAll('#outline nav a[href^="#"]')]
   .map(link=>({link,target:document.getElementById(decodeURIComponent(link.hash.slice(1)))})).filter(item=>item.target);
  let outline=readOutline();
  let frame=0;
