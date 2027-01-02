@@ -741,8 +741,8 @@ try{
   const selectedSlug=routeSlug||'nasa-first-woman';const selected=projectData.projects.find(r=>r.slug===selectedSlug);if(!selected)throw Error('Unknown project: '+selectedSlug);
   const layout=layouts[selectedSlug];
   if(layout?.study==='nasa-first-woman' && selected.slug===layout.study){
-   const {renderStudy}=await import('./first-woman.js');
-   await renderStudy({record:selected,main,left,right,json,publicPage,previewStatic:routeParams.has('static')&&!publicPage});
+   const {renderStudy}=await import('./first-woman.js?v=review-398');
+   await renderStudy({record:selected,layout:{...layout,study:"first-woman"},projects:projectData.projects,escape,main,left,right,json,publicPage,previewStatic:routeParams.has('static')&&!publicPage});
   }else renderProject({record:selected,layout:layouts[selectedSlug]||{},projects:projectData.projects,posts:postData.records,main,left,right,escape,heading,section,facts});
  }
  if(page==='article')await restoreArticleElements();

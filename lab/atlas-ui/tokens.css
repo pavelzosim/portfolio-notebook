@@ -2,14 +2,23 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 :root{--paper:#e6dcd2;--surface:#eee7df;--ink:#0a0a0a;--muted:#706b66;--line:#c5bdb4;--strong:#aaa39b;--blue:#0000aa;--hover:rgba(0,0,170,.06);--selected:rgba(0,0,170,.08);--green:#24552b;--yellow:#ffdd00;--achievement-ink:#624715;--achievement-surface:var(--note-warning);--command-rest:#008181;--command-hover:#0000aa;--font:'JetBrains Mono','Courier New',monospace;--body:14px;--ui:12px;--label:11px;--meta:10px;--shell-width:1440px;--left:220px;--right:200px;--gutter:28px;--inset:32px;--bar-height:48px;--space-xs:4px;--space-sm:8px;--space-md:12px;--space-flow:16px;--space-group:22px;--space-section:32px;--space-major:56px;--reading-measure:72ch}
 :root{--border-width:1px;--border-color:var(--line);--quiet-hover:#e0d9e1;--note-important:#e6d4d1;--note-warning:#e5ddc7;--note-success:#d7dfd2;--body-tint:color-mix(in srgb,var(--paper) 50%,var(--surface))}
+/* Resolve header sizes here, before any page redefines the content scale. */
+:root{
+  --gallery-thumb-min:48px;
+  --gallery-thumb-max:112px;
+  --header-type:var(--ui);
+  --header-small:var(--label);
+  --header-micro:var(--meta);
+}
 :root{--space-section-break:66px}
 :root{
+ --ga-accent:#963d35;
+ --article-h2-leading:1.35;--article-h3-leading:1.4;
  --article-body-size:.875rem;--article-body-leading:1.55;
  --article-h1-size:clamp(1.5rem,2vw,1.75rem);--article-h2-size:1rem;--article-h3-size:.9375rem;
  --article-caption-size:.6875rem;--article-code-size:.78125rem;--article-code-leading:1.55;
  --article-block-gap:20px;--article-paragraph-gap:20px;--article-subsection-gap:28px;--article-section-pause:40px;--article-section-rule:1.5px;
  --article-muted:#5c5752;--article-blue:#162d78;
- --ga-accent:#963d35;
  --schematic-red:color-mix(in srgb,#b33730 25%,var(--surface));--schematic-width:640px;--schematic-label-size:12px;--schematic-detail-size:10px;
  --schematic-guide-stroke:.75px;--schematic-stroke:1px;--schematic-primary-stroke:1.75px;
  --schematic-point-radius:3px;--schematic-sample-radius:1.5px;
@@ -35,3 +44,40 @@ pre{max-width:100%;overflow:auto;padding:16px;border:1px solid var(--line);font-
 table{border-collapse:collapse;max-width:100%;font-size:12px}
 th,td{padding:8px;border:1px solid var(--line);text-align:left}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Shared project layout and type scale. */
+:root {
+  --project-columns: 12;
+  --project-inset: 24px;
+  --project-text-gap: var(--space-md);
+  --project-subheading-gap: 0px;
+  --project-figure-gap: var(--article-block-gap);
+  --project-study-gap: var(--article-subsection-gap);
+  --project-chapter-gap: var(--article-section-pause);
+  --project-title: clamp(36px,6.55cqw,52px);
+  --project-title-compact: clamp(30px,11cqw,46px);
+  --project-chapter: var(--article-h2-size)/var(--article-h2-leading);
+  --project-subheading: var(--article-h3-size)/var(--article-h3-leading);
+  --project-body: var(--article-body-size)/var(--article-body-leading);
+  --project-controls: 13px/1.55;
+  --project-metric: 32px/1.15;
+  --project-caption: 11px/17px;
+}
+
+/* Project spot illustrations */
+:root {
+  --drawing-size: 252px;
+  --drawing-ratio: 2.2;
+  --drawing-stroke: 1px;
+  --drawing-grid: 20px;
+  --drawing-caption-gap: 8px;
+  --drawing-ink: #343637;
+  --drawing-muted: #625f59;
+  --drawing-tracking: .06em;
+}
+
+:root {
+ /* Approved registration geometry, independent of image aspect ratios. */
+ --archive-gap:12px;--archive-cross-size:8px;--archive-cross-stroke:1.5px;
+ --archive-red:#ad392b;
+}

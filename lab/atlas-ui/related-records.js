@@ -12,3 +12,9 @@ export function selectRelatedArticles(current,records,referenceSlugs=[]){
 export function relatedRecords(records,escape,{prefix='related'}={}){
  return `<div class="tool-related-grid">${records.map((record,i)=>`<a class="tool-related-card" data-tool-version="${escape(record.version||'')}" href="${escape(record.localPath||record.publicUrl||record.sourceUrl)}" aria-labelledby="${prefix}-${i}"><span class="tool-related-preview${(record.localPath||record.publicUrl||'').includes('/online-tools/')?' tool-related-preview--diagram':''}"><img src="${escape(record.image)}" alt="${escape(record.imageAlt||record.title)}" loading="lazy"></span><div><span class="eyebrow">${escape(record.id)}</span><h3 id="${prefix}-${i}">${escape(record.title)}</h3><p>${escape(record.summary||'')}</p><span class="record-arrow" aria-hidden="true">open →</span></div></a>`).join('')}</div>`;
 }
+
+export function projectAfterword(records,escape){
+ const cards=records.map(p=>({...p,localPath:'?page=project&slug='+encodeURIComponent(p.slug)}));
+ const heading='<header class="section-label"><h2>Related projects</h2></header>';
+ return {id:'related-records',body:['<div class="project-afterword">'+heading+relatedRecords(cards,escape,{prefix:'project-related'})+'</div>']};
+}
