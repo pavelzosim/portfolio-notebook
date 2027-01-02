@@ -720,14 +720,6 @@ body[data-detail] #content[data-study] :is(#artwork,#interfaces,#solutions,#moti
 .key49 > img {display:block;width:100%;max-width:180px;height:auto;margin-inline:auto;align-self:center}
 .key49 > img:only-child {grid-column:1/-1}
 
-.study-visual:has(.figure-key) {container-type:inline-size;min-width:0}
-.figure-key {display:grid;grid-template-columns:minmax(0,1fr) 34%;align-items:center;gap:var(--space-md)}
-.figure-key ul {list-style:none;margin:0;padding:0;display:grid;gap:var(--space-xs);font:11px/16px var(--font)}
-.figure-key li {border-left:3px solid var(--chip);padding:4px 8px;background:color-mix(in srgb,var(--chip) 8%,transparent)}
-@container (max-width:480px) {
- .figure-key {grid-template-columns:1fr}
- .figure-key ul {grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
-}
 
 @container journal34 (width > 740px) {
  #content[data-study] #interfaces .pair52>div+div {padding:0;border:0}

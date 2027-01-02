@@ -484,7 +484,7 @@ select option{background:var(--surface);color:var(--ink)}select option:checked{b
   grid-template-columns:var(--columns);column-gap:var(--split-gap);
   --columns:minmax(0,calc(var(--axis) - var(--study-inset))) minmax(0,1fr);
  }
- #content :is(.illustrated-intro:has(.project-drawing),.brief34,.pair52,.spec40[data-drawing],.layout49:has(.key49),.project-context) {
+ #content :is(.illustrated-intro:has(.project-drawing,.study-media),.brief34,.pair52,.spec40[data-drawing],.layout49:has(.key49),.project-context) {
   background-image:linear-gradient(var(--border-color),var(--border-color));
   background-repeat:no-repeat;background-position:var(--axis) center;background-size:1px 100%;
  }
@@ -559,6 +559,14 @@ select option{background:var(--surface);color:var(--ink)}select option:checked{b
  .illustrated-intro .project-drawing {grid-row:2}
 }
 
+#content .illustrated-intro>.intro-copy>h4 {margin:0}
+#content .illustrated-intro>.intro-copy>p+p {margin-top:var(--space-md)}
+#content .illustrated-intro:has(h4),#content .illustrated-intro+.layout49 {margin-top:var(--article-block-gap)}
+#content .study-media {min-width:0;margin:0;align-self:center}
+#content .study-media figcaption {margin:var(--space-sm) 0 0;font:var(--project-caption) var(--font);color:var(--drawing-muted)}
+@container journal34 (width > 740px){
+ #content .illustrated-intro[data-media="start"]>.project-drawing {grid-area:1/1}
+}
 /* Technical plates in illustrated introductions share one registration field. */
 #content .illustrated-intro .project-drawing {
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M.5 0V20M0 .5H20' stroke='%23343637' stroke-opacity='.09' stroke-dasharray='1 3'/%3E%3C/svg%3E");
@@ -592,6 +600,53 @@ select option{background:var(--surface);color:var(--ink)}select option:checked{b
  .project-drawing .drawing-detail::before {content:" · "}
 }
 
+/* Animated plates share the registration field and overlay a live caption. */
+#content .illustrated-intro>.project-drawing[data-format="animated"] {
+ display:grid;grid-template-columns:100%;grid-template-rows:100%;width:100%;gap:0;
+}
+#content .project-drawing[data-format="animated"] .drawing-field {
+ grid-area:1/1;aspect-ratio:auto;height:100%;min-height:0;cursor:pointer;
+}
+#content .project-drawing[data-format="animated"] .drawing-field svg {overflow:hidden}
+#content .project-drawing[data-format="animated"] figcaption {
+ grid-area:1/1;place-self:end;pointer-events:none;text-align:left;width:14ch;
+ margin:0 var(--drawing-caption-gap) var(--drawing-caption-gap) 0;padding:0;
+ font:var(--project-caption) var(--font);letter-spacing:normal;text-transform:none;
+}
+#content .project-drawing[data-format="animated"] .drawing-name {display:block}
+#content .project-drawing[data-format="animated"] .drawing-detail::before {content:none}
+@container journal34 (max-width:740px){
+ #content .illustrated-intro>.project-drawing[data-format="animated"] {aspect-ratio:5/3}
+}
+/* Timeline plate: the illustration takes the space above the shared controls. */
+#content .illustrated-intro>.project-drawing[data-format="timeline"] {
+ width:100%;display:grid;grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;
+ padding:var(--space-sm);gap:var(--space-xs);font:var(--project-caption) var(--font);
+}
+#content .project-drawing[data-format="timeline"]::before {content:none}
+#content .timeline-panel {display:grid;grid-template-rows:minmax(0,1fr) 32px auto;min-height:0}
+#content .timeline-panel img {width:100%;height:100%;object-fit:contain;min-height:0}
+.timeline-track {display:grid;align-items:center;margin-inline:var(--space-sm)}
+.timeline-track>* {grid-area:1/1}
+.timeline-track>div {display:flex;justify-content:space-between;align-items:center;margin-inline:5px;background:linear-gradient(var(--border-color),var(--border-color)) center/100% 1px no-repeat}
+.timeline-track i {background:var(--chip);width:6px;height:6px}
+.timeline-track i.selected {outline:1px solid var(--chip);outline-offset:3px}
+#content .timeline-track input {appearance:none;background:transparent;cursor:ew-resize;width:100%;height:32px;margin:0;padding:0;border:0;z-index:1;touch-action:pan-y}
+#content .timeline-track input:focus-visible {outline-offset:-3px}
+.timeline-track input::-webkit-slider-thumb {appearance:none;width:16px;height:22px;background:transparent}
+.timeline-track input::-moz-range-thumb {width:16px;height:22px;background:transparent;border:0}
+#content .timeline-panel ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-xs) var(--space-sm);list-style:none;padding:0;margin:0}
+#content .timeline-panel li {padding:0;margin:0;font:var(--project-caption) var(--font)}
+#content .timeline-panel button {display:flex;align-items:baseline;gap:6px;width:100%;min-height:24px;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.timeline-panel button::before {content:"";flex:none;width:7px;height:7px;background:var(--chip);border-radius:50%}
+#content .timeline-panel button:is(:hover,[aria-pressed=true]) {color:var(--drawing-ink);text-decoration:underline;text-underline-offset:3px}
+#content .project-drawing[data-format="timeline"] figcaption {display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;place-self:stretch;margin:0;padding:4px 0 0;border-top:1px solid var(--border-color);font:inherit;text-align:left}
+@container journal34 (max-width:740px){
+ #content .illustrated-intro>.project-drawing[data-format="timeline"] {aspect-ratio:auto;grid-template-rows:auto auto}
+ #content .timeline-panel {grid-template-rows:auto 36px auto}
+ #content .timeline-panel img {height:auto}
+ #content .timeline-panel ul {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 /* Mounted slide gallery — WEB-GAL-001 */
 #content .projector {
  --stamp:#a43b2c;--mount:#e2ddd2;--gate:#171817;

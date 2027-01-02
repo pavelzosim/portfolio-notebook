@@ -731,9 +731,9 @@ try{
   const [projectData,postData,layouts]=await Promise.all([json('/content/projects/index.json'),json('/content/posts/index.json'),json('./project-layouts.json')]);
   const selectedSlug=routeSlug||'nasa-first-woman';const selected=projectData.projects.find(r=>r.slug===selectedSlug);if(!selected)throw Error('Unknown project: '+selectedSlug);
   const layout=layouts[selectedSlug];
-  if(layout?.study==='nasa-first-woman' && selected.slug===layout.study){
-   const {renderStudy}=await import('./first-woman.js?v=review-398');
-   await renderStudy({record:selected,layout:{...layout,study:"first-woman"},projects:projectData.projects,escape,main,left,right,json,publicPage,previewStatic:routeParams.has('static')&&!publicPage});
+  if(layout?.composition==='registry'||(layout?.study==='nasa-first-woman' && selected.slug===layout.study)){
+   const {renderStudy}=await import('./first-woman.js?v=review-411');
+   await renderStudy({record:selected,layout:layout.composition==="registry"?layout:{...layout,study:"first-woman"},projects:projectData.projects,escape,main,left,right,json,publicPage,previewStatic:routeParams.has('static')&&!publicPage});
   }else renderProject({record:selected,layout:layouts[selectedSlug]||{},projects:projectData.projects,posts:postData.records,main,left,right,escape,heading,section,facts});
  }
  if(page==='article')await restoreArticleElements();

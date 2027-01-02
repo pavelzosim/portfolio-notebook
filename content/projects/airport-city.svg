@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 166" width="160" height="166" fill="none" stroke="#343637" stroke-width=".63" stroke-linejoin="round">
+<title>Street plan to city geometry</title>
+<defs>
+<g id="plan"><path d="M16 34L80 8L144 34L80 60Z M48 21L112 47"/><path stroke="#ad392b" stroke-width="1.2" d="M48 47L112 21"/></g>
+<g id="roof"><path fill="#faf7ef" d="M0 0L18 -7L36 0L18 7Z"/></g>
+<g id="block"><path fill="#c4cccf" d="M0 0V19L18 26V7Z"/><path fill="#e1e4e2" d="M18 7V26L36 19V0Z"/><use href="#roof"/></g>
+</defs>
+<path stroke-width=".9" d="M4 14V4H14M146 4H156V14M4 152V162H14M146 162H156V152"/>
+<use href="#plan"/><use href="#roof" x="30" y="34"/><use href="#roof" x="62" y="21"/><use href="#roof" x="94" y="34"/><use href="#roof" x="62" y="47"/>
+<path d="M80 67V85M75 80L80 85L85 80" stroke-width="1"/>
+<use href="#plan" y="96"/><use href="#block" x="62" y="98"/><use href="#block" x="30" y="111"/><use href="#block" x="94" y="111"/><use href="#block" x="62" y="124"/>
+</svg>

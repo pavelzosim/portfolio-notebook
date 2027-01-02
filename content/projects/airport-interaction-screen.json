@@ -1,0 +1,313 @@
+{
+  "openingVideo": "/public/projects/airport-interaction-screen/airport-overview.mp4",
+  "author": "Pavel Zosim",
+  "title": "Airport Operations Interaction Screen",
+  "subtitle": "Interactive Aviation Exhibit",
+  "platform": "Touch display",
+  "format": "Continuous loop with touch controls",
+  "abstract": "This touch-screen exhibit explains aviation technologies through a continuous flight. From taxi and takeoff to landing, visitors can explore the technologies used at each stage, orbit the camera around the aircraft and revisit any point on the timeline.",
+  "excludeRelated": [
+    "PRJ-001"
+  ],
+  "expertise": [
+    [
+      "Interaction design",
+      "Flight phases and touch targets"
+    ],
+    [
+      "Art direction",
+      "Camera staging and animatic"
+    ],
+    [
+      "Technical art",
+      "Procedural city and HDRP materials"
+    ]
+  ],
+  "chapters": [
+    {
+      "id": "overview",
+      "title": "Project overview",
+      "parts": [
+        {
+          "id": "context",
+          "title": "Production context",
+          "text": "The exhibit had to work both as a continuous presentation and as an interactive experience. Someone walking past could follow the flight without touching the screen. Someone who stopped could choose what to explore and when."
+        },
+        {
+          "id": "roleDetails",
+          "title": "My contribution",
+          "text": "I led the art direction and designed the interaction around the flight cycle. I developed the concept, drew the storyboards, built the animatic and designed the touch interface and airport layout. I worked on the environment, materials and shaders in Unity HDRP. For a separate application on the same project, I proposed generating the city procedurally."
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "title": "Interactive experience design",
+      "parts": [
+        {
+          "id": "information-architecture",
+          "title": "Information architecture",
+          "text": "How could visitors explore dozens of technologies without facing a screen full of choices?\n\nI used the flight itself as the menu. Each phase brought up a different set of points to explore.",
+          "diagram": {
+            "src": "/content/projects/flight-route.png",
+            "width": 1612,
+            "height": 976,
+            "alt": "Flight route from the airport through a storm and back to the runway"
+          }
+        },
+        {
+          "id": "storyboard",
+          "title": "Storyboards and animatic",
+          "text": "I used Cinema 4D for concept development and motion design. I storyboarded the flight from takeoff through the storm and back to the runway, then built an animatic to work out when to change the camera angle.",
+          "gallery": {
+            "group": 2,
+            "id": "media-group-2",
+            "alias": true,
+            "start": 1,
+            "count": 8,
+            "captions": [
+              "Terminal and apron seen from above",
+              "Aircraft aligned for departure",
+              "Climb above the runway",
+              "Cruise above the clouds",
+              "Aircraft against storm clouds",
+              "Rear view over the cloud layer",
+              "Approach toward the airfield",
+              "Return to the terminal"
+            ]
+          }
+        },
+        {
+          "id": "timeline",
+          "title": "Timeline & contextual interaction",
+          "text": "I synchronised the technology markers with the flight animation. Each colour identified a group of technologies. Visitors could drag the timeline back to the storm to revisit the green Weather marker.",
+          "gallery": {
+            "group": 3,
+            "id": "aircraft-selection",
+            "alias": false,
+            "start": 3,
+            "count": 1,
+            "captions": [
+              "The green Weather marker links the flight timeline to the video above the wing."
+            ],
+            "width": 640,
+            "height": 396,
+            "drawing": "/content/projects/aircraft-selection.svg?v=409",
+            "markers": [0,4,4,1,2,0,2,1,1,2,3,1,3,2,2,0,5,4,0,1,5],
+            "example": {"group":3,"marker":12,"title":"In Flight Icing"},
+            "legend": [
+              [
+                "#193e80",
+                "Airport technology"
+              ],
+              [
+                "#185f7c",
+                "Aircraft safety assurance"
+              ],
+              [
+                "#167c79",
+                "Digital systems and technologies"
+              ],
+              [
+                "#006335",
+                "Weather"
+              ],
+              [
+                "#a39143",
+                "Human performance"
+              ],
+              [
+                "#565e60",
+                "Aviation performance and planning"
+              ]
+            ]
+          },
+          "detail": "Selecting it opened an icing video in world space above the aircraft. A green line linked the panel to the wing as visitors rotated the camera."
+        }
+      ]
+    },
+    {
+      "id": "artwork",
+      "title": "Airport research & art direction",
+      "parts": [
+        {
+          "id": "layout",
+          "title": "Airfield markings and lighting",
+          "text": "I studied US airfields and mapped the aircraft’s route from the gate to the runway. That route gave me a way to decide which details visitors needed to see from above and which would matter in a close-up.",
+          "gallery": {
+            "group": 3,
+            "id": "media-group-3",
+            "alias": true,
+            "start": 0,
+            "count": 3,
+            "captions": [
+              "Isometric view of the terminal, taxiways and runway",
+              "Airfield lighting — 11 models, including two approach lighting configurations and both types of runway guard light.",
+              "Plan view of the apron and taxi routes"
+            ]
+          },
+          "facts": [
+            [
+              "Markings",
+              "I used a continuous yellow line to trace the taxi route from the apron. On the runway, I drew the dashed white centreline and grouped the threshold stripes at each end. The change in colour and rhythm made the transition from taxiway to runway visible even in the overhead view.",
+              {
+                "label": "Runway markings", "caption": ["Runway","Markings"],
+                "path": "M13 32H147V72H13Z M18 34V70M142 34V70 M28 33V35M132 33V35 M21 36H30M21 39H30M21 42H30M21 45H30M21 59H30M21 62H30M21 65H30M21 68H30 M139 36H130M139 39H130M139 42H130M139 45H130M139 59H130M139 62H130M139 65H130M139 68H130 M50 39H63V43H50Z M50 61H63V65H50Z M97 39H110V43H97Z M97 61H110V65H97Z M36 52H46M50 52H60M64 52H74M78 52H88M92 52H102M106 52H116M120 52H125 M18 24H142M18 20V28M142 20V28M14 84H146M80 76V88"
+              }
+            ],
+            [
+              "Lighting",
+              "I built 11 lighting assets for the airfield. The runway guard lights show why I needed different models for the same function. One sits flush with the pavement. The other has two lamps in a raised housing beside the taxiway.",
+              {
+                "label": "Runway guard light", "caption": ["Runway","Guard light"],
+                "path": "M24 34H136V77H24Z M27 34L39 22H144L136 34 M144 22V64L136 77 M33 77V83H41V77M119 77V83H127V77M28 83H46V87H28ZM114 83H132V87H114Z M18 88H142 M80 35V76 M34 55a18 18 0 1 0 36 0a18 18 0 1 0 -36 0 M90 55a18 18 0 1 0 36 0a18 18 0 1 0 -36 0 M39 55a13 13 0 1 0 26 0a13 13 0 1 0 -26 0 M95 55a13 13 0 1 0 26 0a13 13 0 1 0 -26 0 M34 55L28 47Q45 13 70 55 M90 55L84 47Q101 13 126 55"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "renders",
+          "title": "Aircraft staging & camera composition",
+          "text": "Throughout the experience, the camera followed the aircraft and always pointed at its centre. Visitors could orbit the aircraft while it moved. The red target marks the same point in both views.",
+          "gallery": {
+            "group": 1,
+            "id": "media-group-1",
+            "alias": true,
+            "start": 0,
+            "count": 2,
+            "captions": [
+              "Climb with landing gear extended",
+              "Nose wheel aligned with the yellow centreline"
+            ]
+          },
+          "facts": [
+            [
+              "Boeing / Plan view",
+              "The arc shows the camera moving around the nose. Both dashed lines point to the same spot on the fuselage. For the climb, I chose a low angle to bring the landing gear into view.",
+              {
+                "label": "Boeing / plan view", "caption": ["Boeing","Plan view"],
+                "axis": "M8 52H152",
+                "path": "M14 52Q29 47 51 46H128Q145 46 150 52Q145 58 128 58H51Q29 57 14 52Z M95 46L54 8H49L72 46M95 58L54 96H49L72 58 M84 36L73 40M84 68L73 64 M37 47L20 32H16L23 50M37 57L20 72H16L23 54 M73 30L86 29V36L76 36ZM73 74L86 75V68L76 68ZM83 29V36M83 75V68 M135 47Q143 52 135 57 M49 8V12M49 96V92",
+                "target": [
+                  80,
+                  52
+                ],
+                "cameras": [
+                  [
+                    121,
+                    14
+                  ],
+                  [
+                    121,
+                    90
+                  ]
+                ],
+                "description": "Camera orbit shown from above. Both viewing directions converge on the centre of the aircraft.",
+                "orbit": "M129 17C164 36 164 68 129 87M133 80L129 87L137 86"
+              }
+            ],
+            [
+              "Boeing / Front view",
+              "For the taxi sequence, I placed the camera ahead of the aircraft. The view stayed centred on the fuselage while the yellow taxiway line led the eye to the nose wheel.",
+              {
+                "label": "Boeing / front view", "caption": ["Boeing","Front view"],
+                "axis": "M80 8V96",
+                "path": "M68 52C68 31 92 31 92 52C92 70 68 70 68 52Z M72 43Q80 40 88 43L90 47Q80 45 70 47Z M77 36L79 13H81L83 36 M69 46L49 42L49 40L70 43M91 46L111 42V40L90 43 M68 54L14 49L9 40L11 51L69 58 M92 54L146 49L151 40L149 51L91 58 M35 61a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M107 61a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M38 61a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M110 61a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M60 58V75M100 58V75M56 71H64V80H56ZM96 71H104V80H96ZM79 65V74H77V80H83V74H81V65 M17 81H143 M72 94L78 82M88 94L82 82",
+                "target": [
+                  80,
+                  52
+                ],
+                "description": "Front view with the same camera target at the centre of the fuselage."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solutions",
+      "title": "Technical art & procedural environment",
+      "parts": [
+        {
+          "id": "city",
+          "title": "Procedural city generation",
+          "text": "In a separate application for the same project, I worked on the urban environment around the Atlanta airport. Rather than modelling each road and building by hand, I proposed using OpenStreetMap data.",
+          "detail": "In Houdini, I used Python to turn road networks and building footprints into 3D geometry. I designed the airfield separately so I could control the placement of individual markings and lights.",
+          "sideFigure": {
+            "src": "/content/projects/airport-city.svg",
+            "width": 160,
+            "height": 166,
+            "alt": "Roads and buildings generated in Houdini from OpenStreetMap data",
+            "caption": "Separate application. The city is not shown in the exhibit footage on this page.",
+            "label": "OpenStreetMap → Houdini"
+          }
+        },
+        {
+          "id": "environment",
+          "title": "Real-time environment",
+          "text": "The animatic established the planned views, but visitors could orbit the aircraft at any point. I had to consider how the landscape would look from every direction as the camera followed the aircraft from the runway into the air. I worked on the terrain, materials and shaders in Unity HDRP and integrated SpeedTree vegetation.",
+          "gallery": {
+            "group": 4,
+            "id": "media-group-4",
+            "alias": true,
+            "start": 0,
+            "count": 2,
+            "captions": [
+              "Terrain setup in the editor",
+              "Vegetation asset preview with a figure for scale"
+            ]
+          },
+          "facts": [
+            [
+              "Terrain",
+              "The camera starts close to the runway and climbs with the aircraft. At ground level, the markings and lights guide the eye. During the climb, the shape of the surrounding terrain gives the airfield a sense of scale.",
+              {
+                "label": "Terrain relief shown as a stack of contour lines", "caption": ["Terrain","Contours"],
+                "path": "M10 58L80 30L150 58L80 86Z M10 58V67L80 95L150 67V58M80 86V95 M17 62V70M24 65V72M31 68V75M38 71V78M45 74V81M52 77V83M59 80V86M66 83V89M73 86V92M134 54.1Q139.9 57 139.2 60.6 138.4 64.1 132.9 67 127.3 69.9 120.7 72.3 114.1 74.6 105.7 75.8 97.3 77 88.6 76.2 80 75.5 72.6 74.8 65.1 74.2 55.5 74.4 45.9 74.6 36.1 73.1 26.4 71.6 24 67.9 21.6 64.1 24.7 60.6 27.9 57 29.9 54.1 31.9 51.1 34.3 48.2 36.7 45.2 42.5 42.9 48.3 40.6 55.5 38.8 62.7 37 71.3 35.2 80 33.5 89.9 33.9 99.7 34.2 105.7 37.4 111.7 40.6 114.3 43.8 117 46.9 122.5 49 128.1 51.1 134 54.1M129.9 48.3Q135.2 50.9 134.4 54.1 133.5 57.2 128.2 59.7 123 62.1 117.1 64.1 111.1 66.1 103.9 67.2 96.6 68.2 89.1 67.7 81.6 67.2 74.9 66.7 68.3 66.2 59.7 66.4 51.1 66.6 42.6 65.2 34.2 63.8 32.5 60.4 30.7 57.1 33.7 54 36.6 50.9 38.2 48.4 39.7 45.8 41.5 43.1 43.2 40.5 48.2 38.4 53.2 36.3 59.7 34.7 66.1 33.1 73.9 31.7 81.6 30.3 90.2 30.7 98.7 31.2 103.9 34 109 36.8 111.5 39.4 114 42.1 119.2 43.9 124.5 45.7 129.9 48.3M125.5 42.5Q130.3 44.8 129.3 47.5 128.3 50.3 123.5 52.3 118.6 54.4 113.5 56 108.3 57.7 102.2 58.6 96 59.5 89.6 59.2 83.2 58.9 77.3 58.6 71.5 58.3 63.9 58.4 56.4 58.6 49.3 57.2 42.2 55.9 41 53 39.8 50.1 42.4 47.4 45.1 44.8 46.2 42.6 47.3 40.4 48.5 38.1 49.7 35.7 54 33.8 58.2 32 63.9 30.6 69.7 29.3 76.4 28.2 83.2 27.1 90.5 27.6 97.8 28 102.2 30.4 106.5 32.8 108.8 35 111.1 37.2 116 38.7 120.8 40.2 125.5 42.5M121 36.8Q125.1 38.7 124 41 123 43.3 118.7 45 114.3 46.7 109.9 48 105.6 49.3 100.5 50.1 95.5 50.9 90.1 50.8 84.8 50.6 79.8 50.4 74.7 50.2 68.3 50.3 61.9 50.4 56.1 49.2 50.3 48 49.5 45.5 48.7 43.1 51 40.9 53.3 38.7 54 36.9 54.7 35.1 55.5 33 56.2 31 59.8 29.4 63.4 27.7 68.3 26.6 73.3 25.5 79.1 24.7 84.8 23.9 90.9 24.4 96.9 24.8 100.5 26.8 104.1 28.8 106.3 30.6 108.4 32.3 112.7 33.6 117 34.8 121 36.8M116.3 31Q119.6 32.6 118.6 34.5 117.5 36.3 113.8 37.7 110.1 39 106.5 40 103 41 99 41.7 95 42.4 90.7 42.4 86.4 42.3 82.2 42.2 78 42.1 72.8 42.1 67.6 42.2 63 41.1 58.4 40.1 58 38.1 57.5 36.1 59.4 34.3 61.2 32.6 61.6 31.1 62 29.7 62.4 28 62.9 26.3 65.8 24.9 68.7 23.6 72.8 22.7 77 21.9 81.7 21.3 86.4 20.7 91.2 21.2 96.1 21.6 99 23.1 101.9 24.7 103.8 26.1 105.6 27.4 109.4 28.4 113.1 29.4 116.3 31M111.4 25.3Q113.9 26.5 112.9 27.9 111.9 29.4 109 30.3 106 31.3 103.3 32.1 100.6 32.8 97.6 33.4 94.6 34 91.3 34 88 34 84.7 34 81.4 33.9 77.4 33.9 73.4 33.9 70 33 66.5 32.2 66.3 30.7 66.1 29.1 67.5 27.8 68.9 26.5 69 25.4 69.2 24.3 69.4 22.9 69.6 21.6 71.8 20.5 74.1 19.5 77.4 18.9 80.7 18.3 84.4 17.9 88 17.5 91.7 17.9 95.3 18.2 97.6 19.4 99.8 20.5 101.4 21.5 102.9 22.5 105.9 23.3 108.9 24 111.4 25.3M106.3 19.5Q108 20.4 107.2 21.4 106.4 22.4 104.2 23 102 23.7 100.1 24.2 98.3 24.7 96.3 25.1 94.2 25.6 91.9 25.6 89.6 25.7 87.3 25.6 84.9 25.6 82.1 25.6 79.3 25.5 77 24.9 74.6 24.3 74.6 23.2 74.5 22.2 75.4 21.3 76.4 20.4 76.4 19.6 76.3 18.8 76.4 17.9 76.5 17 78.1 16.2 79.7 15.5 82.1 15.1 84.5 14.7 87 14.5 89.6 14.3 92.1 14.5 94.7 14.8 96.3 15.5 97.8 16.3 99 17 100.2 17.6 102.4 18.1 104.6 18.6 106.3 19.5M100.9 13.8Q101.9 14.3 101.3 14.8 100.8 15.4 99.5 15.7 98.2 16.1 97.2 16.4 96.1 16.6 95 16.9 93.9 17.1 92.5 17.2 91.2 17.3 89.8 17.2 88.4 17.2 86.8 17.2 85.2 17.1 83.9 16.8 82.7 16.4 82.7 15.9 82.7 15.3 83.2 14.8 83.7 14.3 83.6 13.9 83.5 13.4 83.5 12.9 83.5 12.4 84.5 12 85.4 11.5 86.8 11.4 88.2 11.2 89.7 11.1 91.2 11 92.6 11.1 94.1 11.2 95 11.6 95.9 12.1 96.7 12.4 97.4 12.7 98.7 13 100 13.3 100.9 13.8"
+              }
+            ],
+            [
+              "Vegetation",
+              "I integrated SpeedTree assets into the landscape around the airfield. A human figure in the tree preview gives a familiar reference for judging the height of the trunk and the spread of the branches.",
+              {
+                "label": "Tree with a human figure for scale", "caption": ["Vegetation","Scale"],
+                "path": "M22 92H138M61 92L65 87L67 32L68 12L69 50L70 87L74 92M67 92L68 62M103 92L105 84L104 79Q106 76 109 79L108 84L110 92M105 84L107 85L108 84M106 85L105 92M107 85L108 92M104 79L102 84M109 79L111 84M105 75a1.5 1.8 0 1 0 3 0a1.5 1.8 0 1 0 -3 0M119 73V92M116 73H122M116 92H122M68 66L56 63M56 63L50 58M50 58L50 54M50 54L51 52M50 54L49 52M50 58L45 59M45 59L41 57M45 59L42 61M56 63L51 67M51 67L46 66M46 66L45 64M46 66L44 67M51 67L50 71M50 71L48 73M50 71L51 74M68 64L75 59M75 59L79 59M79 59L81 61M81 61L81 62M81 61L82 61M79 59L81 57M81 57L82 57M81 57L81 56M75 59L76 54M76 54L78 53M78 53L80 53M78 53L79 51M76 54L76 51M76 51L77 49M76 51L74 49M68 61L63 59M63 59L61 55M61 55L62 53M62 53L63 52M62 53L61 52M61 55L59 54M59 54L59 52M59 54L58 54M63 59L60 59M60 59L58 58M58 58L57 57M58 58L57 58M60 59L58 60M58 60L57 60M58 60L58 62M68 59L76 53M76 53L82 55M82 55L84 58M84 58L84 60M84 58L86 58M82 55L85 54M85 54L87 55M85 54L86 53M76 53L79 47M79 47L83 45M83 45L86 47M83 45L85 42M79 47L77 43M77 43L79 40M77 43L76 40M68 56L59 50M59 50L56 45M56 45L57 40M57 40L59 38M57 40L56 37M56 45L52 44M52 44L51 43M52 44L50 46M59 50L54 52M54 52L51 51M51 51L49 49M51 51L49 52M54 52L52 55M52 55L50 55M52 55L52 57M68 54L75 44M75 44L83 42M83 42L87 45M87 45L87 48M87 45L90 46M83 42L85 38M85 38L88 38M85 38L84 36M75 44L74 36M74 36L76 31M76 31L79 30M76 31L75 28M74 36L69 34M69 34L67 31M69 34L66 35M68 51L61 45M61 45L61 40M61 40L62 37M62 37L63 36M62 37L62 36M61 40L59 37M59 37L60 35M59 37L58 36M61 45L55 44M55 44L52 43M52 43L51 41M52 43L50 43M55 44L53 47M53 47L51 47M53 47L53 49M68 49L76 46M76 46L80 47M80 47L82 49M82 49L83 51M82 49L84 49M80 47L83 45M83 45L85 46M83 45L83 43M76 46L78 42M78 42L80 41M80 41L82 41M80 41L82 40M78 42L77 39M77 39L78 38M77 39L76 38M68 46L63 42M63 42L61 39M61 39L61 36M61 36L63 35M61 36L60 35M61 39L60 37M60 37L60 36M60 37L59 37M63 42L60 41M60 41L59 40M59 40L59 38M59 40L58 39M60 41L58 42M58 42L57 41M58 42L57 43M68 44L74 39M74 39L78 40M78 40L81 42M81 42L81 45M81 42L83 42M78 40L81 39M81 39L83 39M81 39L81 37M74 39L74 35M74 35L76 33M76 33L78 33M76 33L77 32M74 35L73 33M73 33L72 31M73 33L71 32M68 41L64 39M64 39L63 36M63 36L64 34M64 34L66 33M64 34L64 33M63 36L62 34M62 34L62 33M62 34L61 34M64 39L61 38M61 38L60 37M60 37L61 36M60 37L59 37M61 38L60 39M60 39L59 39M60 39L60 40M68 39L73 36M73 36L77 36M77 36L79 37M79 37L80 39M79 37L81 37M77 36L79 34M79 34L80 34M79 34L79 33M73 36L75 33M75 33L76 31M76 31L78 31M76 31L76 29M75 33L74 31M74 31L74 30M74 31L73 30M68 36L62 34M62 34L61 31M61 31L61 29M61 29L62 28M61 29L60 28M61 31L59 30M59 30L59 29M59 30L58 30M62 34L59 35M59 35L58 35M58 35L57 34M58 35L57 36M59 35L59 37M59 37L58 37M59 37L59 38M68 34L73 28M73 28L77 26M77 26L80 27M80 27L80 28M80 27L81 26M77 26L78 24M78 24L80 23M78 24L78 22M73 28L73 23M73 23L74 20M74 20L75 19M74 20L73 18M73 23L71 21M71 21L72 19M71 21L69 20M68 31L63 28M63 28L62 25M62 25L63 23M63 23L64 23M63 23L63 22M62 25L61 24M61 24L61 22M61 24L60 23M63 28L60 30M60 30L58 29M58 29L56 28M58 29L56 29M60 30L59 32M59 32L58 33M59 32L60 33M68 29L73 27M73 27L77 29M77 29L77 31M77 31L77 32M77 31L78 32M77 29L79 28M79 28L80 28M79 28L79 27M73 27L76 25M76 25L78 24M78 24L80 24M78 24L80 23M76 25L76 23M76 23L76 22M76 23L75 22M68 26L64 24M64 24L63 21M63 21L64 20M64 20L65 19M64 20L65 19M63 21L62 20M62 20L61 19M62 20L61 20M64 24L61 24M61 24L60 23M60 23L60 22M60 23L59 23M61 24L60 25M60 25L59 25M60 25L60 26M68 24L72 21M72 21L75 21M75 21L77 23M77 23L77 24M77 23L78 22M75 21L77 20M77 20L78 21M77 20L77 19M72 21L74 19M74 19L76 18M76 18L77 18M76 18L76 17M74 19L74 17M74 17L75 17M74 17L74 16M68 21L64 18M64 18L63 16M63 16L63 14M63 14L64 14M63 14L63 13M63 16L61 14M61 14L61 13M61 14L60 15M64 18L60 18M60 18L58 16M58 16L58 15M58 16L57 16M60 18L59 19M59 19L58 19M59 19L59 20M68 19L71 15M71 15L74 15M74 15L76 15M76 15L77 16M76 15L77 15M74 15L76 13M76 13L77 13M76 13L75 12M71 15L72 13M72 13L74 12M74 12L75 12M74 12L74 11M72 13L72 11M72 11L72 10M72 11L71 10"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recognition",
+      "title": "Final experience",
+      "parts": [
+        {
+          "text": "The team tested the internal R&D demonstration for continuous operation. The same touch screen supported two ways to explore the flight. Visitors could watch the full sequence or return to a particular moment, rotate the view and open a video about what they saw.",
+          "still": {
+            "src": "/content/projects/airport-climb.jpg",
+            "alt": "The aircraft climbing above the runway and control tower in the real-time demonstration",
+            "title": "Climb after takeoff"
+          }
+        }
+      ]
+    },
+    {
+      "id": "credits",
+      "title": "Credits",
+      "parts": [],
+      "team": [
+        {
+          "name": "bully! entertainment",
+          "url": "https://bullyentertainment.com/",
+          "role": "Creative production"
+        },
+        {
+          "name": "Pavel Zosim",
+          "url": "https://www.pavelzosim.com/",
+          "role": "Art Director / Technical Artist / UI–UX / Motion Design"
+        }
+      ]
+    }
+  ]
+}

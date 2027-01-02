@@ -19,12 +19,18 @@ export async function renderStudy({record,layout,projects,escape,main,left,right
 
  if(!publicPage){
   const sheet=document.createElement('link');
-  sheet.rel='stylesheet';sheet.href=new URL('./first-woman.css?v=review-393',import.meta.url);
+  sheet.rel='stylesheet';sheet.href=new URL('./first-woman.css?v=review-408',import.meta.url);
   await new Promise((resolve,reject)=>{
     sheet.onload=resolve;sheet.onerror=()=>reject(Error('Study stylesheet unavailable'));
     document.head.append(sheet);
   });
-  const data=await json('/content/projects/'+record.slug+'.json');
+  let data;
+  if(layout.composition==='registry'){
+    const {composeStudy}=await import('./compose-study.js?v=review-411');
+    data=composeStudy(record,await json('/content/projects/'+record.slug+'.json'),projects,escape);
+  }else{
+    data=await json('/content/projects/'+record.slug+'.json');
+  }
   const sections=data.sections.map(section=>{
    if(!section.projectIds)return section;
    const records=section.projectIds.map(id=>projects.find(p=>p.id===id)).filter(p=>p&&p.id!==record.id);
@@ -67,6 +73,7 @@ export async function renderStudy({record,layout,projects,escape,main,left,right
  const mount=right.parentNode;
  function arrange(){(tablet.matches?left:mount).append(right)}
  tablet.addEventListener('change',arrange);arrange();
+ main.querySelectorAll('[data-format=timeline]').forEach(connectTimeline);
  main.querySelectorAll('[data-flight]').forEach(flightDiagram);
  navigation(main,left);
  connectFigures(main);
@@ -260,11 +267,33 @@ function motionLoops(main){
 
 
 // Enhance an illustration while preserving the original illustration without JS.
+function connectTimeline(figure){
+ const range=figure.querySelector('input'),output=figure.querySelector('output'),image=figure.querySelector('img');
+ const ticks=[...figure.querySelectorAll('[data-group]')],buttons=[...figure.querySelectorAll('button')];
+ const src=image.getAttribute('src'),example=Number(range.defaultValue),weather=ticks[example].dataset.group;
+ function update(){
+  const selected=range.valueAsNumber,group=ticks[selected].dataset.group,active=group===weather;
+  const caption=buttons[group].textContent+(active?' → '+output.dataset.example:'');
+  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===Number(group))));
+  ticks.forEach((tick,i)=>tick.classList.toggle('selected',i===selected));
+  output.textContent=caption;
+  range.setAttribute('aria-valuetext',(selected+1)+' / '+ticks.length+' · '+caption);
+  const next=src+(active?'':'#overview');
+  if(image.getAttribute('src')!==next)image.setAttribute('src',next);
+  image.alt=active?'In Flight Icing panel linked to the aircraft wing':'Aircraft in side view';
+ }
+ buttons.forEach((button,i)=>button.onclick=()=>{
+  range.value=String(i===Number(weather)?example:ticks.findIndex(t=>Number(t.dataset.group)===i));
+  update();
+ });
+ range.oninput=update;update();
+}
+
 function flightDiagram(figure){
  const scene=figure.querySelector('.study-visual');
  scene.innerHTML=`<svg viewBox="0 0 600 360" role="img" aria-label="Takeoff, storm crossing, landing and taxi to the gate" stroke="#293f55" stroke-width="1.6" stroke-linejoin="round" fill="none">
  <defs>
-  <pattern id="hatch-flight" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V5" stroke-width="1.3"/></pattern>
+  <pattern id="hatch-flight" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V9" stroke-width="1.3"/></pattern>
   <path id="jet-shape" d="M36 0 Q32 -4 23 -4 H9 L-10 -31 H-15 L-6 -4 L-24 -2.8 L-31 -12 H-35 L-32 0 L-35 12 H-31 L-24 2.8 L-6 4 L-15 31 H-10 L9 4 H23 Q32 4 36 0Z"/>
   <path id="front-bank" d="M233 83L247 72L270 70L282 60L306 61L323 48L349 49L363 62L383 65L369 78L338 80L319 90L272 92Z"/>
  </defs>
@@ -289,27 +318,42 @@ function flightDiagram(figure){
  <path class="arrival" stroke="none" d="M265 285L334 265Q351 260 336 254L319 248Q310 245 300 248Q279 254 294 264Q302 269 291 265L281 261"/>
  <path class="departure" stroke="none" d="M281 261L294 266Q301 269 285 270L261 271L122 301Q109 305 121 310L137 317Q144 320 155 317L265 285"/>
  <path class="track" d="M265 285L440 234C670 167 538 43 300 112S-40 373 144 320Z" stroke-dasharray="5 6"/>
- <path class="trail" stroke="#c44728" stroke-width="2.4"/>
+ <path class="trail" stroke="#ad392b" stroke-width="2.4"/>
  <use href="#jet-shape" fill="#293f55" opacity=".17" stroke="none"/>
- <g stroke-width="1.4">
+ <g class="weather"><g stroke-width="1.4">
   <path class="storm" d="M222 79L230 63L249 55L265 54L278 36L295 32L308 19L332 16L350 23L360 37L376 43L383 65L361 76L282 86Z" fill="#e1e6e8"/>
   <path d="M230 68L255 61L274 63L296 46L316 44L335 32L353 33M279 37L299 36L310 29" stroke="#788c9e"/>
   <path d="M248 77L218 128L318 132L360 72Z" stroke="none" fill="url(#hatch-flight)" opacity=".55"/>
  </g>
  <use href="#front-bank" fill="#b3c1cb" fill-opacity=".78"/>
  <use href="#front-bank" fill="url(#hatch-flight)" opacity=".68"/>
- <g class="aircraft" stroke-width="2.1">
+ </g><g class="aircraft" stroke-width="2.1">
   <use href="#jet-shape" fill="#fffaf0"/>
   <path d="M-9 -17H-2M-9 17H-2" stroke-width="5"/>
   <path d="M25 -3L28 0L25 3M-18 0H15"/>
-  <path fill="#c44728" d="M-32 0L-23 -2L-17 -11L-22 -12Z"/>
+  <path fill="#ad392b" d="M-32 0L-23 -2L-17 -11L-22 -12Z"/>
  </g>
- <path class="bolt" opacity="0" fill="#c44728" stroke="none" d="M303 85L292 103H301L293 121L316 97H306L314 85Z"/>
+ <path class="bolt" opacity="0" fill="#ad392b" stroke="none" d="M303 85L292 103H301L293 121L316 97H306L314 85Z"/>
 </svg>`;
  const find=s=>scene.querySelector(s), track=find('.track'),trail=find('.trail');
  const smooth=x=>{const u=Math.min(1,Math.max(0,x));return u*u*(3-2*u)};
- trail.setAttribute('d',track.getAttribute('d'));
- const length=track.getTotalLength(), point=t=>track.getPointAtLength(t*length);
+ const svg=find('svg'),weather=find('.weather'),mobileRoute=track.getAttribute('d');
+ const caption=figure.querySelector('figcaption');
+ caption.innerHTML='<span class="drawing-name"></span><span class="drawing-detail"></span>';
+ const stages=['Taxi','Takeoff','Storm passage','Approach','Landing','Return to gate'];
+ let length,offset,stage=-1;
+ const point=t=>track.getPointAtLength(t*length);
+ function layout(){
+  const wide=scene.clientWidth/scene.clientHeight>1.9;
+  offset=wide?170:0;
+  svg.setAttribute('viewBox',wide?'46 -4 790 344':'0 0 600 360');
+  weather.setAttribute('transform','translate('+offset+' 0)');
+  bolt.setAttribute('transform','translate('+offset+' 0)');
+  const route=wide?'M265 285L440 234C810 127 798 17 470 112S14 358 144 320Z':mobileRoute;
+  track.setAttribute('d',route);trail.setAttribute('d',route);
+  length=track.getTotalLength();
+  draw(elapsed);
+ }
  const shadow=find('svg>use'),plane=find('.aircraft'),bolt=find('.bolt');
  const storm=find('.storm'),bank=find('#front-bank');
  const taxi=selector=>{
@@ -326,17 +370,23 @@ function flightDiagram(figure){
   // Back away from the stand before turning onto the taxiway.
   const angle=arriving?heading:t<.12?heading+180*(1-smooth((t-.045)/.075)):heading;
   const h=flying?47*smooth((t-.07)/.19)*smooth((.92-t)/.19):0;
-  const pose=' scale(1 .5) rotate('+angle+')';
+  const pose=' scale(1.22 .61) rotate('+angle+')';
   shadow.setAttribute('transform','translate('+p.x+' '+p.y+')'+pose);
   plane.setAttribute('transform','translate('+p.x+' '+(p.y-h)+')'+pose);
   trail.setAttribute('stroke-dasharray',length*t+' '+length);
   trail.setAttribute('opacity',flying?1-smooth((t-.9)/.1):0);
-  const centre=new DOMPoint(p.x,p.y-h);
+  const centre=new DOMPoint(p.x-offset,p.y-h);
   const inside=storm.isPointInFill(centre)||bank.isPointInFill(centre);
   bolt.setAttribute('opacity',inside?1:0);
+  const next=!flying?(arriving?5:0):inside?2:t<.54?1:t<.83?3:4;
+  if(stage!==next){
+   stage=next;
+   caption.firstElementChild.textContent='0'+(stage+1)+' / 06';
+   caption.lastElementChild.textContent=stages[stage];
+  }
  }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let visible=false,paused=reduced.matches,frame=0,last=0,elapsed=0;
+ let visible=false,paused=reduced.matches,frame=0,last=0,elapsed=reduced.matches?4500:22000;
  function tick(now){
   if(!scene.isConnected)return;
   elapsed=(elapsed+Math.min(80,now-last))%28000;last=now;
@@ -353,6 +403,7 @@ function flightDiagram(figure){
  scene.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();scene.click()}};
  reduced.addEventListener('change',()=>{paused=reduced.matches;sync()});
  document.addEventListener('visibilitychange',sync);
- draw(paused ? 4500 : 0);
+ layout();
+ new ResizeObserver(layout).observe(scene);
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(scene);
 }

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="236" viewBox="42 136 560 236">
+<title>Aircraft selection and timeline</title>
+<desc>The green Weather marker on the flight timeline corresponds to an In Flight Icing video anchored to the aircraft wing.</desc>
+<style>path,ellipse,circle,rect{vector-effect:non-scaling-stroke;stroke-width:1px}#overview:target .icing{display:none}</style>
+<defs>
+ <pattern id="windows" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="2" width="4" height="7" rx="2" fill="#394555"/></pattern>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M0 0V4" stroke="#343637" stroke-width=".9"/></pattern>
+ <clipPath id="clip"><rect x="207" y="68" width="222" height="102"/></clipPath>
+</defs>
+<g id="overview" font-family="Consolas,monospace" fill="#343637">
+<g stroke="#343637" stroke-width="1.45" stroke-linejoin="round" fill="#faf7ef">
+ <path d="M149 281L75 141L98 141Q103 141 109 149L184 240L237 264Z"/>
+ <path d="M148 258L83 148H96L180 249Z" fill="url(#hatch)"/>
+ <path d="M106 260L197 249H514Q550 249 566 263L577 272Q613 287 580 298Q560 307 517 307H228L187 301L91 273Q72 266 106 260Z"/>
+ <path d="M138 282L219 296H576Q556 307 513 307H230L189 301Z" fill="#d8d8d1" stroke="none"/>
+ <path d="M199 289H594" stroke="#ae432e" stroke-width="3"/>
+ <path d="M535 262H555L568 272H550Z M530 262V272H542Z" fill="#343637"/>
+ <path d="M209 270H493V279H209Z" fill="url(#windows)" stroke="none"/>
+ <path d="M181 266Q181 262 185 262H193Q197 262 197 266V289H181Z M503 289V262H519V289Z M333 264H345V283H333Z M350 264H362V283H350Z"/>
+ <path d="M151 268L68 236H49L113 273H162Z"/>
+ <path d="M369 293L191 368L164 368L300 291Z"/>
+ <path d="M308 294L189 363M228 350L215 350M271 332L253 332M315 315L291 315M164 368L155 355L164 359L176 368"/>
+ <path d="M348 293L396 309L376 321H333Z"/>
+ <path d="M321 320L345 309L403 309Q417 309 417 327Q417 345 402 345H351L321 334Z"/>
+ <ellipse cx="408" cy="327" rx="8" ry="17" fill="url(#hatch)"/>
+ <path d="M345 309Q338 322 345 341M354 309Q347 325 354 345M321 322H332V333H321" fill="none"/>
+</g>
+<g class="icing"><g stroke="#006335" stroke-width="1.7" fill="none"><path d="M318 234V239L289 266V311"/><circle cx="289" cy="311" r="6"/><circle cx="289" cy="311" r="2" fill="#006335"/></g>
+<g transform="translate(95.4 115) scale(.7)"><rect x="207" y="39" width="222" height="131" fill="#dbe3e2" stroke="#006335" stroke-width="1.5"/>
+<rect x="207" y="39" width="222" height="29" fill="#006335"/>
+<text x="318" y="61" fill="white" font-size="25" text-anchor="middle">In Flight Icing</text>
+<g clip-path="url(#clip)" stroke="#758893" fill="#f8f8f3">
+ <path d="M197 136L232 87L244 99L266 81L294 114L331 94L359 118L385 82L435 127V182H197Z"/>
+ <path d="M192 153L236 115L248 121L264 109L282 129L335 103L376 132L419 105L442 128V178H192Z" fill="url(#hatch)"/>
+ <path d="M190 166L272 137L358 148L440 121V175H190Z"/>
+</g>
+</g>
+</g></g></svg>
