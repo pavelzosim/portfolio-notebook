@@ -235,8 +235,6 @@ const homeEditorialSections = [
 ];
 
 function renderEditorialHome(records,{homeDraft}){
- const pageFooter=document.querySelector('.page-footer');
- if(homeDraft&&routeParams.get('clean')==='1')pageFooter?.querySelector('[data-review-footer-note]')?.remove();
  for(const item of homeEditorialSections){
   const section = main.querySelector('#'+item.anchor);
   section.querySelector('h2').textContent = item.title;
@@ -256,13 +254,6 @@ function renderEditorialHome(records,{homeDraft}){
   const browse = footer.querySelector('a');
   browse.textContent = 'Browse all '+(item.key==='rd'?'R&D':'articles')+' →';
   browse.href = '?page=blog&section='+item.key;
-  const footerLink=document.createElement('a');
-  footerLink.href='#'+item.anchor;
-  footerLink.textContent=item.nav;
-  if(pageFooter&&!pageFooter.querySelector('a[href="'+footerLink.getAttribute('href')+'"]')){
-   if(pageFooter.textContent.trim())pageFooter.append(' · ');
-   pageFooter.append(footerLink);
-  }
  }
 }
 

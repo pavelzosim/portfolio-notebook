@@ -49,13 +49,7 @@ for(const [url,page,slug]of entries){
    const status=body.querySelector('.system-status');
    if(status)status.textContent=status.textContent.replace(/\s+\d{2}:\d{2}$/, '');
   }
-  const footer=body.querySelector('.page-footer');
-  if(page!=='home')footer.replaceChildren();
-  if(footer.textContent.trim())footer.append(' · ');
-  const privacy=document.createElement('a');privacy.setAttribute('href','/privacy/');privacy.textContent='Privacy';footer.append(privacy);
-  const legal=document.createElement('a');legal.setAttribute('href','/legal/');legal.textContent='Legal & Licensing';
-  const copyright=document.createElement('span');copyright.textContent='© '+new Date().getUTCFullYear()+' Pavel Zosim. All rights reserved.';
-  footer.append(' · ',legal,' · ',copyright);
+  body.querySelector('[data-copyright]').textContent='© '+new Date().getUTCFullYear()+' Pavel Zosim. All rights reserved.';
   body.querySelector('#content').setAttribute('aria-busy','false');
   for(const el of body.querySelectorAll('[data-ready],[data-carousel-ready],[data-store-populated]')){delete el.dataset.ready;delete el.dataset.carouselReady;delete el.dataset.storePopulated;}
   for(const image of body.querySelectorAll('img[src^="/lab/atlas-ui/"]'))image.setAttribute('src',image.getAttribute('src').replace('/lab/atlas-ui/','/ui/atlas/'));

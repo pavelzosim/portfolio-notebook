@@ -18,11 +18,6 @@ body:has(#overview.intro-profile) {
   --line:var(--grid);
   --border-color:#C5BDB4;
   --control-line:#797C82;
-  --shell-width:1648px;
-  --left:196px;
-  --right:224px;
-  --gutter:24px;
-  --inset:32px;
   --body:13px;
   --ui:13px;
   --meta:11px;
@@ -43,10 +38,6 @@ body:has(#overview.intro-profile) .rail a[aria-current] {
   background:var(--selected);
 }
 
-body:has(#overview.intro-profile) .workspace {
-  width:min(var(--shell-width),calc(100% - 2 * var(--space-group)));
-  margin-top:var(--space-group);
-}
 
 body:has(#overview.intro-profile) #content {
   background:var(--document-paper);
@@ -838,9 +829,7 @@ body:has(#overview.intro-profile) .rail-links a:focus-visible,
 body:has(#overview.intro-profile) .meta-block > ul a:hover,
 body:has(#overview.intro-profile) .meta-block > ul a:focus-visible,
 body:has(#overview.intro-profile) .tag-cloud a:hover,
-body:has(#overview.intro-profile) .tag-cloud a:focus-visible,
-body:has(#overview.intro-profile) .page-footer a:hover,
-body:has(#overview.intro-profile) .page-footer a:focus-visible {
+body:has(#overview.intro-profile) .tag-cloud a:focus-visible {
   background-color:var(--hover);
   text-decoration:none;
 }
@@ -863,17 +852,7 @@ body:has(#overview.intro-profile) .vfx-controls:not(:has(.vfx-more[aria-expanded
   padding-block:var(--space-xs);
 }
 
-body:has(#overview.intro-profile) .page-footer {
-  width:min(var(--shell-width),calc(100% - 2 * var(--space-group)));
-  margin:var(--space-group) auto 0;
-  padding:var(--space-flow) 0;
-}
 
-body:has(#overview.intro-profile) .commander {
-  color:#0A0A0A;
-  font-size:var(--label);
-  line-height:1.6;
-}
 
 body:has(#overview.intro-profile) #overview .title-name {
   font-size:30px;
@@ -898,28 +877,10 @@ body:has(#overview.intro-profile) #projects .section-foot > span a:not(.atlas-bt
   line-height:1.6;
 }
 
-@media (width > 1350px) {
-body:has(#overview.intro-profile) .workspace {
-  --left:220px;
-  --right:200px;
-  --gutter:28px;
-  max-width:1440px;
-}
-}
 
-@media (max-width: 1350px) {
-body:has(#overview.intro-profile) .workspace {
-  --left:168px;
-  --right:196px;
-  --gutter:20px;
-  --inset:24px;
-}
-}
+
+
 @media (max-width: 1100px) {
-body:has(#overview.intro-profile) .workspace {
-  grid-template-columns:152px minmax(0,1fr);
-  gap:var(--space-flow);
-}
 body:has(#overview.intro-profile) #passport {
   grid-column:2;
   display:grid;
@@ -935,12 +896,6 @@ body:has(#overview.intro-profile) .vfx-grid {
 }
 }
 @media (max-width: 760px) {
-body:has(#overview.intro-profile) .workspace {
-  display:block;
-  width:calc(100% - 2 * var(--space-sm));
-  margin-top:var(--space-sm);
-  --inset:var(--space-flow);
-}
 body:has(#overview.intro-profile) #outline {
   position:static;
   max-height:none;
@@ -987,9 +942,6 @@ body:has(#overview.intro-profile) #passport {
   max-height:none;
   margin-top:var(--space-flow);
   border:0;
-}
-body:has(#overview.intro-profile) .page-footer {
-  width:calc(100% - 2 * var(--space-flow));
 }
 }
 

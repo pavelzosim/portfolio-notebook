@@ -89,7 +89,7 @@ body:has(.article-passport--publication) a:focus-visible {outline:2px solid var(
 @media screen and (min-width:761px) {
 html,body[data-detail] {height:100dvh;overflow:hidden}
 body[data-detail] {display:flex;flex-direction:column;padding:0 0 var(--study-bottom,42px)}
-body>.workspace {flex:1;min-height:0;grid-template-rows:minmax(0,1fr);margin-block-start:clamp(8px,2vh,24px)}
+body>.workspace {flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
 .workspace>.rail {position:static;max-height:100%;scrollbar-width:thin}
 body[data-detail] .workspace>#content {min-height:0;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y proximity;overscroll-behavior:contain;scrollbar-color:var(--strong) transparent;--anchor-offset:0px}
 body[data-detail] #content :is(.document-head,.document-section) {box-sizing:border-box;min-height:0;scroll-margin:0;scroll-snap-align:start;align-content:start}
@@ -176,7 +176,7 @@ body[data-detail] #content #overview h3 {grid-row:2}
 body[data-detail] #content #overview h2 {grid-column:1/-1}
 }
 @media (min-width:761px) and (max-width:1100px) {
-body[data-detail]>.workspace {grid-template-columns:clamp(164px,18vw,198px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+
 body[data-detail] .workspace>#content {grid-area:1/2}
 body[data-detail] .workspace>#outline {grid-area:1/1;height:100%;overflow:auto}
 body[data-detail] #outline>#passport {display:block;background:none;border:0;border-top:1px solid var(--border-color);padding:16px 0 0;margin:16px 0 0;max-height:none;overflow:visible;position:static}
@@ -677,11 +677,6 @@ body:has(#content[data-study]) {
   --line:var(--grid);
   --border-color:#C5BDB4;
   --control-line:#797C82;
-  --shell-width:1648px;
-  --left:196px;
-  --right:224px;
-  --gutter:24px;
-  --inset:32px;
   --body:13px;
   --ui:13px;
   --meta:11px;
@@ -697,9 +692,7 @@ body:has(#content[data-study]) {
   font-synthesis-weight:none;
 }
 body:has(#content[data-study]) {font-size:var(--body);line-height:1.5}
-@media(min-width:761px) and (max-width:1100px){
- body:has(#content[data-study])>.workspace {margin-block-start:24px}
-}
+
 #content[data-study] .project-slider-track {transition:none}
 #content[data-study] .project-slider-viewport {position:relative}
 #content[data-study] .project-slider-nav button:focus-visible {outline-offset:-2px}
@@ -707,7 +700,7 @@ body:has(#content[data-study]) {font-size:var(--body);line-height:1.5}
 #content[data-study] :is(.step67 button,.project-slider button,.pages62 a):focus-visible {outline:2px solid var(--blue);outline-offset:-2px}
 body:has(#content[data-study]) .rail a[aria-current] {background:var(--selected);color:var(--blue)}
 @media(max-width:760px){
- body:has(#content[data-study])>.workspace {width:calc(100% - 48px);margin-block-start:24px}
+
  #content[data-study] {scroll-margin-top:0}
 }
 @media(min-width:761px){
@@ -716,9 +709,7 @@ body:has(#content[data-study]) .rail a[aria-current] {background:var(--selected)
 
 body[data-detail] #content[data-study] .plate h1.passport-heading {padding-block:0}
 body[data-detail] #content[data-study] :is(#artwork,#interfaces,#solutions,#motion,#recognition) {margin-block:0;padding-block:0}
-@media(min-width:761px){
- body:has(#content[data-study])>.workspace {margin-top:18px}
-}
+
 
 .split-study .study-visual:not(:has(.figure-key)) {width:min(100%,375px);justify-self:center}
 .split-study .controls53 {align-self:stretch;align-content:center}
